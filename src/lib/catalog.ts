@@ -1,5 +1,7 @@
+import { type DesignPhoto, designPhotos } from "./photos";
+
 /**
- * Demo catalogue: 200 pieces across 50 named collections.
+ * Demo catalogue: 200 listings built on real photography (see photos.ts).
  * Everything here is generated deterministically, so the same build always
  * produces the same products, names and prices. Replace with real inventory
  * (or a commerce backend) when ready.
@@ -764,20 +766,28 @@ export type Product = {
   sku: string;
   slug: string;
   name: string;
+  designId: string;
   collection: string;
   collectionSlug: string;
   collectionMeaning: string;
   category: CategoryId;
   style: string;
+  /** Primary shape (shown in the photo when known). */
   shape: ShapeId;
+  /** Shapes this design can be made in. */
+  shapes: ShapeId[];
+  shapeKnown: boolean;
   stoneType: StoneTypeId;
   gem: string;
   carat: number;
   metals: MetalId[];
   defaultMetal: MetalId;
-  /** Price in USD for each available metal. */
+  /** Metal colour shown in the photo, when the photo's description names it. */
+  shownMetal?: MetalFamily;
   prices: Partial<Record<MetalId, number>>;
   fromPrice: number;
+  photo: number;
+  alt: string;
   description: string;
   details: { label: string; value: string }[];
   tags: string[];
@@ -807,223 +817,264 @@ function mulberry32(seed: number) {
   };
 }
 
+/** Indicative USD per carat of finished stones (centre and accents). */
 const PER_CARAT: Record<StoneTypeId, number> = {
-  "lab-diamond": 650,
-  "natural-diamond": 4200,
-  "lab-gemstone": 260,
-  "natural-gemstone": 1100,
+  "lab-diamond": 620,
+  "natural-diamond": 4300,
+  "lab-gemstone": 240,
+  "natural-gemstone": 1150,
 };
 
-const CATEGORY_COUNTS: [CategoryId, number][] = [
-  ["engagement-rings", 40],
-  ["wedding-bands", 25],
-  ["rings", 35],
-  ["earrings", 40],
-  ["necklaces", 35],
-  ["bracelets", 25],
-];
-
 const ALL_GOLD: MetalId[] = metals.filter((m) => m.karat).map((m) => m.id);
+const roundPrice = (n: number) =>
+  n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 50) * 50;
 
-const roundPrice = (n: number) => {
-  if (n < 1000) return Math.round(n / 10) * 10;
-  return Math.round(n / 50) * 50;
+const NOUN =
+  /(Ring|Rings|Band|Bands|Set|Earrings|Studs|Hoops|Drops|Necklace|Pendant|Collar|Chain|Pendants|Bracelet|Bangle)$/;
+
+const caratFor = (cat: CategoryId, style: string, r: number) => {
+  const s = style.toLowerCase();
+  const range: [number, number] =
+    cat === "engagement-rings"
+      ? s.includes("statement")
+        ? [2.0, 3.5]
+        : [0.9, 2.2]
+      : cat === "wedding-bands"
+        ? [0.25, 1.5]
+        : cat === "rings"
+          ? [0.6, 2.5]
+          : cat === "earrings"
+            ? s.includes("statement") || s.includes("chandelier")
+              ? [1.5, 3.5]
+              : [0.4, 1.6]
+            : cat === "necklaces"
+              ? s.includes("set") ||
+                s.includes("collar") ||
+                s.includes("statement") ||
+                s.includes("heritage")
+                ? [3.0, 9.0]
+                : s.includes("chain")
+                  ? [0.1, 0.3]
+                  : [0.3, 1.5]
+              : s.includes("tennis") || s.includes("line")
+                ? [2.0, 6.0]
+                : [0.5, 2.5];
+  return Math.round((range[0] + r * (range[1] - range[0])) * 20) / 20;
 };
 
 function buildCatalog(): Product[] {
-  const rand = mulberry32(1985);
-  const pick = <T>(arr: readonly T[]) => arr[Math.floor(rand() * arr.length)];
-
-  // Round-robin category slots so each collection gets a varied set of pieces.
-  const remaining = new Map(CATEGORY_COUNTS);
-  const slots: CategoryId[] = [];
-  while (slots.length < 200) {
-    for (const [id] of CATEGORY_COUNTS) {
-      const left = remaining.get(id) ?? 0;
-      if (left > 0) {
-        slots.push(id);
-        remaining.set(id, left - 1);
-      }
+  const rand = mulberry32(2026);
+  // Interleave categories so collections and the default grid feel varied.
+  const byCat = new Map<CategoryId, DesignPhoto[]>();
+  for (const d of designPhotos)
+    byCat.set(d.category, [...(byCat.get(d.category) ?? []), d]);
+  const order: DesignPhoto[] = [];
+  while (order.length < designPhotos.length) {
+    for (const c of categories) {
+      const next = byCat.get(c.id)?.shift();
+      if (next) order.push(next);
     }
   }
 
   const usedNames = new Set<string>();
-  const products: Product[] = [];
-
-  slots.forEach((categoryId, i) => {
-    const col = collections[Math.floor(i / 4)];
-    const cat = categoryById[categoryId];
-    let style = cat.styles[(i * 7 + Math.floor(i / 4)) % cat.styles.length];
-    let name = `${col.name} ${style}`;
-    let guard = 0;
-    while (usedNames.has(name) && guard < cat.styles.length) {
-      style = cat.styles[(cat.styles.indexOf(style) + 1) % cat.styles.length];
-      name = `${col.name} ${style}`;
-      guard++;
-    }
-    if (usedNames.has(name)) name = `${name} II`;
+  const designs = order.map((d, i) => {
+    const col = collections[i % collections.length];
+    const cat = categoryById[d.category];
+    let name = `${col.name} ${d.style}`;
+    if (!NOUN.test(name)) name = `${name} ${cat.singular}`;
+    if (usedNames.has(name))
+      name = `${collections[(i + 17) % collections.length].name} ${name.split(" ").slice(1).join(" ")}`;
     usedNames.add(name);
-    if (
-      !/(Ring|Band|Earrings|Studs|Hoops|Necklace|Pendant|Lariat|Bracelet|Bangle|Cuff|Climbers)$/.test(
-        name,
-      )
-    ) {
-      name = `${name} ${cat.singular}`;
-    }
+    return { d, col, cat, name, idx: i };
+  });
 
-    // Stone mix: about 45% lab diamond, 20% natural diamond, 20% lab gem, 15% natural gem.
-    const r = rand();
-    const stoneType: StoneTypeId =
-      r < 0.45
-        ? "lab-diamond"
-        : r < 0.65
-          ? "natural-diamond"
-          : r < 0.85
-            ? "lab-gemstone"
-            : "natural-gemstone";
-    const gemPool =
-      stoneType === "lab-gemstone"
-        ? gems.filter((g) => g.lab && g.id !== "diamond")
-        : stoneType === "natural-gemstone"
-          ? gems.filter((g) => g.id !== "diamond")
-          : [gemById.diamond];
-    const gem = pick(gemPool);
-    const shape = shapes[(i * 3 + Math.floor(i / 7)) % shapes.length].id;
+  const products: Product[] = [];
+  const pushListing = (x: (typeof designs)[number], natural: boolean) => {
+    const { d, col, cat, name } = x;
+    const gem = gemById[d.gem] ?? gemById.diamond;
+    const isDiamond = gem.id === "diamond";
+    const stoneType: StoneTypeId = isDiamond
+      ? natural
+        ? "natural-diamond"
+        : "lab-diamond"
+      : natural || !gem.lab
+        ? "natural-gemstone"
+        : "lab-gemstone";
+    const n = products.length + 1;
+    const carat = caratFor(d.category, d.style, rand());
+    const shapeKnown = Boolean(d.shape);
+    const shape: ShapeId = d.shape ?? "round";
+    const shapesAvail: ShapeId[] =
+      d.category === "engagement-rings" && !d.style.includes("Baguette")
+        ? shapes.map((s) => s.id)
+        : [shape];
 
-    const caratRanges: Record<CategoryId, [number, number]> = {
-      "engagement-rings": [0.7, 3.0],
-      "wedding-bands": [0.3, 2.5],
-      rings: [0.25, 2.2],
-      earrings: [0.3, 2.0],
-      necklaces: [0.25, 3.0],
-      bracelets: [1.0, 7.0],
-    };
-    const [lo, hi] = caratRanges[categoryId];
-    const carat = Math.round((lo + rand() * (hi - lo)) * 20) / 20;
-
-    // Metal availability: fine pieces in all golds and platinum; lighter
-    // fashion pieces also in sterling silver; heavy pieces skip platinum.
     let available: MetalId[] = [...ALL_GOLD, "platinum"];
     if (
-      ["rings", "earrings", "necklaces"].includes(categoryId) &&
-      stoneType !== "natural-diamond"
+      ["rings", "earrings", "necklaces"].includes(d.category) &&
+      stoneType !== "natural-diamond" &&
+      carat < 3
     ) {
       available = ["silver", ...available];
     }
-    if (categoryId === "bracelets" && rand() < 0.5) {
-      available = available.filter((m) => m !== "platinum");
-    }
+    if (d.category === "bracelets" || carat > 4)
+      available = available.filter(
+        (m) => m !== "platinum" || d.category !== "bracelets",
+      );
 
+    const shown = d.metal;
+    const defaultMetal: MetalId =
+      shown === "yellow"
+        ? "14k-yellow"
+        : shown === "rose"
+          ? "14k-rose"
+          : "14k-white";
     const stoneValue =
-      carat * PER_CARAT[stoneType] * (gem.id === "diamond" ? 1 : 0.9);
+      carat *
+      PER_CARAT[stoneType] *
+      (isDiamond
+        ? 1
+        : gem.id === "emerald" ||
+            gem.id === "ruby" ||
+            gem.id === "blue-sapphire"
+          ? 1.1
+          : 0.7);
+    const grams = cat.grams * (carat > 4 && d.category === "necklaces" ? 3 : 1);
     const prices: Partial<Record<MetalId, number>> = {};
     for (const m of available) {
       const metal = metalById[m];
-      const labour = metal.id === "silver" ? cat.labour * 0.55 : cat.labour;
-      const stone = metal.id === "silver" ? stoneValue * 0.85 : stoneValue;
+      const silver = m === "silver";
       prices[m] = roundPrice(
-        labour + cat.grams * metal.rate * (m === "platinum" ? 1.35 : 1) + stone,
+        cat.labour * (silver ? 0.55 : 1) +
+          grams * metal.rate * (m === "platinum" ? 1.35 : 1) +
+          stoneValue * (silver ? 0.85 : 1),
       );
     }
-    const defaultMetal: MetalId = available.includes("14k-yellow")
-      ? "14k-yellow"
-      : available[0];
     const fromPrice = Math.min(
       ...Object.values(prices).map((p) => p ?? Infinity),
     );
+    const origin = stoneType.startsWith("lab") ? "Lab-grown" : "Natural";
+    const gemWord = isDiamond ? "diamonds" : gem.label.toLowerCase();
+    const shapeName = shapes.find((s) => s.id === shape)?.label ?? "";
 
-    const stoneLabel = stoneTypes.find((s) => s.id === stoneType)?.label ?? "";
-    const gemName = gem.id === "diamond" ? "diamond" : gem.label.toLowerCase();
-    const shapeLabel = shapes.find((s) => s.id === shape)?.label ?? "";
-    const description = `${name} belongs to our ${col.name} collection, named for ${col.meaning}. A ${shapeLabel.toLowerCase()}-cut ${stoneType.startsWith("lab") ? "lab-grown" : "natural"} ${gemName} of ${carat.toFixed(2)} ct is ${
-      categoryId === "bracelets" || categoryId === "wedding-bands"
-        ? "spread across a row of hand-set stones"
-        : "hand-set"
-    } in a ${style.toLowerCase()} design, finished and polished by hand in our family workshop. Available in ${available.length} metals, from 10KT gold to platinum.`;
+    const description = `${name} is part of our ${col.name} collection, named for ${col.meaning}. ${origin} ${gemWord}${
+      shapeKnown ? ` (${shapeName.toLowerCase()} cut)` : ""
+    } totalling about ${carat.toFixed(2)} ct are hand-set in our workshop, then polished and inspected by hand. Made to order in your choice of ${available.length} metals${
+      shapesAvail.length > 1
+        ? ", and with your choice of centre-stone shape"
+        : ""
+    }.`;
 
     const details = [
       { label: "Collection", value: col.name },
-      { label: "Style", value: style },
+      { label: "Style", value: d.style },
       {
         label: "Stone",
-        value: `${stoneLabel}${gem.id === "diamond" ? "" : ` · ${gem.label}`}`,
+        value: `${origin} ${isDiamond ? "diamond" : gem.label.toLowerCase()}`,
       },
-      { label: "Shape", value: shapeLabel },
-      { label: "Total carat weight", value: `${carat.toFixed(2)} ct` },
-      ...(gem.id === "diamond"
+      ...(shapeKnown || shapesAvail.length > 1
+        ? [
+            {
+              label: "Shape",
+              value:
+                shapesAvail.length > 1
+                  ? `${shapeKnown ? shapeName : "Round"} (all 10 shapes available)`
+                  : shapeName,
+            },
+          ]
+        : []),
+      { label: "Total carat weight", value: `approx. ${carat.toFixed(2)} ct` },
+      ...(isDiamond
         ? [
             {
               label: "Colour / clarity",
-              value: stoneType === "lab-diamond" ? "E–F / VS1+" : "F–G / VS2+",
+              value: natural ? "G–H / VS2 or better" : "E–F / VS1 or better",
             },
             {
-              label: "Certification",
-              value:
-                stoneType === "lab-diamond"
-                  ? "IGI certified (centre stones 0.50 ct+)"
-                  : "GIA or IGI certified (centre stones 0.50 ct+)",
+              label: "Certificate",
+              value: natural
+                ? "GIA or IGI for centre stones 0.50 ct+"
+                : "IGI for centre stones 0.50 ct+",
             },
           ]
         : [
             {
-              label: "Treatment",
-              value:
-                stoneType === "lab-gemstone"
-                  ? "Lab-created, untreated"
-                  : "Natural, standard heat treatment disclosed",
+              label: "Origin",
+              value: natural ? "Natural, treatments disclosed" : "Lab-created",
             },
           ]),
-      {
-        label: "Approx. metal weight",
-        value: `${cat.grams.toFixed(1)} g in 14KT`,
-      },
-      { label: "SKU", value: `SG-${String(i + 1).padStart(4, "0")}` },
+      { label: "Approx. metal weight", value: `${grams.toFixed(1)} g in 14KT` },
     ];
 
     const tags = [
       cat.label,
       cat.singular,
-      style,
-      shapeLabel,
+      d.style,
       gem.label,
       ...gem.aliases,
-      stoneLabel,
-      stoneType.startsWith("lab") ? "lab grown" : "natural",
-      stoneType.startsWith("lab") ? "lab created" : "mined",
+      origin,
+      stoneType.startsWith("lab") ? "lab grown lab created" : "natural mined",
+      ...(shapeKnown ? [shapeName] : []),
+      ...(shown ? [`${shown} gold`] : []),
       ...cat.synonyms,
       ...col.motifs,
       ...col.mood,
+      ...d.alt.split(" "),
     ];
 
+    const slug = slugify(
+      `${name} ${stoneType.startsWith("lab") ? "lab-grown" : "natural"}`,
+    );
     products.push({
-      id: String(i + 1),
-      sku: `SG-${String(i + 1).padStart(4, "0")}`,
-      slug: slugify(name),
+      id: String(n),
+      sku: `SJ-${String(n).padStart(4, "0")}`,
+      slug,
       name,
+      designId: slugify(name),
       collection: col.name,
       collectionSlug: slugify(col.name),
       collectionMeaning: col.meaning,
-      category: categoryId,
-      style,
+      category: d.category,
+      style: d.style,
       shape,
+      shapes: shapesAvail,
+      shapeKnown,
       stoneType,
       gem: gem.id,
       carat,
       metals: available,
       defaultMetal,
+      shownMetal: shown,
       prices,
       fromPrice,
+      photo: d.id,
+      alt: d.alt,
       description,
       details,
       tags,
       mood: col.mood,
-      bestseller: rand() < 0.14,
-      isNew: i >= 168 || rand() < 0.06,
-      readyToShip: rand() < 0.35,
-      leadDays: 12 + Math.floor(rand() * 10),
+      bestseller: false,
+      isNew: false,
+      readyToShip: false,
+      leadDays: 12 + Math.floor(rand() * 9),
     });
-  });
+  };
 
+  // Every design in its lab-grown version, then natural versions until 200.
+  for (const x of designs) pushListing(x, false);
+  for (const x of designs) {
+    if (products.length >= 200) break;
+    const gem = gemById[x.d.gem];
+    if (gem && !gem.lab && gem.id !== "diamond") continue;
+    pushListing(x, true);
+  }
+
+  // Merchandising flags, deterministic.
+  products.forEach((p, i) => {
+    p.bestseller = i % 9 === 0 || i % 13 === 4;
+    p.isNew = i % 11 === 3;
+    p.readyToShip = i % 5 === 2;
+  });
   return products;
 }
 
@@ -1041,4 +1092,21 @@ export function shapeLabel(id: ShapeId) {
 }
 export function stoneLabel(id: StoneTypeId) {
   return stoneTypes.find((s) => s.id === id)?.label ?? id;
+}
+
+/** Indicative price for a diamond engagement ring built in the ring builder. */
+export function builderPrice(
+  stoneType: "lab-diamond" | "natural-diamond",
+  carat: number,
+  metal: MetalId,
+) {
+  const cat = categoryById["engagement-rings"];
+  const m = metalById[metal];
+  return roundPrice(
+    cat.labour +
+      cat.grams * m.rate * (metal === "platinum" ? 1.35 : 1) +
+      // Natural diamond prices rise faster than carat weight.
+      PER_CARAT[stoneType] *
+        (stoneType === "natural-diamond" ? carat ** 1.4 : carat),
+  );
 }

@@ -262,7 +262,7 @@ function productTokens(p: Product): Map<string, number> {
     p.gem.replace(/-/g, ""),
   );
   if (p.gem.includes("sapphire")) canon.push("sapphire");
-  canon.push(p.shape);
+  canon.push(...p.shapes);
   if (p.style.includes("Three")) canon.push("threestone");
   if (p.style.includes("Toi")) canon.push("toietmoi");
   if (p.style.includes("Hidden")) canon.push("hiddenhalo");
@@ -378,7 +378,8 @@ export function applyFilters(list: Product[], f: SearchFilters) {
   return list.filter((p) => {
     if (f.categories?.length && !f.categories.includes(p.category))
       return false;
-    if (f.shapes?.length && !f.shapes.includes(p.shape)) return false;
+    if (f.shapes?.length && !p.shapes.some((sh) => f.shapes?.includes(sh)))
+      return false;
     if (f.stoneTypes?.length && !f.stoneTypes.includes(p.stoneType))
       return false;
     if (f.gems?.length && !f.gems.includes(p.gem)) return false;
