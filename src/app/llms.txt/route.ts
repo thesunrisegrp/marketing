@@ -31,6 +31,7 @@ export function GET() {
 ${mission}
 
 ## Key facts
+- Brand: ${site.brand}, operated by ${site.legalName}.
 - Business: third-generation family of jewellers specialising in handcrafted fine jewellery (B2C and B2B / trade).
 - Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Gemstones include emerald, blue, pink and yellow sapphire, ruby, morganite, aquamarine, tanzanite and amethyst.
 - Metals: ${metals.map((m) => m.label).join(", ")}.
@@ -49,6 +50,7 @@ ${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${product
 ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${c.products.map((p) => p.name).join(", ")}.`).join("\n")}
 
 ## Services and company
+- [Design your own engagement ring](${u}/ring-builder): choose a setting, a lab-grown or natural diamond (10 shapes, 0.5 to 3 ct) and a metal, with a live indicative price.
 - [Bespoke & custom design](${u}/bespoke)
 - [Trade & wholesale](${u}/trade)
 - [Our story and directors](${u}/about)

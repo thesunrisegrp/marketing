@@ -17,6 +17,7 @@ const groups: [string, [string, string][]][] = [
   [
     "Services",
     [
+      ["/ring-builder", "Design your engagement ring"],
       ["/bespoke", "Bespoke & custom design"],
       ["/trade", "Trade & wholesale"],
       ["/guide", "Diamond & metal guide"],
@@ -41,6 +42,7 @@ const groups: [string, [string, string][]][] = [
       ["/about", "Our story"],
       ["/about#directors", "Directors"],
       ["/contact", "Contact us"],
+      ["/credits", "Photo credits"],
     ],
   ],
 ];

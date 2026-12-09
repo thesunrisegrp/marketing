@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { photoSrc } from "@/components/Photo";
 import { categories, collectionList, products } from "@/lib/catalog";
 import { policies } from "@/lib/policies";
 import { site } from "@/lib/site";
@@ -21,13 +22,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categories.map((c) => page(`/shop/${c.id}`, 0.9, "daily")),
     page("/collections", 0.7),
     ...collectionList.map((c) => page(`/collections/${c.slug}`, 0.6)),
-    ...products.map((p) => page(`/product/${p.slug}`, 0.8)),
+    ...products.map((p) => ({
+      ...page(`/product/${p.slug}`, 0.8),
+      images: [`${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200`],
+    })),
+    page("/ring-builder", 0.8),
     page("/bespoke", 0.7, "monthly"),
     page("/trade", 0.7, "monthly"),
     page("/about", 0.6, "monthly"),
     page("/guide", 0.6, "monthly"),
     page("/contact", 0.5, "monthly"),
     page("/policies", 0.3, "monthly"),
+    page("/credits", 0.1, "monthly"),
     ...policies.map((p) => page(`/policies/${p.slug}`, 0.3, "monthly")),
   ];
 }

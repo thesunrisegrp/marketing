@@ -22,7 +22,7 @@ export function GET() {
     return `## ${p.name}
 - URL: ${site.url}/product/${p.slug}
 - SKU: ${p.sku} · Category: ${categoryById[p.category].label} · Style: ${p.style} · Collection: ${p.collection} (${p.collectionMeaning})
-- Stone: ${stoneLabel(p.stoneType)}, ${gemById[p.gem]?.label}, ${shapeLabel(p.shape)} cut, ${p.carat.toFixed(2)} ct total
+- Stone: ${stoneLabel(p.stoneType)}, ${gemById[p.gem]?.label}, ${p.shapes.length > 1 ? `any of ${p.shapes.length} shapes` : `${shapeLabel(p.shape)} cut`}, ${p.carat.toFixed(2)} ct total
 - Availability: ${p.readyToShip ? "ready to ship" : `made to order in about ${p.leadDays} working days`}
 - Indicative prices: ${prices}`;
   });

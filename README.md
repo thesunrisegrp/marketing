@@ -1,4 +1,4 @@
-# The Sunrise Group · Jewellers
+# Sunrise Jewels
 
 The website for thesunrisegrp.com: a handcrafted fine-jewellery store for private clients (B2C) and trade partners (B2B).
 
@@ -24,7 +24,9 @@ bun run lint     # Biome
 | Policies (returns, shipping, warranty, privacy, terms) | `src/lib/policies.ts` |
 | FAQ (homepage, guide, structured data, llms.txt) | `src/lib/faq.ts` |
 | Currencies and indicative FX rates | `src/lib/currency.ts` |
-| Product illustrations (SVG renders) | `src/components/JewelArt.tsx` |
+| Photography (Pexels IDs, editorial shots) | `src/lib/photos.ts`, `src/components/Photo.tsx` |
+| Image loader (resizing via the Pexels CDN) | `src/lib/image-loader.ts` |
+| Ring builder | `src/components/RingBuilder.tsx`, `src/app/ring-builder` |
 | Competitor study | `docs/competitor-study.md` |
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
@@ -42,7 +44,7 @@ bun run lint     # Biome
 
 ## Before launch
 
-- Replace demo products and SVG renders with real inventory and photography.
+- Replace the demo catalogue and the Pexels demo photography (credited at `/credits`) with Sunrise Jewels' own inventory and studio photos.
 - Confirm prices, lead times, shipping thresholds and the full address (city/postcode) in `src/lib/site.ts`.
 - Have the policies reviewed by a lawyer, then set `POLICY_STATUS = "final"` in `src/lib/policies.ts`.
 - Connect a payment provider and an email/form service (orders and enquiries currently open the visitor's email app or WhatsApp).
