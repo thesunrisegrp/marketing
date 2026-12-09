@@ -114,7 +114,7 @@ export function SearchOverlay({
                 ))}
               </div>
               <div className="mt-6 bg-maroon-soft p-5">
-                <p className="flex items-center gap-2 font-display text-xl text-maroon-deep">
+                <p className="flex items-center gap-2 font-display text-xl text-ink">
                   <Sparkles className="h-5 w-5" aria-hidden /> Describe it in
                   your own words
                 </p>

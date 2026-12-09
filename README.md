@@ -26,6 +26,8 @@ bun run lint     # Biome
 | Currencies and indicative FX rates | `src/lib/currency.ts` |
 | Photography (Pexels IDs, editorial shots) | `src/lib/photos.ts`, `src/components/Photo.tsx` |
 | Image loader (resizing via the Pexels CDN) | `src/lib/image-loader.ts` |
+| Trade (B2B) portal: login, catalogue, order sheet | `src/app/trade`, `src/lib/trade.ts`, `src/lib/trade-auth.ts`, `src/proxy.ts` |
+| Design direction and research | `docs/design-direction.md` |
 | Ring builder | `src/components/RingBuilder.tsx`, `src/app/ring-builder` |
 | Competitor study | `docs/competitor-study.md` |
 
@@ -34,6 +36,8 @@ bun run lint     # Biome
 | Name | Needed for |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | The "AI stylist" search. Without it the site falls back to smart search only. |
+| `TRADE_ACCOUNTS` | Trade portal logins (JSON array). Create each entry with `bun scripts/trade-account.ts <email> "<company>" <password>`. Without it, preview deployments get a demo login and production has none. |
+| `TRADE_SESSION_SECRET` | A long random string that signs trade portal sessions. Required in production. |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Canonical URL, defaults to `https://www.thesunrisegrp.com`. |
 
 ## SEO and AI-assistant visibility

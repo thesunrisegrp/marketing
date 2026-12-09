@@ -230,7 +230,7 @@ export default function GuidePage() {
           </ol>
         </nav>
 
-        <div className="space-y-28">
+        <div className="min-w-0 space-y-28">
           <Chapter id="lab-vs-natural" n="01" title="Lab-grown or natural?">
             <p className="max-w-2xl leading-[1.85] text-muted">
               Both are real diamonds. The difference is their origin, their

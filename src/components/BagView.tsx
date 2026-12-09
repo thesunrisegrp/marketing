@@ -51,7 +51,7 @@ export function BagView() {
   if (sent) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
-        <p className="font-display text-4xl text-maroon-deep">
+        <p className="font-display text-4xl text-ink">
           Thank you, {form.name.split(" ")[0] || "friend"}.
         </p>
         <p className="mt-4 text-muted">

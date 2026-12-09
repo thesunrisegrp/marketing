@@ -188,7 +188,7 @@ export function ShopView({
               type="button"
               aria-pressed={f.shape.includes(s.id)}
               onClick={() => toggle("shape", f.shape, s.id)}
-              className={`flex flex-col items-center gap-1 border py-2 text-[0.65rem] transition ${f.shape.includes(s.id) ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
+              className={`flex flex-col items-center gap-1 border py-2 text-[0.65rem] transition ${f.shape.includes(s.id) ? "border-ink bg-white text-ink" : "border-line bg-white hover:border-ink/40"}`}
             >
               <ShapeIcon shape={s.id} className="h-7 w-7" />
               {s.label}
@@ -308,13 +308,13 @@ export function ShopView({
       {withQuery && (q || ai.status !== "idle") && (
         <div className="mb-6 space-y-2">
           {ai.status === "loading" && (
-            <p className="flex items-center gap-2 bg-maroon-soft px-4 py-3 text-sm text-maroon-deep">
+            <p className="flex items-center gap-2 bg-maroon-soft px-4 py-3 text-sm text-ink">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Our AI
               stylist is reading your request…
             </p>
           )}
           {ai.status === "done" && ai.note && (
-            <p className="flex items-start gap-2 bg-maroon-soft px-4 py-3 text-sm text-maroon-deep">
+            <p className="flex items-start gap-2 bg-maroon-soft px-4 py-3 text-sm text-ink">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{" "}
               {ai.note}
             </p>

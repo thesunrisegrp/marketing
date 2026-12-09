@@ -76,7 +76,7 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
 
   if (done) {
     return (
-      <div className="mt-4 bg-maroon-soft p-5 text-sm text-maroon-deep">
+      <div className="mt-4 bg-maroon-soft p-5 text-sm text-ink">
         Thank you. Your message is ready in your email app; press send and we
         will reply within one business day. You can also reach us on{" "}
         <a href={site.whatsappHref} className="underline">

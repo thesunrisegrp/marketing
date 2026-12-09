@@ -1,6 +1,8 @@
 # Competitor UI/UX study and how Sunrise Jewels uses it (December 2026)
 
-Brands reviewed: Brilliant Earth, Grown Brilliance, Ada Diamonds and Mejuri. "Diamondaire" could not be matched to one clear brand website from public search; share the URL to add it.
+Brands reviewed: Diamondere (diamondere.com), Brilliant Earth, Grown Brilliance, Ada Diamonds and Mejuri. For the luxury reference set (Cartier, Van Cleef & Arpels, Tiffany & Co., Graff, Messika) and the resulting visual system, see `docs/design-direction.md`.
+
+> Note: the colour and type rows below describe the v2 build. The v3 design direction supersedes them.
 
 This is a study of *patterns*, not content. No competitor text, photos or design names are used. Photography on the preview is free-licence (Pexels) until Sunrise Jewels' own shoot is ready.
 

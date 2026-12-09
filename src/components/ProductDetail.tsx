@@ -161,7 +161,7 @@ export function ProductDetail({
               onClick={() => setView(v)}
               aria-label={["Product photo", "Close-up", "Worn on model"][v]}
               aria-pressed={view === v}
-              className={`relative aspect-square overflow-hidden bg-champagne ring-2 transition ${view === v ? "ring-maroon" : "ring-transparent hover:ring-line"}`}
+              className={`relative aspect-square overflow-hidden bg-champagne ring-2 transition ${view === v ? "ring-ink" : "ring-transparent hover:ring-line"}`}
             >
               <Photo
                 id={v === 2 ? lifestyle[p.category].id : p.photo}
@@ -188,7 +188,7 @@ export function ProductDetail({
             {p.collection} collection
           </Link>
         </p>
-        <h1 className="mt-2 font-display text-4xl leading-tight text-maroon-deep lg:text-5xl">
+        <h1 className="mt-2 font-display text-4xl leading-tight text-ink lg:text-5xl">
           {p.name}
         </h1>
         <p className="mt-2 text-sm text-muted">
@@ -225,7 +225,7 @@ export function ProductDetail({
                         key={o.slug}
                         href={`/product/${o.slug}`}
                         aria-current={active ? "page" : undefined}
-                        className={` border px-4 py-3 text-sm transition ${active ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
+                        className={` border px-4 py-3 text-sm transition ${active ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
                       >
                         <span className="block font-medium">
                           {o.stoneType.startsWith("lab")
@@ -256,7 +256,7 @@ export function ProductDetail({
                     onClick={() => setShape(sh)}
                     aria-pressed={shape === sh}
                     title={shapeLabel(sh)}
-                    className={`flex h-14 w-14 flex-col items-center justify-center gap-0.5 border text-[0.6rem] transition ${shape === sh ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
+                    className={`flex h-14 w-14 flex-col items-center justify-center gap-0.5 border text-[0.6rem] transition ${shape === sh ? "border-ink bg-white text-ink" : "border-line bg-white hover:border-ink/40"}`}
                   >
                     <ShapeIcon shape={sh} className="h-6 w-6" />
                     {shapeLabel(sh)}
@@ -278,7 +278,7 @@ export function ProductDetail({
                   type="button"
                   onClick={() => chooseFamily(f.id)}
                   aria-pressed={current.family === f.id}
-                  className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3.5 text-sm transition ${current.family === f.id ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
+                  className={`flex items-center gap-2 border py-2 pl-2 pr-4 text-sm transition ${current.family === f.id ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
                 >
                   <span
                     className="h-7 w-7 rounded-full border border-black/10"
@@ -302,7 +302,7 @@ export function ProductDetail({
                     role="radio"
                     aria-checked={metal === m}
                     onClick={() => setMetal(m)}
-                    className={`min-h-11 min-w-20 border px-3 text-sm transition ${metal === m ? "border-maroon bg-maroon text-white" : "border-line bg-white hover:border-maroon/50"}`}
+                    className={`min-h-11 min-w-20 border px-3 text-sm transition ${metal === m ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink/40"}`}
                   >
                     {metalById[m].karat}KT
                     <span

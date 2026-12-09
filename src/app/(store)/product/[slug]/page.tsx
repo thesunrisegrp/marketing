@@ -190,7 +190,7 @@ export default async function ProductPage({
       </div>
       {related.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
-          <h2 className="font-display text-3xl text-maroon-deep lg:text-4xl">
+          <h2 className="font-display text-3xl text-ink lg:text-4xl">
             You may also love
           </h2>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">

@@ -27,7 +27,7 @@ export default function CollectionsPage() {
             <Link
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className="group bg-white p-3 ring-1 ring-line transition hover:ring-maroon/40"
+              className="group bg-white p-3 ring-1 ring-line transition hover:ring-ink/40"
             >
               <div className="relative aspect-square overflow-hidden bg-champagne">
                 <Photo
@@ -37,9 +37,7 @@ export default function CollectionsPage() {
                   className="transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <p className="mt-3 font-display text-2xl text-maroon-deep">
-                {c.name}
-              </p>
+              <p className="mt-3 font-display text-2xl text-ink">{c.name}</p>
               <p className="line-clamp-2 text-xs text-muted first-letter:uppercase">
                 {c.meaning}
               </p>
