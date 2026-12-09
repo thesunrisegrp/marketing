@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { quickSuggestions, search } from "@/lib/search";
-import { JewelArt } from "./JewelArt";
+import { Photo } from "./Photo";
 import { useStore } from "./StoreProvider";
 
 const popular = [
@@ -164,15 +164,12 @@ export function SearchOverlay({
                         onClick={onClose}
                         className="group block"
                       >
-                        <div className="overflow-hidden rounded-xl bg-sand">
-                          <JewelArt
-                            category={p.category}
-                            style={p.style}
-                            shape={p.shape}
-                            gem={p.gem}
-                            metal={p.defaultMetal}
-                            seed={`s${p.id}`}
-                            className="aspect-square w-full transition-transform duration-500 group-hover:scale-105"
+                        <div className="relative aspect-square overflow-hidden rounded-xl bg-champagne">
+                          <Photo
+                            id={p.photo}
+                            alt={p.alt}
+                            sizes="200px"
+                            className="transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
                         <p className="mt-2 line-clamp-1 text-sm font-medium">

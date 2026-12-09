@@ -1,15 +1,16 @@
 import { Gem, Globe2, Hammer, HeartHandshake } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JewelArt } from "@/components/JewelArt";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
+import { editorial } from "@/lib/photos";
 import { directors, mission, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Story · Third-Generation Jewellers",
   description:
-    "The Sunrise Group is a third-generation family of jewellers specialising in handcrafted fine jewellery. Meet our directors Abhishek Waghela, Krish Parekh, Mitali Patel and Mr. Harry.",
+    "Sunrise Jewels is a third-generation family of jewellers specialising in handcrafted fine jewellery. Meet our directors Abhishek Waghela, Krish Parekh, Mitali Patel and Mr. Harry.",
   alternates: { canonical: "/about" },
 };
 
@@ -67,27 +68,18 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="overflow-hidden rounded-3xl">
-            <JewelArt
-              category="engagement-rings"
-              style="Vintage Milgrain"
-              shape="cushion"
-              gem="diamond"
-              metal="18k-yellow"
-              seed="ab1"
-              view={2}
-              className="aspect-[3/4] w-full"
+          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
+            <Photo
+              id={editorial.craftEmerald.id}
+              alt={editorial.craftEmerald.alt}
+              sizes="(min-width: 1024px) 25vw, 50vw"
             />
           </div>
-          <div className="mt-10 overflow-hidden rounded-3xl">
-            <JewelArt
-              category="necklaces"
-              style="Halo Pendant"
-              shape="pear"
-              gem="emerald"
-              metal="18k-rose"
-              seed="ab2"
-              className="aspect-[3/4] w-full"
+          <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-3xl">
+            <Photo
+              id={editorial.craftBench.id}
+              alt={editorial.craftBench.alt}
+              sizes="(min-width: 1024px) 25vw, 50vw"
             />
           </div>
         </div>
@@ -154,9 +146,9 @@ export default function AboutPage() {
               Our directors
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted">
-              The Sunrise Group is led by four directors. Abhishek Waghela,
-              Krish Parekh and Mitali Patel founded the company, and Mr. Harry
-              serves alongside them as a director.
+              Sunrise Jewels is led by four directors. Abhishek Waghela, Krish
+              Parekh and Mitali Patel founded the company, and Mr. Harry serves
+              alongside them as a director.
             </p>
           </div>
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

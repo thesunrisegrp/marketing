@@ -3,10 +3,10 @@
 import { Lock, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { metalById, productBySlug } from "@/lib/catalog";
+import { metalById, productBySlug, shapeLabel } from "@/lib/catalog";
 import { currencies } from "@/lib/currency";
 import { site } from "@/lib/site";
-import { JewelArt } from "./JewelArt";
+import { Photo } from "./Photo";
 import { useStore } from "./StoreProvider";
 
 const COUNTRIES = [
@@ -100,7 +100,7 @@ export function BagView() {
   const summary = lines
     .map(
       (l, i) =>
-        `${i + 1}. ${l.product.name} (${l.product.sku}) | ${metalById[l.metal].label}${l.size ? ` | Size ${l.size}` : ""}${l.engraving ? ` | Engraving: "${l.engraving}"` : ""} | Qty ${l.qty} | ${price((l.product.prices[l.metal] ?? 0) * l.qty)}`,
+        `${i + 1}. ${l.product.name} (${l.product.sku}) | ${metalById[l.metal].label}${l.shape ? ` | ${shapeLabel(l.shape)}` : ""}${l.size ? ` | Size ${l.size}` : ""}${l.engraving ? ` | Engraving: "${l.engraving}"` : ""} | Qty ${l.qty} | ${price((l.product.prices[l.metal] ?? 0) * l.qty)}`,
     )
     .join("\n");
 
@@ -118,17 +118,9 @@ export function BagView() {
           <li key={l.key} className="flex gap-4 py-5">
             <Link
               href={`/product/${l.product.slug}?metal=${l.metal}`}
-              className="w-24 shrink-0 overflow-hidden rounded-xl bg-sand sm:w-32"
+              className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-champagne sm:w-32"
             >
-              <JewelArt
-                category={l.product.category}
-                style={l.product.style}
-                shape={l.product.shape}
-                gem={l.product.gem}
-                metal={l.metal}
-                seed={`b${l.key}`}
-                className="aspect-square w-full"
-              />
+              <Photo id={l.product.photo} alt={l.product.alt} sizes="128px" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex justify-between gap-3">
@@ -144,6 +136,7 @@ export function BagView() {
               </div>
               <p className="mt-1 text-sm text-muted">
                 {metalById[l.metal].label}
+                {l.shape && ` · ${shapeLabel(l.shape)}`}
                 {l.size && ` · Size ${l.size}`}
                 {l.engraving && ` · “${l.engraving}”`}
               </p>

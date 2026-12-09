@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/PageHero";
+import { photoSrc } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
 import {
@@ -28,12 +29,28 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = productBySlug.get(slug);
   if (!p) return {};
-  const desc = `${p.name}: ${shapeLabel(p.shape).toLowerCase()} ${stoneLabel(p.stoneType).toLowerCase()} ${p.carat.toFixed(2)} ct, handcrafted in ${p.metals.length} metal options from US$${p.fromPrice.toLocaleString("en-US")}. Free insured shipping and 30-day returns.`;
+  const shapeText =
+    p.shapes.length > 1
+      ? `available in ${p.shapes.length} diamond shapes,`
+      : `${shapeLabel(p.shape).toLowerCase()}`;
+  const desc = `${p.name}: ${shapeText} ${stoneLabel(p.stoneType).toLowerCase()} ${p.carat.toFixed(2)} ct, handcrafted in ${p.metals.length} metal options from US$${p.fromPrice.toLocaleString("en-US")}. Free insured shipping and 30-day returns.`;
   return {
     title: `${p.name} · ${stoneLabel(p.stoneType)}`,
     description: desc,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { title: p.name, description: desc, type: "website" },
+    openGraph: {
+      title: p.name,
+      description: desc,
+      type: "website",
+      images: [
+        {
+          url: `${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop`,
+          width: 1200,
+          height: 630,
+          alt: p.alt,
+        },
+      ],
+    },
   };
 }
 
@@ -46,15 +63,21 @@ export default async function ProductPage({
   const p = productBySlug.get(slug);
   if (!p) notFound();
   const cat = categoryById[p.category];
+  const sibling = products.find(
+    (x) => x.designId === p.designId && x.id !== p.id,
+  );
   const sameCollection = products.filter(
-    (x) => x.collection === p.collection && x.id !== p.id,
+    (x) =>
+      x.collection === p.collection &&
+      x.id !== p.id &&
+      x.designId !== p.designId,
   );
   const similar = products
     .filter(
       (x) =>
         x.category === p.category &&
-        x.id !== p.id &&
-        (x.shape === p.shape || x.stoneType === p.stoneType),
+        x.designId !== p.designId &&
+        x.stoneType === p.stoneType,
     )
     .slice(0, 8 - sameCollection.length);
   const related = [...sameCollection, ...similar].slice(0, 4);
@@ -70,7 +93,7 @@ export default async function ProductPage({
             name: p.name,
             sku: p.sku,
             url,
-            image: `${site.url}/opengraph-image`,
+            image: `${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200`,
             description: p.description,
             category: cat.label,
             brand: { "@type": "Brand", name: site.brand },
@@ -148,7 +171,20 @@ export default async function ProductPage({
         />
         <div className="mt-6">
           <Suspense>
-            <ProductDetail product={p} />
+            <ProductDetail
+              product={p}
+              sibling={
+                sibling
+                  ? {
+                      slug: sibling.slug,
+                      stoneType: sibling.stoneType,
+                      price:
+                        sibling.prices[sibling.defaultMetal] ??
+                        sibling.fromPrice,
+                    }
+                  : undefined
+              }
+            />
           </Suspense>
         </div>
       </div>

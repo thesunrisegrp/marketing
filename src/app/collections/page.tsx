@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JewelArt } from "@/components/JewelArt";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { collectionList } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Fifty original jewellery collections, from Udaya (sunrise) to Chandni (moonlight), each handcrafted by The Sunrise Group.",
+    "Fifty original jewellery collections, from Udaya (sunrise) to Chandni (moonlight), each handcrafted by Sunrise Jewels.",
   alternates: { canonical: "/collections" },
 };
 
@@ -29,15 +29,12 @@ export default function CollectionsPage() {
               href={`/collections/${c.slug}`}
               className="group rounded-2xl bg-white p-3 ring-1 ring-line transition hover:ring-maroon/40"
             >
-              <div className="overflow-hidden rounded-xl">
-                <JewelArt
-                  category={p.category}
-                  style={p.style}
-                  shape={p.shape}
-                  gem={p.gem}
-                  metal={p.defaultMetal}
-                  seed={`cl${c.slug}`}
-                  className="aspect-square w-full transition-transform duration-700 group-hover:scale-105"
+              <div className="relative aspect-square overflow-hidden rounded-xl bg-champagne">
+                <Photo
+                  id={p.photo}
+                  alt={p.alt}
+                  sizes="(min-width: 1024px) 18vw, 45vw"
+                  className="transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <p className="mt-3 font-display text-2xl text-maroon-deep">

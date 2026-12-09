@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { FaqList } from "@/components/FaqList";
-import { JewelArt } from "@/components/JewelArt";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
+import { editorial } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Bespoke & Custom Jewellery",
@@ -82,16 +83,11 @@ export default function BespokePage() {
           ))}
         </ol>
         <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <div className="overflow-hidden rounded-3xl">
-            <JewelArt
-              category="engagement-rings"
-              style="Toi et Moi"
-              shape="oval"
-              gem="diamond"
-              metal="18k-rose"
-              seed="bsp"
-              view={2}
-              className="aspect-[4/3] w-full"
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+            <Photo
+              id={editorial.craftDesign.id}
+              alt={editorial.craftDesign.alt}
+              sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </div>
           <div className="rounded-3xl bg-white p-6 ring-1 ring-line">

@@ -8,13 +8,14 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { MetalId } from "@/lib/catalog";
+import type { MetalId, ShapeId } from "@/lib/catalog";
 import { type CurrencyCode, currencies, formatPrice } from "@/lib/currency";
 
 export type BagItem = {
   key: string;
   slug: string;
   metal: MetalId;
+  shape?: ShapeId;
   size?: string;
   engraving?: string;
   qty: number;
@@ -100,6 +101,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const key = [
           item.slug,
           item.metal,
+          item.shape ?? "",
           item.size ?? "",
           item.engraving ?? "",
         ].join("|");

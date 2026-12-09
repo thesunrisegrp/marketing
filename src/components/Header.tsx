@@ -6,13 +6,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { shapes } from "@/lib/catalog";
 import { type CurrencyCode, currencies } from "@/lib/currency";
+import { editorial } from "@/lib/photos";
 import { navCategories, site } from "@/lib/site";
 import { Logo } from "./Logo";
+import { Photo } from "./Photo";
 import { SearchOverlay } from "./SearchOverlay";
 import { useStore } from "./StoreProvider";
 
 const announcements = [
-  "Complimentary insured shipping to the USA, UK, Australia, UAE & Italy",
+  "Free insured shipping · USA · UK · Australia · UAE · Italy",
   "30-day returns · Lifetime manufacturing warranty",
   "Book a free video consultation with our jewellers",
 ];
@@ -60,7 +62,7 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-maroon text-center text-[0.72rem] tracking-[0.08em] text-white">
+      <div className="bg-ruby-gradient text-center text-[0.72rem] tracking-[0.1em] text-white">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-center px-4">
           <span key={ann} className="animate-fade-up truncate">
             {announcements[ann]}
@@ -102,8 +104,8 @@ export function Header() {
               >
                 Shop <ChevronDown className="h-3.5 w-3.5" aria-hidden />
               </Link>
-              <div className="invisible absolute left-0 top-full w-[640px] translate-y-2 rounded-b-2xl border border-line bg-white p-7 opacity-0 shadow-2xl transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="grid grid-cols-3 gap-8 normal-case tracking-normal">
+              <div className="invisible absolute left-0 top-full w-[880px] translate-y-2 rounded-b-2xl border border-line bg-white p-7 opacity-0 shadow-2xl transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="grid grid-cols-[1fr_1fr_1fr_1.3fr] gap-8 normal-case tracking-normal">
                   <div>
                     <p className="eyebrow mb-3">Category</p>
                     <ul className="space-y-2 text-sm">
@@ -192,11 +194,34 @@ export function Header() {
                       </li>
                     </ul>
                   </div>
+                  <Link
+                    href="/ring-builder"
+                    className="group/card relative block min-h-[220px] overflow-hidden rounded-xl bg-maroon-deep text-white"
+                  >
+                    <Photo
+                      id={editorial.ringOnHand.id}
+                      alt={editorial.ringOnHand.alt}
+                      sizes="280px"
+                      className="transition-transform duration-700 group-hover/card:scale-105"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 p-4">
+                      <span className="block font-display text-xl">
+                        Design your own ring
+                      </span>
+                      <span className="text-xs text-gold-light">
+                        Setting · Diamond · Metal →
+                      </span>
+                    </span>
+                  </Link>
                 </div>
               </div>
             </div>
             <Link href="/shop/engagement-rings" className="hover:text-maroon">
               Engagement
+            </Link>
+            <Link href="/ring-builder" className="hover:text-maroon">
+              Ring Builder
             </Link>
             <Link href="/bespoke" className="hover:text-maroon">
               Bespoke
@@ -314,6 +339,7 @@ export function Header() {
               ))}
               {[
                 ["/shop", "Shop all"],
+                ["/ring-builder", "Design your ring"],
                 ["/collections", "Collections"],
                 ["/bespoke", "Bespoke & custom"],
                 ["/trade", "Trade & wholesale"],

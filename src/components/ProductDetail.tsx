@@ -17,11 +17,15 @@ import {
   metalById,
   metalFamilies,
   type Product,
+  type ShapeId,
+  type StoneTypeId,
   shapeLabel,
   stoneLabel,
 } from "@/lib/catalog";
+import { editorial } from "@/lib/photos";
 import { site } from "@/lib/site";
-import { JewelArt } from "./JewelArt";
+import { Photo } from "./Photo";
+import { ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
 
 const RING_SIZES = [
@@ -60,13 +64,31 @@ function addBusinessDays(days: number) {
   });
 }
 
-export function ProductDetail({ product: p }: { product: Product }) {
+const lifestyle = {
+  "engagement-rings": editorial.ringOnHand,
+  "wedding-bands": editorial.weddingHands,
+  rings: editorial.ringOnHand2,
+  earrings: editorial.earringSide,
+  necklaces: editorial.heroNecklace,
+  bracelets: editorial.braceletWrist,
+} as const;
+
+export type Sibling = { slug: string; stoneType: StoneTypeId; price: number };
+
+export function ProductDetail({
+  product: p,
+  sibling,
+}: {
+  product: Product;
+  sibling?: Sibling;
+}) {
   const params = useSearchParams();
   const initial = (params.get("metal") as MetalId) || p.defaultMetal;
   const [metal, setMetal] = useState<MetalId>(
     p.metals.includes(initial) ? initial : p.defaultMetal,
   );
   const [view, setView] = useState<0 | 1 | 2>(0);
+  const [shape, setShape] = useState<ShapeId>(p.shape);
   const [size, setSize] = useState("");
   const [engraving, setEngraving] = useState("");
   const [sizeError, setSizeError] = useState(false);
@@ -97,25 +119,39 @@ export function ProductDetail({ product: p }: { product: Product }) {
     : addBusinessDays(p.leadDays);
 
   const waText = encodeURIComponent(
-    `Hello, I'm interested in ${p.name} (${p.sku}) in ${current.label}${size ? `, ring size ${size}` : ""}. ${site.url}/product/${p.slug}`,
+    `Hello, I'm interested in ${p.name} (${p.sku}) in ${current.label}${p.shapes.length > 1 ? `, ${shapeLabel(shape)} shape` : ""}${size ? `, ring size ${size}` : ""}. ${site.url}/product/${p.slug}`,
   );
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       {/* Gallery */}
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div className="overflow-hidden rounded-[2rem] bg-sand ring-1 ring-line">
-          <JewelArt
-            category={p.category}
-            style={p.style}
-            shape={p.shape}
-            gem={p.gem}
-            metal={metal}
-            seed={`pd${p.id}`}
-            view={view}
-            className="aspect-square w-full"
-            title={`${p.name} in ${current.label}`}
-          />
+        <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-champagne ring-1 ring-line">
+          {view === 2 ? (
+            <Photo
+              id={lifestyle[p.category].id}
+              alt={lifestyle[p.category].alt}
+              priority
+              sizes="(min-width: 1024px) 55vw, 100vw"
+            />
+          ) : (
+            <Photo
+              id={p.photo}
+              alt={`${p.name}: ${p.alt}`}
+              priority
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className={
+                view === 1
+                  ? "scale-[1.7] transition-transform duration-700"
+                  : ""
+              }
+            />
+          )}
+          {view === 2 && (
+            <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs text-ink">
+              Styled on model · similar piece
+            </span>
+          )}
         </div>
         <div className="mt-3 grid grid-cols-3 gap-3">
           {([0, 1, 2] as const).map((v) => (
@@ -123,26 +159,22 @@ export function ProductDetail({ product: p }: { product: Product }) {
               key={v}
               type="button"
               onClick={() => setView(v)}
-              aria-label={["Front view", "Close-up", "Lifestyle view"][v]}
+              aria-label={["Product photo", "Close-up", "Worn on model"][v]}
               aria-pressed={view === v}
-              className={`overflow-hidden rounded-xl ring-2 transition ${view === v ? "ring-maroon" : "ring-transparent hover:ring-line"}`}
+              className={`relative aspect-square overflow-hidden rounded-xl bg-champagne ring-2 transition ${view === v ? "ring-maroon" : "ring-transparent hover:ring-line"}`}
             >
-              <JewelArt
-                category={p.category}
-                style={p.style}
-                shape={p.shape}
-                gem={p.gem}
-                metal={metal}
-                seed={`pt${p.id}`}
-                view={v}
-                className="aspect-square w-full"
+              <Photo
+                id={v === 2 ? lifestyle[p.category].id : p.photo}
+                alt=""
+                sizes="160px"
+                className={v === 1 ? "scale-[1.7]" : ""}
               />
             </button>
           ))}
         </div>
         <p className="mt-3 text-center text-xs text-muted">
-          Illustrative render. Photos and a 360° video of your exact piece are
-          sent before dispatch.
+          Demo photography of a comparable handcrafted piece. Photos and a 360°
+          video of your exact piece are sent for approval before dispatch.
         </p>
       </div>
 
@@ -160,7 +192,8 @@ export function ProductDetail({ product: p }: { product: Product }) {
           {p.name}
         </h1>
         <p className="mt-2 text-sm text-muted">
-          {stoneLabel(p.stoneType)} · {shapeLabel(p.shape)} ·{" "}
+          {stoneLabel(p.stoneType)} ·{" "}
+          {p.shapes.length > 1 || p.shapeKnown ? `${shapeLabel(shape)} · ` : ""}
           {p.carat.toFixed(2)} ct total · {p.sku}
         </p>
         <p className="mt-5 font-display text-4xl">{price(unit)}</p>
@@ -170,6 +203,69 @@ export function ProductDetail({ product: p }: { product: Product }) {
         </p>
 
         <div className="mt-8 space-y-7">
+          {sibling && (
+            <fieldset>
+              <legend className="mb-3 text-sm font-semibold">
+                Stone origin
+              </legend>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { slug: p.slug, stoneType: p.stoneType, price: unit },
+                  sibling,
+                ]
+                  .sort(
+                    (a, b) =>
+                      Number(!a.stoneType.startsWith("lab")) -
+                      Number(!b.stoneType.startsWith("lab")),
+                  )
+                  .map((o) => {
+                    const active = o.slug === p.slug;
+                    return (
+                      <Link
+                        key={o.slug}
+                        href={`/product/${o.slug}`}
+                        aria-current={active ? "page" : undefined}
+                        className={`rounded-xl border px-4 py-3 text-sm transition ${active ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
+                      >
+                        <span className="block font-medium">
+                          {o.stoneType.startsWith("lab")
+                            ? "Lab-grown"
+                            : "Natural"}
+                        </span>
+                        <span className="text-xs text-muted">
+                          {active ? price(o.price) : `from ${price(o.price)}`}
+                        </span>
+                      </Link>
+                    );
+                  })}
+              </div>
+            </fieldset>
+          )}
+
+          {p.shapes.length > 1 && (
+            <fieldset>
+              <legend className="mb-3 flex w-full justify-between text-sm">
+                <span className="font-semibold">Centre stone shape</span>
+                <span className="text-muted">{shapeLabel(shape)}</span>
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {p.shapes.map((sh) => (
+                  <button
+                    key={sh}
+                    type="button"
+                    onClick={() => setShape(sh)}
+                    aria-pressed={shape === sh}
+                    title={shapeLabel(sh)}
+                    className={`flex h-14 w-14 flex-col items-center justify-center gap-0.5 rounded-xl border text-[0.6rem] transition ${shape === sh ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
+                  >
+                    <ShapeIcon shape={sh} className="h-6 w-6" />
+                    {shapeLabel(sh)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
           <fieldset>
             <legend className="mb-3 flex w-full justify-between text-sm">
               <span className="font-semibold">Metal</span>
@@ -295,6 +391,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
                 addToBag({
                   slug: p.slug,
                   metal,
+                  shape: p.shapes.length > 1 ? shape : undefined,
                   size: size || undefined,
                   engraving: engraving || undefined,
                 });
