@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero } from "@/components/PageHero";
+import { Breadcrumbs } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { ShapeIcon } from "@/components/ShapeIcon";
 import { shapes } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
+import { editorial } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Diamond, Gemstone & Metal Guide",
@@ -60,6 +62,108 @@ const sizes = [
   ["12", "21.4", "67.2", "Y", "Y"],
 ];
 
+const toc = [
+  ["#lab-vs-natural", "Lab-grown or natural"],
+  ["#4cs", "The four Cs"],
+  ["#shapes", "Shapes"],
+  ["#metals", "Metals & karats"],
+  ["#ring-size", "Ring size"],
+  ["#faq", "Questions"],
+];
+
+const labNatural = [
+  [
+    "Origin",
+    "Grown above ground by CVD or HPHT in a matter of weeks.",
+    "Formed deep in the earth over one to three billion years.",
+  ],
+  [
+    "Composition",
+    "Pure carbon: chemically, physically and optically diamond.",
+    "Pure carbon, with a unique geological history.",
+  ],
+  [
+    "Price",
+    "Typically 60–85% less than a natural stone of the same quality.",
+    "Priced for rarity; holds its value better over time.",
+  ],
+  [
+    "Grading",
+    "Graded by IGI and laser-inscribed as lab-grown.",
+    "Graded by GIA or IGI; Kimberley Process compliant.",
+  ],
+];
+
+const metalSwatches = [
+  "linear-gradient(135deg,#f6e3a8,#d6b25e)",
+  "linear-gradient(135deg,#f3dc9c,#c9a14d)",
+  "linear-gradient(135deg,#f0d38a,#b98b2d)",
+  "linear-gradient(135deg,#6b6b70,#1f1f23)",
+  "linear-gradient(135deg,#ffffff,#c5c9cf)",
+  "linear-gradient(135deg,#f4f4f2,#b9bbbd)",
+];
+
+function Chapter({
+  id,
+  n,
+  title,
+  children,
+}: {
+  id: string;
+  n: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-40">
+      <p className="eyebrow">{n}</p>
+      <h2 className="mt-4 font-display text-4xl lg:text-[2.8rem]">{title}</h2>
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
+
+function FourC({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col bg-white p-8 lg:p-10">
+      <p className="font-display text-3xl">{title}</p>
+      <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{text}</p>
+      <div className="mt-8">{children}</div>
+    </div>
+  );
+}
+
+function Scale({ items, from }: { items: string[]; from: number }) {
+  return (
+    <div>
+      <div className="flex gap-1">
+        {items.map((it, i) => (
+          <span
+            key={it}
+            className={`h-1.5 flex-1 ${i >= from ? "bg-ink" : "bg-line"}`}
+          />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-between gap-1 text-[0.68rem] text-muted">
+        {items.map((it) => (
+          <span key={it}>{it}</span>
+        ))}
+      </div>
+      <p className="mt-3 text-[0.68rem] uppercase tracking-[0.18em]">
+        Our standard: {items[from]} and above
+      </p>
+    </div>
+  );
+}
+
 export default function GuidePage() {
   return (
     <>
@@ -81,210 +185,243 @@ export default function GuidePage() {
           ],
         }}
       />
-      <PageHero
-        crumbs={[{ label: "Guide" }]}
-        eyebrow="Learn"
-        title="The jeweller’s guide"
-        intro="Everything we would tell you across the counter: how to choose a diamond, a shape and a metal, and how to find your ring size."
-      >
-        <nav className="mt-6 flex flex-wrap gap-2" aria-label="On this page">
-          {[
-            ["#lab-vs-natural", "Lab vs natural"],
-            ["#4cs", "The 4Cs"],
-            ["#shapes", "Shapes"],
-            ["#metals", "Metals"],
-            ["#ring-size", "Ring size"],
-            ["#faq", "FAQ"],
-          ].map(([h, l]) => (
-            <a key={h} href={h} className="chip">
-              {l}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
+      <div className="mx-auto max-w-[1440px] px-4 pt-6 lg:px-10">
+        <Breadcrumbs items={[{ label: "Diamond & metal guide" }]} />
+      </div>
 
-      <div className="mx-auto max-w-5xl space-y-20 px-4 py-16 lg:px-8">
-        <section id="lab-vs-natural" className="scroll-mt-24">
-          <h2 className="font-display text-4xl text-maroon-deep">
-            Lab-grown or natural?
-          </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className=" bg-white p-7 ring-1 ring-line">
-              <p className="eyebrow">Lab-grown diamonds & gemstones</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
-                <li>
-                  Chemically, physically and optically identical to mined
-                  stones.
-                </li>
-                <li>
-                  Grown by CVD or HPHT methods in weeks rather than formed over
-                  billions of years.
-                </li>
-                <li>
-                  Typically 60–85% less than a natural stone of the same size
-                  and quality.
-                </li>
-                <li>
-                  Graded by IGI and other laboratories, and laser-inscribed as
-                  lab-grown.
-                </li>
-              </ul>
-            </div>
-            <div className=" bg-white p-7 ring-1 ring-line">
-              <p className="eyebrow">Natural diamonds & gemstones</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
-                <li>
-                  Formed deep in the earth over one to three billion years.
-                </li>
-                <li>
-                  Each has a unique geological story and is genuinely rare.
-                </li>
-                <li>
-                  Hold their value better over time than lab-grown stones.
-                </li>
-                <li>
-                  Graded by GIA or IGI, with Kimberley Process compliance for
-                  diamonds.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
+      <section className="grid lg:min-h-[70vh] lg:grid-cols-2">
+        <div className="order-2 flex flex-col justify-center px-6 py-16 text-center lg:order-1 lg:px-20 lg:text-left xl:px-28">
+          <p className="eyebrow">The jeweller’s guide</p>
+          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
+            Choosing with
+            <br />
+            confidence.
+          </h1>
+          <p className="mx-auto mt-7 max-w-md leading-relaxed text-muted lg:mx-0">
+            Everything we would tell you across the counter: lab-grown or
+            natural, the four Cs, shapes, metals and how to find your ring size.
+          </p>
+        </div>
+        <div className="relative order-1 aspect-[4/3] bg-champagne lg:order-2 lg:aspect-auto">
+          <Photo
+            id={editorial.diamondEarrings.id}
+            alt={editorial.diamondEarrings.alt}
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        </div>
+      </section>
 
-        <section id="4cs" className="scroll-mt-24">
-          <h2 className="font-display text-4xl text-maroon-deep">The 4Cs</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {[
-              [
-                "Cut",
-                "How well the facets return light. It matters most for sparkle; we choose Excellent or Ideal cuts for round centre stones.",
-              ],
-              [
-                "Colour",
-                "From D (colourless) down the alphabet. D–F are icy white; G–H look white face-up, especially in yellow or rose gold.",
-              ],
-              [
-                "Clarity",
-                "Natural inclusions graded from FL to I. VS2 and above are eye-clean, which is our standard for centre stones.",
-              ],
-              [
-                "Carat",
-                "Weight, not size: 1 ct = 0.2 g. Shapes such as oval, pear and marquise look larger per carat than round.",
-              ],
-            ].map(([t, d]) => (
-              <div key={t} className=" bg-white p-7 ring-1 ring-line">
-                <p className="font-display text-3xl text-gold">{t}</p>
-                <p className="mt-2 text-muted">{d}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="shapes" className="scroll-mt-24">
-          <h2 className="font-display text-4xl text-maroon-deep">Shapes</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {shapes.map((s) => (
-              <li key={s.id}>
-                <Link
-                  href={`/shop?shape=${s.id}`}
-                  className="flex items-center gap-4 bg-white p-4 ring-1 ring-line hover:ring-maroon/40"
-                >
-                  <ShapeIcon
-                    shape={s.id}
-                    className="h-10 w-10 shrink-0 text-maroon"
-                  />
-                  <span>
-                    <span className="block font-semibold">{s.label}</span>
-                    <span className="text-sm text-muted">{s.note}</span>
-                  </span>
-                </Link>
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-6 py-20 lg:grid-cols-[220px_1fr] lg:gap-20 lg:px-10 lg:py-28">
+        <nav
+          aria-label="On this page"
+          className="lg:sticky lg:top-44 lg:self-start"
+        >
+          <p className="eyebrow mb-5">Contents</p>
+          <ol className="flex flex-wrap gap-x-6 gap-y-3 text-sm lg:block lg:space-y-4">
+            {toc.map(([h, l], n) => (
+              <li key={h}>
+                <a href={h} className="group flex gap-3 hover:text-maroon">
+                  <span className="text-muted">0{n + 1}</span>
+                  <span>{l}</span>
+                </a>
               </li>
             ))}
-          </ul>
-        </section>
+          </ol>
+        </nav>
 
-        <section id="metals" className="scroll-mt-24">
-          <h2 className="font-display text-4xl text-maroon-deep">
-            Metals & karats
-          </h2>
-          <div className="mt-6 overflow-x-auto bg-white ring-1 ring-line">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-sand">
-                <tr>
-                  <th className="p-4 font-semibold">Metal</th>
-                  <th className="p-4 font-semibold">Purity</th>
-                  <th className="p-4 font-semibold">Good to know</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {metalsTable.map(([m, p, n]) => (
-                  <tr key={m}>
-                    <td className="p-4 font-medium">{m}</td>
-                    <td className="p-4 text-muted">{p}</td>
-                    <td className="p-4 text-muted">{n}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-sm text-muted">
-            Every gold colour (yellow, rose, white and black) is available in
-            10KT, 14KT and 18KT.
-          </p>
-        </section>
-
-        <section id="ring-size" className="scroll-mt-24">
-          <h2 className="font-display text-4xl text-maroon-deep">
-            Ring size chart
-          </h2>
-          <p className="mt-3 text-muted">
-            Not sure? Choose “send me a free ring sizer” on any ring, or measure
-            a ring that fits the right finger and match its inside diameter
-            below.
-          </p>
-          <div className="mt-6 overflow-x-auto bg-white ring-1 ring-line">
-            <table className="w-full min-w-[520px] text-center text-sm">
-              <thead className="bg-sand">
-                <tr>
-                  {[
-                    "US / CA",
-                    "Diameter (mm)",
-                    "Circumference (mm)",
-                    "UK / AU",
-                    "Ireland",
-                  ].map((h) => (
-                    <th key={h} className="p-3 font-semibold">
-                      {h}
+        <div className="space-y-28">
+          <Chapter id="lab-vs-natural" n="01" title="Lab-grown or natural?">
+            <p className="max-w-2xl leading-[1.85] text-muted">
+              Both are real diamonds. The difference is their origin, their
+              rarity and their price. We offer both, and every stone is clearly
+              disclosed.
+            </p>
+            <div className="mt-10 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-[0.95rem]">
+                <thead>
+                  <tr className="border-b border-ink">
+                    <th className="w-1/4 py-4 font-normal" />
+                    <th className="py-4 font-display text-xl font-normal">
+                      Lab-grown
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {sizes.map((r) => (
-                  <tr key={r[0]}>
-                    {r.map((c, i) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: fixed table columns
-                      <td key={i} className="p-3 text-muted">
-                        {c}
+                    <th className="py-4 font-display text-xl font-normal">
+                      Natural
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {labNatural.map(([k, a, b]) => (
+                    <tr key={k}>
+                      <td className="py-5 pr-4 text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+                        {k}
                       </td>
+                      <td className="py-5 pr-6 text-muted">{a}</td>
+                      <td className="py-5 text-muted">{b}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Chapter>
+
+          <Chapter id="4cs" n="02" title="The four Cs">
+            <div className="grid gap-px bg-line sm:grid-cols-2">
+              <FourC
+                title="Cut"
+                text="How well the facets return light, and the biggest influence on sparkle. We choose Excellent or Ideal cuts for round centre stones."
+              >
+                <Scale
+                  items={["Fair", "Good", "Very good", "Excellent", "Ideal"]}
+                  from={3}
+                />
+              </FourC>
+              <FourC
+                title="Colour"
+                text="Graded from D (colourless) down the alphabet. D to F look icy white; G and H look white face-up, especially in yellow or rose gold."
+              >
+                <div
+                  className="h-3 w-full"
+                  style={{
+                    background:
+                      "linear-gradient(90deg,#ffffff,#fbf8ef 40%,#f3e9c8 75%,#e9d9a4)",
+                    boxShadow: "inset 0 0 0 1px #e5dfd7",
+                  }}
+                />
+                <div className="mt-2 flex justify-between text-[0.7rem] text-muted">
+                  {["D", "E", "F", "G", "H", "I", "J", "K"].map((c) => (
+                    <span key={c}>{c}</span>
+                  ))}
+                </div>
+              </FourC>
+              <FourC
+                title="Clarity"
+                text="Tiny natural inclusions, graded from Flawless to Included. VS2 and above are eye-clean, which is our standard for centre stones."
+              >
+                <Scale items={["I", "SI", "VS", "VVS", "IF", "FL"]} from={2} />
+              </FourC>
+              <FourC
+                title="Carat"
+                text="A measure of weight, not size: one carat is 0.2 grams. Ovals, pears and marquises look larger per carat than rounds."
+              >
+                <div className="flex items-end gap-5">
+                  {[
+                    [0.5, 5.1],
+                    [1, 6.4],
+                    [1.5, 7.4],
+                    [2, 8.1],
+                    [3, 9.3],
+                  ].map(([ct, mm]) => (
+                    <div key={ct} className="text-center">
+                      <span
+                        className="mx-auto block rounded-full border border-ink/60"
+                        style={{ width: mm * 4, height: mm * 4 }}
+                      />
+                      <span className="mt-2 block text-[0.7rem] text-muted">
+                        {ct} ct
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </FourC>
+            </div>
+          </Chapter>
+
+          <Chapter id="shapes" n="03" title="Ten shapes">
+            <ul className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 xl:grid-cols-5">
+              {shapes.map((s) => (
+                <li key={s.id} className="bg-white">
+                  <Link
+                    href={`/shop/engagement-rings?shape=${s.id}`}
+                    className="group flex h-full flex-col items-center px-4 py-8 text-center transition hover:bg-champagne"
+                  >
+                    <ShapeIcon
+                      shape={s.id}
+                      className="h-14 w-14 text-ink/80 transition group-hover:text-maroon"
+                    />
+                    <span className="mt-5 font-display text-xl">{s.label}</span>
+                    <span className="mt-2 text-xs leading-relaxed text-muted">
+                      {s.note}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Chapter>
+
+          <Chapter id="metals" n="04" title="Metals & karats">
+            <ul className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-3">
+              {metalsTable.map(([m, p, n], i) => (
+                <li key={m} className="bg-white p-8">
+                  <span
+                    className="block h-14 w-14 rounded-full border border-black/10"
+                    style={{ background: metalSwatches[i] }}
+                    aria-hidden
+                  />
+                  <p className="mt-6 font-display text-2xl">{m}</p>
+                  <p className="mt-1 text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+                    {p}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{n}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted">
+              Every gold colour, yellow, rose, white and black, is available in
+              10KT, 14KT and 18KT.
+            </p>
+          </Chapter>
+
+          <Chapter id="ring-size" n="05" title="Ring size">
+            <p className="max-w-2xl leading-[1.85] text-muted">
+              Measure the inside diameter of a ring that fits the right finger
+              and match it below. Not sure? Choose “send me a free ring sizer”
+              on any ring.
+            </p>
+            <div className="mt-10 overflow-x-auto">
+              <table className="w-full min-w-[520px] text-center text-[0.95rem]">
+                <thead>
+                  <tr className="border-b border-ink">
+                    {[
+                      "US / CA",
+                      "Diameter (mm)",
+                      "Circumference (mm)",
+                      "UK / AU",
+                      "Ireland",
+                    ].map((h) => (
+                      <th
+                        key={h}
+                        className="py-4 text-[0.68rem] font-normal uppercase tracking-[0.18em] text-muted"
+                      >
+                        {h}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-xs text-muted">
-            Italian sizes are roughly the circumference in mm minus 40 (for
-            example 54.4 mm ≈ IT 14). UAE stores commonly use US sizes.
-          </p>
-        </section>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {sizes.map((r) => (
+                    <tr key={r[0]}>
+                      {r.map((c, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: fixed table columns
+                        <td key={i} className="py-4 text-muted">
+                          {c}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-xs text-muted">
+              Italian sizes are roughly the circumference in mm minus 40 (for
+              example 54.4 mm ≈ IT 14). Stores in the UAE commonly use US sizes.
+            </p>
+          </Chapter>
 
-        <section id="faq" className="scroll-mt-24">
-          <h2 className="font-display text-4xl text-maroon-deep">
-            Frequently asked questions
-          </h2>
-          <FaqList items={faqs} />
-        </section>
+          <Chapter id="faq" n="06" title="Questions">
+            <FaqList items={faqs} />
+          </Chapter>
+        </div>
       </div>
     </>
   );

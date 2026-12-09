@@ -1,18 +1,35 @@
-import { Gem, Globe2, Hammer, HeartHandshake } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero } from "@/components/PageHero";
+import { Breadcrumbs } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { editorial } from "@/lib/photos";
 import { directors, mission, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Story · Third-Generation Jewellers",
+  title: "About Us · Third-Generation Jewellers",
   description:
-    "Sunrise Jewels is a third-generation family of jewellers specialising in handcrafted fine jewellery. Meet our directors Abhishek Waghela, Krish Parekh, Mitali Patel and Mr. Harry.",
+    "Sunrise Jewels is a third-generation family of jewellers handcrafting fine jewellery in lab-grown and natural diamonds and gemstones. Meet our directors: Abhishek Waghela, Krish Parekh, Mitali Patel and Mr. Harry.",
   alternates: { canonical: "/about" },
 };
+
+const values = [
+  {
+    n: "I",
+    t: "Made by hand",
+    d: "Every setting is cast, assembled, stone-set and polished at the bench by our own craftsmen.",
+  },
+  {
+    n: "II",
+    t: "Honest stones",
+    d: "Lab-grown or natural, every stone is disclosed as what it is, and centre diamonds come with a grading report.",
+  },
+  {
+    n: "III",
+    t: "Made to last",
+    d: "A lifetime manufacturing warranty, complimentary cleaning and inspection, and a family you can call.",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -31,156 +48,134 @@ export default function AboutPage() {
           })),
         }}
       />
-      <PageHero
-        crumbs={[{ label: "Our story" }]}
-        eyebrow="Our story"
-        title="Three generations at the jeweller’s bench"
-        intro="We are a third-generation family of jewellers. What began as a small workshop is now a house that handcrafts fine jewellery for clients and retailers around the world, with the same care it always had."
-      />
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:px-8">
-        <div className="space-y-5 text-lg leading-relaxed text-muted">
-          <p>
-            Jewellery has been our family’s craft for three generations. Each
-            generation has handed down the same lessons: how to read a stone,
-            how to make a setting that lasts, and why a piece should never leave
-            the workshop until it is worthy of our own family. Today the third
-            generation carries that craft to clients around the world.
-          </p>
-          <p>
-            We specialise in{" "}
-            <strong className="text-ink">handcrafted jewellery</strong>: every
-            piece is cast, assembled, stone-set and polished by hand. We work
-            with{" "}
-            <strong className="text-ink">lab-grown and natural diamonds</strong>{" "}
-            and{" "}
-            <strong className="text-ink">
-              lab-grown and natural gemstones
-            </strong>
-            , set in 10KT, 14KT and 18KT yellow, rose, white and black gold,
-            sterling silver and platinum.
-          </p>
-          <p>
-            Lab-grown diamonds let more people own a beautiful, certified
-            diamond. Natural diamonds and gemstones carry the romance of
-            something formed over billions of years. We are proud to offer both,
-            honestly described, so you can choose what feels right.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[3/4] overflow-hidden">
-            <Photo
-              id={editorial.craftEmerald.id}
-              alt={editorial.craftEmerald.alt}
-              sizes="(min-width: 1024px) 25vw, 50vw"
-            />
-          </div>
-          <div className="relative mt-10 aspect-[3/4] overflow-hidden">
-            <Photo
-              id={editorial.craftBench.id}
-              alt={editorial.craftBench.alt}
-              sizes="(min-width: 1024px) 25vw, 50vw"
-            />
-          </div>
-        </div>
+      <div className="mx-auto max-w-[1440px] px-4 pt-6 lg:px-10">
+        <Breadcrumbs items={[{ label: "About us" }]} />
+      </div>
+
+      {/* Opening */}
+      <section className="mx-auto max-w-4xl px-6 pb-20 pt-14 text-center lg:pb-28 lg:pt-20">
+        <p className="eyebrow">About us</p>
+        <h1 className="mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
+          Three generations
+          <br />
+          at the jeweller’s bench.
+        </h1>
+        <p className="mx-auto mt-8 max-w-2xl text-[1.02rem] leading-relaxed text-muted">
+          Sunrise Jewels is a family house of jewellers. The craft has passed
+          from grandfather to father to the generation that leads the house
+          today, and every piece still leaves our workshop only when it is
+          worthy of our own family.
+        </p>
       </section>
 
-      <section className="bg-maroon-deep py-20 text-white">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-gold-light">
-            Our aim
+      <section className="relative aspect-[16/9] w-full bg-champagne lg:aspect-[21/9]">
+        <Photo
+          id={editorial.craftBench.id}
+          alt={editorial.craftBench.alt}
+          sizes="100vw"
+          priority
+        />
+      </section>
+
+      {/* Story */}
+      <section className="mx-auto grid max-w-[1440px] gap-14 px-6 py-24 lg:grid-cols-2 lg:gap-24 lg:px-10 lg:py-32">
+        <div>
+          <p className="eyebrow">Our craft</p>
+          <h2 className="mt-6 font-display text-4xl leading-tight lg:text-5xl">
+            Handcrafted, stone by stone.
+          </h2>
+        </div>
+        <div className="space-y-6 text-[1.02rem] leading-[1.85] text-muted">
+          <p>
+            We specialise in handcrafted fine jewellery. Each design begins as a
+            drawing at the bench, and each piece is cast, assembled, set and
+            polished by hand. We work with lab-grown and natural diamonds and
+            gemstones, set in 10KT, 14KT and 18KT yellow, rose, white and black
+            gold, sterling silver and platinum.
           </p>
-          <p className="mt-6 font-display text-3xl leading-snug sm:text-4xl">
-            {mission}
+          <p>
+            Lab-grown diamonds let more people own a beautiful diamond. Natural
+            diamonds and gemstones carry the romance of something formed over a
+            billion years. We are proud to offer both, honestly described, so
+            that you can choose what feels right for you.
+          </p>
+          <p>
+            Today we make jewellery for private clients and for retailers in the
+            United States, the United Kingdom, Australia, the United Arab
+            Emirates, Italy and India.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
-        <h2 className="text-center font-display text-4xl text-maroon-deep">
-          What we stand for
-        </h2>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            [
-              Hammer,
-              "Made by hand",
-              "Skilled karigars in our own workshop, not an anonymous factory line.",
-            ],
-            [
-              Gem,
-              "Honest stones",
-              "Every stone disclosed as lab-grown or natural, with certificates for centre stones.",
-            ],
-            [
-              HeartHandshake,
-              "For life",
-              "Lifetime manufacturing warranty, free cleaning and checks, and a family you can call.",
-            ],
-            [
-              Globe2,
-              "Export-ready",
-              "Insured delivery and paperwork for the USA, UK, Australia, the UAE and Italy.",
-            ],
-          ].map(([Icon, t, d]) => {
-            const I = Icon as typeof Hammer;
-            return (
-              <div key={t as string} className=" bg-white p-7 ring-1 ring-line">
-                <I className="h-7 w-7 text-maroon" aria-hidden />
-                <p className="mt-4 font-display text-2xl">{t as string}</p>
-                <p className="mt-2 text-sm text-muted">{d as string}</p>
-              </div>
-            );
-          })}
-        </div>
+      {/* Mission */}
+      <section className="bg-maroon-deep px-6 py-24 text-center text-white lg:py-32">
+        <p className="text-[0.68rem] uppercase tracking-[0.24em] text-white/60">
+          Our aim
+        </p>
+        <p className="mx-auto mt-8 max-w-3xl font-display text-[1.8rem] leading-[1.45] sm:text-[2.3rem]">
+          “{mission}”
+        </p>
       </section>
 
-      <section id="directors" className="scroll-mt-24 bg-white py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+      {/* Values */}
+      <section className="mx-auto max-w-[1440px] px-6 py-24 lg:px-10 lg:py-32">
+        <ul className="grid gap-14 md:grid-cols-3 md:gap-10">
+          {values.map((v) => (
+            <li key={v.t} className="border-t border-ink pt-8">
+              <p className="font-display text-xl text-muted">{v.n}</p>
+              <p className="mt-4 font-display text-[1.7rem]">{v.t}</p>
+              <p className="mt-3 max-w-sm leading-relaxed text-muted">{v.d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Directors */}
+      <section
+        id="directors"
+        className="scroll-mt-32 border-t border-line bg-champagne py-24 lg:py-32"
+      >
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
           <div className="text-center">
-            <p className="eyebrow">Leadership</p>
-            <h2 className="mt-2 font-display text-4xl text-maroon-deep lg:text-5xl">
+            <p className="eyebrow">The people behind the house</p>
+            <h2 className="mt-5 font-display text-4xl lg:text-5xl">
               Our directors
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-muted">
-              Sunrise Jewels is led by four directors. Abhishek Waghela, Krish
-              Parekh and Mitali Patel founded the company, and Mr. Harry serves
-              alongside them as a director.
-            </p>
           </div>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4 lg:gap-x-10">
             {directors.map((d) => (
-              <li
-                key={d.name}
-                className=" bg-ivory p-8 text-center ring-1 ring-line"
-              >
-                <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-deep font-display text-4xl text-gold-light shadow-lg ring-4 ring-white">
-                  {d.initials}
+              <li key={d.name} className="text-center">
+                <div className="mx-auto flex aspect-[4/5] w-full items-center justify-center bg-white">
+                  <span className="font-display text-5xl tracking-[0.12em] text-ink/80 lg:text-6xl">
+                    {d.initials}
+                  </span>
                 </div>
-                <p className="mt-6 font-display text-2xl">{d.name}</p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                <p className="mt-6 font-display text-[1.45rem]">{d.name}</p>
+                <p className="mt-2 text-[0.68rem] uppercase tracking-[0.22em] text-muted">
                   {d.role}
                 </p>
-                <p className="mt-3 text-sm text-muted">{d.bio}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 text-center lg:px-8">
-        <h2 className="font-display text-4xl text-maroon-deep">
-          Visit or call us
-        </h2>
-        <p className="mt-3 text-muted">
-          {site.address.full} · {site.phone} · {site.email}
+      {/* Contact */}
+      <section className="mx-auto max-w-3xl px-6 py-24 text-center lg:py-32">
+        <p className="eyebrow">Visit us</p>
+        <h2 className="mt-5 font-display text-4xl">Meet the family</h2>
+        <p className="mt-6 leading-relaxed text-muted">
+          {site.address.full}
+          <br />
+          {site.phone} · {site.email}
         </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
           <Link href="/contact" className="btn btn-primary">
-            Book a consultation
+            Contact us
           </Link>
-          <Link href="/shop" className="btn btn-outline">
-            Shop the collection
+          <Link href="/bespoke" className="link-cta">
+            Bespoke commissions
           </Link>
         </div>
       </section>
