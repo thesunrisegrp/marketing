@@ -29,12 +29,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/bag", "/wishlist", "/search"],
+        disallow: ["/api/", "/bag", "/wishlist", "/search", "/trade/portal"],
       },
       ...aiBots.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/api/", "/bag", "/wishlist"],
+        disallow: ["/api/", "/bag", "/wishlist", "/trade/portal"],
       })),
     ],
     sitemap: `${site.url}/sitemap.xml`,

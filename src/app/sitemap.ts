@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     page("/ring-builder", 0.8),
     page("/bespoke", 0.7, "monthly"),
-    page("/trade", 0.7, "monthly"),
+    page("/trade", 0.4, "monthly"),
     page("/about", 0.6, "monthly"),
     page("/guide", 0.6, "monthly"),
     page("/contact", 0.5, "monthly"),

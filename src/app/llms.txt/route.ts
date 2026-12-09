@@ -52,7 +52,7 @@ ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.mean
 ## Services and company
 - [Design your own engagement ring](${u}/ring-builder): choose a setting, a lab-grown or natural diamond (10 shapes, 0.5 to 3 ct) and a metal, with a live indicative price.
 - [Bespoke & custom design](${u}/bespoke)
-- [Trade & wholesale](${u}/trade)
+- [Trade portal for retailers (by invitation)](${u}/trade)
 - [Our story and directors](${u}/about)
 - [Diamond, gemstone & metal guide](${u}/guide)
 - [Contact](${u}/contact)
