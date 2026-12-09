@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Sunrise Group · Jewellers
 
-## Getting Started
+The website for thesunrisegrp.com: a handcrafted fine-jewellery store for private clients (B2C) and trade partners (B2B).
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript. Deployed on Vercel.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun dev          # http://localhost:3000
+bun run build    # production build (also type-checks)
+bun run lint     # Biome
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Phone, email, address, directors, mission | `src/lib/site.ts` |
+| Catalogue (200 demo designs, 50 collections, metals, shapes, gems, pricing) | `src/lib/catalog.ts` |
+| Smart search (typos, synonyms, Indian terms, price and metal intent) | `src/lib/search.ts` |
+| AI stylist API (Claude) | `src/app/api/search/route.ts` |
+| Policies (returns, shipping, warranty, privacy, terms) | `src/lib/policies.ts` |
+| FAQ (homepage, guide, structured data, llms.txt) | `src/lib/faq.ts` |
+| Currencies and indicative FX rates | `src/lib/currency.ts` |
+| Product illustrations (SVG renders) | `src/components/JewelArt.tsx` |
+| Competitor study | `docs/competitor-study.md` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables (Vercel → Project → Settings → Environment Variables)
 
-## Learn More
+| Name | Needed for |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | The "AI stylist" search. Without it the site falls back to smart search only. |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Canonical URL, defaults to `https://www.thesunrisegrp.com`. |
 
-To learn more about Next.js, take a look at the following resources:
+## SEO and AI-assistant visibility
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `sitemap.xml` and `robots.txt` are generated (`src/app/sitemap.ts`, `src/app/robots.ts`). AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) are allowed. Preview deployments are set to noindex.
+- `/llms.txt` and `/llms-full.txt` describe the business and every product in plain text for ChatGPT, Claude, Perplexity and others.
+- schema.org JSON-LD: JewelryStore organisation, WebSite search, Product, BreadcrumbList, CollectionPage, FAQPage, AboutPage.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Before launch
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace demo products and SVG renders with real inventory and photography.
+- Confirm prices, lead times, shipping thresholds and the full address (city/postcode) in `src/lib/site.ts`.
+- Have the policies reviewed by a lawyer, then set `POLICY_STATUS = "final"` in `src/lib/policies.ts`.
+- Connect a payment provider and an email/form service (orders and enquiries currently open the visitor's email app or WhatsApp).
