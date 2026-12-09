@@ -68,7 +68,7 @@ export function SearchOverlay({
         className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="animate-fade-up relative mx-auto mt-0 flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-white shadow-2xl sm:mt-16 sm:max-h-[80vh] sm:rounded-3xl">
+      <div className="animate-fade-up relative mx-auto mt-0 flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-white shadow-2xl sm:mt-16 sm:max-h-[80vh]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -113,7 +113,7 @@ export function SearchOverlay({
                   </button>
                 ))}
               </div>
-              <div className="mt-6 rounded-2xl bg-maroon-soft p-5">
+              <div className="mt-6 bg-maroon-soft p-5">
                 <p className="flex items-center gap-2 font-display text-xl text-maroon-deep">
                   <Sparkles className="h-5 w-5" aria-hidden /> Describe it in
                   your own words
@@ -164,7 +164,7 @@ export function SearchOverlay({
                         onClick={onClose}
                         className="group block"
                       >
-                        <div className="relative aspect-square overflow-hidden rounded-xl bg-champagne">
+                        <div className="relative aspect-square overflow-hidden bg-champagne">
                           <Photo
                             id={p.photo}
                             alt={p.alt}

@@ -118,7 +118,7 @@ export function BagView() {
           <li key={l.key} className="flex gap-4 py-5">
             <Link
               href={`/product/${l.product.slug}?metal=${l.metal}`}
-              className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-champagne sm:w-32"
+              className="relative aspect-square w-24 shrink-0 overflow-hidden bg-champagne sm:w-32"
             >
               <Photo id={l.product.photo} alt={l.product.alt} sizes="128px" />
             </Link>
@@ -175,7 +175,7 @@ export function BagView() {
         ))}
       </ul>
 
-      <aside className="h-fit rounded-3xl bg-white p-6 ring-1 ring-line lg:sticky lg:top-24">
+      <aside className="h-fit bg-white p-6 ring-1 ring-line lg:sticky lg:top-24">
         <p className="font-display text-2xl">Summary</p>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between">

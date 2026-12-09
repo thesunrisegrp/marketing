@@ -70,10 +70,7 @@ export default function BespokePage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 lg:grid-cols-[1.2fr_1fr] lg:px-8">
         <ol className="space-y-4">
           {steps.map(([t, d], i) => (
-            <li
-              key={t}
-              className="flex gap-5 rounded-3xl bg-white p-6 ring-1 ring-line"
-            >
+            <li key={t} className="flex gap-5 bg-white p-6 ring-1 ring-line">
               <span className="font-display text-4xl text-gold">0{i + 1}</span>
               <div>
                 <p className="font-display text-2xl text-maroon-deep">{t}</p>
@@ -83,14 +80,14 @@ export default function BespokePage() {
           ))}
         </ol>
         <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+          <div className="relative aspect-[4/3] overflow-hidden">
             <Photo
               id={editorial.craftDesign.id}
               alt={editorial.craftDesign.alt}
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </div>
-          <div className="rounded-3xl bg-white p-6 ring-1 ring-line">
+          <div className=" bg-white p-6 ring-1 ring-line">
             <p className="font-display text-2xl">Start your piece</p>
             <p className="mt-1 text-sm text-muted">
               Share a few details and a jeweller will reply within one business

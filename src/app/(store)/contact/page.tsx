@@ -50,7 +50,7 @@ export default function ContactPage() {
               rel={
                 c.href.startsWith("http") ? "noopener noreferrer" : undefined
               }
-              className="flex items-center gap-5 rounded-3xl bg-white p-6 ring-1 ring-line transition hover:ring-maroon/40"
+              className="flex items-center gap-5 bg-white p-6 ring-1 ring-line transition hover:ring-maroon/40"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-maroon-soft text-maroon">
                 <c.icon className="h-5 w-5" aria-hidden />
@@ -65,7 +65,7 @@ export default function ContactPage() {
             <Clock className="h-4 w-4" aria-hidden /> {site.hours}
           </p>
         </div>
-        <div className="rounded-3xl bg-white p-6 ring-1 ring-line lg:p-8">
+        <div className=" bg-white p-6 ring-1 ring-line lg:p-8">
           <p className="font-display text-3xl">Send us a message</p>
           <p className="mt-1 text-sm text-muted">
             We reply within one business day.

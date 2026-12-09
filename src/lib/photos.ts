@@ -913,25 +913,157 @@ export const designPhotos: DesignPhoto[] = [
 ];
 
 /** Editorial and lifestyle photography. */
+/**
+ * Editorial and campaign photography (models wearing jewellery), free to use
+ * under the Unsplash Licence (https://unsplash.com/license). String ids are
+ * Unsplash photo ids; numbers are Pexels ids.
+ */
+export type EditorialPhoto = {
+  id: number | string;
+  alt: string;
+  credit: string;
+};
+
 export const editorial = {
-  heroNecklace: {
-    id: 29986280,
-    alt: "Sapphire and diamond necklace worn by a model",
+  heroMain: {
+    id: "1611652022419-a9419f74343d",
+    alt: "Model in a white off-shoulder top wearing a fine diamond necklace",
+    credit: "Kateryna Hliznitsova",
   },
-  heroEarrings: { id: 19240040, alt: "Model wearing diamond earrings" },
-  heroRing: { id: 32652453, alt: "Diamond ring worn on the hand" },
-  ringOnHand: { id: 29986276, alt: "Sparkling diamond ring on a hand" },
-  ringOnHand2: { id: 32652451, alt: "Diamond ring worn on the hand" },
-  braceletWrist: { id: 29986272, alt: "Bracelet on a model's wrist" },
-  hoopsEar: { id: 18075559, alt: "Gold hoop earrings worn" },
-  earringSide: { id: 6681655, alt: "Woman wearing a diamond earring" },
-  butterfly: { id: 29986286, alt: "Pendant necklace worn by a model" },
-  craftEmerald: { id: 6263143, alt: "A jeweller setting an emerald ring" },
-  craftDesign: { id: 6263060, alt: "A jeweller designing a gold ring" },
-  craftBench: { id: 6262837, alt: "Artisan crafting jewellery at the bench" },
-  labDiamond: { id: 32492519, alt: "Lab-grown diamond held in tweezers" },
-  heartDiamond: { id: 32492523, alt: "Heart-shaped diamond in tweezers" },
-  emeraldCut: { id: 19895205, alt: "Emerald-cut diamond on velvet" },
-  emeraldSet: { id: 29245554, alt: "Diamond and emerald jewellery set" },
-  weddingHands: { id: 1841546, alt: "Wedding bands on a hand" },
-} as const;
+  heroEarrings: {
+    id: "1590166223826-12dee1677420",
+    alt: "Model wearing a pearl and diamond earring",
+    credit: "Kateryna Hliznitsova",
+  },
+  heroNecklace: {
+    id: "1611652022451-d55126758521",
+    alt: "Model in a white dress wearing a gold necklace",
+    credit: "Kateryna Hliznitsova",
+  },
+  heroRing: {
+    id: "1762505464529-1a37df13674f",
+    alt: "Hands adorned with sparkling diamond rings",
+    credit: "Shoham Avisrur",
+  },
+  ringOnHand: {
+    id: "1600143674013-a690b5d25104",
+    alt: "Model wearing a diamond ring",
+    credit: "Jakob Owens",
+  },
+  ringOnHand2: {
+    id: "1599458349289-18f0ee82e6ed",
+    alt: "Hand wearing stacked gold rings",
+    credit: "Kateryna Hliznitsova",
+  },
+  neckAndRing: {
+    id: "1762505464446-c0760d740aee",
+    alt: "Close-up of a diamond necklace and ring worn together",
+    credit: "Shoham Avisrur",
+  },
+  diamondNecklaceModel: {
+    id: "1761569105762-c54a69466d06",
+    alt: "Model wearing a diamond necklace and ring",
+    credit: "Sabesh Photography",
+  },
+  braceletWrist: {
+    id: "1763029513623-37d488cb97b1",
+    alt: "Diamond bracelet worn on the wrist",
+    credit: "Giustina Barison",
+  },
+  tennisLayers: {
+    id: "1749125380446-60fd7c5ba4cb",
+    alt: "Layered necklaces including a diamond tennis chain",
+    credit: "Diai Desai",
+  },
+  emeraldNeck: {
+    id: "1744822220368-c380740bfc7f",
+    alt: "Emerald jewellery worn at the neck",
+    credit: "Muhammad Mousavi",
+  },
+  faceJewels: {
+    id: "1758142634620-88bc83e5a4d0",
+    alt: "Close-up portrait of a model wearing jewellery",
+    credit: "Alexander Krivitskiy",
+  },
+  earringSide: {
+    id: "1590166223826-12dee1677420",
+    alt: "Model wearing a pearl and diamond earring",
+    credit: "Kateryna Hliznitsova",
+  },
+  hoopsEar: {
+    id: "1617038220319-276d3cfab638",
+    alt: "Gold twisted hoop earrings on white stones",
+    credit: "Nataliya Melnychuk",
+  },
+  ringBox: {
+    id: "1605100804763-247f67b3557e",
+    alt: "Diamond solitaire ring in a black box",
+    credit: "Sabrianna",
+  },
+  pinkRing: {
+    id: "1603561591411-07134e71a2a9",
+    alt: "Rose gold ring with a pink gemstone and diamond halo",
+    credit: "Sabrianna",
+  },
+  diamondEarrings: {
+    id: "1735480165343-96034e9528f9",
+    alt: "Diamond earrings on a reflective surface",
+    credit: "Mihail Cioinica",
+  },
+  sapphirePendant: {
+    id: "1599643477877-530eb83abc8e",
+    alt: "Sapphire and diamond pendant",
+    credit: "Andres Vera",
+  },
+  pearls: {
+    id: "1515562141207-7a88fb7ce338",
+    alt: "Pearl necklace in its box",
+    credit: "Cornelia Ng",
+  },
+  craftBench: {
+    id: "1772442125263-c9dd28bbd938",
+    alt: "A jeweller examining a piece at the workbench",
+    credit: "GN Group",
+  },
+  craftDesign: {
+    id: "1772442125267-7640b4b5f2fe",
+    alt: "A jeweller working on a piece at the workbench",
+    credit: "GN Group",
+  },
+  weddingHands: {
+    id: "1758712508646-49eb3ced4e89",
+    alt: "A couple's hands with wedding rings",
+    credit: "Klara Kulikova",
+  },
+  engagementCouple: {
+    id: "1763129636638-615f11f1ad80",
+    alt: "A couple's hands with an engagement ring at sunset",
+    credit: "Shoham Avisrur",
+  },
+  // Pexels studio shots, still used for diamonds and gemstones close-ups.
+  labDiamond: {
+    id: 32492519,
+    alt: "Lab-grown diamond held in tweezers",
+    credit: "Pexels",
+  },
+  emeraldCut: {
+    id: 19895205,
+    alt: "Emerald-cut diamond on velvet",
+    credit: "Pexels",
+  },
+  craftEmerald: {
+    id: 6263143,
+    alt: "A jeweller setting an emerald ring",
+    credit: "Pexels",
+  },
+  emeraldSet: {
+    id: 29245554,
+    alt: "Diamond and emerald jewellery set",
+    credit: "Pexels",
+  },
+  butterfly: {
+    id: "1749125380446-60fd7c5ba4cb",
+    alt: "Layered necklaces including a diamond tennis chain",
+    credit: "Diai Desai",
+  },
+} satisfies Record<string, EditorialPhoto>;

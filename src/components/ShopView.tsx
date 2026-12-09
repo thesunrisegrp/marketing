@@ -188,7 +188,7 @@ export function ShopView({
               type="button"
               aria-pressed={f.shape.includes(s.id)}
               onClick={() => toggle("shape", f.shape, s.id)}
-              className={`flex flex-col items-center gap-1 rounded-xl border py-2 text-[0.65rem] transition ${f.shape.includes(s.id) ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
+              className={`flex flex-col items-center gap-1 border py-2 text-[0.65rem] transition ${f.shape.includes(s.id) ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
             >
               <ShapeIcon shape={s.id} className="h-7 w-7" />
               {s.label}
@@ -308,19 +308,19 @@ export function ShopView({
       {withQuery && (q || ai.status !== "idle") && (
         <div className="mb-6 space-y-2">
           {ai.status === "loading" && (
-            <p className="flex items-center gap-2 rounded-xl bg-maroon-soft px-4 py-3 text-sm text-maroon-deep">
+            <p className="flex items-center gap-2 bg-maroon-soft px-4 py-3 text-sm text-maroon-deep">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Our AI
               stylist is reading your request…
             </p>
           )}
           {ai.status === "done" && ai.note && (
-            <p className="flex items-start gap-2 rounded-xl bg-maroon-soft px-4 py-3 text-sm text-maroon-deep">
+            <p className="flex items-start gap-2 bg-maroon-soft px-4 py-3 text-sm text-maroon-deep">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{" "}
               {ai.note}
             </p>
           )}
           {ai.status === "error" && (
-            <p className="rounded-xl bg-sand px-4 py-3 text-sm text-muted">
+            <p className=" bg-sand px-4 py-3 text-sm text-muted">
               The AI stylist is resting right now, so these are our best matches
               from smart search.
             </p>
@@ -393,7 +393,7 @@ export function ShopView({
             {result.results.length} designs
           </p>
           {result.results.length === 0 ? (
-            <div className="rounded-3xl bg-white p-10 text-center">
+            <div className=" bg-white p-10 text-center">
               <p className="font-display text-3xl">Nothing matches just yet</p>
               <p className="mt-2 text-muted">
                 Try fewer filters, or tell us what you have in mind and our

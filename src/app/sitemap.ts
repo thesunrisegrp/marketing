@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { photoSrc } from "@/components/Photo";
 import { categories, collectionList, products } from "@/lib/catalog";
+import { photoSrc } from "@/lib/photo-src";
 import { policies } from "@/lib/policies";
 import { site } from "@/lib/site";
 

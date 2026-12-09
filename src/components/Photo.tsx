@@ -1,11 +1,13 @@
-import Image from "next/image";
+"use client";
 
-export const photoSrc = (id: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`;
+import Image from "next/image";
+import { useState } from "react";
+import { photoSrc } from "@/lib/photo-src";
 
 /**
  * A real photograph that fills its (relatively positioned) parent.
- * Give the parent a size or aspect ratio.
+ * Give the parent a size or aspect ratio. If a photo fails to load, the
+ * parent's background shows instead of a broken image.
  */
 export function Photo({
   id,
@@ -15,13 +17,15 @@ export function Photo({
   priority = false,
   position,
 }: {
-  id: number;
+  id: number | string;
   alt: string;
   sizes?: string;
   className?: string;
   priority?: boolean;
   position?: string;
 }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
   return (
     <Image
       src={photoSrc(id)}
@@ -29,6 +33,7 @@ export function Photo({
       fill
       sizes={sizes}
       priority={priority}
+      onError={() => setFailed(true)}
       className={`object-cover ${className}`}
       style={position ? { objectPosition: position } : undefined}
     />

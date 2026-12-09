@@ -126,7 +126,7 @@ export function ProductDetail({
     <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       {/* Gallery */}
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-champagne ring-1 ring-line">
+        <div className="relative aspect-square overflow-hidden bg-champagne ring-1 ring-line">
           {view === 2 ? (
             <Photo
               id={lifestyle[p.category].id}
@@ -161,7 +161,7 @@ export function ProductDetail({
               onClick={() => setView(v)}
               aria-label={["Product photo", "Close-up", "Worn on model"][v]}
               aria-pressed={view === v}
-              className={`relative aspect-square overflow-hidden rounded-xl bg-champagne ring-2 transition ${view === v ? "ring-maroon" : "ring-transparent hover:ring-line"}`}
+              className={`relative aspect-square overflow-hidden bg-champagne ring-2 transition ${view === v ? "ring-maroon" : "ring-transparent hover:ring-line"}`}
             >
               <Photo
                 id={v === 2 ? lifestyle[p.category].id : p.photo}
@@ -225,7 +225,7 @@ export function ProductDetail({
                         key={o.slug}
                         href={`/product/${o.slug}`}
                         aria-current={active ? "page" : undefined}
-                        className={`rounded-xl border px-4 py-3 text-sm transition ${active ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
+                        className={` border px-4 py-3 text-sm transition ${active ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
                       >
                         <span className="block font-medium">
                           {o.stoneType.startsWith("lab")
@@ -256,7 +256,7 @@ export function ProductDetail({
                     onClick={() => setShape(sh)}
                     aria-pressed={shape === sh}
                     title={shapeLabel(sh)}
-                    className={`flex h-14 w-14 flex-col items-center justify-center gap-0.5 rounded-xl border text-[0.6rem] transition ${shape === sh ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
+                    className={`flex h-14 w-14 flex-col items-center justify-center gap-0.5 border text-[0.6rem] transition ${shape === sh ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
                   >
                     <ShapeIcon shape={sh} className="h-6 w-6" />
                     {shapeLabel(sh)}
@@ -302,7 +302,7 @@ export function ProductDetail({
                     role="radio"
                     aria-checked={metal === m}
                     onClick={() => setMetal(m)}
-                    className={`min-h-11 min-w-20 rounded-xl border px-3 text-sm transition ${metal === m ? "border-maroon bg-maroon text-white" : "border-line bg-white hover:border-maroon/50"}`}
+                    className={`min-h-11 min-w-20 border px-3 text-sm transition ${metal === m ? "border-maroon bg-maroon text-white" : "border-line bg-white hover:border-maroon/50"}`}
                   >
                     {metalById[m].karat}KT
                     <span
@@ -421,7 +421,7 @@ export function ProductDetail({
             WhatsApp
           </a>
 
-          <ul className="space-y-3 rounded-2xl bg-white p-5 text-sm ring-1 ring-line">
+          <ul className="space-y-3 bg-white p-5 text-sm ring-1 ring-line">
             <li className="flex gap-3">
               <Truck className="h-5 w-5 shrink-0 text-maroon" aria-hidden />
               <span>

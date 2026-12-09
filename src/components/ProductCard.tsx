@@ -40,7 +40,7 @@ export function ProductCard({
 
   return (
     <article className="group relative" data-priority={priority || undefined}>
-      <div className="relative overflow-hidden rounded-[1.25rem] bg-champagne">
+      <div className="relative overflow-hidden bg-champagne">
         <Link
           href={href}
           aria-label={p.name}
@@ -51,31 +51,9 @@ export function ProductCard({
             alt={p.alt}
             priority={priority}
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
-            className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
+            className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
           />
-          <span className="absolute inset-x-3 bottom-3 translate-y-2 rounded-full bg-white/95 py-2 text-center text-[0.68rem] font-medium uppercase tracking-[0.18em] text-maroon opacity-0 shadow-sm transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            {p.shapes.length > 1
-              ? `${p.shapes.length} shapes · ${opts.length} metals`
-              : "View details"}
-          </span>
         </Link>
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
-          {p.isNew && (
-            <span className="rounded-full bg-white/95 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-maroon">
-              New
-            </span>
-          )}
-          {p.bestseller && (
-            <span className="rounded-full bg-maroon px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white">
-              Bestseller
-            </span>
-          )}
-          {p.readyToShip && (
-            <span className="rounded-full bg-white/95 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-ink">
-              Ships in 48h
-            </span>
-          )}
-        </div>
         <button
           type="button"
           onClick={() => toggleWish(p.slug)}
@@ -85,36 +63,41 @@ export function ProductCard({
               ? `Remove ${p.name} from wishlist`
               : `Save ${p.name} to wishlist`
           }
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm transition hover:scale-105"
+          className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center text-ink transition hover:text-maroon"
         >
           <Heart
-            className={`h-[18px] w-[18px] ${wished ? "fill-maroon text-maroon" : "text-ink"}`}
+            strokeWidth={1.3}
+            className={`h-[18px] w-[18px] ${wished ? "fill-maroon text-maroon" : ""}`}
           />
         </button>
       </div>
-      <ul className="mt-3 flex items-center gap-1.5" aria-label="Available in">
+      <Link href={href} className="mt-4 block text-center">
+        <p className="text-[0.62rem] uppercase tracking-[0.22em] text-muted">
+          {p.isNew ? "New · " : ""}
+          {stoneLabel(p.stoneType)}
+        </p>
+        <h3 className="mt-2 font-display text-[1.02rem] leading-snug text-ink">
+          {p.name}
+        </h3>
+        <p className="mt-1.5 text-[0.82rem] text-ink/80">
+          {price(p.prices[p.defaultMetal] ?? p.fromPrice)}
+        </p>
+      </Link>
+      <ul
+        className="mt-2.5 flex items-center justify-center gap-1.5"
+        aria-label="Available in"
+      >
         {opts.map((o) => (
           <li
             key={o.id}
             title={o.label}
-            className={`h-4 w-4 rounded-full border border-black/10 ${o.id === p.shownMetal ? "ring-2 ring-maroon/40 ring-offset-1" : ""}`}
+            className="h-2.5 w-2.5 rounded-full border border-black/10"
             style={{ background: o.swatch }}
           >
             <span className="sr-only">{o.label}</span>
           </li>
         ))}
       </ul>
-      <Link href={href} className="mt-2 block">
-        <h3 className="font-display text-[1.05rem] leading-snug text-ink group-hover:text-maroon">
-          {p.name}
-        </h3>
-        <p className="mt-0.5 text-xs text-muted">
-          {stoneLabel(p.stoneType)} · {p.carat.toFixed(2)} ct
-        </p>
-        <p className="mt-1 text-sm font-medium text-maroon-deep">
-          {price(p.prices[p.defaultMetal] ?? p.fromPrice)}
-        </p>
-      </Link>
     </article>
   );
 }

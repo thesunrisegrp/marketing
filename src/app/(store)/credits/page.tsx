@@ -12,10 +12,18 @@ export const metadata: Metadata = {
 export default function CreditsPage() {
   const all = [
     ...new Map(
-      [...Object.values(editorial), ...designPhotos].map((p) => [
-        p.id,
-        { id: p.id, alt: p.alt },
-      ]),
+      [
+        ...Object.values(editorial).map((e) => ({
+          id: e.id,
+          alt: e.alt,
+          credit: e.credit,
+        })),
+        ...designPhotos.map((d) => ({
+          id: d.id as number | string,
+          alt: d.alt,
+          credit: "Pexels",
+        })),
+      ].map((p) => [p.id, p]),
     ).values(),
   ];
   return (
@@ -24,7 +32,7 @@ export default function CreditsPage() {
         crumbs={[{ label: "Photo credits" }]}
         eyebrow="Credits"
         title="Photography"
-        intro="Until our own studio photography is ready, this site uses photographs published on Pexels under the Pexels Licence, which allows free commercial use. Most product photographs are by The Glorious Studio, a jewellery studio in Surat, India. Photographs show comparable handcrafted pieces; your piece is photographed for your approval before dispatch."
+        intro="Until our own campaign and studio photography is ready, this site uses photographs published on Unsplash and Pexels under licences that allow free commercial use. Photographs show comparable pieces; your own piece is photographed for your approval before dispatch."
       />
       <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8">
         <p className="text-sm text-muted">
@@ -52,13 +60,21 @@ export default function CreditsPage() {
           {all.map((p) => (
             <li key={p.id}>
               <a
-                href={pexelsPage(p.id)}
+                href={
+                  typeof p.id === "number"
+                    ? pexelsPage(p.id)
+                    : "https://unsplash.com/license"
+                }
                 className="hover:text-maroon hover:underline"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 {p.alt}
               </a>
+              <span className="text-muted">
+                {" "}
+                · {p.credit === "Pexels" ? "Pexels" : `${p.credit} / Unsplash`}
+              </span>
             </li>
           ))}
         </ul>

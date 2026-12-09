@@ -15,5 +15,8 @@ export default function imageLoader({
     const base = src.split("?")[0];
     return `${base}?auto=compress&cs=tinysrgb&w=${width}&dpr=1${quality ? `&q=${quality}` : ""}`;
   }
+  if (src.startsWith("https://images.unsplash.com/")) {
+    return `${src.split("?")[0]}?auto=format&fit=crop&w=${width}&q=${quality ?? 75}`;
+  }
   return `${src}${src.includes("?") ? "&" : "?"}w=${width}`;
 }

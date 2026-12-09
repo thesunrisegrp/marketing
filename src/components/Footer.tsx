@@ -1,11 +1,11 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { navCategories, site } from "@/lib/site";
 import { Logo } from "./Logo";
+import { NewsletterForm } from "./NewsletterForm";
 
 const groups: [string, [string, string][]][] = [
   [
-    "Shop",
+    "Jewellery",
     [
       ...navCategories.map((c): [string, string] => [
         `/shop/${c.slug}`,
@@ -18,99 +18,54 @@ const groups: [string, [string, string][]][] = [
     "Services",
     [
       ["/ring-builder", "Design your engagement ring"],
-      ["/bespoke", "Bespoke & custom design"],
-      ["/trade", "Trade & wholesale"],
+      ["/bespoke", "Bespoke commissions"],
+      ["/contact", "Book an appointment"],
       ["/guide", "Diamond & metal guide"],
       ["/guide#ring-size", "Ring size guide"],
-      ["/contact", "Book a consultation"],
     ],
   ],
   [
     "Client care",
     [
+      ["/contact", "Contact us"],
+      ["/policies/shipping", "Delivery & duties"],
       ["/policies/returns-and-refunds", "Returns & refunds"],
-      ["/policies/shipping", "Shipping & duties"],
-      ["/policies/warranty-and-care", "Warranty, resizing & care"],
-      ["/policies/privacy", "Privacy"],
-      ["/policies/terms", "Terms of sale"],
+      ["/policies/warranty-and-care", "Warranty & care"],
       ["/policies", "All policies"],
     ],
   ],
   [
     "The house",
     [
-      ["/about", "Our story"],
-      ["/about#directors", "Directors"],
-      ["/contact", "Contact us"],
-      ["/credits", "Photo credits"],
+      ["/about", "About us"],
+      ["/about#directors", "Our directors"],
+      ["/trade", "Trade portal"],
+      ["/credits", "Photography credits"],
     ],
   ],
 ];
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-maroon-deep text-white/85">
-      <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+    <footer className="mt-24 border-t border-line bg-champagne text-ink">
+      <div className="mx-auto max-w-[1440px] px-6 py-20 lg:px-10">
+        <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <Logo light />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              Third-generation jewellers handcrafting fine jewellery in
-              lab-grown and natural diamonds and gemstones, for private clients
-              and trade partners around the world.
+            <Logo size="sm" />
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
+              Sign up to hear about new collections, private events and
+              appointments.
             </p>
-            <ul className="mt-6 space-y-3 text-sm">
-              <li>
-                <a
-                  href={site.phoneHref}
-                  className="flex items-center gap-3 hover:text-gold-light"
-                >
-                  <Phone className="h-4 w-4 text-gold-light" aria-hidden />{" "}
-                  {site.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 hover:text-gold-light"
-                >
-                  <MessageCircle
-                    className="h-4 w-4 text-gold-light"
-                    aria-hidden
-                  />{" "}
-                  WhatsApp us
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-center gap-3 hover:text-gold-light"
-                >
-                  <Mail className="h-4 w-4 text-gold-light" aria-hidden />{" "}
-                  {site.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 text-gold-light"
-                  aria-hidden
-                />{" "}
-                {site.address.full}
-              </li>
-            </ul>
+            <NewsletterForm />
           </div>
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
             {groups.map(([title, links]) => (
               <div key={title}>
-                <p className="mb-4 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-gold-light">
-                  {title}
-                </p>
-                <ul className="space-y-2.5 text-sm">
+                <p className="eyebrow mb-5 text-ink">{title}</p>
+                <ul className="space-y-3 text-sm text-muted">
                   {links.map(([href, label]) => (
                     <li key={href + label}>
-                      <Link href={href} className="hover:text-white">
+                      <Link href={href} className="hover:text-ink">
                         {label}
                       </Link>
                     </li>
@@ -120,15 +75,29 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="mt-14 h-px bg-white/15" />
-        <div className="mt-6 flex flex-col gap-3 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 grid gap-6 border-t border-line pt-8 text-sm text-muted md:grid-cols-3">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            <span className="eyebrow mb-2 block text-ink">Call</span>
+            <a href={site.phoneHref} className="hover:text-ink">
+              {site.phone}
+            </a>
           </p>
           <p>
-            Shipping to the United States · United Kingdom · Australia · UAE ·
-            Italy · India
+            <span className="eyebrow mb-2 block text-ink">Write</span>
+            <a href={`mailto:${site.email}`} className="hover:text-ink">
+              {site.email}
+            </a>
           </p>
+          <p>
+            <span className="eyebrow mb-2 block text-ink">Visit</span>
+            {site.address.full}
+          </p>
+        </div>
+        <div className="mt-10 flex flex-col gap-3 text-[0.68rem] uppercase tracking-[0.16em] text-muted md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          <p>USA · United Kingdom · Australia · UAE · Italy · India</p>
         </div>
       </div>
     </footer>

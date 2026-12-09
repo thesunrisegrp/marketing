@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -13,18 +13,24 @@ import { Photo } from "./Photo";
 import { SearchOverlay } from "./SearchOverlay";
 import { useStore } from "./StoreProvider";
 
-const announcements = [
-  "Free insured shipping · USA · UK · Australia · UAE · Italy",
-  "30-day returns · Lifetime manufacturing warranty",
-  "Book a free video consultation with our jewellers",
+type Panel = "engagement" | "jewellery" | null;
+
+const nav: { label: string; href: string; panel?: Panel }[] = [
+  { label: "Engagement", href: "/shop/engagement-rings", panel: "engagement" },
+  { label: "Wedding", href: "/shop/wedding-bands" },
+  { label: "Jewellery", href: "/shop", panel: "jewellery" },
+  { label: "Collections", href: "/collections" },
+  { label: "Bespoke", href: "/bespoke" },
+  { label: "About us", href: "/about" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 export function Header() {
   const { bag, wishlist, currency, setCurrency } = useStore();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [panel, setPanel] = useState<Panel>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [ann, setAnn] = useState(0);
   const pathname = usePathname();
   const count = bag.reduce((n, b) => n + b.qty, 0);
 
@@ -32,27 +38,24 @@ export function Header() {
   useEffect(() => {
     setOpen(false);
     setSearchOpen(false);
+    setPanel(null);
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const t = window.setInterval(
-      () => setAnn((a) => (a + 1) % announcements.length),
-      4500,
-    );
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen(true);
       }
+      if (e.key === "Escape") setPanel(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
-      window.clearInterval(t);
     };
   }, []);
 
@@ -62,179 +65,18 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-ruby-gradient text-center text-[0.72rem] tracking-[0.1em] text-white">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center px-4">
-          <span key={ann} className="animate-fade-up truncate">
-            {announcements[ann]}
-          </span>
-        </div>
-      </div>
-      <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-          scrolled
-            ? "border-line bg-white/95 shadow-[0_6px_30px_-18px_rgba(60,20,30,0.35)] backdrop-blur"
-            : "border-transparent bg-ivory"
-        }`}
-      >
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-3 px-4 lg:px-8">
-          <button
-            type="button"
-            className="-ml-2 flex h-11 w-11 items-center justify-center lg:hidden"
-            aria-label="Open menu"
-            onClick={() => setOpen(true)}
+      <div className="border-b border-line bg-champagne text-center text-[0.68rem] tracking-[0.14em] text-ink">
+        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 lg:px-10">
+          <a
+            href={site.phoneHref}
+            className="hidden items-center gap-2 hover:underline lg:flex"
           >
-            <Menu className="h-6 w-6" />
-          </button>
-          <Link
-            href="/"
-            className="mr-auto lg:mr-8"
-            aria-label={`${site.brand} home`}
-          >
-            <Logo />
-          </Link>
-
-          <nav
-            className="hidden flex-1 items-center gap-6 text-[0.8rem] font-medium uppercase tracking-[0.12em] lg:flex"
-            aria-label="Main"
-          >
-            <div className="group relative">
-              <Link
-                href="/shop"
-                className="flex items-center gap-1 py-6 hover:text-maroon"
-              >
-                Shop <ChevronDown className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-              <div className="invisible absolute left-0 top-full w-[880px] translate-y-2 rounded-b-2xl border border-line bg-white p-7 opacity-0 shadow-2xl transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="grid grid-cols-[1fr_1fr_1fr_1.3fr] gap-8 normal-case tracking-normal">
-                  <div>
-                    <p className="eyebrow mb-3">Category</p>
-                    <ul className="space-y-2 text-sm">
-                      {navCategories.map((c) => (
-                        <li key={c.slug}>
-                          <Link
-                            href={`/shop/${c.slug}`}
-                            className="hover:text-maroon"
-                          >
-                            {c.label}
-                          </Link>
-                        </li>
-                      ))}
-                      <li>
-                        <Link
-                          href="/shop"
-                          className="font-semibold text-maroon"
-                        >
-                          Shop all 200 designs
-                        </Link>
-                      </li>
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="eyebrow mb-3">Shape</p>
-                    <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-                      {shapes.map((s) => (
-                        <li key={s.id}>
-                          <Link
-                            href={`/shop?shape=${s.id}`}
-                            className="hover:text-maroon"
-                          >
-                            {s.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="eyebrow mb-3">Edit</p>
-                    <ul className="space-y-2 text-sm">
-                      <li>
-                        <Link
-                          href="/shop?stone=lab-diamond"
-                          className="hover:text-maroon"
-                        >
-                          Lab-grown diamonds
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/shop?stone=natural-diamond"
-                          className="hover:text-maroon"
-                        >
-                          Natural diamonds
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/shop?stone=lab-gemstone,natural-gemstone"
-                          className="hover:text-maroon"
-                        >
-                          Coloured gemstones
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/shop?sort=new"
-                          className="hover:text-maroon"
-                        >
-                          New arrivals
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/shop?ready=1"
-                          className="hover:text-maroon"
-                        >
-                          Ready to ship
-                        </Link>
-                      </li>
-                      <li>
-                        <Link href="/collections" className="hover:text-maroon">
-                          All 50 collections
-                        </Link>
-                      </li>
-                    </ul>
-                  </div>
-                  <Link
-                    href="/ring-builder"
-                    className="group/card relative block min-h-[220px] overflow-hidden rounded-xl bg-maroon-deep text-white"
-                  >
-                    <Photo
-                      id={editorial.ringOnHand.id}
-                      alt={editorial.ringOnHand.alt}
-                      sizes="280px"
-                      className="transition-transform duration-700 group-hover/card:scale-105"
-                    />
-                    <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <span className="absolute inset-x-0 bottom-0 p-4">
-                      <span className="block font-display text-xl">
-                        Design your own ring
-                      </span>
-                      <span className="text-xs text-gold-light">
-                        Setting · Diamond · Metal →
-                      </span>
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-            <Link href="/shop/engagement-rings" className="hover:text-maroon">
-              Engagement
-            </Link>
-            <Link href="/ring-builder" className="hover:text-maroon">
-              Ring Builder
-            </Link>
-            <Link href="/bespoke" className="hover:text-maroon">
-              Bespoke
-            </Link>
-            <Link href="/trade" className="hover:text-maroon">
-              Trade
-            </Link>
-            <Link href="/about" className="hover:text-maroon">
-              Our Story
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-1">
+            <Phone className="h-3 w-3" aria-hidden /> {site.phone}
+          </a>
+          <p className="flex-1 truncate uppercase lg:flex-none">
+            Complimentary insured delivery worldwide
+          </p>
+          <div className="hidden items-center gap-5 lg:flex">
             <label className="sr-only" htmlFor="currency">
               Currency
             </label>
@@ -242,49 +84,193 @@ export function Header() {
               id="currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="hidden h-10 cursor-pointer rounded-full border border-line bg-transparent px-3 text-xs font-semibold md:block"
+              className="cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em]"
             >
               {(Object.keys(currencies) as CurrencyCode[]).map((c) => (
                 <option key={c} value={c}>
-                  {currencies[c].flag} {c}
+                  {currencies[c].label} ({c})
                 </option>
               ))}
             </select>
+            <Link href="/trade" className="uppercase hover:underline">
+              Trade portal
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: closes the hover menu; keyboard users close it with Escape */}
+      <header
+        className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_1px_0_0_var(--color-line)]" : ""}`}
+        onMouseLeave={() => setPanel(null)}
+      >
+        <div
+          className={`mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 transition-all duration-300 lg:px-10 ${scrolled ? "h-16" : "h-16 lg:h-24"}`}
+        >
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              className="-ml-2 flex h-11 w-11 items-center justify-center lg:hidden"
+              aria-label="Open menu"
+              onClick={() => setOpen(true)}
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.4} />
+            </button>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-11 items-center gap-2 rounded-full px-3 hover:bg-sand"
+              className="flex h-11 items-center gap-2 px-1 text-[0.7rem] uppercase tracking-[0.18em] hover:text-maroon"
               aria-label="Search (Ctrl+K)"
             >
-              <Search className="h-5 w-5" />
-              <span className="hidden text-xs text-muted xl:inline">
-                Search designs…
-              </span>
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
+              <span className="hidden lg:inline">Search</span>
             </button>
+          </div>
+
+          <Link href="/" aria-label={`${site.brand} home`}>
+            <Logo />
+          </Link>
+
+          <div className="flex items-center justify-end gap-1">
             <Link
               href="/wishlist"
-              className="relative flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand"
+              className="relative hidden h-11 w-11 items-center justify-center hover:text-maroon sm:flex"
               aria-label={`Wishlist, ${wishlist.length} items`}
             >
-              <Heart className="h-5 w-5" />
+              <Heart className="h-[18px] w-[18px]" strokeWidth={1.4} />
               {wishlist.length > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-maroon px-1 text-[0.6rem] font-bold text-white">
+                <span className="absolute right-1.5 top-1.5 text-[0.6rem]">
                   {wishlist.length}
                 </span>
               )}
             </Link>
             <Link
               href="/bag"
-              className="relative flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand"
-              aria-label={`Bag, ${count} items`}
+              className="relative flex h-11 w-11 items-center justify-center hover:text-maroon"
+              aria-label={`Shopping bag, ${count} items`}
             >
-              <ShoppingBag className="h-5 w-5" />
+              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.4} />
               {count > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-maroon px-1 text-[0.6rem] font-bold text-white">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[0.58rem] text-white">
                   {count}
                 </span>
               )}
             </Link>
+          </div>
+        </div>
+
+        <nav
+          className={`hidden border-b border-line lg:block ${scrolled ? "" : ""}`}
+          aria-label="Main"
+        >
+          <ul className="mx-auto flex h-12 max-w-[1440px] items-center justify-center gap-10 px-10 text-[0.72rem] uppercase tracking-[0.2em]">
+            {nav.map((n) => (
+              <li key={n.label}>
+                <Link
+                  href={n.href}
+                  onMouseEnter={() => setPanel(n.panel ?? null)}
+                  onFocus={() => setPanel(n.panel ?? null)}
+                  aria-expanded={n.panel ? panel === n.panel : undefined}
+                  className={`relative flex h-12 items-center after:absolute after:inset-x-0 after:bottom-[-1px] after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:after:scale-x-100 ${pathname === n.href ? "after:scale-x-100" : ""}`}
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Mega panels */}
+        <div
+          className={`absolute inset-x-0 top-full hidden border-b border-line bg-white transition-all duration-300 lg:block ${panel ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+        >
+          <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_1fr_1fr_1.4fr] gap-12 px-10 py-10">
+            {panel === "engagement" && (
+              <>
+                <MenuCol
+                  title="Engagement rings"
+                  links={[
+                    ["/ring-builder", "Design your own ring"],
+                    ["/shop/engagement-rings", "All engagement rings"],
+                    [
+                      "/shop/engagement-rings?stone=lab-diamond",
+                      "Lab-grown diamond",
+                    ],
+                    [
+                      "/shop/engagement-rings?stone=natural-diamond",
+                      "Natural diamond",
+                    ],
+                    ["/bespoke", "Bespoke commission"],
+                  ]}
+                />
+                <MenuCol
+                  title="By shape"
+                  links={shapes.map((s) => [
+                    `/shop/engagement-rings?shape=${s.id}`,
+                    s.label,
+                  ])}
+                  columns
+                />
+                <MenuCol
+                  title="Guidance"
+                  links={[
+                    ["/guide", "Diamond guide"],
+                    ["/guide#metals", "Metal guide"],
+                    ["/guide#ring-size", "Ring size guide"],
+                    ["/contact", "Book an appointment"],
+                  ]}
+                />
+                <MenuFeature
+                  href="/ring-builder"
+                  photo={editorial.ringOnHand}
+                  title="Design your own"
+                  text="Choose a setting, a diamond and a metal."
+                />
+              </>
+            )}
+            {panel === "jewellery" && (
+              <>
+                <MenuCol
+                  title="Jewellery"
+                  links={[
+                    ...navCategories.map((c): [string, string] => [
+                      `/shop/${c.slug}`,
+                      c.label,
+                    ]),
+                    ["/shop", "View all"],
+                  ]}
+                />
+                <MenuCol
+                  title="By stone"
+                  links={[
+                    ["/shop?stone=lab-diamond", "Lab-grown diamonds"],
+                    ["/shop?stone=natural-diamond", "Natural diamonds"],
+                    [
+                      "/shop?stone=lab-gemstone,natural-gemstone",
+                      "Coloured gemstones",
+                    ],
+                    ["/shop?gem=emerald", "Emerald"],
+                    ["/shop?gem=blue-sapphire", "Sapphire"],
+                    ["/shop?gem=ruby", "Ruby"],
+                  ]}
+                />
+                <MenuCol
+                  title="Discover"
+                  links={[
+                    ["/shop?sort=new", "New arrivals"],
+                    ["/shop?ready=1", "Ready to ship"],
+                    ["/collections", "Collections"],
+                    ["/guide", "Diamond & metal guide"],
+                  ]}
+                />
+                <MenuFeature
+                  href="/shop/necklaces"
+                  photo={editorial.heroNecklace}
+                  title="Necklaces"
+                  text="Pendants, rivières and tennis necklaces."
+                />
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -302,62 +288,41 @@ export function Header() {
           onClick={() => setOpen(false)}
         />
         <div
-          className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-ivory transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}
+          className={`absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}
         >
-          <div className="flex h-[72px] items-center justify-between border-b border-line px-5">
-            <Logo />
+          <div className="flex h-16 items-center justify-between border-b border-line px-5">
+            <Logo size="sm" />
             <button
               type="button"
               className="flex h-11 w-11 items-center justify-center"
               aria-label="Close menu"
               onClick={() => setOpen(false)}
             >
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5" strokeWidth={1.4} />
             </button>
           </div>
-          <nav className="flex-1 px-5 py-4" aria-label="Mobile">
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                setSearchOpen(true);
-              }}
-              className="field mb-5 flex items-center gap-2 text-left text-muted"
-            >
-              <Search className="h-4 w-4" /> Search 200 designs
-            </button>
-            <ul className="divide-y divide-line">
-              {navCategories.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/shop/${c.slug}`}
-                    className="flex min-h-12 items-center font-display text-xl"
-                  >
-                    {c.label}
-                  </Link>
-                </li>
-              ))}
+          <nav className="flex-1 px-6 py-6" aria-label="Mobile">
+            <ul className="space-y-1">
               {[
-                ["/shop", "Shop all"],
                 ["/ring-builder", "Design your ring"],
+                ...navCategories.map((c) => [`/shop/${c.slug}`, c.label]),
                 ["/collections", "Collections"],
-                ["/bespoke", "Bespoke & custom"],
-                ["/trade", "Trade & wholesale"],
-                ["/about", "Our story"],
+                ["/bespoke", "Bespoke"],
                 ["/guide", "Diamond & metal guide"],
-                ["/contact", "Contact"],
+                ["/about", "About us"],
+                ["/contact", "Contact us"],
               ].map(([href, label]) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="flex min-h-12 items-center text-sm uppercase tracking-[0.14em]"
+                    className="flex min-h-12 items-center font-display text-[1.35rem]"
                   >
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-6">
+            <div className="mt-8 border-t border-line pt-6">
               <label className="eyebrow mb-2 block" htmlFor="currency-m">
                 Currency
               </label>
@@ -369,24 +334,84 @@ export function Header() {
               >
                 {(Object.keys(currencies) as CurrencyCode[]).map((c) => (
                   <option key={c} value={c}>
-                    {currencies[c].flag} {currencies[c].label} ({c})
+                    {currencies[c].label} ({c})
                   </option>
                 ))}
               </select>
             </div>
           </nav>
-          <div className="border-t border-line p-5 text-sm">
-            <a href={site.phoneHref} className="block py-1">
+          <div className="space-y-2 border-t border-line p-6 text-sm">
+            <a href={site.phoneHref} className="block">
               {site.phone}
             </a>
-            <a href={`mailto:${site.email}`} className="block py-1">
+            <a href={`mailto:${site.email}`} className="block">
               {site.email}
             </a>
+            <Link href="/trade" className="label-caps block pt-3">
+              Trade portal
+            </Link>
           </div>
         </div>
       </div>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
+  );
+}
+
+function MenuCol({
+  title,
+  links,
+  columns = false,
+}: {
+  title: string;
+  links: string[][];
+  columns?: boolean;
+}) {
+  return (
+    <div>
+      <p className="eyebrow mb-5">{title}</p>
+      <ul
+        className={`text-[0.92rem] ${columns ? "grid grid-cols-2 gap-x-6 gap-y-3" : "space-y-3"}`}
+      >
+        {links.map(([href, label]) => (
+          <li key={href}>
+            <Link href={href} className="hover:text-maroon">
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MenuFeature({
+  href,
+  photo,
+  title,
+  text,
+}: {
+  href: string;
+  photo: { id: number | string; alt: string };
+  title: string;
+  text: string;
+}) {
+  return (
+    <Link href={href} className="group grid grid-cols-[1fr_1fr] gap-6">
+      <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
+        <Photo
+          id={photo.id}
+          alt={photo.alt}
+          sizes="240px"
+          className="transition-transform duration-700 group-hover:scale-105"
+        />
+      </span>
+      <span className="self-center">
+        <span className="block font-display text-2xl">{title}</span>
+        <span className="mt-2 block text-sm text-muted">{text}</span>
+        <span className="link-cta mt-5">Discover</span>
+      </span>
+    </Link>
   );
 }

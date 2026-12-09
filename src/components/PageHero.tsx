@@ -6,10 +6,13 @@ export function Breadcrumbs({
   items: { href?: string; label: string }[];
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-xs text-muted">
+    <nav
+      aria-label="Breadcrumb"
+      className="text-[0.68rem] uppercase tracking-[0.16em] text-muted"
+    >
       <ol className="flex flex-wrap items-center gap-1.5">
         <li>
-          <Link href="/" className="hover:text-maroon">
+          <Link href="/" className="hover:text-ink">
             Home
           </Link>
         </li>
@@ -17,7 +20,7 @@ export function Breadcrumbs({
           <li key={it.label} className="flex items-center gap-1.5">
             <span aria-hidden>/</span>
             {it.href ? (
-              <Link href={it.href} className="hover:text-maroon">
+              <Link href={it.href} className="hover:text-ink">
                 {it.label}
               </Link>
             ) : (
@@ -46,19 +49,19 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-blush via-ivory to-ivory">
-      <div
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-light/25 blur-3xl"
-        aria-hidden
-      />
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 lg:px-8 lg:pb-14 lg:pt-10">
-        {crumbs && <Breadcrumbs items={crumbs} />}
-        {eyebrow && <p className="eyebrow mt-6">{eyebrow}</p>}
-        <h1 className="mt-2 font-display text-4xl leading-[1.05] text-maroon-deep sm:text-5xl lg:text-6xl">
+    <section className="border-b border-line bg-white">
+      <div className="mx-auto max-w-[1440px] px-4 pb-14 pt-6 text-center lg:px-10 lg:pb-20">
+        {crumbs && (
+          <div className="flex justify-center lg:justify-start">
+            <Breadcrumbs items={crumbs} />
+          </div>
+        )}
+        {eyebrow && <p className="eyebrow mt-10 lg:mt-12">{eyebrow}</p>}
+        <h1 className="mt-5 font-display text-[2.4rem] leading-[1.1] sm:text-5xl lg:text-[3.6rem]">
           {title}
         </h1>
         {intro && (
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted lg:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
             {intro}
           </p>
         )}

@@ -77,7 +77,7 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
                         setStep(2);
                       }}
                       aria-pressed={setting.id === s.id}
-                      className={`group block w-full overflow-hidden rounded-2xl border-2 bg-white text-left transition ${setting.id === s.id ? "border-maroon" : "border-transparent hover:border-line"}`}
+                      className={`group block w-full overflow-hidden border-2 bg-white text-left transition ${setting.id === s.id ? "border-maroon" : "border-transparent hover:border-line"}`}
                     >
                       <span className="relative block aspect-square bg-champagne">
                         <Photo
@@ -130,7 +130,7 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
                       type="button"
                       onClick={() => setOrigin(id)}
                       aria-pressed={origin === id}
-                      className={`rounded-2xl border p-4 text-left transition ${origin === id ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
+                      className={` border p-4 text-left transition ${origin === id ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
                     >
                       <span className="block font-medium">{l}</span>
                       <span className="text-xs text-muted">{d}</span>
@@ -150,7 +150,7 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
                       type="button"
                       onClick={() => setShape(s.id)}
                       aria-pressed={shape === s.id}
-                      className={`flex flex-col items-center gap-1 rounded-xl border py-3 text-[0.7rem] transition ${shape === s.id ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
+                      className={`flex flex-col items-center gap-1 border py-3 text-[0.7rem] transition ${shape === s.id ? "border-maroon bg-maroon-soft text-maroon-deep" : "border-line bg-white hover:border-maroon/50"}`}
                     >
                       <ShapeIcon shape={s.id} className="h-8 w-8" />
                       {s.label}
@@ -170,7 +170,7 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
                       type="button"
                       onClick={() => setCarat(c)}
                       aria-pressed={carat === c}
-                      className={`min-h-11 min-w-20 rounded-xl border px-3 text-sm transition ${carat === c ? "border-maroon bg-maroon text-white" : "border-line bg-white hover:border-maroon/50"}`}
+                      className={`min-h-11 min-w-20 border px-3 text-sm transition ${carat === c ? "border-maroon bg-maroon text-white" : "border-line bg-white hover:border-maroon/50"}`}
                     >
                       {c} ct
                     </button>
@@ -205,7 +205,7 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
                         type="button"
                         onClick={() => setMetal(m.id)}
                         aria-pressed={metal === m.id}
-                        className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left text-sm transition ${metal === m.id ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
+                        className={`flex w-full items-center gap-3 border p-3 text-left text-sm transition ${metal === m.id ? "border-maroon bg-maroon-soft" : "border-line bg-white hover:border-maroon/50"}`}
                       >
                         <span
                           className="h-8 w-8 shrink-0 rounded-full border border-black/10"
@@ -241,8 +241,8 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
               <h2 className="font-display text-3xl text-maroon-deep">
                 4. Review
               </h2>
-              <div className="mt-6 grid gap-6 rounded-3xl bg-white p-6 ring-1 ring-line sm:grid-cols-[200px_1fr]">
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-champagne">
+              <div className="mt-6 grid gap-6 bg-white p-6 ring-1 ring-line sm:grid-cols-[200px_1fr]">
+                <div className="relative aspect-square overflow-hidden bg-champagne">
                   <Photo id={setting.photo} alt={setting.alt} sizes="200px" />
                 </div>
                 <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-2 text-sm">
@@ -268,8 +268,8 @@ export function RingBuilder({ settings }: { settings: Product[] }) {
 
         {/* Summary */}
         <aside className="lg:sticky lg:top-36 lg:self-start">
-          <div className="rounded-3xl bg-white p-6 shadow-xl shadow-maroon/5 ring-1 ring-line">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-champagne">
+          <div className=" bg-white p-6 shadow-xl shadow-maroon/5 ring-1 ring-line">
+            <div className="relative aspect-[4/3] overflow-hidden bg-champagne">
               <Photo id={setting.photo} alt={setting.alt} sizes="380px" />
             </div>
             <p className="mt-4 font-display text-xl">Your ring</p>

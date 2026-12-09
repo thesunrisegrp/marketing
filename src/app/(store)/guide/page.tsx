@@ -109,7 +109,7 @@ export default function GuidePage() {
             Lab-grown or natural?
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="rounded-3xl bg-white p-7 ring-1 ring-line">
+            <div className=" bg-white p-7 ring-1 ring-line">
               <p className="eyebrow">Lab-grown diamonds & gemstones</p>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
                 <li>
@@ -130,7 +130,7 @@ export default function GuidePage() {
                 </li>
               </ul>
             </div>
-            <div className="rounded-3xl bg-white p-7 ring-1 ring-line">
+            <div className=" bg-white p-7 ring-1 ring-line">
               <p className="eyebrow">Natural diamonds & gemstones</p>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
                 <li>
@@ -172,10 +172,7 @@ export default function GuidePage() {
                 "Weight, not size: 1 ct = 0.2 g. Shapes such as oval, pear and marquise look larger per carat than round.",
               ],
             ].map(([t, d]) => (
-              <div
-                key={t}
-                className="rounded-3xl bg-white p-7 ring-1 ring-line"
-              >
+              <div key={t} className=" bg-white p-7 ring-1 ring-line">
                 <p className="font-display text-3xl text-gold">{t}</p>
                 <p className="mt-2 text-muted">{d}</p>
               </div>
@@ -190,7 +187,7 @@ export default function GuidePage() {
               <li key={s.id}>
                 <Link
                   href={`/shop?shape=${s.id}`}
-                  className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line hover:ring-maroon/40"
+                  className="flex items-center gap-4 bg-white p-4 ring-1 ring-line hover:ring-maroon/40"
                 >
                   <ShapeIcon
                     shape={s.id}
@@ -210,7 +207,7 @@ export default function GuidePage() {
           <h2 className="font-display text-4xl text-maroon-deep">
             Metals & karats
           </h2>
-          <div className="mt-6 overflow-x-auto rounded-3xl bg-white ring-1 ring-line">
+          <div className="mt-6 overflow-x-auto bg-white ring-1 ring-line">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="bg-sand">
                 <tr>
@@ -245,7 +242,7 @@ export default function GuidePage() {
             a ring that fits the right finger and match its inside diameter
             below.
           </p>
-          <div className="mt-6 overflow-x-auto rounded-3xl bg-white ring-1 ring-line">
+          <div className="mt-6 overflow-x-auto bg-white ring-1 ring-line">
             <table className="w-full min-w-[520px] text-center text-sm">
               <thead className="bg-sand">
                 <tr>

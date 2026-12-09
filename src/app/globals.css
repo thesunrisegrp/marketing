@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #fffbf6;
+  /* Sunrise Jewels: white canvas, warm stone bands, ink type, one deep wine accent. */
+  --color-ivory: #ffffff;
   --color-pearl: #ffffff;
-  --color-sand: #f7ecdf;
-  --color-beige: #ecd7b8;
-  --color-blush: #fcecef;
-  --color-maroon: #9b1b3f;
-  --color-maroon-deep: #5e0b24;
-  --color-maroon-soft: #fbe6ec;
-  --color-gold: #b8862b;
-  --color-gold-light: #e9c874;
-  --color-ink: #1a1012;
-  --color-muted: #6b5c58;
-  --color-line: #ecdfd0;
+  --color-champagne: #f7f4ef;
+  --color-sand: #f2ede6;
+  --color-beige: #e6ddd1;
+  --color-blush: #f7f4ef;
+  --color-maroon: #5c1a2b;
+  --color-maroon-deep: #3d0f1b;
+  --color-maroon-soft: #f3ecea;
+  --color-gold: #8b7560;
+  --color-gold-light: #cdbca6;
+  --color-ink: #151313;
+  --color-muted: #6d6660;
+  --color-line: #e5dfd7;
   --color-emerald: #0e5c4a;
   --color-sapphire: #1b3a8a;
-  --color-champagne: #fff4e6;
 
-  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
-  --font-sans: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
+  --font-display:
+    var(--font-caslon), "Libre Caslon Display", "Didot", Georgia, serif;
+  --font-sans:
+    var(--font-instrument), "Instrument Sans", "Helvetica Neue", Arial,
+    sans-serif;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-shimmer: shimmer 3.2s linear infinite;
 }
 
@@ -59,94 +63,82 @@ body {
 }
 
 ::selection {
-  background: var(--color-maroon);
+  background: var(--color-ink);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-maroon);
+  outline: 1px solid var(--color-ink);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @layer components {
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    font-weight: 400;
+    letter-spacing: 0;
   }
   .bg-ruby-gradient {
-    background: radial-gradient(
-      120% 140% at 0% 0%,
-      #b8244f 0%,
-      #9b1b3f 38%,
-      #5e0b24 100%
-    );
+    background: var(--color-maroon-deep);
   }
   .bg-gold-gradient {
-    background: linear-gradient(135deg, #f3dc9a 0%, #d4a849 45%, #a8741c 100%);
+    background: var(--color-sand);
   }
 
   .eyebrow {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    font-weight: 600;
-    color: var(--color-gold);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .label-caps {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
   }
 
   .gold-rule {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-gold-light),
-      transparent
-    );
+    background: var(--color-line);
   }
 
   .text-gold-sheen {
-    background: linear-gradient(90deg, #a8741c, #f0d48a, #a8741c, #f0d48a);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: var(--animate-shimmer);
+    color: inherit;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    padding: 0 1.75rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
+    gap: 0.6rem;
+    min-height: 50px;
+    padding: 0 2.25rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    font-weight: 600;
-    border-radius: 999px;
+    font-weight: 500;
+    border-radius: 0;
     transition:
-      background 0.25s,
-      color 0.25s,
-      border-color 0.25s,
-      transform 0.25s;
-  }
-  .btn:active {
-    transform: scale(0.98);
+      background 0.3s,
+      color 0.3s,
+      border-color 0.3s;
   }
   .btn-primary {
-    background: var(--color-maroon);
+    background: var(--color-ink);
     color: #fff;
   }
   .btn-primary:hover {
-    background: var(--color-maroon-deep);
+    background: var(--color-maroon);
   }
   .btn-gold {
-    background: linear-gradient(135deg, #f0d48a, #c9962f);
-    color: #2a1608;
+    background: var(--color-maroon);
+    color: #fff;
   }
   .btn-gold:hover {
-    filter: brightness(1.06);
+    background: var(--color-maroon-deep);
   }
   .btn-outline {
     border: 1px solid var(--color-ink);
@@ -158,21 +150,49 @@ body {
   }
   .btn-light {
     background: #fff;
-    color: var(--color-maroon);
+    color: var(--color-ink);
   }
   .btn-light:hover {
-    background: var(--color-sand);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ghost-light {
+    border: 1px solid rgb(255 255 255 / 0.85);
+    color: #fff;
+  }
+  .btn-ghost-light:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  /* Text link CTA used by luxury houses: small caps with a hairline underline. */
+  .link-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding-bottom: 0.35rem;
+    background:
+      linear-gradient(currentColor, currentColor) left bottom / 100% 1px
+      no-repeat;
+    transition: background-size 0.4s;
+  }
+  .link-cta:hover {
+    background-size: 35% 1px;
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 36px;
-    padding: 0 0.95rem;
+    min-height: 38px;
+    padding: 0 1rem;
     border: 1px solid var(--color-line);
-    border-radius: 999px;
-    font-size: 0.82rem;
+    border-radius: 0;
+    font-size: 0.8rem;
     background: #fff;
     transition:
       border-color 0.2s,
@@ -180,36 +200,35 @@ body {
       color 0.2s;
   }
   .chip:hover {
-    border-color: var(--color-maroon);
+    border-color: var(--color-ink);
   }
   .chip[aria-pressed="true"],
   .chip[data-active="true"] {
-    border-color: var(--color-maroon);
-    background: var(--color-maroon-soft);
-    color: var(--color-maroon-deep);
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
   }
 
   .field {
     width: 100%;
-    min-height: 48px;
+    min-height: 50px;
     border: 1px solid var(--color-line);
     background: #fff;
-    border-radius: 10px;
-    padding: 0.7rem 0.95rem;
+    border-radius: 0;
+    padding: 0.75rem 1rem;
     font-size: 0.95rem;
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-maroon);
-    box-shadow: 0 0 0 3px rgb(155 27 63 / 0.14);
+    border-color: var(--color-ink);
   }
 
   .prose-policy h2 {
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    margin-top: 2.2rem;
+    font-size: 1.7rem;
+    margin-top: 2.4rem;
     margin-bottom: 0.6rem;
-    color: var(--color-maroon-deep);
+    color: var(--color-ink);
   }
   .prose-policy h3 {
     font-weight: 600;
@@ -218,8 +237,11 @@ body {
   }
   .prose-policy p,
   .prose-policy li {
-    color: #4a3b37;
-    line-height: 1.75;
+    color: #4a4542;
+    line-height: 1.8;
+  }
+  .prose-policy p {
+    margin: 0.6rem 0;
   }
   .prose-policy ul {
     list-style: disc;

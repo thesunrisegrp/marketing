@@ -1,25 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Instrument_Sans, Libre_Caslon_Display } from "next/font/google";
 import "./globals.css";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { StoreProvider } from "@/components/StoreProvider";
-import { Toast } from "@/components/Toast";
 import { directors, site } from "@/lib/site";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+const caslon = Libre_Caslon_Display({
+  variable: "--font-caslon",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: "400",
   display: "swap",
 });
 
-const jost = Jost({
-  variable: "--font-jost",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -79,7 +74,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#9b1b3f",
+  themeColor: "#ffffff",
 };
 
 const orgLd = {
@@ -146,21 +141,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${jost.variable}`}>
-      <body className="min-h-screen overflow-x-clip bg-ivory antialiased">
+    <html lang="en" className={`${caslon.variable} ${instrument.variable}`}>
+      <body className="min-h-screen overflow-x-clip bg-white antialiased">
         <JsonLd data={[orgLd, websiteLd]} />
-        <StoreProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2"
-          >
-            Skip to content
-          </a>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <Toast />
-        </StoreProvider>
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

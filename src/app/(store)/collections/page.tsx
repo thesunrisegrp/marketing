@@ -27,9 +27,9 @@ export default function CollectionsPage() {
             <Link
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className="group rounded-2xl bg-white p-3 ring-1 ring-line transition hover:ring-maroon/40"
+              className="group bg-white p-3 ring-1 ring-line transition hover:ring-maroon/40"
             >
-              <div className="relative aspect-square overflow-hidden rounded-xl bg-champagne">
+              <div className="relative aspect-square overflow-hidden bg-champagne">
                 <Photo
                   id={p.photo}
                   alt={p.alt}

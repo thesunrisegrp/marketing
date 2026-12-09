@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/PageHero";
-import { photoSrc } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
 import {
@@ -15,6 +14,7 @@ import {
   shapeLabel,
   stoneLabel,
 } from "@/lib/catalog";
+import { photoSrc } from "@/lib/photo-src";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {

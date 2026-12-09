@@ -68,14 +68,14 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
+          <div className="relative aspect-[3/4] overflow-hidden">
             <Photo
               id={editorial.craftEmerald.id}
               alt={editorial.craftEmerald.alt}
               sizes="(min-width: 1024px) 25vw, 50vw"
             />
           </div>
-          <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-3xl">
+          <div className="relative mt-10 aspect-[3/4] overflow-hidden">
             <Photo
               id={editorial.craftBench.id}
               alt={editorial.craftBench.alt}
@@ -125,10 +125,7 @@ export default function AboutPage() {
           ].map(([Icon, t, d]) => {
             const I = Icon as typeof Hammer;
             return (
-              <div
-                key={t as string}
-                className="rounded-3xl bg-white p-7 ring-1 ring-line"
-              >
+              <div key={t as string} className=" bg-white p-7 ring-1 ring-line">
                 <I className="h-7 w-7 text-maroon" aria-hidden />
                 <p className="mt-4 font-display text-2xl">{t as string}</p>
                 <p className="mt-2 text-sm text-muted">{d as string}</p>
@@ -155,7 +152,7 @@ export default function AboutPage() {
             {directors.map((d) => (
               <li
                 key={d.name}
-                className="rounded-3xl bg-ivory p-8 text-center ring-1 ring-line"
+                className=" bg-ivory p-8 text-center ring-1 ring-line"
               >
                 <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-deep font-display text-4xl text-gold-light shadow-lg ring-4 ring-white">
                   {d.initials}

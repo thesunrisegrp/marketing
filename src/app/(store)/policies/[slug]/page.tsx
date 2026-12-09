@@ -66,7 +66,7 @@ export default async function PolicyPage({
         </nav>
         <article className="prose-policy max-w-3xl">
           {POLICY_STATUS === "draft" && (
-            <p className="mb-6 rounded-xl bg-sand px-4 py-3 text-sm">
+            <p className="mb-6 bg-sand px-4 py-3 text-sm">
               Draft policy, pending final review. Last updated {POLICY_UPDATED}.
             </p>
           )}
