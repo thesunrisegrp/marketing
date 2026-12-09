@@ -200,7 +200,7 @@ export const policies: Policy[] = [
       {
         heading: "Who we are",
         body: [
-          "This website is operated by The Sunrise Group (“we”, “us”). For any privacy question, contact info@thesunrisegrp.com.",
+          "This website is operated by Sunrise Jewels, a business of The Sunrise Group (“we”, “us”). For any privacy question, contact info@thesunrisegrp.com.",
         ],
       },
       {
@@ -247,7 +247,7 @@ export const policies: Policy[] = [
   {
     slug: "terms",
     title: "Terms of Sale",
-    summary: "The terms that apply when you buy from The Sunrise Group.",
+    summary: "The terms that apply when you buy from Sunrise Jewels.",
     sections: [
       {
         heading: "Orders and prices",
@@ -259,7 +259,7 @@ export const policies: Policy[] = [
       {
         heading: "Product descriptions",
         body: [
-          "Product images on this site are illustrations; we send photos or a video of your actual piece before dispatch. Natural and lab-grown stones are always disclosed as such. Carat weights are approximate within industry tolerances, and natural stones vary slightly in colour and character.",
+          "Product photographs on this site show comparable pieces; we send photos or a video of your actual piece before dispatch. Natural and lab-grown stones are always disclosed as such. Carat weights are approximate within industry tolerances, and natural stones vary slightly in colour and character.",
         ],
       },
       {

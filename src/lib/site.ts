@@ -1,11 +1,12 @@
 export const site = {
-  name: "The Sunrise Group",
-  brand: "The Sunrise Group · Jewellers",
-  shortName: "Sunrise Jewellers",
+  name: "Sunrise Jewels",
+  legalName: "The Sunrise Group",
+  brand: "Sunrise Jewels",
+  shortName: "Sunrise Jewels",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
   tagline: "Third-generation jewellers. Handcrafted fine jewellery.",
   description:
-    "The Sunrise Group is a third-generation family of jewellers handcrafting fine jewellery in lab-grown and natural diamonds and gemstones, set in 10KT, 14KT and 18KT yellow, rose, white and black gold, sterling silver and platinum. Shipping to the USA, UK, Australia, the UAE and Italy, for private clients and trade partners.",
+    "Sunrise Jewels is a third-generation family of jewellers handcrafting fine jewellery in lab-grown and natural diamonds and gemstones, set in 10KT, 14KT and 18KT yellow, rose, white and black gold, sterling silver and platinum. Shipping to the USA, UK, Australia, the UAE and Italy, for private clients and trade partners.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
@@ -39,25 +40,25 @@ export const directors: Director[] = [
     name: "Abhishek Waghela",
     role: "Founder & Director",
     initials: "AW",
-    bio: "Founder and director of The Sunrise Group, carrying forward three generations of family craft.",
+    bio: "Founder and director of Sunrise Jewels, carrying forward three generations of family craft.",
   },
   {
     name: "Krish Parekh",
     role: "Founder & Director",
     initials: "KP",
-    bio: "Founder and director of The Sunrise Group, carrying forward three generations of family craft.",
+    bio: "Founder and director of Sunrise Jewels, carrying forward three generations of family craft.",
   },
   {
     name: "Mitali Patel",
     role: "Founder & Director",
     initials: "MP",
-    bio: "Founder and director of The Sunrise Group, carrying forward three generations of family craft.",
+    bio: "Founder and director of Sunrise Jewels, carrying forward three generations of family craft.",
   },
   {
     name: "Mr. Harry",
     role: "Director",
     initials: "H",
-    bio: "Director of The Sunrise Group.",
+    bio: "Director of Sunrise Jewels.",
   },
 ];
 

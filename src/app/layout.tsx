@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -8,17 +8,18 @@ import { StoreProvider } from "@/components/StoreProvider";
 import { Toast } from "@/components/Toast";
 import { directors, site } from "@/lib/site";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default:
-      "The Sunrise Group · Jewellers | Handcrafted Fine Jewellery, Lab-Grown & Natural Diamonds",
-    template: "%s | The Sunrise Group · Jewellers",
+      "Sunrise Jewels | Handcrafted Fine Jewellery, Lab-Grown & Natural Diamonds",
+    template: "%s | Sunrise Jewels",
   },
   description: site.description,
   applicationName: site.brand,
@@ -52,14 +53,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.brand,
-    title: "The Sunrise Group · Jewellers",
+    title: "Sunrise Jewels",
     description: site.tagline,
     url: site.url,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Sunrise Group · Jewellers",
+    title: "Sunrise Jewels",
     description: site.tagline,
   },
   robots: {
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#7b1e34",
+  themeColor: "#9b1b3f",
 };
 
 const orgLd = {
@@ -86,7 +87,7 @@ const orgLd = {
   "@type": "JewelryStore",
   "@id": `${site.url}/#organization`,
   name: site.brand,
-  legalName: site.name,
+  legalName: site.legalName,
   url: site.url,
   logo: `${site.url}/icon.svg`,
   image: `${site.url}/opengraph-image`,
@@ -145,7 +146,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${jost.variable}`}>
       <body className="min-h-screen overflow-x-clip bg-ivory antialiased">
         <JsonLd data={[orgLd, websiteLd]} />
         <StoreProvider>

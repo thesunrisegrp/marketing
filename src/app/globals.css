@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #fbf8f3;
+  --color-ivory: #fffbf6;
   --color-pearl: #ffffff;
-  --color-sand: #f3ebe0;
-  --color-beige: #e8d9c5;
-  --color-blush: #f7ebe8;
-  --color-maroon: #7b1e34;
-  --color-maroon-deep: #5c1426;
-  --color-maroon-soft: #f5e6ea;
-  --color-gold: #b08d57;
-  --color-gold-light: #dcc391;
-  --color-ink: #2a1b1f;
-  --color-muted: #75655f;
-  --color-line: #e8ddd0;
+  --color-sand: #f7ecdf;
+  --color-beige: #ecd7b8;
+  --color-blush: #fcecef;
+  --color-maroon: #9b1b3f;
+  --color-maroon-deep: #5e0b24;
+  --color-maroon-soft: #fbe6ec;
+  --color-gold: #b8862b;
+  --color-gold-light: #e9c874;
+  --color-ink: #1a1012;
+  --color-muted: #6b5c58;
+  --color-line: #ecdfd0;
+  --color-emerald: #0e5c4a;
+  --color-sapphire: #1b3a8a;
+  --color-champagne: #fff4e6;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-shimmer: shimmer 3.2s linear infinite;
@@ -69,7 +72,18 @@ body {
 @layer components {
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+  }
+  .bg-ruby-gradient {
+    background: radial-gradient(
+      120% 140% at 0% 0%,
+      #b8244f 0%,
+      #9b1b3f 38%,
+      #5e0b24 100%
+    );
+  }
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #f3dc9a 0%, #d4a849 45%, #a8741c 100%);
   }
 
   .eyebrow {
@@ -91,7 +105,7 @@ body {
   }
 
   .text-gold-sheen {
-    background: linear-gradient(90deg, #8c6a35, #dcc391, #8c6a35, #dcc391);
+    background: linear-gradient(90deg, #a8741c, #f0d48a, #a8741c, #f0d48a);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -126,6 +140,13 @@ body {
   }
   .btn-primary:hover {
     background: var(--color-maroon-deep);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #f0d48a, #c9962f);
+    color: #2a1608;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.06);
   }
   .btn-outline {
     border: 1px solid var(--color-ink);
@@ -180,7 +201,7 @@ body {
   .field:focus {
     outline: none;
     border-color: var(--color-maroon);
-    box-shadow: 0 0 0 3px rgb(123 30 52 / 0.12);
+    box-shadow: 0 0 0 3px rgb(155 27 63 / 0.14);
   }
 
   .prose-policy h2 {

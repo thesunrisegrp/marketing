@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact The Sunrise Group · Jewellers. Call ${site.phone}, WhatsApp us, email ${site.email} or visit ${site.address.full}.`,
+  description: `Contact Sunrise Jewels. Call ${site.phone}, WhatsApp us, email ${site.email} or visit ${site.address.full}.`,
   alternates: { canonical: "/contact" },
 };
 

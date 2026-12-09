@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "The Sunrise Group · Jewellers: handcrafted fine jewellery";
+export const alt = "Sunrise Jewels: handcrafted fine jewellery";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,8 +15,8 @@ export default function OgImage() {
         justifyContent: "center",
         padding: 80,
         background:
-          "linear-gradient(135deg, #fbf8f3 0%, #f7ebe8 55%, #e8d9c5 100%)",
-        color: "#5c1426",
+          "radial-gradient(circle at 0% 0%, #b8244f 0%, #9b1b3f 40%, #5e0b24 100%)",
+        color: "#ffffff",
       }}
     >
       <div
@@ -24,7 +24,7 @@ export default function OgImage() {
           fontSize: 26,
           letterSpacing: 10,
           textTransform: "uppercase",
-          color: "#b08d57",
+          color: "#f0d48a",
         }}
       >
         Third-generation jewellers
@@ -37,9 +37,9 @@ export default function OgImage() {
           lineHeight: 1,
         }}
       >
-        The Sunrise Group
+        Sunrise Jewels
       </div>
-      <div style={{ fontSize: 40, marginTop: 24, color: "#2a1b1f" }}>
+      <div style={{ fontSize: 40, marginTop: 24, color: "#fbe6ec" }}>
         Handcrafted fine jewellery · Lab-grown & natural diamonds
       </div>
       <div style={{ display: "flex", marginTop: 48, gap: 16 }}>
@@ -50,7 +50,8 @@ export default function OgImage() {
               fontSize: 24,
               padding: "12px 24px",
               borderRadius: 999,
-              background: "#7b1e34",
+              background: "rgba(255,255,255,0.14)",
+              border: "1px solid #f0d48a",
               color: "#fff",
             }}
           >

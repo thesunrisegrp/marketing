@@ -3,8 +3,8 @@ export function SunMark({ className }: { className?: string }) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="sun-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#e7cf98" />
-          <stop offset="100%" stopColor="#a47c3f" />
+          <stop offset="0%" stopColor="#f3dc9a" />
+          <stop offset="100%" stopColor="#b8862b" />
         </linearGradient>
       </defs>
       {Array.from({ length: 9 }).map((_, i) => {
@@ -40,17 +40,17 @@ export function SunMark({ className }: { className?: string }) {
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <SunMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
-      <span className="flex flex-col leading-none">
+      <SunMark className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
+      <span className="flex flex-col items-start leading-none">
         <span
-          className={`whitespace-nowrap font-display text-[1.12rem] font-semibold tracking-tight sm:text-[1.35rem] ${light ? "text-white" : "text-maroon-deep"}`}
+          className={`whitespace-nowrap font-display text-[1.25rem] font-medium uppercase tracking-[0.14em] sm:text-[1.55rem] ${light ? "text-white" : "text-maroon"}`}
         >
-          The Sunrise Group
+          Sunrise
         </span>
         <span
-          className={`mt-1 whitespace-nowrap text-[0.52rem] font-semibold uppercase tracking-[0.32em] sm:text-[0.58rem] sm:tracking-[0.42em] ${light ? "text-gold-light" : "text-gold"}`}
+          className={`mt-1 whitespace-nowrap text-[0.55rem] font-medium uppercase tracking-[0.62em] sm:text-[0.62rem] ${light ? "text-gold-light" : "text-gold"}`}
         >
-          Fine Jewellers
+          Jewels
         </span>
       </span>
     </span>

@@ -70,7 +70,7 @@ export default function GuidePage() {
           headline: "Diamond, Gemstone & Metal Guide",
           author: {
             "@type": "Organization",
-            name: "The Sunrise Group · Jewellers",
+            name: "Sunrise Jewels",
           },
           about: [
             "Lab-grown diamonds",

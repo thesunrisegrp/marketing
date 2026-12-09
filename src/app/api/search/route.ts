@@ -76,7 +76,7 @@ const schema = {
   },
 } as const;
 
-const SYSTEM = `You are the search assistant for The Sunrise Group · Jewellers, a third-generation family of jewellers selling handcrafted fine jewellery.
+const SYSTEM = `You are the search assistant for Sunrise Jewels, a third-generation family of jewellers selling handcrafted fine jewellery.
 Turn the shopper's message into catalogue filters for our search engine. Only set a filter when the shopper clearly implies it; leave arrays empty otherwise, because every filter narrows the results.
 Catalogue facts:
 - Categories: ${categories.map((c) => `${c.id} (${c.label})`).join(", ")}.
