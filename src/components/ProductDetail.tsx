@@ -25,6 +25,7 @@ import {
 import { editorial } from "@/lib/photos";
 import { site } from "@/lib/site";
 import { Photo } from "./Photo";
+import { ProductImage } from "./ProductImage";
 import { ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
 
@@ -126,7 +127,9 @@ export function ProductDetail({
     <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       {/* Gallery */}
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div className="relative aspect-square overflow-hidden bg-champagne ring-1 ring-line">
+        <div
+          className={`relative overflow-hidden bg-[#f7f4ef] ${p.render ? "aspect-[4/5]" : "aspect-square"}`}
+        >
           {view === 2 ? (
             <Photo
               id={lifestyle[p.category].id}
@@ -135,10 +138,12 @@ export function ProductDetail({
               sizes="(min-width: 1024px) 55vw, 100vw"
             />
           ) : (
-            <Photo
-              id={p.photo}
-              alt={`${p.name}: ${p.alt}`}
+            <ProductImage
+              product={p}
+              metal={metal}
+              shape={shape}
               priority
+              inset={false}
               sizes="(min-width: 1024px) 55vw, 100vw"
               className={
                 view === 1
@@ -161,20 +166,29 @@ export function ProductDetail({
               onClick={() => setView(v)}
               aria-label={["Product photo", "Close-up", "Worn on model"][v]}
               aria-pressed={view === v}
-              className={`relative aspect-square overflow-hidden bg-champagne ring-2 transition ${view === v ? "ring-ink" : "ring-transparent hover:ring-line"}`}
+              className={`relative aspect-square overflow-hidden bg-[#f7f4ef] ring-1 transition ${view === v ? "ring-ink" : "ring-transparent hover:ring-line"}`}
             >
-              <Photo
-                id={v === 2 ? lifestyle[p.category].id : p.photo}
-                alt=""
-                sizes="160px"
-                className={v === 1 ? "scale-[1.7]" : ""}
-              />
+              {v === 2 ? (
+                <Photo id={lifestyle[p.category].id} alt="" sizes="160px" />
+              ) : (
+                <ProductImage
+                  product={p}
+                  metal={metal}
+                  shape={shape}
+                  inset={false}
+                  sizes="160px"
+                  className={v === 1 ? "scale-[1.7]" : ""}
+                />
+              )}
             </button>
           ))}
         </div>
         <p className="mt-3 text-center text-xs text-muted">
-          Demo photography of a comparable handcrafted piece. Photos and a 360°
-          video of your exact piece are sent for approval before dispatch.
+          {p.render
+            ? "Studio render in your chosen metal."
+            : "Photography of a comparable handcrafted piece."}{" "}
+          Photos and a film of your exact piece are sent for approval before
+          dispatch.
         </p>
       </div>
 
@@ -248,7 +262,7 @@ export function ProductDetail({
                 <span className="font-semibold">Centre stone shape</span>
                 <span className="text-muted">{shapeLabel(shape)}</span>
               </legend>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-6 gap-1 sm:grid-cols-7">
                 {p.shapes.map((sh) => (
                   <button
                     key={sh}
@@ -256,9 +270,9 @@ export function ProductDetail({
                     onClick={() => setShape(sh)}
                     aria-pressed={shape === sh}
                     title={shapeLabel(sh)}
-                    className={`flex h-14 w-14 flex-col items-center justify-center gap-0.5 border text-[0.6rem] transition ${shape === sh ? "border-ink bg-white text-ink" : "border-line bg-white hover:border-ink/40"}`}
+                    className="swatch-tile"
                   >
-                    <ShapeIcon shape={sh} className="h-6 w-6" />
+                    <ShapeIcon shape={sh} className="h-10 w-10" />
                     {shapeLabel(sh)}
                   </button>
                 ))}
@@ -271,21 +285,21 @@ export function ProductDetail({
               <span className="font-semibold">Metal</span>
               <span className="text-muted">{current.label}</span>
             </legend>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-4">
               {families.map((f) => (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => chooseFamily(f.id)}
                   aria-pressed={current.family === f.id}
-                  className={`flex items-center gap-2 border py-2 pl-2 pr-4 text-sm transition ${current.family === f.id ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
+                  aria-label={f.label}
+                  title={f.label}
+                  className="p-1"
                 >
                   <span
-                    className="h-7 w-7 rounded-full border border-black/10"
+                    className="metal-dot"
                     style={{ background: f.swatch }}
-                    aria-hidden
                   />
-                  {f.label}
                 </button>
               ))}
             </div>
@@ -302,12 +316,10 @@ export function ProductDetail({
                     role="radio"
                     aria-checked={metal === m}
                     onClick={() => setMetal(m)}
-                    className={`min-h-11 min-w-20 border px-3 text-sm transition ${metal === m ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink/40"}`}
+                    className={`min-h-11 min-w-20 border-b px-3 text-sm transition ${metal === m ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
                   >
                     {metalById[m].karat}KT
-                    <span
-                      className={`block text-[0.68rem] ${metal === m ? "text-white/80" : "text-muted"}`}
-                    >
+                    <span className="block text-[0.68rem] text-muted">
                       {price(p.prices[m] ?? 0)}
                     </span>
                   </button>
@@ -452,7 +464,7 @@ export function ProductDetail({
               />
               <span>
                 Lifetime manufacturing warranty and one free resize in the first
-                60 days.
+                30 days.
               </span>
             </li>
           </ul>

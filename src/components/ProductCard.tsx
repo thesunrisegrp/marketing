@@ -2,6 +2,7 @@
 
 import { Heart } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import {
   type MetalFamily,
   type MetalId,
@@ -10,7 +11,7 @@ import {
   type Product,
   stoneLabel,
 } from "@/lib/catalog";
-import { Photo } from "./Photo";
+import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
 /** One representative metal per colour family, so cards show simple swatches. */
@@ -36,21 +37,21 @@ export function ProductCard({
   const { price, toggleWish, isWished } = useStore();
   const opts = familyOptions(p);
   const wished = isWished(p.slug);
+  const [metal, setMetal] = useState<MetalId>(p.defaultMetal);
   const href = `/product/${p.slug}`;
 
   return (
     <article className="group relative" data-priority={priority || undefined}>
-      <div className="relative overflow-hidden bg-champagne">
+      <div className="relative overflow-hidden bg-[#f7f4ef]">
         <Link
           href={href}
           aria-label={p.name}
           className="relative block aspect-[4/5] w-full"
         >
-          <Photo
-            id={p.photo}
-            alt={p.alt}
+          <ProductImage
+            product={p}
+            metal={metal}
             priority={priority}
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
             className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
           />
         </Link>
@@ -80,7 +81,7 @@ export function ProductCard({
           {p.name}
         </h3>
         <p className="mt-1.5 text-[0.82rem] text-ink/80">
-          {price(p.prices[p.defaultMetal] ?? p.fromPrice)}
+          {price(p.prices[metal] ?? p.fromPrice)}
         </p>
       </Link>
       <ul
@@ -88,13 +89,17 @@ export function ProductCard({
         aria-label="Available in"
       >
         {opts.map((o) => (
-          <li
-            key={o.id}
-            title={o.label}
-            className="h-2.5 w-2.5 rounded-full border border-black/10"
-            style={{ background: o.swatch }}
-          >
-            <span className="sr-only">{o.label}</span>
+          <li key={o.id}>
+            <button
+              type="button"
+              title={o.label}
+              aria-label={`${o.label}`}
+              aria-pressed={metalById[metal].family === o.id}
+              onClick={() => setMetal(o.metal)}
+              onMouseEnter={() => p.render && setMetal(o.metal)}
+              className={`block h-3 w-3 rounded-full border border-black/10 outline-offset-2 transition ${metalById[metal].family === o.id ? "outline outline-1 outline-ink/60" : ""}`}
+              style={{ background: o.swatch }}
+            />
           </li>
         ))}
       </ul>

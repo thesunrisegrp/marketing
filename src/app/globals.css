@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Sunrise Jewels: white canvas, warm stone bands, ink type, one deep wine accent. */
+  /* Aurevane: white canvas, warm stone bands, ink type, one deep wine accent. */
   --color-ivory: #ffffff;
   --color-pearl: #ffffff;
   --color-champagne: #f7f4ef;
@@ -26,7 +26,17 @@
     sans-serif;
 
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.6s ease both;
   --animate-shimmer: shimmer 3.2s linear infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fade-up {
@@ -186,29 +196,74 @@ body {
     background-size: 35% 1px;
   }
 
+  /* Quiet text toggles: no boxes, a fine rule under the active choice. */
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    min-height: 38px;
-    padding: 0 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0;
+    gap: 0.45rem;
+    min-height: 34px;
+    padding: 0 0.15rem;
+    border-bottom: 1px solid transparent;
     font-size: 0.8rem;
-    background: #fff;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    background: transparent;
     transition:
-      border-color 0.2s,
-      background 0.2s,
-      color 0.2s;
+      border-color 0.25s,
+      color 0.25s;
   }
   .chip:hover {
-    border-color: var(--color-ink);
+    color: var(--color-ink);
   }
   .chip[aria-pressed="true"],
   .chip[data-active="true"] {
+    color: var(--color-ink);
     border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: #fff;
+  }
+
+  /* Picture toggles for stones and metals. */
+  .swatch-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0 0.45rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    border-bottom: 1px solid transparent;
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .swatch-tile img {
+    transition: transform 0.5s ease;
+  }
+  .swatch-tile:hover {
+    color: var(--color-ink);
+  }
+  .swatch-tile:hover img {
+    transform: scale(1.08);
+  }
+  .swatch-tile[aria-pressed="true"] {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .metal-dot {
+    display: inline-block;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 9999px;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.08),
+      inset -4px -6px 10px rgb(0 0 0 / 0.12),
+      inset 4px 5px 8px rgb(255 255 255 / 0.55);
+    outline: 1px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 0.25s;
+  }
+  [aria-pressed="true"] > .metal-dot {
+    outline-color: var(--color-ink);
   }
 
   .field {

@@ -16,7 +16,7 @@ import {
 } from "@/lib/catalog";
 import { type SearchFilters, search } from "@/lib/search";
 import { ProductCard } from "./ProductCard";
-import { ShapeIcon } from "./ShapeIcon";
+import { GemIcon, ShapeIcon } from "./ShapeIcon";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "new" | "carat";
 
@@ -181,16 +181,17 @@ export function ShopView({
         </FilterGroup>
       )}
       <FilterGroup title="Shape">
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-5 gap-x-1 gap-y-2">
           {shapes.map((s) => (
             <button
               key={s.id}
               type="button"
               aria-pressed={f.shape.includes(s.id)}
               onClick={() => toggle("shape", f.shape, s.id)}
-              className={`flex flex-col items-center gap-1 border py-2 text-[0.65rem] transition ${f.shape.includes(s.id) ? "border-ink bg-white text-ink" : "border-line bg-white hover:border-ink/40"}`}
+              className="swatch-tile"
+              title={s.label}
             >
-              <ShapeIcon shape={s.id} className="h-7 w-7" />
+              <ShapeIcon shape={s.id} className="h-10 w-10" />
               {s.label}
             </button>
           ))}
@@ -211,42 +212,38 @@ export function ShopView({
           ))}
         </div>
       </FilterGroup>
-      <FilterGroup title="Gemstone colour">
-        <div className="flex flex-wrap gap-2">
+      <FilterGroup title="Gemstone">
+        <div className="grid grid-cols-5 gap-x-1 gap-y-2">
           {gems.map((g) => (
             <button
               key={g.id}
               type="button"
-              className="chip"
               aria-pressed={f.gem.includes(g.id)}
               onClick={() => toggle("gem", f.gem, g.id)}
+              className="swatch-tile text-center"
+              title={g.label}
             >
-              <span
-                className="h-3 w-3 rounded-full border border-black/10"
-                style={{ background: g.color }}
-                aria-hidden
-              />
-              {g.label}
+              <GemIcon gem={g.id} className="h-10 w-10" />
+              <span className="leading-tight">
+                {g.label.replace(" Sapphire", "")}
+              </span>
             </button>
           ))}
         </div>
       </FilterGroup>
       <FilterGroup title="Metal">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-4">
           {metalFamilies.map((m) => (
             <button
               key={m.id}
               type="button"
-              className="chip"
               aria-pressed={f.metal.includes(m.id)}
               onClick={() => toggle("metal", f.metal, m.id)}
+              title={m.label}
+              aria-label={m.label}
+              className="p-1"
             >
-              <span
-                className="h-3.5 w-3.5 rounded-full border border-black/10"
-                style={{ background: m.swatch }}
-                aria-hidden
-              />
-              {m.label}
+              <span className="metal-dot" style={{ background: m.swatch }} />
             </button>
           ))}
         </div>
