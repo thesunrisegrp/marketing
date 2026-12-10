@@ -1,81 +1,61 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
+import { Instrument_Sans, Libre_Caslon_Display } from "next/font/google";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
+import { StoreProvider } from "@/components/StoreProvider";
+import { directors, site } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const caslon = Libre_Caslon_Display({
+  variable: "--font-caslon",
   subsets: ["latin"],
+  weight: "400",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-});
-
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage-grotesque",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: "The Sunrise Group | Global Trade Leaders Since 1985",
-    template: "%s | The Sunrise Group",
+    default: `${site.name} | Fine Jewellery, Lab-Grown & Natural Diamonds`,
+    template: `%s | ${site.name}`,
   },
-  description: "The Sunrise Group is a government-recognized Star Export House specializing in international and domestic trade of chemicals, textiles, and engineering goods. Operating across 42+ countries with 35+ years of excellence.",
+  description: site.description,
+  applicationName: site.brand,
   keywords: [
-    "Sunrise Group",
-    "Star Export House",
-    "international trade",
-    "chemical exports",
-    "textile exports",
-    "engineering goods",
-    "global trade",
-    "export company India",
-    "REACH-Compliant",
-    "International-Grade Quality",
-    "Export-Ready Specifications",
-    "Controlled Batch Consistency",
-    "REACH compliant",
-    "OEKO-TEX certified",
-    "trade solutions",
-    "supply chain management",
-    "international commerce",
+    "handcrafted fine jewellery",
+    "lab grown diamond engagement rings",
+    "natural diamond jewellery",
+    "lab grown gemstones",
+    "14k gold jewelry",
+    "18kt gold jewellery",
+    "platinum engagement ring",
+    "black gold ring",
+    "jewellery exporter India",
+    "wholesale fine jewellery",
+    "private label jewellery manufacturer",
+    "third generation jewellers",
   ],
-  authors: [{ name: "The Sunrise Group" }],
-  creator: "The Sunrise Group",
-  publisher: "The Sunrise Group",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://trade.thesunrisegrp.com"),
-  alternates: {
-    canonical: "/",
-  },
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    siteName: site.brand,
+    title: site.name,
+    description: site.tagline,
+    url: site.url,
     locale: "en_US",
-    url: "https://trade.thesunrisegrp.com",
-    siteName: "The Sunrise Group",
-    title: "The Sunrise Group | Global Trade Leaders Since 1985",
-    description: "Government-recognized Star Export House specializing in chemicals, textiles, and engineering goods. Operating across 42+ countries with 35+ years of excellence.",
-    images: [
-      {
-        url: "/company.png",
-        width: 1200,
-        height: 630,
-        alt: "The Sunrise Group Logo",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Sunrise Group | Global Trade Leaders Since 1985",
-    description: "Government-recognized Star Export House specializing in chemicals, textiles, and engineering goods. Operating across 42+ countries.",
-    images: ["/company.png"],
-    creator: "@sunrisegroup",
+    title: site.name,
+    description: site.tagline,
   },
   robots: {
     index: true,
@@ -83,41 +63,87 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
-  verification: {
-    // Add your verification codes here when available
-    // google: "your-google-verification-code",
-    // yandex: "your-yandex-verification-code",
-    // yahoo: "your-yahoo-verification-code",
-  },
-  category: "International Trade & Export",
+  formatDetection: { telephone: true, email: true, address: true },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  themeColor: "#ffffff",
+};
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "JewelryStore",
+  "@id": `${site.url}/#organization`,
+  name: site.brand,
+  legalName: site.legalName,
+  url: site.url,
+  logo: `${site.url}/icon.svg`,
+  image: `${site.url}/opengraph-image`,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  address: { "@type": "PostalAddress", streetAddress: site.address.line1 },
+  areaServed: site.markets,
+  priceRange: "$$-$$$$",
+  founder: directors
+    .filter((d) => d.role.startsWith("Founder"))
+    .map((d) => ({ "@type": "Person", name: d.name })),
+  employee: directors.map((d) => ({
+    "@type": "Person",
+    name: d.name,
+    jobTitle: d.role,
+  })),
+  knowsAbout: [
+    "Lab-grown diamonds",
+    "Natural diamonds",
+    "Lab-grown gemstones",
+    "Natural gemstones",
+    "Handcrafted gold jewellery",
+    "Platinum jewellery",
+    "Bespoke engagement rings",
   ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: site.phone,
+      email: site.email,
+      contactType: "customer service",
+      availableLanguage: ["English", "Hindi"],
+    },
+  ],
+};
+
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  url: site.url,
+  name: site.brand,
+  publisher: { "@id": `${site.url}/#organization` },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${site.url}/search?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="en" className={`${caslon.variable} ${instrument.variable}`}>
+      <body className="min-h-screen overflow-x-clip bg-white antialiased">
+        <JsonLd data={[orgLd, websiteLd]} />
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

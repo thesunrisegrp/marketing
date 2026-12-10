@@ -1,0 +1,205 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/PageHero";
+import { ProductCard } from "@/components/ProductCard";
+import { ProductDetail } from "@/components/ProductDetail";
+import {
+  categoryById,
+  gemById,
+  metalById,
+  productBySlug,
+  products,
+  shapeLabel,
+  stoneLabel,
+} from "@/lib/catalog";
+import { photoSrc } from "@/lib/photo-src";
+import { site } from "@/lib/site";
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const p = productBySlug.get(slug);
+  if (!p) return {};
+  const shapeText =
+    p.shapes.length > 1
+      ? `available in ${p.shapes.length} diamond shapes,`
+      : `${shapeLabel(p.shape).toLowerCase()}`;
+  const desc = `${p.name}: ${shapeText} ${stoneLabel(p.stoneType).toLowerCase()} ${p.carat.toFixed(2)} ct, handcrafted in ${p.metals.length} metal options from US$${p.fromPrice.toLocaleString("en-US")}. Free insured shipping and 30-day returns.`;
+  return {
+    title: `${p.name} · ${stoneLabel(p.stoneType)}`,
+    description: desc,
+    alternates: { canonical: `/product/${p.slug}` },
+    openGraph: {
+      title: p.name,
+      description: desc,
+      type: "website",
+      images: [
+        {
+          url: `${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop`,
+          width: 1200,
+          height: 630,
+          alt: p.alt,
+        },
+      ],
+    },
+  };
+}
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const p = productBySlug.get(slug);
+  if (!p) notFound();
+  const cat = categoryById[p.category];
+  const sibling = products.find(
+    (x) => x.designId === p.designId && x.id !== p.id,
+  );
+  const sameCollection = products.filter(
+    (x) =>
+      x.collection === p.collection &&
+      x.id !== p.id &&
+      x.designId !== p.designId,
+  );
+  const similar = products
+    .filter(
+      (x) =>
+        x.category === p.category &&
+        x.designId !== p.designId &&
+        x.stoneType === p.stoneType,
+    )
+    .slice(0, 8 - sameCollection.length);
+  const related = [...sameCollection, ...similar].slice(0, 4);
+  const url = `${site.url}/product/${p.slug}`;
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.name,
+            sku: p.sku,
+            url,
+            image: `${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200`,
+            description: p.description,
+            category: cat.label,
+            brand: { "@type": "Brand", name: site.brand },
+            material: p.metals.map((m) => metalById[m].label).join(", "),
+            additionalProperty: [
+              {
+                "@type": "PropertyValue",
+                name: "Stone",
+                value: stoneLabel(p.stoneType),
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Gemstone",
+                value: gemById[p.gem]?.label,
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Shape",
+                value: shapeLabel(p.shape),
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Carat weight",
+                value: `${p.carat.toFixed(2)} ct`,
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Collection",
+                value: p.collection,
+              },
+            ],
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "USD",
+              lowPrice: p.fromPrice,
+              highPrice: Math.max(
+                ...Object.values(p.prices).map((x) => x ?? 0),
+              ),
+              offerCount: p.metals.length,
+              availability: p.readyToShip
+                ? "https://schema.org/InStock"
+                : "https://schema.org/MadeToOrder",
+              url,
+              seller: { "@id": `${site.url}/#organization` },
+            },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: site.url,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: cat.label,
+                item: `${site.url}/shop/${cat.id}`,
+              },
+              { "@type": "ListItem", position: 3, name: p.name, item: url },
+            ],
+          },
+        ]}
+      />
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-6 lg:px-8 lg:pb-10">
+        <Breadcrumbs
+          items={[
+            { href: "/shop", label: "Shop" },
+            { href: `/shop/${cat.id}`, label: cat.label },
+            { label: p.name },
+          ]}
+        />
+        <div className="mt-6">
+          <Suspense>
+            <ProductDetail
+              product={p}
+              sibling={
+                sibling
+                  ? {
+                      slug: sibling.slug,
+                      stoneType: sibling.stoneType,
+                      price:
+                        sibling.prices[sibling.defaultMetal] ??
+                        sibling.fromPrice,
+                    }
+                  : undefined
+              }
+            />
+          </Suspense>
+        </div>
+      </div>
+      {related.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+          <h2 className="font-display text-3xl text-ink lg:text-4xl">
+            You may also love
+          </h2>
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+            {related.map((r) => (
+              <ProductCard key={r.id} product={r} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

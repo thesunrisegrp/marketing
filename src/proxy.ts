@@ -1,0 +1,40 @@
+import { type NextRequest, NextResponse } from "next/server";
+import { MARKET_COOKIE, marketForCountry } from "@/lib/markets";
+import { readSession, TRADE_COOKIE } from "@/lib/trade-auth";
+
+export async function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+
+  // The retailer portal is only for partners we have given a login.
+  if (pathname.startsWith("/retailers/portal")) {
+    const session = await readSession(req.cookies.get(TRADE_COOKIE)?.value);
+    if (!session) {
+      const url = req.nextUrl.clone();
+      url.pathname = "/retailers";
+      url.search = `?next=${encodeURIComponent(pathname)}`;
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
+
+  // First visit: choose the visitor's market from the country Vercel
+  // detects for their IP address. They can change it in the header.
+  const res = NextResponse.next();
+  if (!req.cookies.get(MARKET_COOKIE)) {
+    const country =
+      req.headers.get("x-vercel-ip-country") ??
+      req.nextUrl.searchParams.get("country");
+    res.cookies.set(MARKET_COOKIE, marketForCountry(country), {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+  }
+  return res;
+}
+
+export const config = {
+  matcher: [
+    "/((?!api|_next/static|_next/image|icon.svg|opengraph-image|robots.txt|sitemap.xml|llms.txt|llms-full.txt).*)",
+  ],
+};
