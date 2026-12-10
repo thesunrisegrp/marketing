@@ -174,7 +174,7 @@ export default function GuidePage() {
           headline: "Diamond, Gemstone & Metal Guide",
           author: {
             "@type": "Organization",
-            name: "Sunrise Jewels",
+            name: "Aurevane",
           },
           about: [
             "Lab-grown diamonds",

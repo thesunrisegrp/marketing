@@ -197,6 +197,83 @@ export const shapes: { id: ShapeId; label: string; note: string }[] = [
   },
 ];
 
+export type RenderStyle =
+  | "solitaire"
+  | "halo"
+  | "hidden-halo"
+  | "three-stone"
+  | "pave-eng"
+  | "plain"
+  | "pave"
+  | "eternity";
+
+/** The centre-stone shapes we offer when a ring is personalised. */
+export const ATELIER_SHAPES: ShapeId[] = [
+  "round",
+  "oval",
+  "cushion",
+  "emerald",
+  "pear",
+  "radiant",
+];
+
+export function renderFor(
+  category: CategoryId,
+  style: string,
+  gem: string,
+  shape: ShapeId,
+): { style: RenderStyle; shape: ShapeId } | undefined {
+  if (gem !== "diamond") return undefined;
+  const st = style.toLowerCase();
+  if (category === "engagement-rings") {
+    if (st.includes("bridal")) return undefined;
+    const r: RenderStyle = st.includes("hidden")
+      ? "hidden-halo"
+      : st.includes("halo")
+        ? "halo"
+        : st.includes("three")
+          ? "three-stone"
+          : st.includes("pav") ||
+              st.includes("cluster") ||
+              st.includes("vintage")
+            ? "pave-eng"
+            : st.includes("baguette")
+              ? "three-stone"
+              : "solitaire";
+    return { style: r, shape };
+  }
+  if (category === "wedding-bands") {
+    if (st.includes("stack") || st.includes("two-tone")) return undefined;
+    const r: RenderStyle = st.includes("eternity")
+      ? "eternity"
+      : st.includes("pav") || st.includes("diamond")
+        ? "pave"
+        : "plain";
+    return { style: r, shape: "round" };
+  }
+  return undefined;
+}
+
+/** Path of a studio render for a style, shape and metal. */
+export function renderSrc(
+  r: { style: RenderStyle; shape: ShapeId },
+  metal: MetalId,
+) {
+  const family = metal.endsWith("rose")
+    ? "rose"
+    : metal.endsWith("yellow")
+      ? "yellow"
+      : metal.endsWith("black")
+        ? "black"
+        : metal === "platinum"
+          ? "platinum"
+          : "white";
+  const shape = ["plain", "pave", "eternity"].includes(r.style)
+    ? "round"
+    : r.shape;
+  return `/rings/${r.style}-${family}-${shape}.webp`;
+}
+
 export const stoneTypes: { id: StoneTypeId; label: string; short: string }[] = [
   { id: "lab-diamond", label: "Lab-grown diamond", short: "Lab diamond" },
   { id: "natural-diamond", label: "Natural diamond", short: "Natural diamond" },
@@ -452,7 +529,7 @@ export const categoryById = Object.fromEntries(
   categories.map((c) => [c.id, c]),
 ) as Record<CategoryId, Category>;
 
-/** 50 original collection names, each with a meaning and a motif used by search. */
+/** 50 collection names, each with a meaning and a motif used by search. */
 export const collections: {
   name: string;
   meaning: string;
@@ -460,74 +537,74 @@ export const collections: {
   mood: string[];
 }[] = [
   {
-    name: "Udaya",
-    meaning: "Sanskrit for sunrise; our signature line",
+    name: "Aurora",
+    meaning: "the first light of dawn; our signature line",
     motifs: ["sunrise", "sun", "dawn", "rays"],
     mood: ["signature", "classic"],
   },
   {
-    name: "Chandni",
-    meaning: "Hindi for moonlight",
+    name: "Luna",
+    meaning: "Latin for the moon",
     motifs: ["moon", "moonlight", "night", "crescent"],
     mood: ["romantic", "celestial"],
   },
   {
-    name: "Sitara",
-    meaning: "Urdu for star",
+    name: "Stella",
+    meaning: "Latin for star",
     motifs: ["star", "starburst", "constellation"],
     mood: ["celestial", "playful"],
   },
   {
-    name: "Noorvi",
-    meaning: "inspired by noor, the Persian word for light",
+    name: "Lumière",
+    meaning: "French for light",
     motifs: ["light", "glow", "radiance"],
     mood: ["minimal", "everyday"],
   },
   {
-    name: "Kesariya",
-    meaning: "the colour of saffron at dusk",
+    name: "Amber",
+    meaning: "the warm colour of late sun",
     motifs: ["saffron", "warm", "sunset"],
     mood: ["heritage", "bold"],
   },
   {
-    name: "Meherbaan",
-    meaning: "Urdu for kindness and grace",
+    name: "Grace",
+    meaning: "for kindness worn lightly",
     motifs: ["grace", "gentle", "soft"],
     mood: ["romantic", "classic"],
   },
   {
-    name: "Saanjh",
-    meaning: "Hindi for twilight",
+    name: "Twilight",
+    meaning: "the blue hour after sunset",
     motifs: ["twilight", "evening", "dusk"],
     mood: ["evening", "glamour"],
   },
   {
-    name: "Arunima",
-    meaning: "the red glow of the rising sun",
+    name: "Rosalind",
+    meaning: "the rose glow of early morning",
     motifs: ["glow", "dawn", "blush"],
     mood: ["romantic", "signature"],
   },
   {
-    name: "Padmini",
-    meaning: "of the lotus",
+    name: "Nymphéa",
+    meaning: "the water lily",
     motifs: ["lotus", "flower", "petal", "floral"],
     mood: ["floral", "heritage"],
   },
   {
-    name: "Mogra",
-    meaning: "the jasmine flower worn in braids",
+    name: "Jasmine",
+    meaning: "the white flower of summer evenings",
     motifs: ["jasmine", "flower", "bloom", "floral"],
     mood: ["floral", "bridal"],
   },
   {
-    name: "Gulnaar",
-    meaning: "Persian for pomegranate blossom",
+    name: "Camellia",
+    meaning: "the winter rose",
     motifs: ["blossom", "flower", "red", "floral"],
     mood: ["floral", "bold"],
   },
   {
-    name: "Kamalini",
-    meaning: "a pond of lotuses",
+    name: "Giverny",
+    meaning: "after the lily ponds of Monet's garden",
     motifs: ["lotus", "water", "petal"],
     mood: ["floral", "calm"],
   },
@@ -538,8 +615,8 @@ export const collections: {
     mood: ["nature", "modern"],
   },
   {
-    name: "Lucenta",
-    meaning: "from the Italian luce, light",
+    name: "Lucia",
+    meaning: "from the Latin lux, light",
     motifs: ["light", "shine", "sparkle"],
     mood: ["minimal", "modern"],
   },
@@ -562,176 +639,176 @@ export const collections: {
     mood: ["bridal", "romantic"],
   },
   {
-    name: "Serenaia",
-    meaning: "serenity, after the Italian sereno",
+    name: "Serena",
+    meaning: "calm, after the Italian sereno",
     motifs: ["calm", "clear sky", "peace"],
     mood: ["minimal", "everyday"],
   },
   {
-    name: "Aurevia",
-    meaning: "golden path",
+    name: "Golden Hour",
+    meaning: "the warm hour before sunset",
     motifs: ["gold", "path", "journey"],
     mood: ["classic", "signature"],
   },
   {
-    name: "Solvenne",
-    meaning: "where the sun returns",
+    name: "Solene",
+    meaning: "from sol, the sun",
     motifs: ["sun", "return", "warmth"],
     mood: ["classic", "everyday"],
   },
   {
-    name: "Mandira",
-    meaning: "the carved stone of old temples",
+    name: "Florentine",
+    meaning: "carved like Renaissance stone",
     motifs: ["temple", "heritage", "carving"],
     mood: ["heritage", "bold"],
   },
   {
-    name: "Zariya",
-    meaning: "Urdu for a means or a path",
+    name: "Meridian",
+    meaning: "a single line of light",
     motifs: ["path", "line", "connection"],
     mood: ["minimal", "modern"],
   },
   {
-    name: "Rangrez",
-    meaning: "the dyer who colours cloth",
+    name: "Prism",
+    meaning: "light divided into colour",
     motifs: ["colour", "rainbow", "multi-colour"],
     mood: ["playful", "bold"],
   },
   {
-    name: "Jharokha",
-    meaning: "the carved palace window",
+    name: "Belvedere",
+    meaning: "a window with a beautiful view",
     motifs: ["window", "arch", "palace", "geometric"],
     mood: ["art deco", "heritage"],
   },
   {
-    name: "Mehrab",
-    meaning: "the arch of old Mughal doorways",
+    name: "Arcadia",
+    meaning: "arches and colonnades",
     motifs: ["arch", "dome", "architecture"],
     mood: ["art deco", "heritage"],
   },
   {
-    name: "Taaj",
-    meaning: "Persian for crown",
+    name: "Diadem",
+    meaning: "the classic crown",
     motifs: ["crown", "royal", "tiara"],
     mood: ["royal", "glamour"],
   },
   {
-    name: "Rajkumari",
-    meaning: "Hindi for princess",
+    name: "Isabella",
+    meaning: "named for a queen of Castile",
     motifs: ["princess", "royal", "crown"],
     mood: ["royal", "bridal"],
   },
   {
-    name: "Shehzadi",
-    meaning: "Persian for princess",
+    name: "Versailles",
+    meaning: "the gilded court",
     motifs: ["royal", "palace", "court"],
     mood: ["royal", "glamour"],
   },
   {
-    name: "Ambara",
-    meaning: "Sanskrit for sky",
+    name: "Celeste",
+    meaning: "heavenly, of the sky",
     motifs: ["sky", "cloud", "air"],
     mood: ["celestial", "minimal"],
   },
   {
-    name: "Nakshatra",
-    meaning: "the lunar constellations",
+    name: "Orion",
+    meaning: "the hunter's constellation",
     motifs: ["constellation", "star", "zodiac"],
     mood: ["celestial", "playful"],
   },
   {
-    name: "Kiranya",
-    meaning: "from kiran, a ray of light",
+    name: "Ray",
+    meaning: "a single beam of light",
     motifs: ["ray", "beam", "light"],
     mood: ["modern", "everyday"],
   },
   {
-    name: "Ojasvi",
-    meaning: "radiant, full of energy",
+    name: "Radiance",
+    meaning: "bright, full of energy",
     motifs: ["energy", "radiant", "bright"],
     mood: ["bold", "modern"],
   },
   {
-    name: "Tarangini",
-    meaning: "a river of waves",
+    name: "Riviera",
+    meaning: "the curve of the coast",
     motifs: ["river", "wave", "flow"],
     mood: ["nature", "organic"],
   },
   {
-    name: "Vanya",
-    meaning: "of the forest",
+    name: "Laurel",
+    meaning: "the wreath of the victor",
     motifs: ["leaf", "vine", "forest", "nature"],
     mood: ["nature", "organic"],
   },
   {
-    name: "Pallavi",
-    meaning: "new leaves",
+    name: "Ivy",
+    meaning: "new leaves on old stone",
     motifs: ["leaf", "sprout", "branch", "nature"],
     mood: ["nature", "everyday"],
   },
   {
-    name: "Mayura",
-    meaning: "the peacock",
+    name: "Plume",
+    meaning: "a single sweeping feather",
     motifs: ["peacock", "feather", "bird"],
     mood: ["heritage", "bold"],
   },
   {
-    name: "Hansika",
+    name: "Odette",
     meaning: "the swan",
     motifs: ["swan", "bird", "grace"],
     mood: ["romantic", "classic"],
   },
   {
-    name: "Titli",
-    meaning: "Hindi for butterfly",
+    name: "Papillon",
+    meaning: "French for butterfly",
     motifs: ["butterfly", "wings"],
     mood: ["playful", "nature"],
   },
   {
-    name: "Bindiya",
-    meaning: "a small sparkling dot",
+    name: "Dewdrop",
+    meaning: "a single drop of light",
     motifs: ["dot", "drop", "tiny"],
     mood: ["minimal", "everyday"],
   },
   {
-    name: "Ekaa",
-    meaning: "the one",
+    name: "The One",
+    meaning: "the solitaire, pure and simple",
     motifs: ["single", "one", "solitaire"],
     mood: ["minimal", "classic"],
   },
   {
-    name: "Saath",
-    meaning: "Hindi for together",
+    name: "Duet",
+    meaning: "two, together",
     motifs: ["together", "pair", "couple", "two"],
     mood: ["romantic", "bridal"],
   },
   {
-    name: "Vachan",
-    meaning: "a promise",
+    name: "Promise",
+    meaning: "a vow kept for life",
     motifs: ["promise", "vow", "forever"],
     mood: ["bridal", "romantic"],
   },
   {
-    name: "Anantya",
-    meaning: "endless, infinite",
+    name: "Eternity",
+    meaning: "endless, unbroken",
     motifs: ["infinity", "eternal", "forever"],
     mood: ["bridal", "classic"],
   },
   {
-    name: "Milan",
-    meaning: "a meeting, a union",
+    name: "Union",
+    meaning: "two lives joined",
     motifs: ["union", "knot", "interlock"],
     mood: ["bridal", "modern"],
   },
   {
-    name: "Rivaayat",
-    meaning: "Urdu for tradition",
+    name: "Heirloom",
+    meaning: "made to be handed down",
     motifs: ["tradition", "vintage", "milgrain"],
     mood: ["vintage", "heritage"],
   },
   {
-    name: "Purani Haveli",
-    meaning: "the old family mansion",
+    name: "Belle Époque",
+    meaning: "the gilded age of Paris",
     motifs: ["vintage", "antique", "filigree"],
     mood: ["vintage", "heritage"],
   },
@@ -742,20 +819,20 @@ export const collections: {
     mood: ["art deco", "glamour"],
   },
   {
-    name: "Kanchana",
-    meaning: "Sanskrit for gold",
+    name: "Aurum",
+    meaning: "Latin for gold",
     motifs: ["gold", "golden", "polished"],
     mood: ["classic", "bold"],
   },
   {
-    name: "Himani",
-    meaning: "of the snow",
+    name: "Neige",
+    meaning: "French for snow",
     motifs: ["snow", "ice", "frost", "winter"],
     mood: ["minimal", "glamour"],
   },
   {
-    name: "Ira Leela",
-    meaning: "the play of the earth",
+    name: "Terra",
+    meaning: "the quiet shapes of the earth",
     motifs: ["earth", "organic", "pebble"],
     mood: ["organic", "modern"],
   },
@@ -788,6 +865,12 @@ export type Product = {
   fromPrice: number;
   photo: number;
   alt: string;
+  /**
+   * For engagement rings and wedding bands: the studio render set (style and
+   * shape) used instead of the photograph, so every ring sits on the same
+   * background and changes colour with the chosen metal.
+   */
+  render?: { style: RenderStyle; shape: ShapeId };
   description: string;
   details: { label: string; value: string }[];
   tags: string[];
@@ -906,7 +989,7 @@ function buildCatalog(): Product[] {
     const shape: ShapeId = d.shape ?? "round";
     const shapesAvail: ShapeId[] =
       d.category === "engagement-rings" && !d.style.includes("Baguette")
-        ? shapes.map((s) => s.id)
+        ? Array.from(new Set([shape, ...ATELIER_SHAPES]))
         : [shape];
 
     let available: MetalId[] = [...ALL_GOLD, "platinum"];
@@ -978,7 +1061,7 @@ function buildCatalog(): Product[] {
               label: "Shape",
               value:
                 shapesAvail.length > 1
-                  ? `${shapeKnown ? shapeName : "Round"} (all 10 shapes available)`
+                  ? `${shapeKnown ? shapeName : "Round"} (${shapesAvail.length} shapes available)`
                   : shapeName,
             },
           ]
@@ -1027,7 +1110,7 @@ function buildCatalog(): Product[] {
     );
     products.push({
       id: String(n),
-      sku: `SJ-${String(n).padStart(4, "0")}`,
+      sku: `AV-${String(n).padStart(4, "0")}`,
       slug,
       name,
       designId: slugify(name),
@@ -1049,6 +1132,7 @@ function buildCatalog(): Product[] {
       fromPrice,
       photo: d.id,
       alt: d.alt,
+      render: renderFor(d.category, d.style, gem.id, shape),
       description,
       details,
       tags,

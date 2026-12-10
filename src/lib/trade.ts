@@ -4,7 +4,7 @@ import type { Product } from "./catalog";
  * Indicative trade (wholesale) terms for the demo catalogue.
  * Trade price is a fixed share of the retail price; minimum order quantities
  * and volume breaks depend on the category and the price of the piece.
- * All figures are placeholders until Sunrise Jewels sets its price list.
+ * All figures are placeholders until Aurevane sets its price list.
  */
 export const TRADE_SHARE = 0.55;
 

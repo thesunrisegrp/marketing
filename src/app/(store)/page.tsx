@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { HeroVideo } from "@/components/HeroVideo";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/lib/catalog";
+import { ShapeIcon } from "@/components/ShapeIcon";
+import { products, shapes } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
 import { type EditorialPhoto, editorial } from "@/lib/photos";
 
@@ -39,25 +41,29 @@ const categoryTiles: { href: string; label: string; photo: EditorialPhoto }[] =
 const services = [
   {
     title: "Complimentary delivery",
-    text: "Fully insured, signature-on-delivery shipping to the USA, UK, Australia, the UAE and Italy.",
+    text: "Fully insured, signed-for delivery to the United States, United Kingdom, Canada, Australia, the UAE, Italy and India.",
     href: "/policies/shipping",
   },
   {
-    title: "Private appointments",
-    text: "Meet a jeweller by video call or in person to choose a diamond or design a piece.",
-    href: "/contact",
+    title: "Private video appointments",
+    text: "Time with a jeweller, wherever you are: we show you stones and designs live, by video call.",
+    href: "/contact#appointment",
   },
   {
     title: "Presentation box",
-    text: "Every piece arrives in our signature box, ready to give, with its certificate where applicable.",
+    text: "Every piece arrives in our signature presentation box, ready to give, with its certificate where applicable.",
     href: "/policies/shipping",
   },
   {
     title: "Lifetime care",
-    text: "Complimentary cleaning and inspection, one free resize in the first 60 days, and a lifetime warranty.",
+    text: "Complimentary cleaning and inspection for life, a lifetime warranty, and one free resize within 30 days.",
     href: "/policies/warranty-and-care",
   },
 ];
+
+/** Campaign film (Pexels licence, free for commercial use; credited on /credits). */
+const heroFilm =
+  "https://videos.pexels.com/video-files/31291145/13361148_1440_2560_60fps.mp4";
 
 export default function Home() {
   const signature = products
@@ -81,36 +87,34 @@ export default function Home() {
         }}
       />
 
-      {/* Hero: campaign photograph with the message on a white panel */}
+      {/* Hero: campaign film with the message on a white panel */}
       <section className="grid lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="order-2 flex flex-col justify-center px-6 py-14 text-center lg:order-1 lg:px-16 lg:py-0 lg:text-left xl:px-24">
-          <p className="eyebrow animate-fade-up">Third-generation jewellers</p>
+          <p className="eyebrow animate-fade-up">Aurevane · Fine jewellery</p>
           <h1 className="animate-fade-up mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-5xl xl:text-[4.25rem]">
-            Fine jewellery,
+            The first light,
             <br />
-            handcrafted for
-            <br />a lifetime.
+            held forever.
           </h1>
           <p className="animate-fade-up mx-auto mt-7 max-w-md text-[0.98rem] leading-relaxed text-muted lg:mx-0">
-            Lab-grown and natural diamonds and gemstones, set by hand in gold
-            and platinum, and delivered to you wherever you are in the world.
+            Diamonds and precious gemstones, set by hand by a family of
+            jewellers, for the moments that become your story.
           </p>
           <div className="animate-fade-up mt-10 flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:justify-start">
             <Link href="/shop" className="btn btn-primary">
               Discover the collection
             </Link>
-            <Link href="/ring-builder" className="link-cta">
-              Design your engagement ring
+            <Link href="/shop/engagement-rings" className="link-cta">
+              Engagement rings
             </Link>
           </div>
         </div>
         <div className="relative order-1 aspect-[4/5] bg-champagne sm:aspect-[16/11] lg:order-2 lg:aspect-auto">
-          <Photo
-            id={editorial.heroMain.id}
-            alt={editorial.heroMain.alt}
-            priority
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            position="center 25%"
+          <HeroVideo
+            src={heroFilm}
+            poster={editorial.heroMain}
+            label="Aurevane campaign film: diamond jewellery worn in soft light"
+            position="center 35%"
           />
         </div>
       </section>
@@ -119,10 +123,10 @@ export default function Home() {
       <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
         <p className="eyebrow">The house</p>
         <p className="mt-8 font-display text-[1.7rem] leading-[1.45] sm:text-[2.1rem]">
-          For three generations our family has cut, set and polished fine
-          jewellery by hand. Every Sunrise Jewels piece is made to order in our
-          workshop, inspected stone by stone, and made to be worn for a
-          lifetime.
+          Aurevane takes its name from the dawn: the moment light returns and
+          everything begins again. For three generations our family has shaped
+          that light into jewels, by hand, one stone at a time, to be worn every
+          day and treasured for a lifetime.
         </p>
         <Link href="/about" className="link-cta mt-10">
           About us
@@ -172,24 +176,51 @@ export default function Home() {
         <div className="flex flex-col justify-center px-6 py-16 text-center lg:px-20 xl:px-28">
           <p className="eyebrow">Engagement</p>
           <h2 className="mt-6 font-display text-4xl leading-tight lg:text-[3.1rem]">
-            A promise,
+            The promise,
             <br />
-            designed by you.
+            in its purest form.
           </h2>
           <p className="mx-auto mt-6 max-w-md leading-relaxed text-muted">
-            Choose one of our handcrafted settings, then a lab-grown or natural
-            diamond in any of ten shapes, and the metal it is set in. Your
-            jeweller confirms every detail before we begin.
+            Exceptional diamonds, lab-grown or natural, raised on settings
+            shaped by hand. Each ring is made for one hand only, and made to
+            outlast every one of our promises.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
-            <Link href="/ring-builder" className="btn btn-primary">
-              Design your ring
+            <Link href="/shop/engagement-rings" className="btn btn-primary">
+              Discover engagement rings
             </Link>
-            <Link href="/shop/engagement-rings" className="link-cta">
-              Shop engagement rings
+            <Link href="/customise" className="link-cta">
+              Make it yours
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* By shape */}
+      <section className="border-b border-line py-20 lg:py-24">
+        <div className="text-center">
+          <p className="eyebrow">Engagement rings</p>
+          <h2 className="mt-4 font-display text-3xl lg:text-[2.6rem]">
+            Find your shape
+          </h2>
+        </div>
+        <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-5 gap-y-8 px-4 lg:grid-cols-10">
+          {shapes.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={`/shop/engagement-rings?shape=${s.id}`}
+                className="swatch-tile text-[0.7rem] uppercase tracking-[0.16em]"
+              >
+                <ShapeIcon
+                  shape={s.id}
+                  alt={`${s.label} diamond`}
+                  className="h-14 w-14 lg:h-20 lg:w-20"
+                />
+                {s.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Signature pieces */}
@@ -217,15 +248,15 @@ export default function Home() {
         <div className="order-2 flex flex-col justify-center px-6 py-16 text-center lg:order-1 lg:px-20 xl:px-28">
           <p className="eyebrow">Our diamonds</p>
           <h2 className="mt-6 font-display text-4xl leading-tight lg:text-[3.1rem]">
-            Lab-grown or natural,
+            Two origins,
             <br />
-            always disclosed.
+            one brilliance.
           </h2>
           <p className="mx-auto mt-6 max-w-md leading-relaxed text-muted">
-            Lab-grown diamonds are diamond in every physical and chemical sense,
-            grown above ground and typically a fraction of the price. Natural
-            diamonds are formed over a billion years and sourced in line with
-            the Kimberley Process. Every piece is clearly labelled.
+            A natural diamond carries a billion years within it. A lab-grown
+            diamond is the same crystal, created with modern artistry. We offer
+            both, chosen by the same exacting eye and always clearly described,
+            so the choice is yours alone.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
             <Link href="/shop?stone=lab-diamond" className="link-cta">
@@ -283,14 +314,14 @@ export default function Home() {
               Savoir-faire
             </p>
             <h2 className="mt-6 font-display text-4xl leading-tight lg:text-[3.1rem]">
-              Made by hand,
+              Three generations
               <br />
-              in our own workshop.
+              at the bench.
             </h2>
             <p className="mx-auto mt-6 max-w-md leading-relaxed text-white/75">
-              Every setting is shaped, set and polished at the bench by our
-              craftsmen. For something entirely your own, our bespoke service
-              takes you from a first sketch to a finished piece.
+              The patience of our grandfathers lives in every claw and every
+              polished edge. And for a jewel that exists only once, our bespoke
+              commissions begin with a conversation and end with an heirloom.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
               <Link href="/bespoke" className="btn btn-ghost-light">
@@ -302,6 +333,18 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Aurevane Light */}
+      <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
+        <p className="eyebrow">Aurevane Light</p>
+        <p className="mt-8 font-display text-[1.7rem] leading-[1.45] sm:text-[2.1rem]">
+          Every jewel we make carries a promise beyond its owner: a share of its
+          light returns to the children and families who need it most.
+        </p>
+        <Link href="/responsibility" className="link-cta mt-10">
+          Our commitment
+        </Link>
       </section>
 
       {/* Campaign pair */}

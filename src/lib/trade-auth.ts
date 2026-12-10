@@ -1,7 +1,7 @@
 /**
  * Trade portal authentication.
  *
- * Accounts are issued by Sunrise Jewels only (there is no public sign-up).
+ * Accounts are issued by Aurevane only (there is no public sign-up).
  * Set TRADE_ACCOUNTS in Vercel to a JSON array of
  *   { "email": "...", "company": "...", "salt": "...", "hash": "..." }
  * generated with `bun scripts/trade-account.ts <email> <company> <password>`,
@@ -29,7 +29,7 @@ export type TradeSession = { email: string; company: string; exp: number };
 const isProduction = () => process.env.VERCEL_ENV === "production";
 
 export const DEMO_ACCOUNT = {
-  email: "demo@trade.sunrisejewels",
+  email: "demo@retailers.aurevane",
   password: "Preview-2026",
   company: "Demo Retailer (preview only)",
 };

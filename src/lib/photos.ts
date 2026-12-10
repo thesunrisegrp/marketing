@@ -5,7 +5,7 @@
  * (https://www.pexels.com/@the-glorious-studio-3584518/).
  *
  * These are demo images so the site looks and feels real before launch.
- * Replace them with photography of Sunrise Jewels' own pieces.
+ * Replace them with photography of Aurevane' own pieces.
  *
  * Fields come from each photo's own description on Pexels: we only state
  * a metal colour, stone or shape when the description names it.

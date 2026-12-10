@@ -9,7 +9,7 @@ import { editorial } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Bespoke & Custom Jewellery",
   description:
-    "Design a custom engagement ring or fine jewellery piece with our third-generation jewellers: free consultation, certified stone shortlist, 3D render approval, handcrafted in our workshop.",
+    "Commission a one-of-a-kind engagement ring or fine jewellery piece from a third-generation house of jewellers: a private video consultation, a hand-selected diamond or gemstone, a drawing made for you, and a piece finished by hand.",
   alternates: { canonical: "/bespoke" },
 };
 
@@ -37,25 +37,25 @@ const chapters = [
     photo: editorial.faceJewels,
     eyebrow: "Chapter one",
     title: "The conversation",
-    text: "It begins with you: the person, the moment and what you would love them to feel. Meet one of our jewellers in person or by video call. There is no charge and no obligation.",
+    text: "Every commission begins with a conversation, never a form. Over a private video call, your jeweller listens: to the person it is for, the moment it will mark, the way they dress and move and laugh. There is no charge and no obligation, only time and attention.",
   },
   {
     photo: editorial.ringBox,
     eyebrow: "Chapter two",
     title: "The stone",
-    text: "We shortlist lab-grown or natural diamonds and gemstones that suit your priorities, and send you videos of each so you can see them move in the light before you choose.",
+    text: "Then we search for the stone. Not the largest, but the one with life: a diamond, lab-grown or natural, or a coloured gem of rare depth. We film each candidate turning in daylight so you can choose the one that speaks to you.",
   },
   {
     photo: editorial.craftDesign,
     eyebrow: "Chapter three",
     title: "The design",
-    text: "Our designers sketch your piece, then prepare a detailed 3D render with exact measurements and stone layout. Nothing is cast until you have approved every detail.",
+    text: "Your piece is drawn by hand around that stone, then refined in a precise render down to the width of a claw. It will exist only once. Nothing is made until it is exactly as you imagined it, and often a little more.",
   },
   {
     photo: editorial.craftBench,
     eyebrow: "Chapter four",
     title: "The making",
-    text: "Your piece is cast, set and polished by hand in our workshop, then photographed and filmed for your approval before it is delivered, insured, to your door.",
+    text: "At the bench, three generations of knowledge meet your design. It is cast, set and polished by hand, inspected under the loupe, and placed in our presentation box, to arrive insured, at your door, as if it had always been yours.",
   },
 ];
 
@@ -70,21 +70,21 @@ export default function BespokePage() {
         <div className="order-2 flex flex-col justify-center px-6 py-16 text-center lg:order-1 lg:px-20 xl:px-28">
           <p className="eyebrow">Bespoke commissions</p>
           <h1 className="mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
-            A piece that exists
+            Imagined by you.
             <br />
-            only for you.
+            Made only once.
           </h1>
           <p className="mx-auto mt-7 max-w-md leading-relaxed text-muted">
-            From an engagement ring to a remodelled heirloom, one dedicated
-            jeweller guides your commission from the first sketch to the final
-            polish.
+            A bespoke Aurevane piece is the rarest thing we make: a jewel with a
+            single owner and a single story. One jeweller stays with you from
+            the first conversation to the final polish.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
             <a href="#begin" className="btn btn-primary">
               Begin your commission
             </a>
-            <Link href="/ring-builder" className="link-cta">
-              Or design a ring online
+            <Link href="/customise" className="link-cta">
+              Or personalise a signature ring
             </Link>
           </div>
         </div>
@@ -138,12 +138,12 @@ export default function BespokePage() {
           <div>
             <p className="eyebrow">Begin</p>
             <h2 className="mt-5 font-display text-4xl lg:text-5xl">
-              Tell us about your piece
+              Begin the conversation
             </h2>
             <p className="mt-6 max-w-md leading-relaxed text-muted">
-              Share as much or as little as you like: a sketch, a photograph, a
-              stone you already own, or simply a feeling. A jeweller will reply
-              within one business day.
+              Share as much or as little as you wish: a sketch, a photograph, a
+              family stone, or simply a feeling. A jeweller will write to you
+              personally within one business day to arrange a video call.
             </p>
           </div>
           <div>

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sunrise Jewels: handcrafted fine jewellery";
+export const alt = "Aurevane: handcrafted fine jewellery";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default function OgImage() {
           lineHeight: 1,
         }}
       >
-        Sunrise Jewels
+        Aurevane
       </div>
       <div style={{ fontSize: 40, marginTop: 24, color: "#fbe6ec" }}>
         Handcrafted fine jewellery · Lab-grown & natural diamonds

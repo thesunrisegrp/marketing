@@ -21,7 +21,7 @@ export function OrderSheet() {
     return (
       <div className="mt-10 border border-line p-10 text-center">
         <p className="text-muted">Your order sheet is empty.</p>
-        <Link href="/trade/portal" className="btn btn-primary mt-6">
+        <Link href="/retailers/portal" className="btn btn-primary mt-6">
           Browse the trade catalogue
         </Link>
       </div>

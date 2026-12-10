@@ -10,7 +10,7 @@ export function LoginForm({ next }: { next?: string }) {
   );
   return (
     <form action={action} className="space-y-4">
-      <input type="hidden" name="next" value={next ?? "/trade/portal"} />
+      <input type="hidden" name="next" value={next ?? "/retailers/portal"} />
       <label className="block">
         <span className="eyebrow mb-2 block">Email</span>
         <input

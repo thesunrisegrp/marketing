@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!c) return {};
   return {
     title: `${c.name} Collection`,
-    description: `The ${c.name} collection, named for ${c.meaning}. ${c.products.map((p) => p.name).join(", ")}. Handcrafted fine jewellery by Sunrise Jewels.`,
+    description: `The ${c.name} collection, named for ${c.meaning}. ${c.products.map((p) => p.name).join(", ")}. Handcrafted fine jewellery by Aurevane.`,
     alternates: { canonical: `/collections/${c.slug}` },
   };
 }

@@ -1,5 +1,7 @@
+import { site } from "@/lib/site";
+
 /**
- * Sunrise Jewels wordmark: classic capitals with generous letter-spacing,
+ * Brand wordmark: classic capitals with generous letter-spacing,
  * in the manner of the great jewellery houses. No icon, no colour.
  */
 export function Logo({
@@ -19,7 +21,7 @@ export function Logo({
       className={`inline-block whitespace-nowrap font-display leading-none ${sizes[size]} ${light ? "text-white" : "text-ink"}`}
       style={{ marginRight: "-0.32em" }}
     >
-      SUNRISE JEWELS
+      {site.name.toUpperCase()}
     </span>
   );
 }
@@ -38,7 +40,7 @@ export function Monogram({ className }: { className?: string }) {
         letterSpacing="2"
         fill="#ffffff"
       >
-        SJ
+        {site.name.slice(0, 1)}
       </text>
     </svg>
   );

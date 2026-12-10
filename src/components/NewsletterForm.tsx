@@ -11,7 +11,7 @@ export function NewsletterForm() {
       className="mt-6 flex max-w-sm items-end gap-4 border-b border-ink"
       onSubmit={(e) => {
         e.preventDefault();
-        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Newsletter sign-up")}&body=${encodeURIComponent(`Please add ${email} to the Sunrise Jewels list.`)}`;
+        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Newsletter sign-up")}&body=${encodeURIComponent(`Please add ${email} to the Aurevane list.`)}`;
       }}
     >
       <label className="sr-only" htmlFor="nl-email">

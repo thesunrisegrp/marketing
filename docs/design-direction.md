@@ -1,4 +1,4 @@
-# Sunrise Jewels design direction (v3, December 2026)
+# Aurevane design direction (v3, December 2026)
 
 This direction replaces the earlier ruby/gold and maroon/blush versions. It follows research into how the established houses present fine jewellery online: Cartier, Van Cleef & Arpels, Tiffany & Co., Graff and Messika. It also draws on the direct competitors: Diamondere, Brilliant Earth, Grown Brilliance, Ada Diamonds and Mejuri.
 
@@ -33,11 +33,11 @@ What we take from it:
 ## B2C and B2B are separate
 
 - **B2C** is the public site at `/`, the store route group.
-- **B2B** is a separate interface at `/trade`. It has its own header and no retail navigation. The catalogue, trade prices, MOQs and order sheets are at `/trade/portal`, behind a login that Sunrise Jewels issues; there is no public sign-up.
+- **B2B** is a separate interface at `/trade`. It has its own header and no retail navigation. The catalogue, trade prices, MOQs and order sheets are at `/trade/portal`, behind a login that Aurevane issues; there is no public sign-up.
 - This follows the B2B jewellery norm: restrict pricing to approved accounts, show MOQs, volume discounts, order sheets and CSV export.
 
 ## Photography rules
 
 - Campaign and editorial images come from Unsplash (free licence), and close-ups from Pexels. All are credited at `/credits`.
-- Replace them with Sunrise Jewels' own shoot before launch: model campaign shots plus consistent packshots on #F7F4EF.
+- Replace them with Aurevane' own shoot before launch: model campaign shots plus consistent packshots on #F7F4EF.
 - A photo that fails to load shows the stone-coloured tile behind it, never a broken image.

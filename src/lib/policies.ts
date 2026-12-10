@@ -139,7 +139,7 @@ export const policies: Policy[] = [
     slug: "warranty-and-care",
     title: "Warranty, Resizing & Care",
     summary:
-      "Lifetime manufacturing warranty, one free resize within 60 days, complimentary cleaning and inspections for life.",
+      "Lifetime manufacturing warranty, one free resize within 30 days, complimentary cleaning and inspections for life.",
     sections: [
       {
         heading: "Lifetime manufacturing warranty",
@@ -163,8 +163,8 @@ export const policies: Policy[] = [
       {
         heading: "Resizing",
         body: [
-          "Most rings include one complimentary resize within 60 days of delivery, within the ring’s recommended size range. Further resizing is available at a fair cost.",
-          "Eternity bands and some designs with stones all around cannot be resized; we can remake them in a new size within 60 days, once. Rings set with stones on the shank can usually be resized by up to one or two sizes.",
+          "Most rings include one complimentary resize within 30 days of delivery, within the ring’s recommended size range. Further resizing is available at a fair cost.",
+          "Eternity bands and some designs with stones all around cannot be resized; we can remake them in a new size within 30 days, once. Rings set with stones on the shank can usually be resized by up to one or two sizes.",
         ],
       },
       {
@@ -200,7 +200,7 @@ export const policies: Policy[] = [
       {
         heading: "Who we are",
         body: [
-          "This website is operated by Sunrise Jewels, a business of The Sunrise Group (“we”, “us”). For any privacy question, contact info@thesunrisegrp.com.",
+          "This website is operated by Aurevane, a business of The Sunrise Group (“we”, “us”). For any privacy question, contact info@thesunrisegrp.com.",
         ],
       },
       {
@@ -247,7 +247,7 @@ export const policies: Policy[] = [
   {
     slug: "terms",
     title: "Terms of Sale",
-    summary: "The terms that apply when you buy from Sunrise Jewels.",
+    summary: "The terms that apply when you buy from Aurevane.",
     sections: [
       {
         heading: "Orders and prices",

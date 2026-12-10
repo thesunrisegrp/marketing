@@ -1,14 +1,14 @@
-# Competitor UI/UX study and how Sunrise Jewels uses it (December 2026)
+# Competitor UI/UX study and how Aurevane uses it (December 2026)
 
 Brands reviewed: Diamondere (diamondere.com), Brilliant Earth, Grown Brilliance, Ada Diamonds and Mejuri. For the luxury reference set (Cartier, Van Cleef & Arpels, Tiffany & Co., Graff, Messika) and the resulting visual system, see `docs/design-direction.md`.
 
 > Note: the colour and type rows below describe the v2 build. The v3 design direction supersedes them.
 
-This is a study of *patterns*, not content. No competitor text, photos or design names are used. Photography on the preview is free-licence (Pexels) until Sunrise Jewels' own shoot is ready.
+This is a study of *patterns*, not content. No competitor text, photos or design names are used. Photography on the preview is free-licence (Pexels) until Aurevane' own shoot is ready.
 
 ## Page by page
 
-| Page area | Brilliant Earth | Grown Brilliance | Ada Diamonds | Mejuri | Sunrise Jewels (this build) |
+| Page area | Brilliant Earth | Grown Brilliance | Ada Diamonds | Mejuri | Aurevane (this build) |
 | --- | --- | --- | --- | --- | --- |
 | Top bar | Rotating promo bar, virtual appointment link | Promo/sale bar | Minimal, concierge CTA | Promo bar, store finder | Ruby gradient promo bar rotating shipping, returns and consultation messages |
 | Navigation | Mega menus per category (Engagement, Wedding, Diamonds, Jewelry, Gemstones, Gifts) with image tiles | Mega menus with shape icons | Short editorial nav | Very short nav (All jewelry, Bestsellers, New, Collections) | Mega menu with category, shape and edit columns plus an image card into the ring builder; Ctrl+K search; currency switch |
@@ -26,7 +26,7 @@ This is a study of *patterns*, not content. No competitor text, photos or design
 
 ## Visual language
 
-- **Colour.** The competitors mostly use white with one accent (Brilliant Earth green, Mejuri black, Ada black/cream). Sunrise Jewels uses a warm white (#FFFBF6) and champagne (#FFF4E6) base with a vivid ruby (#9B1B3F, deep #5E0B24) and a bright gold gradient (#F0D48A -> #C9962F) so it reads as luxurious and colourful rather than pale.
+- **Colour.** The competitors mostly use white with one accent (Brilliant Earth green, Mejuri black, Ada black/cream). Aurevane uses a warm white (#FFFBF6) and champagne (#FFF4E6) base with a vivid ruby (#9B1B3F, deep #5E0B24) and a bright gold gradient (#F0D48A -> #C9962F) so it reads as luxurious and colourful rather than pale.
 - **Type.** International luxury houses favour a high-contrast Didone serif for display. We use Bodoni Moda for headings with Jost (geometric sans, Futura-like) for body and navigation.
 - **Photography first.** Every surface that showed drawings now shows a real photograph, cropped consistently (4:5 cards, square gallery, full-bleed hero).
 

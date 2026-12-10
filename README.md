@@ -1,6 +1,6 @@
-# Sunrise Jewels
+# Aurevane
 
-The website for thesunrisegrp.com: a handcrafted fine-jewellery store for private clients (B2C) and trade partners (B2B).
+The website for thesunrisegrp.com: Aurevane, a handcrafted fine-jewellery house for private clients (B2C) and retailers (B2B).
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript. Deployed on Vercel.
 
@@ -26,7 +26,7 @@ bun run lint     # Biome
 | Currencies and indicative FX rates | `src/lib/currency.ts` |
 | Photography (Pexels IDs, editorial shots) | `src/lib/photos.ts`, `src/components/Photo.tsx` |
 | Image loader (resizing via the Pexels CDN) | `src/lib/image-loader.ts` |
-| Trade (B2B) portal: login, catalogue, order sheet | `src/app/trade`, `src/lib/trade.ts`, `src/lib/trade-auth.ts`, `src/proxy.ts` |
+| For Retailers (B2B) portal: login, catalogue, order sheet | `src/app/retailers`, `src/lib/trade.ts`, `src/lib/trade-auth.ts`, `src/proxy.ts` |
 | Design direction and research | `docs/design-direction.md` |
 | Ring builder | `src/components/RingBuilder.tsx`, `src/app/ring-builder` |
 | Competitor study | `docs/competitor-study.md` |
@@ -36,8 +36,9 @@ bun run lint     # Biome
 | Name | Needed for |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | The "AI stylist" search. Without it the site falls back to smart search only. |
-| `TRADE_ACCOUNTS` | Trade portal logins (JSON array). Create each entry with `bun scripts/trade-account.ts <email> "<company>" <password>`. Without it, preview deployments get a demo login and production has none. |
-| `TRADE_SESSION_SECRET` | A long random string that signs trade portal sessions. Required in production. |
+| `TRADE_ACCOUNTS` | Retailer portal logins (JSON array). Create each entry with `bun scripts/trade-account.ts <email> "<company>" <password>`. Without it, preview deployments get a demo login and production has none. |
+| `NEXT_PUBLIC_BOOKING_URL` | Optional. A free booking page for video appointments (Google Calendar appointment schedule, Cal.com or Calendly free plan). Without it, clients request a time by form, WhatsApp or email. |
+| `TRADE_SESSION_SECRET` | A long random string that signs retailer portal sessions. Required in production. |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Canonical URL, defaults to `https://www.thesunrisegrp.com`. |
 
 ## SEO and AI-assistant visibility
@@ -48,7 +49,15 @@ bun run lint     # Biome
 
 ## Before launch
 
-- Replace the demo catalogue and the Pexels demo photography (credited at `/credits`) with Sunrise Jewels' own inventory and studio photos.
+- Replace the demo catalogue and the Pexels demo photography (credited at `/credits`) with Aurevane' own inventory and studio photos.
 - Confirm prices, lead times, shipping thresholds and the full address (city/postcode) in `src/lib/site.ts`.
 - Have the policies reviewed by a lawyer, then set `POLICY_STATUS = "final"` in `src/lib/policies.ts`.
 - Connect a payment provider and an email/form service (orders and enquiries currently open the visitor's email app or WhatsApp).
+
+## Markets and geo-IP
+
+`src/proxy.ts` reads Vercel's free `x-vercel-ip-country` header on a visitor's first request and sets the `aur_market` cookie (US, UK, Canada, Australia, UAE, Italy & Europe, India; anyone else gets US). The market sets the currency, ring sizes and delivery message, and visitors can change it from the header. Test locally with `?country=GB`.
+
+## Studio renders
+
+`public/stones`, `public/gems` and `public/rings` are our own 3D renders (Mitsuba 3), so every diamond, gemstone, engagement ring and wedding band sits on the same background and changes with the chosen metal. Other categories use licensed photographs inset on the same ground until our own photography is ready.

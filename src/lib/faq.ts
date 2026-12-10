@@ -25,10 +25,10 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can you make a custom design?",
-    a: "Yes. Share a sketch, a photo or just an idea, and our jewellers will propose stones, prepare a 3D render for your approval and craft the piece by hand. Consultations are free, in person or by video call.",
+    a: "Yes. Share a sketch, a photo or just an idea, and our jewellers will propose stones, prepare a 3D render for your approval and craft the piece by hand. Consultations are free and held by private video call.",
   },
   {
     q: "Do you work with retailers and wholesale buyers?",
-    a: "Yes. We supply jewellery stores, designers and brands with ready designs, private-label production and loose stones. Visit our Trade page or email us to receive the wholesale catalogue and pricing.",
+    a: "Yes. We supply jewellery stores, designers and brands with ready designs, private-label production and loose stones. Visit our For Retailers page or email us to receive the wholesale catalogue and pricing.",
   },
 ];

@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/PageHero";
-import { Photo } from "@/components/Photo";
-import { editorial } from "@/lib/photos";
 import { directors, mission, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us · Third-Generation Jewellers",
   description:
-    "Sunrise Jewels is a third-generation family of jewellers handcrafting fine jewellery in lab-grown and natural diamonds and gemstones. Meet our directors: Abhishek Waghela, Krish Parekh, Mitali Patel and Mr. Harry.",
+    "Aurevane is a third-generation family of jewellers handcrafting fine jewellery in lab-grown and natural diamonds and gemstones. Meet our directors: Abhishek Waghela, Krish Parekh, Mitali Patel and Mr. Harry.",
   alternates: { canonical: "/about" },
 };
 
@@ -62,20 +60,11 @@ export default function AboutPage() {
           at the jeweller’s bench.
         </h1>
         <p className="mx-auto mt-8 max-w-2xl text-[1.02rem] leading-relaxed text-muted">
-          Sunrise Jewels is a family house of jewellers. The craft has passed
-          from grandfather to father to the generation that leads the house
-          today, and every piece still leaves our workshop only when it is
-          worthy of our own family.
+          Aurevane is a family house of jewellers. The craft has passed from
+          grandfather to father to the generation that leads the house today,
+          and every piece still leaves our workshop only when it is worthy of
+          our own family.
         </p>
-      </section>
-
-      <section className="relative aspect-[16/9] w-full bg-champagne lg:aspect-[21/9]">
-        <Photo
-          id={editorial.craftBench.id}
-          alt={editorial.craftBench.alt}
-          sizes="100vw"
-          priority
-        />
       </section>
 
       {/* Story */}
@@ -101,9 +90,11 @@ export default function AboutPage() {
             that you can choose what feels right for you.
           </p>
           <p>
-            Today we make jewellery for private clients and for retailers in the
-            United States, the United Kingdom, Australia, the United Arab
-            Emirates, Italy and India.
+            Today we make jewellery for private clients and for fine jewellers
+            across the United States, the United Kingdom, Canada, Australia, the
+            United Arab Emirates, Italy and India. And through Aurevane Light, a
+            share of every piece we make goes back to communities that need it
+            most.
           </p>
         </div>
       </section>
@@ -143,30 +134,41 @@ export default function AboutPage() {
               Our directors
             </h2>
           </div>
-          <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4 lg:gap-x-10">
+          <ul className="mx-auto mt-16 max-w-4xl divide-y divide-line border-y border-line">
             {directors.map((d) => (
-              <li key={d.name} className="text-center">
-                <div className="mx-auto flex aspect-[4/5] w-full items-center justify-center bg-white">
-                  <span className="font-display text-5xl tracking-[0.12em] text-ink/80 lg:text-6xl">
-                    {d.initials}
-                  </span>
-                </div>
-                <p className="mt-6 font-display text-[1.45rem]">{d.name}</p>
-                <p className="mt-2 text-[0.68rem] uppercase tracking-[0.22em] text-muted">
+              <li
+                key={d.name}
+                className="flex flex-col items-center gap-2 py-9 text-center sm:flex-row sm:justify-between sm:text-left"
+              >
+                <p className="font-display text-[1.9rem] leading-tight sm:text-[2.2rem]">
+                  {d.name}
+                </p>
+                <p className="text-[0.7rem] uppercase tracking-[0.24em] text-muted">
                   {d.role}
                 </p>
               </li>
             ))}
           </ul>
+          <p className="mx-auto mt-12 max-w-2xl text-center leading-relaxed text-muted">
+            Together they lead the house as their parents and grandparents did
+            before them: at the bench, with the client, and with their name on
+            every piece.
+          </p>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pt-24 text-center lg:pt-32">
+        <Link href="/responsibility" className="link-cta">
+          Aurevane Light: our commitment
+        </Link>
       </section>
 
       {/* Contact */}
       <section className="mx-auto max-w-3xl px-6 py-24 text-center lg:py-32">
-        <p className="eyebrow">Visit us</p>
+        <p className="eyebrow">Speak with us</p>
         <h2 className="mt-5 font-display text-4xl">Meet the family</h2>
         <p className="mt-6 leading-relaxed text-muted">
-          {site.address.full}
+          By private video appointment, on WhatsApp, by telephone or by email.
           <br />
           {site.phone} · {site.email}
         </p>

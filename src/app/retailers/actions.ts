@@ -17,7 +17,7 @@ export async function login(
 ): Promise<LoginState> {
   const email = String(form.get("email") ?? "");
   const password = String(form.get("password") ?? "");
-  const next = String(form.get("next") ?? "/trade/portal");
+  const next = String(form.get("next") ?? "/retailers/portal");
   const company = await verifyLogin(email, password);
   if (!company) {
     return { error: "That email and password do not match a trade account." };
@@ -25,7 +25,7 @@ export async function login(
   const token = await createSession(email.trim().toLowerCase(), company);
   if (!token) {
     return {
-      error: "The trade portal is not configured yet. Please contact us.",
+      error: "The retailer portal is not configured yet. Please contact us.",
     };
   }
   (await cookies()).set(TRADE_COOKIE, token, {
@@ -35,10 +35,10 @@ export async function login(
     path: "/",
     maxAge: SESSION_MAX_AGE,
   });
-  redirect(next.startsWith("/trade/portal") ? next : "/trade/portal");
+  redirect(next.startsWith("/retailers/portal") ? next : "/retailers/portal");
 }
 
 export async function logout() {
   (await cookies()).delete(TRADE_COOKIE);
-  redirect("/trade");
+  redirect("/retailers");
 }

@@ -10,13 +10,13 @@ export default async function PortalLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const session = await readSession((await cookies()).get(TRADE_COOKIE)?.value);
-  if (!session) redirect("/trade");
+  if (!session) redirect("/retailers");
   return (
     <TradeOrderProvider>
       <div className="border-b border-line bg-champagne">
         <div className="mx-auto flex min-h-12 max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2 text-[0.72rem] uppercase tracking-[0.16em] lg:px-10">
           <nav className="flex gap-6">
-            <Link href="/trade/portal" className="hover:text-maroon">
+            <Link href="/retailers/portal" className="hover:text-maroon">
               Catalogue
             </Link>
             <OrderLink />

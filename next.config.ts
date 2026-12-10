@@ -29,7 +29,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Old trading-company page.
-      { source: "/sunrise-cares", destination: "/about", permanent: true },
+      { source: "/sunrise-cares", destination: "/responsibility", permanent: true },
+      { source: "/ring-builder", destination: "/customise", permanent: true },
+      { source: "/trade", destination: "/retailers", permanent: true },
+      { source: "/trade/:path*", destination: "/retailers/:path*", permanent: true },
     ];
   },
 };

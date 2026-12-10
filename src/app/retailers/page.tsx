@@ -13,9 +13,9 @@ import {
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Trade Portal Sign In",
+  title: "For Retailers: Sign In",
   description:
-    "Sign in to the Sunrise Jewels trade portal for wholesale prices, minimum order quantities and order sheets. Access is by invitation.",
+    "Sign in to the Aurevane retailer portal for wholesale prices, minimum order quantities and order sheets. Access is by invitation.",
 };
 
 const benefits = [
@@ -51,7 +51,7 @@ export default async function TradeHome({
           />
         </div>
         <div className="flex flex-col justify-center px-6 py-16 lg:px-20 xl:px-28">
-          <p className="eyebrow">Trade portal · by invitation</p>
+          <p className="eyebrow">For Retailers · by invitation</p>
           <h1 className="mt-5 font-display text-[2.4rem] leading-[1.1] sm:text-5xl">
             For retailers and designers.
           </h1>
@@ -66,7 +66,10 @@ export default async function TradeHome({
                 <p>
                   Signed in as <strong>{session.company}</strong>.
                 </p>
-                <Link href="/trade/portal" className="btn btn-primary w-full">
+                <Link
+                  href="/retailers/portal"
+                  className="btn btn-primary w-full"
+                >
                   Open the trade catalogue
                 </Link>
               </div>
@@ -110,7 +113,7 @@ export default async function TradeHome({
           <h2 className="mt-5 font-display text-4xl">Request trade access</h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
             Tell us about your business. Once approved, we will send you a
-            personal login for the trade portal.
+            personal login for the retailer portal.
           </p>
         </div>
         <EnquiryForm kind="Trade" />

@@ -32,7 +32,7 @@ ${mission}
 
 ## Key facts
 - Brand: ${site.brand}, operated by ${site.legalName}.
-- Business: third-generation family of jewellers specialising in handcrafted fine jewellery (B2C and B2B / trade).
+- Business: third-generation family of jewellers specialising in handcrafted fine jewellery (B2C, and B2B for retailers).
 - Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Gemstones include emerald, blue, pink and yellow sapphire, ruby, morganite, aquamarine, tanzanite and amethyst.
 - Metals: ${metals.map((m) => m.label).join(", ")}.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.
@@ -50,9 +50,10 @@ ${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${product
 ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${c.products.map((p) => p.name).join(", ")}.`).join("\n")}
 
 ## Services and company
-- [Design your own engagement ring](${u}/ring-builder): choose a setting, a lab-grown or natural diamond (10 shapes, 0.5 to 3 ct) and a metal, with a live indicative price.
+- [Personalise a signature ring](${u}/customise): choose one of five signature styles, a diamond shape, a carat range and a gold colour; a jeweller confirms by video call.
+- [Aurevane Light](${u}/responsibility): our commitment to communities in need.
 - [Bespoke & custom design](${u}/bespoke)
-- [Trade portal for retailers (by invitation)](${u}/trade)
+- [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
 - [Diamond, gemstone & metal guide](${u}/guide)
 - [Contact](${u}/contact)
