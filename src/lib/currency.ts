@@ -1,4 +1,11 @@
-export type CurrencyCode = "USD" | "GBP" | "EUR" | "AUD" | "AED" | "INR";
+export type CurrencyCode =
+  | "USD"
+  | "GBP"
+  | "EUR"
+  | "AUD"
+  | "AED"
+  | "INR"
+  | "CAD";
 
 /**
  * Indicative display rates from USD. Final prices are confirmed on the
@@ -42,6 +49,13 @@ export const currencies: Record<
     rate: 3.67,
     locale: "en-AE",
     flag: "🇦🇪",
+  },
+  CAD: {
+    label: "Canadian Dollar",
+    market: "Canada",
+    rate: 1.37,
+    locale: "en-CA",
+    flag: "🇨🇦",
   },
   INR: {
     label: "Indian Rupee",

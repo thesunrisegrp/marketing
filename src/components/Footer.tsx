@@ -17,9 +17,9 @@ const groups: [string, [string, string][]][] = [
   [
     "Services",
     [
-      ["/ring-builder", "Design your engagement ring"],
+      ["/customise", "Personalise a ring"],
       ["/bespoke", "Bespoke commissions"],
-      ["/contact", "Book an appointment"],
+      ["/contact#appointment", "Book a video appointment"],
       ["/guide", "Diamond & metal guide"],
       ["/guide#ring-size", "Ring size guide"],
     ],
@@ -39,7 +39,8 @@ const groups: [string, [string, string][]][] = [
     [
       ["/about", "About us"],
       ["/about#directors", "Our directors"],
-      ["/trade", "Trade portal"],
+      ["/responsibility", "Aurevane Light"],
+      ["/retailers", "For Retailers"],
       ["/credits", "Photography credits"],
     ],
   ],
@@ -89,15 +90,22 @@ export function Footer() {
             </a>
           </p>
           <p>
-            <span className="eyebrow mb-2 block text-ink">Visit</span>
-            {site.address.full}
+            <span className="eyebrow mb-2 block text-ink">WhatsApp</span>
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ink"
+            >
+              Message a jeweller
+            </a>
           </p>
         </div>
         <div className="mt-10 flex flex-col gap-3 text-[0.68rem] uppercase tracking-[0.16em] text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}
           </p>
-          <p>USA · United Kingdom · Australia · UAE · Italy · India</p>
+          <p>{site.markets.join(" · ")}</p>
         </div>
       </div>
     </footer>

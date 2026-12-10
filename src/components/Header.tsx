@@ -5,12 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { shapes } from "@/lib/catalog";
-import { type CurrencyCode, currencies } from "@/lib/currency";
+import { type MarketId, markets } from "@/lib/markets";
 import { editorial } from "@/lib/photos";
 import { navCategories, site } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Photo } from "./Photo";
 import { SearchOverlay } from "./SearchOverlay";
+import { ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
 
 type Panel = "engagement" | "jewellery" | null;
@@ -26,7 +27,7 @@ const nav: { label: string; href: string; panel?: Panel }[] = [
 ];
 
 export function Header() {
-  const { bag, wishlist, currency, setCurrency } = useStore();
+  const { bag, wishlist, market, setMarket } = useStore();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
@@ -74,26 +75,27 @@ export function Header() {
             <Phone className="h-3 w-3" aria-hidden /> {site.phone}
           </a>
           <p className="flex-1 truncate uppercase lg:flex-none">
-            Complimentary insured delivery worldwide
+            Complimentary insured delivery
+            <span className="hidden sm:inline"> to {market.to}</span>
           </p>
           <div className="hidden items-center gap-5 lg:flex">
-            <label className="sr-only" htmlFor="currency">
-              Currency
+            <label className="sr-only" htmlFor="market">
+              Ship to
             </label>
             <select
-              id="currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+              id="market"
+              value={market.id}
+              onChange={(e) => setMarket(e.target.value as MarketId)}
               className="cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em]"
             >
-              {(Object.keys(currencies) as CurrencyCode[]).map((c) => (
-                <option key={c} value={c}>
-                  {currencies[c].label} ({c})
+              {markets.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.flag} {m.name} · {m.currency}
                 </option>
               ))}
             </select>
-            <Link href="/trade" className="uppercase hover:underline">
-              Trade portal
+            <Link href="/retailers" className="uppercase hover:underline">
+              For Retailers
             </Link>
           </div>
         </div>
@@ -184,13 +186,12 @@ export function Header() {
         <div
           className={`absolute inset-x-0 top-full hidden border-b border-line bg-white transition-all duration-300 lg:block ${panel ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
         >
-          <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_1fr_1fr_1.4fr] gap-12 px-10 py-10">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_1.35fr_1fr_1.3fr] gap-12 px-10 py-10">
             {panel === "engagement" && (
               <>
                 <MenuCol
                   title="Engagement rings"
                   links={[
-                    ["/ring-builder", "Design your own ring"],
                     ["/shop/engagement-rings", "All engagement rings"],
                     [
                       "/shop/engagement-rings?stone=lab-diamond",
@@ -200,31 +201,41 @@ export function Header() {
                       "/shop/engagement-rings?stone=natural-diamond",
                       "Natural diamond",
                     ],
+                    ["/customise", "Personalise a signature ring"],
                     ["/bespoke", "Bespoke commission"],
                   ]}
                 />
-                <MenuCol
-                  title="By shape"
-                  links={shapes.map((s) => [
-                    `/shop/engagement-rings?shape=${s.id}`,
-                    s.label,
-                  ])}
-                  columns
-                />
+                <div>
+                  <p className="eyebrow mb-5">By shape</p>
+                  <ul className="grid grid-cols-5 gap-x-2 gap-y-3">
+                    {shapes.map((s) => (
+                      <li key={s.id}>
+                        <Link
+                          href={`/shop/engagement-rings?shape=${s.id}`}
+                          className="swatch-tile"
+                          title={s.label}
+                        >
+                          <ShapeIcon shape={s.id} className="h-11 w-11" />
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <MenuCol
                   title="Guidance"
                   links={[
                     ["/guide", "Diamond guide"],
                     ["/guide#metals", "Metal guide"],
                     ["/guide#ring-size", "Ring size guide"],
-                    ["/contact", "Book an appointment"],
+                    ["/contact#appointment", "Book a video appointment"],
                   ]}
                 />
                 <MenuFeature
-                  href="/ring-builder"
+                  href="/customise"
                   photo={editorial.ringOnHand}
-                  title="Design your own"
-                  text="Choose a setting, a diamond and a metal."
+                  title="Made yours"
+                  text="A signature style, your diamond shape and your gold."
                 />
               </>
             )}
@@ -304,7 +315,8 @@ export function Header() {
           <nav className="flex-1 px-6 py-6" aria-label="Mobile">
             <ul className="space-y-1">
               {[
-                ["/ring-builder", "Design your ring"],
+                ["/customise", "Personalise a ring"],
+                ["/responsibility", "Aurevane Light"],
                 ...navCategories.map((c) => [`/shop/${c.slug}`, c.label]),
                 ["/collections", "Collections"],
                 ["/bespoke", "Bespoke"],
@@ -323,18 +335,18 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-8 border-t border-line pt-6">
-              <label className="eyebrow mb-2 block" htmlFor="currency-m">
-                Currency
+              <label className="eyebrow mb-2 block" htmlFor="market-m">
+                Ship to
               </label>
               <select
-                id="currency-m"
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                id="market-m"
+                value={market.id}
+                onChange={(e) => setMarket(e.target.value as MarketId)}
                 className="field"
               >
-                {(Object.keys(currencies) as CurrencyCode[]).map((c) => (
-                  <option key={c} value={c}>
-                    {currencies[c].label} ({c})
+                {markets.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.flag} {m.name} · {m.currency}
                   </option>
                 ))}
               </select>
@@ -347,8 +359,8 @@ export function Header() {
             <a href={`mailto:${site.email}`} className="block">
               {site.email}
             </a>
-            <Link href="/trade" className="label-caps block pt-3">
-              Trade portal
+            <Link href="/retailers" className="label-caps block pt-3">
+              For Retailers
             </Link>
           </div>
         </div>
