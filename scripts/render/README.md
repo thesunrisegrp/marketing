@@ -1,8 +1,22 @@
 # Render scripts
 
-Our own studio renders (Mitsuba 3, open source): `pip install mitsuba pillow scipy`.
+Our own studio renders and film (Mitsuba 3, open source):
+`pip install mitsuba pillow scipy numpy`. The `llvm_ad_rgb` variant is used
+by default (set `VARIANT` to change it); it is many times faster than scalar.
 
-- `stones.py`: the ten diamond shapes and the gemstones (`GEMS=1`), output to /tmp/render/out and /tmp/render/gems.
-- `ring.py style:metal:shape ...`: ring studio renders on the shared background, output to /tmp/render/rings. Styles: solitaire, halo, hidden-halo, three-stone, pave-eng, plain, pave, eternity.
+Diamonds and gemstones are rendered in three passes with a slightly lower,
+the normal and a slightly higher refractive index, and the red, green and blue
+channels are taken from one pass each. That splits white light into colour the
+way a real diamond does ("fire"). A dark studio with strip lights and small
+hard highlights gives the sparkle.
+
+- `stones.py`: the ten diamond shapes and the gemstones, output to
+  /tmp/r2/out and /tmp/r2/gems. `SPP` and `RES` set quality and size.
+- `ring.py style:metal:shape ...`: ring studio renders on the shared
+  background, output to /tmp/r2/rings. Styles: solitaire, halo, hidden-halo,
+  three-stone, pave-eng, plain, pave, eternity.
+- `film.py chapter ...`: the eight chapters of the homepage film (`W`, `H`,
+  `SPP`, `FPS`, `OUT`, `FSTART`, `FEND`). `runfilm.sh` renders both cuts in
+  short chunks to keep memory flat; `encode.sh` builds `public/film`.
 
 Copy the results into `public/stones`, `public/gems` and `public/rings`.
