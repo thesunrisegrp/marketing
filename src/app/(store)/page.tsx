@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { HeroVideo } from "@/components/HeroVideo";
+import { type FilmChapter, HeroFilm } from "@/components/HeroFilm";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ShapeIcon } from "@/components/ShapeIcon";
+import { asset } from "@/lib/asset";
 import { products, shapes } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
 import { type EditorialPhoto, editorial } from "@/lib/photos";
@@ -61,9 +62,67 @@ const services = [
   },
 ];
 
-/** Campaign film (Pexels licence, free for commercial use; credited on /credits). */
-const heroFilm =
-  "https://videos.pexels.com/video-files/31291145/13361148_1440_2560_60fps.mp4";
+/** Our own film, rendered from the 3D models in scripts/render (film.py). */
+const FILM_CHAPTER_SECONDS = 7.5;
+
+const filmChapters: FilmChapter[] = [
+  {
+    name: "Dawn",
+    title: "The first light, held forever.",
+    text: "Diamonds and gemstones, set by hand by three generations of jewellers.",
+    href: "/shop",
+    cta: "Discover the collection",
+  },
+  {
+    name: "Shapes",
+    title: "Every shape of light.",
+    text: "Ten diamond shapes, lab-grown or natural, each one certified.",
+    href: "/guide#shapes",
+    cta: "Find your shape",
+  },
+  {
+    name: "The promise",
+    title: "One stone. One promise.",
+    text: "Solitaires made to order in our workshop, with IGI or GIA certificates from one carat.",
+    href: "/shop/engagement-rings",
+    cta: "Engagement rings",
+  },
+  {
+    name: "Halo",
+    title: "A circle of light.",
+    text: "Halo rings from the Luna collection, set stone by stone by hand.",
+    href: "/collections/luna",
+    cta: "The Luna collection",
+  },
+  {
+    name: "Colour",
+    title: "Colour, by nature.",
+    text: "Emerald, sapphire and ruby, each with a gemologist's report.",
+    href: "/collections/celeste",
+    cta: "Coloured gemstones",
+  },
+  {
+    name: "Metal",
+    title: "Your gold, your country.",
+    text: "From 10KT to 22KT gold, platinum and silver, in the karats your country expects.",
+    href: "/guide#metals",
+    cta: "Metals and karats",
+  },
+  {
+    name: "Eternity",
+    title: "For always.",
+    text: "Wedding and eternity bands, made to match.",
+    href: "/shop/wedding-bands",
+    cta: "Wedding bands",
+  },
+  {
+    name: "Made yours",
+    title: "Made yours.",
+    text: "Choose a style, a shape and a metal. A jeweller confirms every detail by video.",
+    href: "/customise",
+    cta: "Personalise a ring",
+  },
+];
 
 export default function Home() {
   const signature = products
@@ -87,37 +146,13 @@ export default function Home() {
         }}
       />
 
-      {/* Hero: campaign film with the message on a white panel */}
-      <section className="grid lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="order-2 flex flex-col justify-center px-6 py-14 text-center lg:order-1 lg:px-16 lg:py-0 lg:text-left xl:px-24">
-          <p className="eyebrow animate-fade-up">Aurevane · Fine jewellery</p>
-          <h1 className="animate-fade-up mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-5xl xl:text-[4.25rem]">
-            The first light,
-            <br />
-            held forever.
-          </h1>
-          <p className="animate-fade-up mx-auto mt-7 max-w-md text-[0.98rem] leading-relaxed text-muted lg:mx-0">
-            Diamonds and precious gemstones, set by hand by a family of
-            jewellers, for the moments that become your story.
-          </p>
-          <div className="animate-fade-up mt-10 flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:justify-start">
-            <Link href="/shop" className="btn btn-primary">
-              Discover the collection
-            </Link>
-            <Link href="/shop/engagement-rings" className="link-cta">
-              Engagement rings
-            </Link>
-          </div>
-        </div>
-        <div className="relative order-1 aspect-[4/5] bg-champagne sm:aspect-[16/11] lg:order-2 lg:aspect-auto">
-          <HeroVideo
-            src={heroFilm}
-            poster={editorial.heroMain}
-            label="Aurevane campaign film: diamond jewellery worn in soft light"
-            position="center 35%"
-          />
-        </div>
-      </section>
+      {/* Hero: the film in eight chapters, each a slide with its own link */}
+      <HeroFilm
+        chapters={filmChapters}
+        seconds={FILM_CHAPTER_SECONDS}
+        base={asset("/film")}
+        label="Aurevane fine jewellery: lab-grown and natural diamonds and gemstones, handcrafted in India"
+      />
 
       {/* House statement */}
       <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">

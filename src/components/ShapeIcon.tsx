@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { ShapeId } from "@/lib/catalog";
 
 /**
@@ -17,7 +18,7 @@ export function ShapeIcon({
   return (
     // biome-ignore lint/performance/noImgElement: tiny static renders, no optimisation needed
     <img
-      src={`/stones/${shape}.webp`}
+      src={asset(`/stones/${shape}.webp`)}
       alt={alt}
       aria-hidden={alt ? undefined : true}
       width={80}
@@ -39,7 +40,9 @@ export function GemIcon({
   className?: string;
   alt?: string;
 }) {
-  const src = gem === "diamond" ? "/stones/round.webp" : `/gems/${gem}.webp`;
+  const src = asset(
+    gem === "diamond" ? "/stones/round.webp" : `/gems/${gem}.webp`,
+  );
   return (
     // biome-ignore lint/performance/noImgElement: tiny static renders, no optimisation needed
     <img

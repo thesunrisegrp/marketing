@@ -93,7 +93,15 @@ export function Header() {
               <Video className="h-3 w-3" aria-hidden /> Video appointment
             </Link>
           </div>
-          <p className="flex-1 truncate text-left uppercase lg:flex-none lg:text-center">
+          <a
+            href={site.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 uppercase sm:hidden"
+          >
+            <MessageCircle className="h-3 w-3" aria-hidden /> WhatsApp us
+          </a>
+          <p className="hidden flex-1 truncate text-left uppercase sm:block lg:flex-none lg:text-center">
             Complimentary insured delivery
             <span className="hidden sm:inline"> to {market.to}</span>
           </p>
@@ -105,7 +113,7 @@ export function Header() {
               id="market"
               value={market.id}
               onChange={(e) => setMarket(e.target.value as MarketId)}
-              className="max-w-[7.5rem] cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em] lg:max-w-none"
+              className="max-w-[11rem] cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em] lg:max-w-none"
             >
               {markets.map((m) => (
                 <option key={m.id} value={m.id}>

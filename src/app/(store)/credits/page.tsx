@@ -33,19 +33,12 @@ export default function CreditsPage() {
         crumbs={[{ label: "Photo credits" }]}
         eyebrow="Credits"
         title="Photography"
-        intro="Diamond, gemstone and ring studio images are Aurevane's own renders. Until our own campaign photography is ready, this site also uses photographs and film published on Unsplash and Pexels under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
+        intro="The homepage film and the diamond, gemstone and ring studio images are Aurevane's own renders. Until our own campaign photography is ready, this site also uses photographs and film published on Unsplash and Pexels under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
       />
       <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8">
         <p className="mb-6 text-sm text-muted">
-          Homepage film: “Close-up of elegant woman showcasing stunning jewelry”
-          by Ali Usman,{" "}
-          <a
-            href="https://www.pexels.com/video/31291145/"
-            className="underline underline-offset-4"
-          >
-            Pexels
-          </a>
-          .
+          Homepage film: Aurevane's own film, rendered from our 3D models of our
+          diamonds, gemstones and rings.
         </p>
         <p className="text-sm text-muted">
           Licence:{" "}

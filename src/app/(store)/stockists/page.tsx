@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
+import { asset } from "@/lib/asset";
 import { formatPrice } from "@/lib/currency";
 import {
   lineSheet,
@@ -107,7 +108,7 @@ export default function StockistsPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href="/stockists/line-sheet.csv"
+              href={asset("/stockists/line-sheet.csv")}
               download
               className="btn btn-outline"
             >

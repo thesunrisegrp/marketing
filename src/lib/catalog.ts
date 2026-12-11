@@ -1,3 +1,4 @@
+import { asset } from "./asset";
 import { certificationFor } from "./certification";
 import { type DesignPhoto, designPhotos } from "./photos";
 
@@ -295,7 +296,7 @@ export function renderSrc(
   const shape = ["plain", "pave", "eternity"].includes(r.style)
     ? "round"
     : r.shape;
-  return `/rings/${r.style}-${family}-${shape}.webp`;
+  return asset(`/rings/${r.style}-${family}-${shape}.webp`);
 }
 
 export const stoneTypes: { id: StoneTypeId; label: string; short: string }[] = [

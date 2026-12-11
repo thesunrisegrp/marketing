@@ -44,6 +44,11 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   alternates: { canonical: "/" },
+  // The review copy on GitHub Pages stays out of search results; its
+  // canonical links point to the real domain.
+  ...(process.env.NEXT_PUBLIC_DEMO === "1"
+    ? { robots: { index: false, follow: false } }
+    : {}),
   openGraph: {
     type: "website",
     siteName: site.brand,
