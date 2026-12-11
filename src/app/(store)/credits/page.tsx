@@ -4,7 +4,8 @@ import { designPhotos, editorial, pexelsPage } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Photo Credits",
-  description: "Credits for the photography used on this website.",
+  description:
+    "Credits for the photography and 3D renders used on the Aurevane website, with the photographers and licences for each image.",
   alternates: { canonical: "/credits" },
   robots: { index: false },
 };

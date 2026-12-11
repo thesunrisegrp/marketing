@@ -247,7 +247,8 @@ export const policies: Policy[] = [
   {
     slug: "terms",
     title: "Terms of Sale",
-    summary: "The terms that apply when you buy from Aurevane.",
+    summary:
+      "The terms that apply when you buy from Aurevane: orders, prices and taxes, delivery, returns, warranty and how to reach us.",
     sections: [
       {
         heading: "Orders and prices",

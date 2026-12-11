@@ -7,7 +7,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
   tagline: "Third-generation jewellers. Handcrafted fine jewellery.",
   description:
-    "Aurevane is a third-generation family of jewellers handcrafting fine jewellery in lab-grown and natural diamonds and gemstones, set in 10KT, 14KT and 18KT yellow, rose, white and black gold, sterling silver and platinum. Delivering to the United States, United Kingdom, Canada, Australia, the UAE, Italy and India, for private clients and retailers.",
+    "Fine jewellery handcrafted in India by third-generation jewellers: lab-grown and natural diamonds and gemstones, certified, delivered to seven countries.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
@@ -35,6 +35,13 @@ export const site = {
     "India",
   ],
 } as const;
+
+/** Trims a meta description to the length search engines show (about 155). */
+export function metaClip(text: string, max = 155) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
+}
 
 // Bios are placeholders: replace with each director's own words.
 export type Director = {

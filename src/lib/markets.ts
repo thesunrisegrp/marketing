@@ -127,6 +127,8 @@ export const markets: Market[] = [
 ];
 
 export const MARKET_COOKIE = "aur_market";
+/** Set with the first automatic choice, so the site can say so once. */
+export const MARKET_NOTICE_COOKIE = "aur_market_note";
 
 export const marketById = Object.fromEntries(
   markets.map((m) => [m.id, m]),

@@ -1,5 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { MARKET_COOKIE, marketForCountry } from "@/lib/markets";
+import {
+  MARKET_COOKIE,
+  MARKET_NOTICE_COOKIE,
+  marketForCountry,
+} from "@/lib/markets";
 import { readSession, TRADE_COOKIE } from "@/lib/trade-auth";
 
 export async function proxy(req: NextRequest) {
@@ -27,6 +31,11 @@ export async function proxy(req: NextRequest) {
     res.cookies.set(MARKET_COOKIE, marketForCountry(country), {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    res.cookies.set(MARKET_NOTICE_COOKIE, "1", {
+      path: "/",
+      maxAge: 60 * 60 * 24,
       sameSite: "lax",
     });
   }

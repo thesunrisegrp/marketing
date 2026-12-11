@@ -2,6 +2,7 @@ import {
   categories,
   collectionList,
   metals,
+  onePerDesign,
   products,
   shapes,
   stoneTypes,
@@ -45,16 +46,16 @@ ${mission}
 - Services: made-to-order and ready-to-ship jewellery, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime manufacturing warranty, 30-day returns on unworn pieces, insured worldwide shipping.
 
 ## Shop
-${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}.`).join("\n")}
+${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${onePerDesign(products.filter((p) => p.category === c.id)).length} designs, ${priceRange(c.id)}.`).join("\n")}
 - [All designs](${u}/shop)
 - [Search](${u}/search?q=oval+halo+ring): understands typos, Indian terms (jhumka, kada, mangalsutra) and descriptions.
 
 ## Collections
-${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${c.products.map((p) => p.name).join(", ")}.`).join("\n")}
+${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${[...new Set(c.products.map((p) => p.name))].join(", ")}.`).join("\n")}
 
 ## Services and company
 - [Personalise a signature ring](${u}/customise): choose one of five signature styles, a diamond shape, a carat range and a gold colour; a jeweller confirms by video call.
-- [Aurevane Light](${u}/responsibility): our commitment to communities in need.
+- [Aurevane Light](${u}/responsibility): our giving programme for children's education and health, launching in 2027.
 - [Bespoke & custom design](${u}/bespoke)
 - [Become a stockist: terms, sample line sheet and application](${u}/stockists)
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)

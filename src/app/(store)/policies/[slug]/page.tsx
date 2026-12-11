@@ -8,6 +8,7 @@ import {
   policies,
   policyBySlug,
 } from "@/lib/policies";
+import { metaClip } from "@/lib/site";
 
 export function generateStaticParams() {
   return policies.map((p) => ({ slug: p.slug }));
@@ -23,7 +24,7 @@ export async function generateMetadata({
   if (!p) return {};
   return {
     title: p.title,
-    description: p.summary,
+    description: metaClip(p.summary),
     alternates: { canonical: `/policies/${p.slug}` },
   };
 }

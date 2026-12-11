@@ -9,7 +9,7 @@ import { editorial } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Bespoke & Custom Jewellery",
   description:
-    "Commission a one-of-a-kind engagement ring or fine jewellery piece from a third-generation house of jewellers: a private video consultation, a hand-selected diamond or gemstone, a drawing made for you, and a piece finished by hand.",
+    "Commission a one-of-a-kind ring or jewel from third-generation jewellers: a video consultation, a hand-picked stone, a drawing made for you, finished by hand.",
   alternates: { canonical: "/bespoke" },
 };
 

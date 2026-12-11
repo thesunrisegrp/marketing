@@ -11,7 +11,7 @@ import {
   onePerDesign,
   products,
 } from "@/lib/catalog";
-import { site } from "@/lib/site";
+import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.id }));
@@ -27,7 +27,9 @@ export async function generateMetadata({
   if (!cat) return {};
   return {
     title: `${cat.label} in Lab-Grown & Natural Diamonds`,
-    description: `${cat.blurb} Handcrafted ${cat.label.toLowerCase()} in 10KT, 14KT and 18KT yellow, rose, white and black gold, sterling silver and platinum. Shipping to the USA, UK, Australia, UAE and Italy.`,
+    description: metaClip(
+      `${cat.blurb} Handcrafted in India in gold, platinum and silver, certified and delivered insured.`,
+    ),
     alternates: { canonical: `/shop/${cat.id}` },
   };
 }
