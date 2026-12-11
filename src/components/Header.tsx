@@ -93,11 +93,11 @@ export function Header() {
               <Video className="h-3 w-3" aria-hidden /> Video appointment
             </Link>
           </div>
-          <p className="flex-1 truncate uppercase lg:flex-none">
+          <p className="flex-1 truncate text-left uppercase lg:flex-none lg:text-center">
             Complimentary insured delivery
             <span className="hidden sm:inline"> to {market.to}</span>
           </p>
-          <div className="hidden items-center gap-5 lg:flex">
+          <div className="flex items-center gap-5">
             <label className="sr-only" htmlFor="market">
               Ship to
             </label>
@@ -105,7 +105,7 @@ export function Header() {
               id="market"
               value={market.id}
               onChange={(e) => setMarket(e.target.value as MarketId)}
-              className="cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em]"
+              className="max-w-[7.5rem] cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em] lg:max-w-none"
             >
               {markets.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -113,7 +113,10 @@ export function Header() {
                 </option>
               ))}
             </select>
-            <Link href="/retailers" className="uppercase hover:underline">
+            <Link
+              href="/retailers"
+              className="hidden uppercase hover:underline lg:inline"
+            >
               For Retailers
             </Link>
           </div>

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   type MetalFamily,
   type MetalId,
@@ -24,6 +24,7 @@ import {
   stoneLabel,
 } from "@/lib/catalog";
 import { certificationFor } from "@/lib/certification";
+import { metalsFor, pickMetal, sizeLabel } from "@/lib/markets";
 import { editorial } from "@/lib/photos";
 import { site } from "@/lib/site";
 import { CertificateCard } from "./CertificateCard";
@@ -98,22 +99,36 @@ export function ProductDetail({
   const [sizeError, setSizeError] = useState(false);
   const { price, addToBag, toggleWish, isWished, market } = useStore();
 
+  const allowed = useMemo(
+    () => metalsFor(market, p.metals),
+    [market, p.metals],
+  );
+  // Keep the chosen metal valid when the visitor's market changes.
+  useEffect(() => {
+    if (!allowed.includes(metal)) setMetal(pickMetal(market, p.metals, metal));
+  }, [allowed, market, metal, p.metals]);
+
   const isRing =
     p.category === "engagement-rings" ||
     p.category === "wedding-bands" ||
     p.category === "rings";
   const current = metalById[metal];
   const families = useMemo(() => {
-    const set = new Set<MetalFamily>(p.metals.map((m) => metalById[m].family));
+    const set = new Set<MetalFamily>(allowed.map((m) => metalById[m].family));
     return metalFamilies.filter((f) => set.has(f.id));
-  }, [p.metals]);
+  }, [allowed]);
   const karatsFor = (fam: MetalFamily) =>
-    p.metals.filter((m) => metalById[m].family === fam);
+    allowed.filter((m) => metalById[m].family === fam);
 
   const chooseFamily = (fam: MetalFamily) => {
     const opts = karatsFor(fam);
     const sameKarat = opts.find((m) => metalById[m].karat === current.karat);
-    setMetal(sameKarat ?? opts.find((m) => m.startsWith("14k")) ?? opts[0]);
+    setMetal(
+      sameKarat ??
+        opts.find((m) => m.startsWith("18k")) ??
+        opts.find((m) => m.startsWith("14k")) ??
+        opts[0],
+    );
   };
 
   const unit = p.prices[metal] ?? p.fromPrice;
@@ -215,8 +230,7 @@ export function ProductDetail({
         </p>
         <p className="mt-5 font-display text-4xl">{price(unit)}</p>
         <p className="mt-1 text-xs text-muted">
-          Indicative price in your currency. Taxes and duties confirmed before
-          payment.
+          {market.flag} {market.priceNote}
         </p>
 
         <div className="mt-8 space-y-7">
@@ -335,7 +349,13 @@ export function ProductDetail({
             <div>
               <div className="mb-2 flex justify-between text-sm">
                 <label htmlFor="size" className="font-semibold">
-                  Ring size (US)
+                  Ring size (
+                  {market.ringSizes === "US"
+                    ? "US"
+                    : market.ringSizes === "UK"
+                      ? "UK & AU letters"
+                      : "EU"}
+                  )
                 </label>
                 <Link
                   href="/guide#ring-size"
@@ -357,7 +377,7 @@ export function ProductDetail({
                 <option value="">Select your size</option>
                 {RING_SIZES.map((s) => (
                   <option key={s} value={s}>
-                    US {s}
+                    {sizeLabel(market.ringSizes, s)}
                   </option>
                 ))}
                 <option value="unsure">
@@ -476,7 +496,7 @@ export function ProductDetail({
               />
               <span>
                 Lifetime manufacturing warranty and one free resize in the first
-                30 days.
+                30 days.{market.hallmark ? ` ${market.hallmark}` : ""}
               </span>
             </li>
           </ul>

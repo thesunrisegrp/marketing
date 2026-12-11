@@ -7,6 +7,7 @@ import {
   type CategoryId,
   categories,
   gems,
+  type Karat,
   type MetalFamily,
   metalFamilies,
   type ShapeId,
@@ -17,6 +18,7 @@ import {
 import { type SearchFilters, search } from "@/lib/search";
 import { ProductCard } from "./ProductCard";
 import { GemIcon, ShapeIcon } from "./ShapeIcon";
+import { useStore } from "./StoreProvider";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "new" | "carat";
 
@@ -46,6 +48,7 @@ export function ShopView({
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  const { market } = useStore();
   const [drawer, setDrawer] = useState(false);
   const [shown, setShown] = useState(24);
   const [ai, setAi] = useState<AiState>({ status: "idle" });
@@ -60,7 +63,7 @@ export function ShopView({
     stone: list(params.get("stone")) as StoneTypeId[],
     gem: list(params.get("gem")),
     metal: list(params.get("metal")) as MetalFamily[],
-    karat: list(params.get("karat")).map(Number) as (10 | 14 | 18)[],
+    karat: list(params.get("karat")).map(Number) as Karat[],
     min: params.get("min") ? Number(params.get("min")) : undefined,
     max: params.get("max") ? Number(params.get("max")) : undefined,
     ready: params.get("ready") === "1",
@@ -248,12 +251,12 @@ export function ShopView({
           ))}
         </div>
         <div className="mt-3 flex gap-2">
-          {[10, 14, 18].map((k) => (
+          {market.karats.map((k) => (
             <button
               key={k}
               type="button"
               className="chip"
-              aria-pressed={f.karat.includes(k as 10)}
+              aria-pressed={f.karat.includes(k)}
               onClick={() => toggle("karat", f.karat.map(String), String(k))}
             >
               {k}KT gold

@@ -12,6 +12,7 @@ import {
   type CategoryId,
   categories,
   gems,
+  type Karat,
   type MetalFamily,
   type Product,
   products,
@@ -26,7 +27,7 @@ export type SearchFilters = {
   stoneTypes?: StoneTypeId[];
   gems?: string[];
   metalFamilies?: MetalFamily[];
-  karats?: (10 | 14 | 18)[];
+  karats?: Karat[];
   minPrice?: number;
   maxPrice?: number;
 };
@@ -56,8 +57,8 @@ const PHRASES: [RegExp, string][] = [
   [/\bblack\s*gold\b/g, " blackgold "],
   [/\b(sterling\s*)?silver\b|\b925\b/g, " silver "],
   [/\bplat(inum|inium)?\b|\bpt\s*950\b/g, " platinum "],
-  [/\b(10|14|18)\s*(k|kt|ct|carat|karat)\s*gold\b/g, " $1k "],
-  [/\b(10|14|18)\s*(k|kt|karat)\b/g, " $1k "],
+  [/\b(10|14|18|21|22)\s*(k|kt|ct|carat|karat)\s*gold\b/g, " $1k "],
+  [/\b(10|14|18|21|22)\s*(k|kt|karat)\b/g, " $1k "],
   [/\btoi\s*(et)?\s*moi\b|\byou\s*and\s*me\b/g, " toietmoi "],
   [/\bthree[\s-]*stone\b|\btrilogy\b|\b3[\s-]*stone\b/g, " threestone "],
   [/\bhidden[\s-]*halo\b/g, " hiddenhalo "],
@@ -354,12 +355,11 @@ export function interpret(query: string): {
   q = q.replace(/\b(\d{1,2}(?:\.\d+)?)\s*(ct|carat|carats)\b(?!\s*gold)/g, " ");
   for (const [re, rep] of PHRASES) q = q.replace(re, rep);
   const words = tokenize(q);
-  const karats: (10 | 14 | 18)[] = [];
+  const karats: Karat[] = [];
   const families: MetalFamily[] = [];
   const shapeIds: ShapeId[] = [];
   for (const w of words) {
-    if (/^(10|14|18)k$/.test(w))
-      karats.push(Number(w.slice(0, 2)) as 10 | 14 | 18);
+    if (/^(10|14|18)k$/.test(w)) karats.push(Number(w.slice(0, 2)) as Karat);
     const fam = w.match(/^(yellow|rose|white|black)gold$/)?.[1] as
       | MetalFamily
       | undefined;
@@ -396,7 +396,7 @@ export function applyFilters(list: Product[], f: SearchFilters) {
           (!f.metalFamilies?.length ||
             f.metalFamilies.includes(fam as MetalFamily)) &&
           (!f.karats?.length ||
-            f.karats.includes(Number(k.replace("k", "")) as 10 | 14 | 18))
+            f.karats.includes(Number(k.replace("k", "")) as Karat))
         );
       });
       if (!ok) return false;
