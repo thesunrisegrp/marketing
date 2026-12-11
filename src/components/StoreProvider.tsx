@@ -162,7 +162,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         });
       },
       isWished: (slug) => wishlist.includes(slug),
-      price: (usd) => formatPrice(usd, currency),
+      price: (usd) =>
+        formatPrice(usd * marketById[marketId].priceFactor, currency),
     }),
     [bag, wishlist, currency, marketId, ready, toast, showToast],
   );

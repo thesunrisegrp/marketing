@@ -11,16 +11,16 @@ import {
   type Product,
   stoneLabel,
 } from "@/lib/catalog";
+import { type Market, metalsFor, pickMetal } from "@/lib/markets";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
 /** One representative metal per colour family, so cards show simple swatches. */
-function familyOptions(p: Product) {
+function familyOptions(p: Product, market: Market) {
   const map = new Map<MetalFamily, MetalId>();
-  for (const m of p.metals) {
+  for (const m of metalsFor(market, p.metals)) {
     const fam = metalById[m].family;
-    const current = map.get(fam);
-    if (!current || m.startsWith("14k")) map.set(fam, m);
+    if (!map.has(fam)) map.set(fam, pickMetal(market, p.metals, m));
   }
   return metalFamilies
     .filter((f) => map.has(f.id))
@@ -34,10 +34,11 @@ export function ProductCard({
   product: Product;
   priority?: boolean;
 }) {
-  const { price, toggleWish, isWished } = useStore();
-  const opts = familyOptions(p);
+  const { price, toggleWish, isWished, market } = useStore();
+  const opts = familyOptions(p, market);
   const wished = isWished(p.slug);
-  const [metal, setMetal] = useState<MetalId>(p.defaultMetal);
+  const [picked, setMetal] = useState<MetalId>(p.defaultMetal);
+  const metal = pickMetal(market, p.metals, picked);
   const href = `/product/${p.slug}`;
 
   return (

@@ -368,8 +368,12 @@ export default function GuidePage() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-muted">
-              Every gold colour, yellow, rose, white and black, is available in
-              10KT, 14KT and 18KT.
+              We offer the karats each market expects: 10KT, 14KT and 18KT in
+              the United States and Canada; 14KT and 18KT in the United Kingdom
+              and Australia; 18KT in Italy and Europe; 18KT and 21KT yellow gold
+              in the UAE; and 18KT and 22KT in India. Gold for the UK is
+              hallmarked by a UK assay office, and gold for India carries a BIS
+              hallmark.
             </p>
           </Chapter>
 

@@ -47,8 +47,12 @@ export type MetalId =
   | "18k-rose"
   | "18k-white"
   | "18k-black"
+  | "21k-yellow"
+  | "22k-yellow"
   | "silver"
   | "platinum";
+
+export type Karat = 10 | 14 | 18 | 21 | 22;
 
 export type MetalFamily =
   | "yellow"
@@ -63,7 +67,7 @@ export type Metal = {
   label: string;
   short: string;
   family: MetalFamily;
-  karat?: 10 | 14 | 18;
+  karat?: Karat;
   /** Indicative USD per gram of finished alloy, including workshop loss. */
   rate: number;
 };
@@ -84,6 +88,24 @@ export const metals: Metal[] = (
         family,
         karat,
         rate: family === "black" ? rate + 4 : rate,
+      }),
+    ),
+  )
+  .concat(
+    // High-karat yellow gold for the UAE (21KT) and India (22KT).
+    (
+      [
+        [21, 112],
+        [22, 117],
+      ] as const
+    ).map(
+      ([karat, rate]): Metal => ({
+        id: `${karat}k-yellow` as MetalId,
+        label: `${karat}KT Yellow Gold`,
+        short: `${karat}KT Yellow`,
+        family: "yellow",
+        karat,
+        rate,
       }),
     ),
   )
