@@ -44,11 +44,6 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   alternates: { canonical: "/" },
-  // The review copy on GitHub Pages stays out of search results; its
-  // canonical links point to the real domain.
-  ...(process.env.NEXT_PUBLIC_DEMO === "1"
-    ? { robots: { index: false, follow: false } }
-    : {}),
   openGraph: {
     type: "website",
     siteName: site.brand,
@@ -62,16 +57,21 @@ export const metadata: Metadata = {
     title: site.name,
     description: site.tagline,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  // The review copy on GitHub Pages stays out of search results; its
+  // canonical links point to the real domain.
+  robots:
+    process.env.NEXT_PUBLIC_DEMO === "1"
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   formatDetection: { telephone: true, email: true, address: true },
 };
 
