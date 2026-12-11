@@ -16,7 +16,8 @@ hard highlights gives the sparkle.
   background, output to /tmp/r2/rings. Styles: solitaire, halo, hidden-halo,
   three-stone, pave-eng, plain, pave, eternity.
 - `film.py chapter ...`: the eight chapters of the homepage film (`W`, `H`,
-  `SPP`, `FPS`, `OUT`, `FSTART`, `FEND`). `runfilm.sh` renders both cuts in
-  short chunks to keep memory flat; `encode.sh` builds `public/film`.
+  `SPP`, `FPS`, `OUT`, `FSTART`, `FEND`). `runfilm.sh` renders the chapters
+  at 12 fps in short chunks to keep memory flat; `encode.sh` joins them into
+  a 24 fps loop with motion interpolation and writes `public/film`.
 
 Copy the results into `public/stones`, `public/gems` and `public/rings`.
