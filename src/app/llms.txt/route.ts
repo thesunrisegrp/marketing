@@ -56,6 +56,7 @@ ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.mean
 - [Personalise a signature ring](${u}/customise): choose one of five signature styles, a diamond shape, a carat range and a gold colour; a jeweller confirms by video call.
 - [Aurevane Light](${u}/responsibility): our commitment to communities in need.
 - [Bespoke & custom design](${u}/bespoke)
+- [Become a stockist: terms, sample line sheet and application](${u}/stockists)
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
 - [Diamond, gemstone & metal guide](${u}/guide)

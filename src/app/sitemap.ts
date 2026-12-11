@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/customise", 0.8),
     page("/responsibility", 0.5, "monthly"),
     page("/bespoke", 0.7, "monthly"),
-    page("/retailers", 0.4, "monthly"),
+    page("/stockists", 0.5, "monthly"),
     page("/about", 0.6, "monthly"),
     page("/guide", 0.6, "monthly"),
     page("/contact", 0.5, "monthly"),
