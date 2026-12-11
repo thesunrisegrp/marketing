@@ -1,6 +1,6 @@
 import numpy as np, math, sys, os
 import mitsuba as mi
-mi.set_variant('scalar_rgb')
+mi.set_variant(os.environ.get('VARIANT','llvm_ad_rgb'))
 from PIL import Image
 
 def resample(poly, n):
@@ -125,48 +125,59 @@ def write_obj(V,F,path):
         for v in V: fh.write('v %f %f %f\n'%tuple(v))
         for f in F: fh.write('f %d %d %d\n'%tuple(f+1))
 
-def make_env(path,w=1024,h=512):
-    img=np.zeros((h,w,3),np.float32)
-    yy,xx=np.mgrid[0:h,0:w]
-    img[:]=0.30
-    # soft overhead dome
-    img+= (np.clip((h*0.5-yy)/(h*0.5),0,1)**2)[...,None]*0.8
-    # softboxes
-    rng=np.random.default_rng(3)
-    for k in range(9):
-        cx=rng.integers(0,w); cy=rng.integers(int(h*0.05),int(h*0.55)); bw=rng.integers(20,90); bh=rng.integers(10,60)
-        val=rng.uniform(3,9)
-        img[max(cy-bh,0):cy+bh, max(cx-bw,0):cx+bw]=val
-    # dark panels
-    for k in range(11):
-        cx=rng.integers(0,w); cy=rng.integers(int(h*0.1),int(h*0.5)); bw=rng.integers(30,80)
-        img[max(cy-40,0):cy+40, max(cx-bw,0):cx+bw]=0.0
+def make_env(path,w=2048,h=1024):
+    yy,xx=np.mgrid[0:h,0:w].astype(np.float32)
+    img=np.zeros((h,w,3),np.float32)+0.10
+    # soft overhead gradient (above horizon = top half after rotation)
+    img+=(np.clip((h*0.5-yy)/(h*0.5),0,1)**2)[...,None]*0.6
+    rng=np.random.default_rng(21)
+    # long vertical strip lights around the stone
+    for k in range(10):
+        cx=int(w*(k+rng.uniform(0.2,0.8))/10); bw=int(rng.uniform(10,26)); y0=int(h*rng.uniform(0.04,0.18)); y1=int(h*rng.uniform(0.32,0.48))
+        img[y0:y1,max(cx-bw,0):cx+bw]=rng.uniform(8,18)
+    # small hard sparkles
+    for k in range(60):
+        cx=rng.integers(0,w); cy=rng.integers(int(h*0.02),int(h*0.45)); r=int(rng.integers(2,6))
+        img[max(cy-r,0):cy+r,max(cx-r,0):cx+r]=rng.uniform(20,60)
+    # black flags for contrast
+    for k in range(8):
+        cx=rng.integers(0,w); cy=rng.integers(int(h*0.1),int(h*0.5)); bw=int(rng.uniform(40,120))
+        img[max(cy-60,0):cy+60,max(cx-bw,0):cx+bw]=0.0
     mi.Bitmap(img).write(path)
 
 def render(shape, out, color=None, spp=256, res=640, ior=2.417):
-    V,F=build(shape); objp='/tmp/render/%s.obj'%shape; write_obj(V,F,objp)
+    V,F=build(shape); objp='/tmp/r2/%s.obj'%shape; write_obj(V,F,objp)
     if color is None:
         bsdf={'type':'dielectric','int_ior':ior}
     else:
         bsdf={'type':'dielectric','int_ior':ior,'specular_transmittance':{'type':'rgb','value':color}}
     # tilt the stone toward the camera
-    scene=mi.load_dict({
+    scene_dict=({
      'type':'scene',
      'integrator':{'type':'path','max_depth':24,'hide_emitters':True},
      'sensor':{'type':'perspective','fov':24,
         'to_world':mi.ScalarTransform4f().look_at(origin=[0,-2.3,5.7],target=[0,0,-0.05],up=[0,1,0]),
         'film':{'type':'hdrfilm','width':res,'height':res,'pixel_format':'rgba','rfilter':{'type':'gaussian'}},
         'sampler':{'type':'independent','sample_count':spp}},
-     'env':{'type':'envmap','filename':'/tmp/render/env.exr','scale':1.0,
+     'env':{'type':'envmap','filename':'/tmp/r2/env.exr','scale':1.0,
         'to_world':mi.ScalarTransform4f().rotate([1,0,0],90)},
      'stone':{'type':'obj','filename':objp,'face_normals':True,'bsdf':bsdf,
         'to_world':mi.ScalarTransform4f().rotate([0,0,1],0)},
     })
-    img=mi.render(scene)
-    a=np.array(img)
+    if os.environ.get('DISP','1')=='1':
+        chans=[]; alpha=None
+        base=ior
+        for k,d in enumerate((-0.025,0.0,0.032) if color is None else (-0.012,0,0.016)):
+            bsdf2=dict(bsdf); bsdf2['int_ior']=base+d
+            sd=scene_dict.copy(); sd['stone']=dict(scene_dict['stone']); sd['stone']['bsdf']=bsdf2
+            im=np.array(mi.render(mi.load_dict(sd)))
+            chans.append(im[...,k]); alpha=im[...,3]
+        a=np.dstack(chans+[alpha])
+    else:
+        a=np.array(mi.render(mi.load_dict(scene_dict)))
     rgb=a[...,:3]; al=np.clip(a[...,3],0,1)
     # tonemap
-    rgb=rgb*0.95/(1+rgb*0.25); rgb=np.clip(rgb,0,1)**(1/2.2); rgb=np.clip((rgb-0.5)*1.12+0.5,0,1)
+    rgb=rgb*1.0/(1+rgb*0.18); rgb=np.clip(rgb,0,1)**(1/2.2); rgb=np.clip((rgb-0.5)*1.12+0.5,0,1)
     out_a=np.dstack([rgb, al[...,None]]) 
     im=Image.fromarray((out_a*255).astype(np.uint8),'RGBA')
     # crop to content with margin
@@ -189,17 +200,17 @@ GEMS={
  'yellow-sapphire':('radiant',(1.0,0.85,0.30),1.77),
 }
 if __name__=='__main__' and os.environ.get('GEMS'):
-    os.makedirs('/tmp/render/gems',exist_ok=True)
-    if not os.path.exists('/tmp/render/env.exr'): make_env('/tmp/render/env.exr')
+    os.makedirs('/tmp/r2/gems',exist_ok=True)
+    if not os.path.exists('/tmp/r2/env.exr'): make_env('/tmp/r2/env.exr')
     for g,(shape,col,ior) in GEMS.items():
         if sys.argv[1:] and g not in sys.argv[1:]: continue
-        render(shape,'/tmp/render/gems/%s.webp'%g,color=col,ior=ior,spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
+        render(shape,'/tmp/r2/gems/%s.webp'%g,color=col,ior=ior,spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
         print('done',g,flush=True)
     sys.exit()
 if __name__=='__main__':
-    os.makedirs('/tmp/render/out',exist_ok=True)
-    if not os.path.exists('/tmp/render/env.exr'): make_env('/tmp/render/env.exr')
+    os.makedirs('/tmp/r2/out',exist_ok=True)
+    if not os.path.exists('/tmp/r2/env.exr'): make_env('/tmp/r2/env.exr')
     which=sys.argv[1:] or list(outlines)
     for s in which:
-        render(s,'/tmp/render/out/%s.webp'%s, spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
+        render(s,'/tmp/r2/out/%s.webp'%s, spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
         print('done',s,flush=True)
