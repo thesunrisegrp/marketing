@@ -7,7 +7,7 @@ import { ShopView } from "@/components/ShopView";
 export const metadata: Metadata = {
   title: "Search",
   description:
-    "Search 200 handcrafted designs by name, stone, shape, metal, mood or simply by describing what you have in mind.",
+    "Search our signature designs by name, stone, shape, metal, mood or simply by describing what you have in mind.",
   robots: { index: false, follow: true },
 };
 

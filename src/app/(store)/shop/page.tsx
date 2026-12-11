@@ -6,7 +6,7 @@ import { ShopView } from "@/components/ShopView";
 export const metadata: Metadata = {
   title: "Shop Fine Jewellery",
   description:
-    "Shop 200 handcrafted designs: engagement rings, wedding bands, earrings, necklaces and bracelets in lab-grown and natural diamonds and gemstones, in 10KT, 14KT and 18KT gold, silver and platinum.",
+    "Sixty signature designs: engagement rings, wedding bands, earrings, necklaces and bracelets in certified lab-grown and natural diamonds and gemstones.",
   alternates: { canonical: "/shop" },
 };
 
@@ -17,7 +17,7 @@ export default function ShopPage() {
         crumbs={[{ label: "Shop" }]}
         eyebrow="The collection"
         title="Every piece, made by hand"
-        intro="Two hundred designs across fifty collections. Choose your stone, shape and metal, and our workshop crafts it to order."
+        intro="Sixty signature designs in eight collections, each in lab-grown or natural stones. Our workshop crafts every piece to order."
       />
       <div className="pt-8">
         <Suspense>

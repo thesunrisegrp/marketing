@@ -7,7 +7,7 @@ import { collectionList } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Fifty original jewellery collections, from Aurora to Luna, each handcrafted by Aurevane.",
+    "Eight signature collections, from Aurora solitaires to Celeste gemstones, each handcrafted by Aurevane.",
   alternates: { canonical: "/collections" },
 };
 

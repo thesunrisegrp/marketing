@@ -2,7 +2,8 @@ import { certificationFor } from "./certification";
 import { type DesignPhoto, designPhotos } from "./photos";
 
 /**
- * Demo catalogue: 200 listings built on real photography (see photos.ts).
+ * Demo catalogue: about 60 curated designs, each in lab-grown and (where it
+ * exists) natural stones, built on photography and studio renders.
  * Everything here is generated deterministically, so the same build always
  * produces the same products, names and prices. Replace with real inventory
  * (or a commerce backend) when ready.
@@ -552,312 +553,77 @@ export const categoryById = Object.fromEntries(
   categories.map((c) => [c.id, c]),
 ) as Record<CategoryId, Category>;
 
-/** 50 collection names, each with a meaning and a motif used by search. */
+/** Eight signature collections, each with its own story (used for SEO and search). */
 export const collections: {
   name: string;
   meaning: string;
+  story: string;
   motifs: string[];
   mood: string[];
 }[] = [
   {
     name: "Aurora",
-    meaning: "the first light of dawn; our signature line",
-    motifs: ["sunrise", "sun", "dawn", "rays"],
+    meaning: "the first light of dawn, and our signature solitaires",
+    story:
+      "Aurora is where Aurevane began: a single, exceptional diamond raised on a fine band, so that nothing stands between the stone and the light. Solitaires and trilogy rings, in lab-grown or natural diamonds.",
+    motifs: ["dawn", "sunrise", "solitaire", "classic", "signature"],
     mood: ["signature", "classic"],
   },
   {
     name: "Luna",
-    meaning: "Latin for the moon",
-    motifs: ["moon", "moonlight", "night", "crescent"],
+    meaning: "the moon and the halo of light around it",
+    story:
+      "Luna frames a centre diamond in a halo of smaller stones, the way the moon gathers light around it on a clear night. Halo and hidden-halo rings and pendants with a soft, luminous presence.",
+    motifs: ["moon", "halo", "glow", "romantic"],
     mood: ["romantic", "celestial"],
   },
   {
     name: "Stella",
-    meaning: "Latin for star",
-    motifs: ["star", "starburst", "constellation"],
-    mood: ["celestial", "playful"],
-  },
-  {
-    name: "Lumière",
-    meaning: "French for light",
-    motifs: ["light", "glow", "radiance"],
-    mood: ["minimal", "everyday"],
-  },
-  {
-    name: "Amber",
-    meaning: "the warm colour of late sun",
-    motifs: ["saffron", "warm", "sunset"],
-    mood: ["heritage", "bold"],
-  },
-  {
-    name: "Grace",
-    meaning: "for kindness worn lightly",
-    motifs: ["grace", "gentle", "soft"],
-    mood: ["romantic", "classic"],
-  },
-  {
-    name: "Twilight",
-    meaning: "the blue hour after sunset",
-    motifs: ["twilight", "evening", "dusk"],
-    mood: ["evening", "glamour"],
-  },
-  {
-    name: "Rosalind",
-    meaning: "the rose glow of early morning",
-    motifs: ["glow", "dawn", "blush"],
-    mood: ["romantic", "signature"],
-  },
-  {
-    name: "Nymphéa",
-    meaning: "the water lily",
-    motifs: ["lotus", "flower", "petal", "floral"],
-    mood: ["floral", "heritage"],
-  },
-  {
-    name: "Jasmine",
-    meaning: "the white flower of summer evenings",
-    motifs: ["jasmine", "flower", "bloom", "floral"],
-    mood: ["floral", "bridal"],
-  },
-  {
-    name: "Camellia",
-    meaning: "the winter rose",
-    motifs: ["blossom", "flower", "red", "floral"],
-    mood: ["floral", "bold"],
-  },
-  {
-    name: "Giverny",
-    meaning: "after the lily ponds of Monet's garden",
-    motifs: ["lotus", "water", "petal"],
-    mood: ["floral", "calm"],
-  },
-  {
-    name: "Marea",
-    meaning: "Italian for tide",
-    motifs: ["wave", "sea", "ocean", "tide"],
-    mood: ["nature", "modern"],
-  },
-  {
-    name: "Lucia",
-    meaning: "from the Latin lux, light",
-    motifs: ["light", "shine", "sparkle"],
-    mood: ["minimal", "modern"],
-  },
-  {
-    name: "Stellare",
-    meaning: "Italian for starry",
-    motifs: ["star", "night sky", "galaxy"],
-    mood: ["celestial", "glamour"],
-  },
-  {
-    name: "Fioralba",
-    meaning: "Italian for flower of dawn",
-    motifs: ["flower", "dawn", "petal", "floral"],
-    mood: ["floral", "romantic"],
-  },
-  {
-    name: "Vellora",
-    meaning: "a soft, veiled glow",
-    motifs: ["veil", "soft", "halo"],
-    mood: ["bridal", "romantic"],
-  },
-  {
-    name: "Serena",
-    meaning: "calm, after the Italian sereno",
-    motifs: ["calm", "clear sky", "peace"],
-    mood: ["minimal", "everyday"],
-  },
-  {
-    name: "Golden Hour",
-    meaning: "the warm hour before sunset",
-    motifs: ["gold", "path", "journey"],
-    mood: ["classic", "signature"],
-  },
-  {
-    name: "Solene",
-    meaning: "from sol, the sun",
-    motifs: ["sun", "return", "warmth"],
-    mood: ["classic", "everyday"],
-  },
-  {
-    name: "Florentine",
-    meaning: "carved like Renaissance stone",
-    motifs: ["temple", "heritage", "carving"],
-    mood: ["heritage", "bold"],
-  },
-  {
-    name: "Meridian",
-    meaning: "a single line of light",
-    motifs: ["path", "line", "connection"],
-    mood: ["minimal", "modern"],
-  },
-  {
-    name: "Prism",
-    meaning: "light divided into colour",
-    motifs: ["colour", "rainbow", "multi-colour"],
-    mood: ["playful", "bold"],
-  },
-  {
-    name: "Belvedere",
-    meaning: "a window with a beautiful view",
-    motifs: ["window", "arch", "palace", "geometric"],
-    mood: ["art deco", "heritage"],
-  },
-  {
-    name: "Arcadia",
-    meaning: "arches and colonnades",
-    motifs: ["arch", "dome", "architecture"],
-    mood: ["art deco", "heritage"],
-  },
-  {
-    name: "Diadem",
-    meaning: "the classic crown",
-    motifs: ["crown", "royal", "tiara"],
-    mood: ["royal", "glamour"],
-  },
-  {
-    name: "Isabella",
-    meaning: "named for a queen of Castile",
-    motifs: ["princess", "royal", "crown"],
-    mood: ["royal", "bridal"],
-  },
-  {
-    name: "Versailles",
-    meaning: "the gilded court",
-    motifs: ["royal", "palace", "court"],
-    mood: ["royal", "glamour"],
-  },
-  {
-    name: "Celeste",
-    meaning: "heavenly, of the sky",
-    motifs: ["sky", "cloud", "air"],
-    mood: ["celestial", "minimal"],
-  },
-  {
-    name: "Orion",
-    meaning: "the hunter's constellation",
-    motifs: ["constellation", "star", "zodiac"],
-    mood: ["celestial", "playful"],
-  },
-  {
-    name: "Ray",
-    meaning: "a single beam of light",
-    motifs: ["ray", "beam", "light"],
-    mood: ["modern", "everyday"],
-  },
-  {
-    name: "Radiance",
-    meaning: "bright, full of energy",
-    motifs: ["energy", "radiant", "bright"],
-    mood: ["bold", "modern"],
+    meaning: "Latin for star: everyday diamonds",
+    story:
+      "Stella is our everyday light: diamond studs, drops, hoops and pendants made to be worn from morning to midnight, chosen for brilliance and set close to the skin.",
+    motifs: ["star", "everyday", "sparkle", "studs", "minimal"],
+    mood: ["everyday", "minimal"],
   },
   {
     name: "Riviera",
-    meaning: "the curve of the coast",
-    motifs: ["river", "wave", "flow"],
-    mood: ["nature", "organic"],
-  },
-  {
-    name: "Laurel",
-    meaning: "the wreath of the victor",
-    motifs: ["leaf", "vine", "forest", "nature"],
-    mood: ["nature", "organic"],
-  },
-  {
-    name: "Ivy",
-    meaning: "new leaves on old stone",
-    motifs: ["leaf", "sprout", "branch", "nature"],
-    mood: ["nature", "everyday"],
-  },
-  {
-    name: "Plume",
-    meaning: "a single sweeping feather",
-    motifs: ["peacock", "feather", "bird"],
-    mood: ["heritage", "bold"],
-  },
-  {
-    name: "Odette",
-    meaning: "the swan",
-    motifs: ["swan", "bird", "grace"],
-    mood: ["romantic", "classic"],
-  },
-  {
-    name: "Papillon",
-    meaning: "French for butterfly",
-    motifs: ["butterfly", "wings"],
-    mood: ["playful", "nature"],
-  },
-  {
-    name: "Dewdrop",
-    meaning: "a single drop of light",
-    motifs: ["dot", "drop", "tiny"],
-    mood: ["minimal", "everyday"],
-  },
-  {
-    name: "The One",
-    meaning: "the solitaire, pure and simple",
-    motifs: ["single", "one", "solitaire"],
-    mood: ["minimal", "classic"],
-  },
-  {
-    name: "Duet",
-    meaning: "two, together",
-    motifs: ["together", "pair", "couple", "two"],
-    mood: ["romantic", "bridal"],
-  },
-  {
-    name: "Promise",
-    meaning: "a vow kept for life",
-    motifs: ["promise", "vow", "forever"],
-    mood: ["bridal", "romantic"],
-  },
-  {
-    name: "Eternity",
-    meaning: "endless, unbroken",
-    motifs: ["infinity", "eternal", "forever"],
-    mood: ["bridal", "classic"],
-  },
-  {
-    name: "Union",
-    meaning: "two lives joined",
-    motifs: ["union", "knot", "interlock"],
-    mood: ["bridal", "modern"],
+    meaning: "an unbroken line of diamonds, like a coastline at night",
+    story:
+      "Riviera is the art of the line: tennis bracelets, line bracelets and bangles set with matched diamonds, each one set by hand so the row flows without a break.",
+    motifs: ["tennis", "line", "riviera", "bracelet", "coast"],
+    mood: ["classic", "glamour"],
   },
   {
     name: "Heirloom",
-    meaning: "made to be handed down",
-    motifs: ["tradition", "vintage", "milgrain"],
+    meaning: "pieces made to be handed down",
+    story:
+      "Heirloom draws on the jewellery our grandfathers made: milgrain edges, vintage halos, cathedral settings, chandelier earrings and statement necklaces, made to be worn at the great occasions and handed down after them.",
+    motifs: ["vintage", "heritage", "art deco", "statement", "bridal"],
     mood: ["vintage", "heritage"],
   },
   {
-    name: "Belle Époque",
-    meaning: "the gilded age of Paris",
-    motifs: ["vintage", "antique", "filigree"],
-    mood: ["vintage", "heritage"],
+    name: "Eternity",
+    meaning: "endless, unbroken: our wedding bands",
+    story:
+      "Eternity holds our wedding bands: classic and comfort-fit bands, pavé and eternity bands, made to sit beside an engagement ring and to be worn every day for the rest of a life.",
+    motifs: ["wedding", "eternity", "band", "forever", "vow"],
+    mood: ["bridal", "classic"],
   },
   {
-    name: "Deco Lumen",
-    meaning: "Art Deco lines in light",
-    motifs: ["geometric", "deco", "lines", "1920s"],
-    mood: ["art deco", "glamour"],
+    name: "Camellia",
+    meaning: "the winter rose, for floral and romantic pieces",
+    story:
+      "Camellia is our garden: flowers, hearts and petals traced in diamonds, light and romantic, for gifts and for the pleasure of wearing something beautiful.",
+    motifs: ["flower", "floral", "heart", "petal", "romantic"],
+    mood: ["floral", "romantic"],
   },
   {
-    name: "Aurum",
-    meaning: "Latin for gold",
-    motifs: ["gold", "golden", "polished"],
-    mood: ["classic", "bold"],
-  },
-  {
-    name: "Neige",
-    meaning: "French for snow",
-    motifs: ["snow", "ice", "frost", "winter"],
-    mood: ["minimal", "glamour"],
-  },
-  {
-    name: "Terra",
-    meaning: "the quiet shapes of the earth",
-    motifs: ["earth", "organic", "pebble"],
-    mood: ["organic", "modern"],
+    name: "Celeste",
+    meaning: "the colours of the sky: our coloured gemstones",
+    story:
+      "Celeste brings colour into the house: emeralds, sapphires, rubies and aquamarines, natural or lab-grown, each identified and graded by a gemologist and set with diamonds in gold.",
+    motifs: ["gemstone", "colour", "emerald", "sapphire", "ruby"],
+    mood: ["bold", "colour"],
   },
 ];
 
@@ -926,7 +692,7 @@ function mulberry32(seed: number) {
 /** Indicative USD per carat of finished stones (centre and accents). */
 const PER_CARAT: Record<StoneTypeId, number> = {
   "lab-diamond": 620,
-  "natural-diamond": 4300,
+  "natural-diamond": 5200,
   "lab-gemstone": 240,
   "natural-gemstone": 1150,
 };
@@ -968,14 +734,153 @@ const caratFor = (cat: CategoryId, style: string, r: number) => {
   return Math.round((range[0] + r * (range[1] - range[0])) * 20) / 20;
 };
 
+/**
+ * The launch edit: about 60 hero designs (the panel asked for fewer, better
+ * pieces). Each entry takes the next photo with that style.
+ */
+const CURATED: Record<CategoryId, string[]> = {
+  "engagement-rings": [
+    "Solitaire",
+    "Halo",
+    "Three-Stone",
+    "Hidden Halo",
+    "Solitaire",
+    "Pavé",
+    "Vintage Halo",
+    "Solitaire",
+    "Cathedral",
+    "Solitaire",
+    "Baguette",
+    "Statement Solitaire",
+    "Solitaire",
+    "Halo",
+  ],
+  "wedding-bands": [
+    "Classic Band",
+    "Eternity Band",
+    "Pavé Band",
+    "Half Eternity Band",
+    "Comfort Band",
+    "Diamond Band",
+    "Two-Tone Band",
+    "Diamond Bands",
+  ],
+  rings: [
+    "Emerald Halo Ring",
+    "Sapphire Halo Ring",
+    "Ruby Cocktail Ring",
+    "Emerald Solitaire Ring",
+    "Sapphire Three-Stone Ring",
+    "Aquamarine Halo Ring",
+    "Yellow Sapphire Ring",
+    "Diamond Cocktail Ring",
+  ],
+  earrings: [
+    "Diamond Studs",
+    "Halo Studs",
+    "Diamond Drops",
+    "Diamond Hoops",
+    "Teardrop Earrings",
+    "Floral Studs",
+    "Huggie Hoops",
+    "Sapphire Drops",
+    "Chandelier Earrings",
+    "Heart Studs",
+  ],
+  necklaces: [
+    "Solitaire Pendant",
+    "Halo Pendant",
+    "Diamond Collar",
+    "Emerald Pendant Necklace",
+    "Statement Necklace",
+    "Flower Pendant",
+    "Sapphire Set",
+    "Ruby Pendant",
+    "Heritage Necklace",
+    "Layered Pendants",
+  ],
+  bracelets: [
+    "Tennis Bracelet",
+    "Diamond Bangle",
+    "Sapphire Tennis Bracelet",
+    "Line Bracelet",
+    "Tennis Bracelet",
+    "Station Bracelet",
+    "Statement Bracelet",
+    "Heart Bracelet",
+    "Diamond Bracelet",
+    "Gold Diamond Bracelet",
+  ],
+};
+
+function collectionFor(d: DesignPhoto) {
+  const st = d.style.toLowerCase();
+  const name =
+    d.gem !== "diamond"
+      ? "Celeste"
+      : d.category === "wedding-bands" || st.includes("bridal")
+        ? "Eternity"
+        : /tennis|line|station|bangle|bracelet/.test(st)
+          ? "Riviera"
+          : /vintage|cathedral|baguette|heritage|chandelier|collar|statement|cluster|cocktail/.test(
+                st,
+              )
+            ? "Heirloom"
+            : /floral|flower|heart|rose/.test(st)
+              ? "Camellia"
+              : st.includes("halo")
+                ? "Luna"
+                : d.category === "engagement-rings" ||
+                    /solitaire|three|pav/.test(st)
+                  ? "Aurora"
+                  : "Stella";
+  return collections.find((c) => c.name === name) ?? collections[0];
+}
+
+/** Short, clear form names: "Solitaire", "Tennis Bracelet", "Studs". */
+function formName(d: DesignPhoto, cat: Category) {
+  let f =
+    d.category === "wedding-bands"
+      ? d.style
+      : d.style
+          .replace(/^(Diamond|Gold Diamond|Gold) /, "")
+          .replace(/^Diamond$/, cat.singular);
+  if (d.category === "engagement-rings" && f === "Pavé") f = "Pavé Solitaire";
+  if (d.category === "engagement-rings" && f === "Baguette")
+    f = "Baguette Trilogy";
+  if (f === "Three-Stone") f = "Trilogy";
+  if (!NOUN.test(f) && d.category !== "engagement-rings")
+    f = `${f} ${cat.singular}`;
+  return f;
+}
+
+const SOLITAIRE_SHAPES: ShapeId[] = [
+  "round",
+  "oval",
+  "cushion",
+  "radiant",
+  "pear",
+];
+
 function buildCatalog(): Product[] {
   const rand = mulberry32(2026);
-  // Interleave categories so collections and the default grid feel varied.
-  const byCat = new Map<CategoryId, DesignPhoto[]>();
+  const pool = new Map<CategoryId, DesignPhoto[]>();
   for (const d of designPhotos)
+    pool.set(d.category, [...(pool.get(d.category) ?? []), d]);
+  const picked: DesignPhoto[] = [];
+  for (const c of categories) {
+    const left = [...(pool.get(c.id) ?? [])];
+    for (const style of CURATED[c.id]) {
+      const i = left.findIndex((d) => d.style === style);
+      if (i >= 0) picked.push(...left.splice(i, 1));
+    }
+  }
+  // Interleave categories so the default grid feels varied.
+  const byCat = new Map<CategoryId, DesignPhoto[]>();
+  for (const d of picked)
     byCat.set(d.category, [...(byCat.get(d.category) ?? []), d]);
   const order: DesignPhoto[] = [];
-  while (order.length < designPhotos.length) {
+  while (order.length < picked.length) {
     for (const c of categories) {
       const next = byCat.get(c.id)?.shift();
       if (next) order.push(next);
@@ -983,13 +888,32 @@ function buildCatalog(): Product[] {
   }
 
   const usedNames = new Set<string>();
-  const designs = order.map((d, i) => {
-    const col = collections[i % collections.length];
+  let solitaireShape = 0;
+  const designs = order.map((d0, i) => {
+    let d = d0;
+    // Unknown solitaire shapes get a distinct classic shape each.
+    if (
+      d.category === "engagement-rings" &&
+      !d.shape &&
+      /solitaire/i.test(d.style)
+    ) {
+      d = {
+        ...d,
+        shape: SOLITAIRE_SHAPES[solitaireShape++ % SOLITAIRE_SHAPES.length],
+      };
+    }
+    const col = collectionFor(d);
     const cat = categoryById[d.category];
-    let name = `${col.name} ${d.style}`;
-    if (!NOUN.test(name)) name = `${name} ${cat.singular}`;
-    if (usedNames.has(name))
-      name = `${collections[(i + 17) % collections.length].name} ${name.split(" ").slice(1).join(" ")}`;
+    const form = formName(d, cat);
+    const shapeWord =
+      d.shape && d.category === "engagement-rings"
+        ? `${d.shape[0].toUpperCase()}${d.shape.slice(1)} `
+        : "";
+    // "Eternity Eternity Band" reads as "Eternity Band".
+    let name = form.startsWith(col.name) ? form : `${col.name} ${form}`;
+    if (usedNames.has(name)) name = `${col.name} ${shapeWord}${form}`;
+    if (usedNames.has(name)) name = `${col.name} Grand ${form}`;
+    if (usedNames.has(name)) name = `${col.name} Petite ${form}`;
     usedNames.add(name);
     return { d, col, cat, name, idx: i };
   });
@@ -1035,8 +959,17 @@ function buildCatalog(): Product[] {
         : shown === "rose"
           ? "14k-rose"
           : "14k-white";
+    // Natural centre stones rise faster than carat weight (1.5 ct around
+    // US$9,500 for the stone alone); accent diamonds are priced per carat.
+    const centre =
+      stoneType === "natural-diamond" &&
+      (d.category === "engagement-rings" || d.category === "rings");
     const stoneValue =
-      carat *
+      (centre
+        ? carat ** 1.5
+        : stoneType === "natural-diamond"
+          ? carat * 0.55
+          : carat) *
       PER_CARAT[stoneType] *
       (isDiamond
         ? 1
@@ -1165,10 +1098,10 @@ function buildCatalog(): Product[] {
     });
   };
 
-  // Every design in its lab-grown version, then natural versions until 200.
+  // Every design in its lab-grown version, and natural where it exists. The
+  // two share a design and are shown as one piece with an origin choice.
   for (const x of designs) pushListing(x, false);
   for (const x of designs) {
-    if (products.length >= 200) break;
     const gem = gemById[x.d.gem];
     if (gem && !gem.lab && gem.id !== "diamond") continue;
     pushListing(x, true);
@@ -1186,10 +1119,29 @@ function buildCatalog(): Product[] {
 export const products: Product[] = buildCatalog();
 export const productBySlug = new Map(products.map((p) => [p.slug, p]));
 
+/**
+ * One listing per design: the lab-grown version unless the shopper asked for
+ * natural stones. The other origin is offered on the product page.
+ */
+export function onePerDesign(list: Product[], preferNatural = false) {
+  const seen = new Map<string, Product>();
+  for (const p of list) {
+    const cur = seen.get(p.designId);
+    const natural = p.stoneType.startsWith("natural");
+    if (!cur) seen.set(p.designId, p);
+    else if (
+      natural === preferNatural &&
+      cur.stoneType.startsWith("natural") !== preferNatural
+    )
+      seen.set(p.designId, p);
+  }
+  return list.filter((p) => seen.get(p.designId) === p);
+}
+
 export const collectionList = collections.map((c) => ({
   ...c,
   slug: slugify(c.name),
-  products: products.filter((p) => p.collection === c.name),
+  products: onePerDesign(products.filter((p) => p.collection === c.name)),
 }));
 
 export function shapeLabel(id: ShapeId) {
@@ -1212,6 +1164,6 @@ export function builderPrice(
       cat.grams * m.rate * (metal === "platinum" ? 1.35 : 1) +
       // Natural diamond prices rise faster than carat weight.
       PER_CARAT[stoneType] *
-        (stoneType === "natural-diamond" ? carat ** 1.4 : carat),
+        (stoneType === "natural-diamond" ? carat ** 1.5 : carat),
   );
 }

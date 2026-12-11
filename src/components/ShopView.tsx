@@ -10,6 +10,7 @@ import {
   type Karat,
   type MetalFamily,
   metalFamilies,
+  onePerDesign,
   type ShapeId,
   type StoneTypeId,
   shapes,
@@ -116,7 +117,12 @@ export function ShopView({
     const base = useAi
       ? search(ai.query ?? "", { ...ai.filters, ...stripEmpty(manual) })
       : search(q, manual);
-    let items = base.results;
+    const wantsNatural =
+      f.stone.length > 0 && f.stone.every((s) => s.startsWith("natural"));
+    let items =
+      f.stone.length === 2 || f.stone.length > 3
+        ? base.results
+        : onePerDesign(base.results, wantsNatural);
     if (f.ready) items = items.filter((p) => p.readyToShip);
     const sorted = [...items];
     if (f.sort === "price-asc")
