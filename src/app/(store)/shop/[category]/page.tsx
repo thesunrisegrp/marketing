@@ -8,6 +8,7 @@ import {
   type CategoryId,
   categories,
   categoryById,
+  onePerDesign,
   products,
 } from "@/lib/catalog";
 import { site } from "@/lib/site";
@@ -39,7 +40,7 @@ export default async function CategoryPage({
   const { category } = await params;
   const cat = categoryById[category as CategoryId];
   if (!cat) notFound();
-  const items = products.filter((p) => p.category === cat.id);
+  const items = onePerDesign(products.filter((p) => p.category === cat.id));
 
   return (
     <>

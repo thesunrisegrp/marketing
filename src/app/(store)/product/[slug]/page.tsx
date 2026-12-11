@@ -9,6 +9,7 @@ import {
   categoryById,
   gemById,
   metalById,
+  onePerDesign,
   productBySlug,
   products,
   shapeLabel,
@@ -80,7 +81,7 @@ export default async function ProductPage({
         x.stoneType === p.stoneType,
     )
     .slice(0, 8 - sameCollection.length);
-  const related = [...sameCollection, ...similar].slice(0, 4);
+  const related = onePerDesign([...sameCollection, ...similar]).slice(0, 4);
   const url = `${site.url}/product/${p.slug}`;
 
   return (

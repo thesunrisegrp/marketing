@@ -87,8 +87,7 @@ export function BagView() {
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <p className="font-display text-3xl">Your bag is empty</p>
         <p className="mt-2 text-muted">
-          Discover two hundred handcrafted designs, or save favourites to your
-          wishlist.
+          Discover sixty signature designs, or save favourites to your wishlist.
         </p>
         <Link href="/shop" className="btn btn-primary mt-8">
           Shop the collection

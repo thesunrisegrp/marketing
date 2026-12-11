@@ -19,7 +19,11 @@ export async function generateMetadata({
   if (!c) return {};
   return {
     title: `${c.name} Collection`,
-    description: `The ${c.name} collection, named for ${c.meaning}. ${c.products.map((p) => p.name).join(", ")}. Handcrafted fine jewellery by Aurevane.`,
+    description:
+      `${c.name} by Aurevane: ${c.meaning}. ${c.products.length} handcrafted designs in lab-grown or natural stones.`.slice(
+        0,
+        158,
+      ),
     alternates: { canonical: `/collections/${c.slug}` },
   };
 }
@@ -44,7 +48,7 @@ export default async function CollectionPage({
         ]}
         eyebrow={c.mood.join(" · ")}
         title={`The ${c.name} collection`}
-        intro={`Named for ${c.meaning}. ${c.products.length} pieces, each handcrafted to order in your choice of metal.`}
+        intro={`${c.story} ${c.products.length} designs, each handcrafted to order.`}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
