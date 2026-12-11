@@ -1,6 +1,14 @@
 "use client";
 
-import { Heart, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
+import {
+  Heart,
+  Menu,
+  MessageCircle,
+  Search,
+  ShoppingBag,
+  Video,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -68,12 +76,23 @@ export function Header() {
     <>
       <div className="border-b border-line bg-champagne text-center text-[0.68rem] tracking-[0.14em] text-ink">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 lg:px-10">
-          <a
-            href={site.phoneHref}
-            className="hidden items-center gap-2 hover:underline lg:flex"
-          >
-            <Phone className="h-3 w-3" aria-hidden /> {site.phone}
-          </a>
+          <div className="hidden items-center gap-5 uppercase lg:flex">
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:underline"
+            >
+              <MessageCircle className="h-3 w-3" aria-hidden /> WhatsApp a
+              jeweller
+            </a>
+            <Link
+              href="/contact#appointment"
+              className="flex items-center gap-2 hover:underline"
+            >
+              <Video className="h-3 w-3" aria-hidden /> Video appointment
+            </Link>
+          </div>
           <p className="flex-1 truncate uppercase lg:flex-none">
             Complimentary insured delivery
             <span className="hidden sm:inline"> to {market.to}</span>

@@ -6,6 +6,7 @@ import {
   shapes,
   stoneTypes,
 } from "@/lib/catalog";
+import { certificationSummary } from "@/lib/certification";
 import { faqs } from "@/lib/faq";
 import { policies } from "@/lib/policies";
 import { directors, mission, site } from "@/lib/site";
@@ -36,10 +37,12 @@ ${mission}
 - Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Gemstones include emerald, blue, pink and yellow sapphire, ruby, morganite, aquamarine, tanzanite and amethyst.
 - Metals: ${metals.map((m) => m.label).join(", ")}.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.
-- Markets: ${site.markets.join(", ")} (and India).
+- Markets: ${site.markets.join(", ")}.
+- Certification: ${certificationSummary}
+- Made in: handcrafted in the family workshop in India.
 - Directors: ${directors.map((d) => `${d.name} (${d.role})`).join(", ")}.
-- Contact: ${site.phone} · ${site.email} · ${site.address.full}. WhatsApp: ${site.whatsappHref}
-- Services: made-to-order and ready-to-ship jewellery, bespoke design with 3D render approval, wholesale and private-label manufacturing, lifetime manufacturing warranty, 30-day returns on unworn pieces, insured worldwide shipping.
+- Contact: WhatsApp ${site.whatsappHref} · ${site.email} · private video appointments at ${u}/contact#appointment.
+- Services: made-to-order and ready-to-ship jewellery, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime manufacturing warranty, 30-day returns on unworn pieces, insured worldwide shipping.
 
 ## Shop
 ${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}.`).join("\n")}

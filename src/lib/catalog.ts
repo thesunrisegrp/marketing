@@ -1,3 +1,4 @@
+import { certificationFor } from "./certification";
 import { type DesignPhoto, designPhotos } from "./photos";
 
 /**
@@ -1073,12 +1074,6 @@ function buildCatalog(): Product[] {
               label: "Colour / clarity",
               value: natural ? "G–H / VS2 or better" : "E–F / VS1 or better",
             },
-            {
-              label: "Certificate",
-              value: natural
-                ? "GIA or IGI for centre stones 0.50 ct+"
-                : "IGI for centre stones 0.50 ct+",
-            },
           ]
         : [
             {
@@ -1086,6 +1081,10 @@ function buildCatalog(): Product[] {
               value: natural ? "Natural, treatments disclosed" : "Lab-created",
             },
           ]),
+      {
+        label: "Certification",
+        value: certificationFor(stoneType, carat).label,
+      },
       { label: "Approx. metal weight", value: `${grams.toFixed(1)} g in 14KT` },
     ];
 

@@ -68,6 +68,7 @@ const toc = [
   ["#shapes", "Shapes"],
   ["#metals", "Metals & karats"],
   ["#ring-size", "Ring size"],
+  ["#certification", "Certification"],
   ["#faq", "Questions"],
 ];
 
@@ -89,8 +90,8 @@ const labNatural = [
   ],
   [
     "Grading",
-    "Graded by IGI and laser-inscribed as lab-grown.",
-    "Graded by GIA or IGI; Kimberley Process compliant.",
+    "IGI or GIA certificate from 1 ct; GIA-gemologist report below.",
+    "IGI or GIA certificate from 1 ct; Kimberley Process compliant.",
   ],
 ];
 
@@ -418,7 +419,40 @@ export default function GuidePage() {
             </p>
           </Chapter>
 
-          <Chapter id="faq" n="06" title="Questions">
+          <Chapter id="certification" n="06" title="Certification">
+            <ul className="grid gap-px bg-line sm:grid-cols-3">
+              {[
+                [
+                  "Diamonds, 1 ct and above",
+                  "IGI or GIA certificate",
+                  "Natural or lab-grown, graded by the International Gemological Institute or the Gemological Institute of America.",
+                ],
+                [
+                  "Diamonds below 1 ct",
+                  "GIA-gemologist report",
+                  "Graded by a GIA-trained gemologist, with a written report for your piece.",
+                ],
+                [
+                  "Coloured gemstones",
+                  "Gemologist report",
+                  "Identified and graded by a qualified gemologist. An IGI certificate can be added for US$175.",
+                ],
+              ].map(([t, c, d]) => (
+                <li key={t} className="bg-white p-8">
+                  <p className="text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+                    {t}
+                  </p>
+                  <p className="mt-4 font-display text-2xl">{c}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted">
+              Every Aurevane piece is certified, and the certificate or report
+              travels with it in the presentation box.
+            </p>
+          </Chapter>
+          <Chapter id="faq" n="07" title="Questions">
             <FaqList items={faqs} />
           </Chapter>
         </div>
