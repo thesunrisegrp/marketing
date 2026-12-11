@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { Photo } from "@/components/Photo";
 import { editorial } from "@/lib/photos";
+import { termsAtAGlance } from "@/lib/stockists";
 import {
   DEMO_ACCOUNT,
   demoEnabled,
@@ -109,14 +109,30 @@ export default async function TradeHome({
 
       <section className="mx-auto grid max-w-[1440px] gap-12 px-6 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-24 lg:px-10">
         <div>
-          <p className="eyebrow">New partners</p>
-          <h2 className="mt-5 font-display text-4xl">Request trade access</h2>
+          <p className="eyebrow">Not a partner yet?</p>
+          <h2 className="mt-5 font-display text-4xl">Become a stockist</h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
-            Tell us about your business. Once approved, we will send you a
-            personal login for the retailer portal.
+            See why stores stock Aurevane, our terms at a glance and a sample
+            line sheet, then apply in two minutes. We answer within two working
+            days.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/stockists#apply" className="btn btn-primary">
+              Apply to stock
+            </Link>
+            <Link href="/stockists" className="btn btn-outline">
+              Terms and line sheet
+            </Link>
+          </div>
         </div>
-        <EnquiryForm kind="Trade" />
+        <dl className="divide-y divide-line border-y border-line text-sm">
+          {termsAtAGlance.slice(0, 5).map(([k, v]) => (
+            <div key={k} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr]">
+              <dt className="label-caps text-muted">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );

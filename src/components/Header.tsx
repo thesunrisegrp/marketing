@@ -74,7 +74,7 @@ export function Header() {
 
   return (
     <>
-      <div className="border-b border-line bg-champagne text-center text-[0.68rem] tracking-[0.14em] text-ink">
+      <div className="no-print border-b border-line bg-champagne text-center text-[0.68rem] tracking-[0.14em] text-ink">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 lg:px-10">
           <div className="hidden items-center gap-5 uppercase lg:flex">
             <a
@@ -114,7 +114,7 @@ export function Header() {
               ))}
             </select>
             <Link
-              href="/retailers"
+              href="/stockists"
               className="hidden uppercase hover:underline lg:inline"
             >
               For Retailers
@@ -381,7 +381,7 @@ export function Header() {
             <a href={`mailto:${site.email}`} className="block">
               {site.email}
             </a>
-            <Link href="/retailers" className="label-caps block pt-3">
+            <Link href="/stockists" className="label-caps block pt-3">
               For Retailers
             </Link>
           </div>

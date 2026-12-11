@@ -45,6 +45,8 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
     country: "",
     topic: topics[kind][0],
     budget: "",
+    taxId: "",
+    store: "",
     message: "",
   });
   const [done, setDone] = useState(false);
@@ -68,6 +70,8 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
       form.phone && `Phone: ${form.phone}`,
       form.company && `Company: ${form.company}`,
       form.country && `Country: ${form.country}`,
+      form.taxId && `Tax / resale number: ${form.taxId}`,
+      form.store && `Store website or Instagram: ${form.store}`,
       form.budget &&
         `${kind === "Trade" ? "Expected volume" : "Budget"}: ${form.budget}`,
     ]
@@ -78,7 +82,9 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
     return (
       <div className="mt-4 bg-maroon-soft p-5 text-sm text-ink">
         Thank you. Your message is ready in your email app; press send and we
-        will reply within one business day. You can also reach us on{" "}
+        will reply within{" "}
+        {kind === "Trade" ? "two working days" : "one business day"}. You can
+        also reach us on{" "}
         <a href={site.whatsappHref} className="underline">
           WhatsApp
         </a>{" "}
@@ -140,13 +146,30 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
         />
       )}
       {kind === "Trade" && (
-        <input
-          className="field"
-          placeholder="Country"
-          autoComplete="country-name"
-          value={form.country}
-          onChange={set("country")}
-        />
+        <>
+          <input
+            required
+            className="field"
+            placeholder="Country"
+            autoComplete="country-name"
+            value={form.country}
+            onChange={set("country")}
+          />
+          <input
+            className="field"
+            placeholder="Tax, VAT or resale number"
+            value={form.taxId}
+            onChange={set("taxId")}
+          />
+          <input
+            required
+            className="field sm:col-span-2"
+            placeholder="Store website or Instagram"
+            autoComplete="url"
+            value={form.store}
+            onChange={set("store")}
+          />
+        </>
       )}
       <select
         className="field"
@@ -173,7 +196,11 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
       <textarea
         required
         className="field min-h-28 sm:col-span-2"
-        placeholder="Tell us what you have in mind"
+        placeholder={
+          kind === "Trade"
+            ? "Tell us about your store and what you would like to stock"
+            : "Tell us what you have in mind"
+        }
         value={form.message}
         onChange={set("message")}
       />
