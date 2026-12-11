@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Award,
   Heart,
   MessageCircle,
   Plus,
@@ -22,8 +23,10 @@ import {
   shapeLabel,
   stoneLabel,
 } from "@/lib/catalog";
+import { certificationFor } from "@/lib/certification";
 import { editorial } from "@/lib/photos";
 import { site } from "@/lib/site";
+import { CertificateCard } from "./CertificateCard";
 import { Photo } from "./Photo";
 import { ProductImage } from "./ProductImage";
 import { ShapeIcon } from "./ShapeIcon";
@@ -93,7 +96,7 @@ export function ProductDetail({
   const [size, setSize] = useState("");
   const [engraving, setEngraving] = useState("");
   const [sizeError, setSizeError] = useState(false);
-  const { price, addToBag, toggleWish, isWished } = useStore();
+  const { price, addToBag, toggleWish, isWished, market } = useStore();
 
   const isRing =
     p.category === "engagement-rings" ||
@@ -435,6 +438,15 @@ export function ProductDetail({
 
           <ul className="space-y-3 bg-white p-5 text-sm ring-1 ring-line">
             <li className="flex gap-3">
+              <Award className="h-5 w-5 shrink-0 text-maroon" aria-hidden />
+              <span>
+                <strong className="font-medium">
+                  {certificationFor(p.stoneType, p.carat).label}.
+                </strong>{" "}
+                Every Aurevane piece is certified.
+              </span>
+            </li>
+            <li className="flex gap-3">
               <Truck className="h-5 w-5 shrink-0 text-maroon" aria-hidden />
               <span>
                 {p.readyToShip
@@ -474,6 +486,9 @@ export function ProductDetail({
           <Accordion title="Description" open>
             <p className="leading-relaxed text-muted">{p.description}</p>
           </Accordion>
+          <Accordion title="Certification">
+            <CertificateCard product={p} />
+          </Accordion>
           <Accordion title="Specifications">
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
               {p.details.map((d) => (
@@ -488,8 +503,8 @@ export function ProductDetail({
           </Accordion>
           <Accordion title="Shipping & returns">
             <p className="text-sm leading-relaxed text-muted">
-              Complimentary insured shipping on orders over US$500 to the USA,
-              UK, Australia, UAE and Italy. Every parcel is discreet and
+              Complimentary insured delivery to {market.to}, in our presentation
+              box with the piece's certificate. Every parcel is discreet and
               requires a signature. Return unworn pieces within 30 days of
               delivery. Engraved and bespoke pieces are final sale.
             </p>

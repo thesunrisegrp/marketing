@@ -20,7 +20,7 @@ const values = [
   {
     n: "II",
     t: "Honest stones",
-    d: "Lab-grown or natural, every stone is disclosed as what it is, and centre diamonds come with a grading report.",
+    d: "Lab-grown or natural, every stone is disclosed as what it is, and every piece is certified: IGI or GIA from one carat, a GIA-gemologist report below.",
   },
   {
     n: "III",

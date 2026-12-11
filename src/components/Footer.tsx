@@ -103,7 +103,8 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-3 text-[0.68rem] uppercase tracking-[0.16em] text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}
+            © {new Date().getFullYear()} {site.name} · {site.legalName} ·
+            Handcrafted in India
           </p>
           <p>{site.markets.join(" · ")}</p>
         </div>

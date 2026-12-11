@@ -32,7 +32,6 @@ export default function ContactPage() {
 
       <section className="mx-auto grid max-w-[1440px] border-y border-line sm:grid-cols-3">
         {[
-          { label: "Call us", value: site.phone, href: site.phoneHref },
           {
             label: "WhatsApp",
             value: "Message a jeweller",
@@ -43,6 +42,7 @@ export default function ContactPage() {
             value: site.email,
             href: `mailto:${site.email}`,
           },
+          { label: "Call us", value: site.phone, href: site.phoneHref },
         ].map((c) => (
           <a
             key={c.label}
