@@ -12,7 +12,7 @@ import { editorial } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Diamond, Gemstone & Metal Guide",
   description:
-    "Lab-grown vs natural diamonds, the 4Cs, diamond shapes, 10KT vs 14KT vs 18KT gold, black gold, silver and platinum, and a ring size chart, from third-generation jewellers.",
+    "Lab-grown vs natural diamonds, the 4Cs, shapes, gold karats by country, certification and ring sizes, explained by third-generation jewellers.",
   alternates: { canonical: "/guide" },
 };
 

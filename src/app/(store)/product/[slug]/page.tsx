@@ -16,11 +16,14 @@ import {
   stoneLabel,
 } from "@/lib/catalog";
 import { photoSrc } from "@/lib/photo-src";
-import { site } from "@/lib/site";
+import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
+
+/** Countries we deliver to, for shipping and returns structured data. */
+const SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "AE", "IT", "IN"];
 
 export async function generateMetadata({
   params,
@@ -34,7 +37,9 @@ export async function generateMetadata({
     p.shapes.length > 1
       ? `available in ${p.shapes.length} diamond shapes,`
       : `${shapeLabel(p.shape).toLowerCase()}`;
-  const desc = `${p.name}: ${shapeText} ${stoneLabel(p.stoneType).toLowerCase()} ${p.carat.toFixed(2)} ct, handcrafted in ${p.metals.length} metal options from US$${p.fromPrice.toLocaleString("en-US")}. Free insured shipping and 30-day returns.`;
+  const desc = metaClip(
+    `${p.name}, ${shapeText} ${stoneLabel(p.stoneType).toLowerCase()}, ${p.carat.toFixed(2)} ct. Handcrafted in India from US$${p.fromPrice.toLocaleString("en-US")}. Certified, with 30-day returns.`,
+  );
   return {
     title: `${p.name} · ${stoneLabel(p.stoneType)}`,
     description: desc,
@@ -127,18 +132,51 @@ export default async function ProductPage({
               },
             ],
             offers: {
-              "@type": "AggregateOffer",
+              "@type": "Offer",
               priceCurrency: "USD",
-              lowPrice: p.fromPrice,
-              highPrice: Math.max(
-                ...Object.values(p.prices).map((x) => x ?? 0),
-              ),
-              offerCount: p.metals.length,
+              price: p.fromPrice,
               availability: p.readyToShip
                 ? "https://schema.org/InStock"
                 : "https://schema.org/MadeToOrder",
+              itemCondition: "https://schema.org/NewCondition",
               url,
               seller: { "@id": `${site.url}/#organization` },
+              shippingDetails: SHIP_COUNTRIES.map((country) => ({
+                "@type": "OfferShippingDetails",
+                shippingRate: {
+                  "@type": "MonetaryAmount",
+                  value: 0,
+                  currency: "USD",
+                },
+                shippingDestination: {
+                  "@type": "DefinedRegion",
+                  addressCountry: country,
+                },
+                deliveryTime: {
+                  "@type": "ShippingDeliveryTime",
+                  handlingTime: {
+                    "@type": "QuantitativeValue",
+                    minValue: p.readyToShip ? 1 : p.leadDays,
+                    maxValue: p.readyToShip ? 3 : p.leadDays + 5,
+                    unitCode: "DAY",
+                  },
+                  transitTime: {
+                    "@type": "QuantitativeValue",
+                    minValue: 3,
+                    maxValue: 7,
+                    unitCode: "DAY",
+                  },
+                },
+              })),
+              hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: SHIP_COUNTRIES,
+                returnPolicyCategory:
+                  "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 30,
+                returnMethod: "https://schema.org/ReturnByMail",
+                returnFees: "https://schema.org/FreeReturn",
+              },
             },
           },
           {

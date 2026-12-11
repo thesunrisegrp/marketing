@@ -1,5 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MarketNotice } from "@/components/MarketNotice";
 import { Toast } from "@/components/Toast";
 
 export default function StoreLayout({
@@ -14,6 +15,7 @@ export default function StoreLayout({
         Skip to content
       </a>
       <Header />
+      <MarketNotice />
       <main id="main">{children}</main>
       <Footer />
       <Toast />

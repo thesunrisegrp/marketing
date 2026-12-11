@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Aurevane Light · Our Commitment",
   description:
-    "Aurevane Light is our commitment to share the light of every jewel we make: supporting education, health and dignified livelihoods for children and families in underserved communities in developing countries.",
+    "Aurevane Light, launching in 2027: a share of every piece we sell will fund education and health for children in India, with a named partner and yearly report.",
   alternates: { canonical: "/responsibility" },
 };
 
@@ -34,15 +34,29 @@ const pillars = [
 const principles = [
   [
     "Given quietly",
-    "We support established, registered charities working in the communities themselves.",
+    "Through registered charities that work in the communities themselves. Until a partner is named, we do not use Aurevane Light to sell.",
   ],
   [
     "Given with every piece",
-    "A share of every Aurevane purchase, retail and wholesale, is set aside for Aurevane Light.",
+    "A fixed share of every Aurevane sale, retail and wholesale. We will publish the exact figure with our first partner.",
   ],
   [
     "Reported openly",
-    "Each year we will share where the support went and what it made possible.",
+    "A short public report every year: how much was given, to whom, and what it paid for.",
+  ],
+];
+
+const timeline: [string, string, boolean][] = [
+  ["2026", "Programme designed with our three pillars.", true],
+  [
+    "Early 2027",
+    "First partner charity named here, with the share of every sale.",
+    false,
+  ],
+  [
+    "End of 2027",
+    "First yearly report: what was given, to whom, and what it paid for.",
+    false,
   ],
 ];
 
@@ -64,7 +78,7 @@ export default function ResponsibilityPage() {
       </div>
 
       <section className="mx-auto max-w-4xl px-6 pb-24 pt-14 text-center lg:pb-32 lg:pt-20">
-        <p className="eyebrow">Aurevane Light · Our commitment</p>
+        <p className="eyebrow">Aurevane Light · Launching in 2027</p>
         <h1 className="mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
           A share of the light,
           <br />
@@ -72,10 +86,10 @@ export default function ResponsibilityPage() {
         </h1>
         <p className="mx-auto mt-8 max-w-2xl text-[1.05rem] leading-[1.85] text-muted">
           A jewel is made to celebrate a life. We believe it should also help
-          another life begin. Through Aurevane Light, every piece we make
-          contributes to children and families in underserved communities in
-          developing countries, where a little support opens a lifetime of
-          possibility.
+          another life begin. From 2027, Aurevane Light will set aside a fixed
+          share of every piece we sell for children and families in India,
+          through a registered charity we name here before the first rupee is
+          given.
         </p>
       </section>
 
@@ -107,6 +121,24 @@ export default function ResponsibilityPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-6 pb-24 lg:px-10 lg:pb-32">
+        <div className="text-center">
+          <p className="eyebrow">Where we are</p>
+          <h2 className="mt-5 font-display text-4xl">The road to launch</h2>
+        </div>
+        <ol className="mx-auto mt-14 grid max-w-5xl gap-10 md:grid-cols-3">
+          {timeline.map(([when, what, done]) => (
+            <li
+              key={when}
+              className={`border-t-2 pt-6 ${done ? "border-maroon" : "border-line"}`}
+            >
+              <p className="label-caps text-muted">{when}</p>
+              <p className="mt-3 leading-relaxed">{what}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="border-y border-line bg-champagne">

@@ -5,7 +5,7 @@ import { PageHero } from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "Personalise an Engagement Ring",
   description:
-    "Make an Aurevane signature engagement ring your own: choose one of five signature styles, a lab-grown or natural diamond in six classic shapes, and your gold or platinum. A jeweller confirms every detail with you by private video call.",
+    "Make an Aurevane engagement ring yours: five styles, six diamond shapes, lab-grown or natural, in gold or platinum, confirmed with a jeweller by video.",
   alternates: { canonical: "/customise" },
 };
 
