@@ -11,11 +11,21 @@ import {
   onePerDesign,
   products,
 } from "@/lib/catalog";
+import { type EditorialPhoto, editorial } from "@/lib/photos";
 import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.id }));
 }
+
+const categoryBanner: Partial<Record<CategoryId, EditorialPhoto>> = {
+  "engagement-rings": editorial.heroRing,
+  "wedding-bands": editorial.weddingHands,
+  rings: editorial.ringOnHand2,
+  earrings: editorial.heroEarrings,
+  necklaces: editorial.heroNecklace,
+  bracelets: editorial.braceletWrist,
+};
 
 export async function generateMetadata({
   params,
@@ -70,6 +80,7 @@ export default async function CategoryPage({
         eyebrow={`${items.length} designs`}
         title={cat.label}
         intro={cat.blurb}
+        photo={categoryBanner[cat.id]}
       />
       <div className="pt-8">
         <Suspense>
