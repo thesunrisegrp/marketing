@@ -1,0 +1,91 @@
+export const site = {
+  /** Brand name used by the logo, metadata and most copy. */
+  name: "Aurevane",
+  legalName: "The Sunrise Group",
+  brand: "Aurevane",
+  shortName: "Aurevane",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
+  tagline: "Third-generation jewellers. Handcrafted fine jewellery.",
+  description:
+    "Fine jewellery handcrafted in India by third-generation jewellers: lab-grown and natural diamonds and gemstones, certified, delivered to seven countries.",
+  phone: "+91 97690 22665",
+  phoneHref: "tel:+919769022665",
+  whatsappHref: "https://wa.me/919769022665",
+  email: "info@thesunrisegrp.com",
+  address: {
+    line1: "Shop No. 2, Chapel Road",
+    // TODO: add city, state and postcode once confirmed.
+    full: "Shop No. 2, Chapel Road",
+  },
+  // TODO: add opening hours once confirmed.
+  hours: "We reply to every message within one business day",
+  /**
+   * Optional free booking page for video appointments (for example a Google
+   * Calendar appointment schedule, Cal.com or Calendly free plan). Without
+   * it, visitors request a time by form, WhatsApp or email.
+   */
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
+  markets: [
+    "United States",
+    "United Kingdom",
+    "Australia",
+    "United Arab Emirates",
+    "Canada",
+    "Italy",
+    "India",
+  ],
+} as const;
+
+/** Trims a meta description to the length search engines show (about 155). */
+export function metaClip(text: string, max = 155) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
+}
+
+// Bios are placeholders: replace with each director's own words.
+export type Director = {
+  name: string;
+  role: string;
+  initials: string;
+  bio: string;
+};
+
+export const directors: Director[] = [
+  {
+    name: "Abhishek Waghela",
+    role: "Founder & Director",
+    initials: "AW",
+    bio: "Founder and director of Aurevane, carrying forward three generations of family craft.",
+  },
+  {
+    name: "Krish Parekh",
+    role: "Founder & Director",
+    initials: "KP",
+    bio: "Founder and director of Aurevane, carrying forward three generations of family craft.",
+  },
+  {
+    name: "Mitali Patel",
+    role: "Founder & Director",
+    initials: "MP",
+    bio: "Founder and director of Aurevane, carrying forward three generations of family craft.",
+  },
+  {
+    name: "Mr. Harry",
+    role: "Director",
+    initials: "H",
+    bio: "Director of Aurevane.",
+  },
+];
+
+export const mission =
+  "Our aim is to provide exquisite, honestly priced jewellery to the world, handcrafted with the care of three generations and made to be worn for a lifetime.";
+
+export const navCategories = [
+  { slug: "engagement-rings", label: "Engagement" },
+  { slug: "wedding-bands", label: "Wedding Bands" },
+  { slug: "rings", label: "Rings" },
+  { slug: "earrings", label: "Earrings" },
+  { slug: "necklaces", label: "Necklaces" },
+  { slug: "bracelets", label: "Bracelets" },
+] as const;
