@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { films } from "@/lib/films";
 import { designPhotos, editorial, pexelsPage } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -33,13 +34,29 @@ export default function CreditsPage() {
         crumbs={[{ label: "Photo credits" }]}
         eyebrow="Credits"
         title="Photography"
-        intro="The homepage film and the diamond, gemstone and ring studio images are Aurevane's own renders. Until our own campaign photography is ready, this site also uses photographs and film published on Unsplash and Pexels under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
+        intro="The homepage film and the diamond, gemstone and ring studio images are Aurevane's own renders. Until our own campaign photography is ready, this site also uses photographs and films published on Unsplash, Pexels and Mixkit under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
       />
       <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8">
-        <p className="mb-6 text-sm text-muted">
-          Homepage film: Aurevane's own film, rendered from our 3D models of our
-          diamonds, gemstones and rings.
+        <p className="mb-3 text-sm text-muted">
+          The Aurevane film is our own, rendered from our 3D models of our
+          diamonds, gemstones and rings. Homepage campaign films:
         </p>
+        <ul className="mb-8 list-disc space-y-1 pl-5 text-sm text-muted">
+          {Object.values(films).map((f) => (
+            <li key={f.id}>
+              {f.label}, by {f.credit.name} on{" "}
+              <a
+                href={f.credit.url}
+                rel="noopener noreferrer"
+                target="_blank"
+                className="underline underline-offset-4"
+              >
+                {f.credit.source}
+              </a>
+              .
+            </li>
+          ))}
+        </ul>
         <p className="text-sm text-muted">
           Licence:{" "}
           <a

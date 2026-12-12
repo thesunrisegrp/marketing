@@ -1,13 +1,31 @@
 import Link from "next/link";
-import { type FilmChapter, HeroFilm } from "@/components/HeroFilm";
+import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
+import { ModelVideo } from "@/components/ModelVideo";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductImage } from "@/components/ProductImage";
 import { ShapeIcon } from "@/components/ShapeIcon";
+import { WatchFilm } from "@/components/WatchFilm";
 import { asset } from "@/lib/asset";
-import { products, shapes } from "@/lib/catalog";
+import { collectionList, onePerDesign, products, shapes } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
+import { films, heroFilms, type ModelFilm } from "@/lib/films";
 import { type EditorialPhoto, editorial } from "@/lib/photos";
+
+/** Stills shown under the hero films until they start playing. */
+const heroPosters: EditorialPhoto[] = [
+  editorial.heroMain,
+  editorial.faceJewels,
+  editorial.diamondNecklaceModel,
+];
+
+const promises = [
+  "Certified diamonds",
+  "Complimentary insured delivery",
+  "30-day returns",
+  "Lifetime warranty",
+];
 
 const categoryTiles: { href: string; label: string; photo: EditorialPhoto }[] =
   [
@@ -17,9 +35,9 @@ const categoryTiles: { href: string; label: string; photo: EditorialPhoto }[] =
       photo: editorial.ringOnHand,
     },
     {
-      href: "/shop/necklaces",
-      label: "Necklaces",
-      photo: editorial.heroNecklace,
+      href: "/shop/wedding-bands",
+      label: "Wedding bands",
+      photo: editorial.weddingHands,
     },
     {
       href: "/shop/earrings",
@@ -27,110 +45,138 @@ const categoryTiles: { href: string; label: string; photo: EditorialPhoto }[] =
       photo: editorial.heroEarrings,
     },
     {
+      href: "/shop/necklaces",
+      label: "Necklaces",
+      photo: editorial.heroNecklace,
+    },
+    {
       href: "/shop/bracelets",
       label: "Bracelets",
       photo: editorial.braceletWrist,
     },
-    { href: "/shop/rings", label: "Rings", photo: editorial.ringOnHand2 },
-    {
-      href: "/shop/wedding-bands",
-      label: "Wedding bands",
-      photo: editorial.weddingHands,
-    },
   ];
 
-const services = [
+const studioRings = [
+  "/rings/halo-white-oval.webp",
+  "/rings/solitaire-yellow-round.webp",
+  "/rings/three-stone-rose-pear.webp",
+];
+const studioAlts = [
+  "Halo ring with an oval diamond in white gold",
+  "Solitaire ring with a round diamond in yellow gold",
+  "Three-stone ring with a pear diamond in rose gold",
+];
+
+const looks: {
+  film: ModelFilm;
+  poster: EditorialPhoto;
+  title: string;
+  cta: string;
+  href: string;
+}[] = [
   {
-    title: "Complimentary delivery",
-    text: "Fully insured, signed-for delivery to the United States, United Kingdom, Canada, Australia, the UAE, Italy and India.",
-    href: "/policies/shipping",
+    film: films.modelPose,
+    poster: editorial.earringSide,
+    title: "Light at every turn",
+    cta: "Shop earrings",
+    href: "/shop/earrings",
   },
   {
-    title: "Private video appointments",
-    text: "Time with a jeweller, wherever you are: we show you stones and designs live, by video call.",
-    href: "/contact#appointment",
+    film: films.eveningPose,
+    poster: editorial.diamondNecklaceModel,
+    title: "Evening, unhurried",
+    cta: "Shop necklaces",
+    href: "/shop/necklaces",
   },
   {
-    title: "Presentation box",
-    text: "Every piece arrives in our signature presentation box, ready to give, with its certificate where applicable.",
-    href: "/policies/shipping",
+    film: films.necklaceTouch,
+    poster: editorial.neckAndRing,
+    title: "Close to the heart",
+    cta: "Shop pendants",
+    href: "/shop/necklaces",
   },
   {
-    title: "Lifetime care",
-    text: "Complimentary cleaning and inspection for life, a lifetime warranty, and one free resize within 30 days.",
-    href: "/policies/warranty-and-care",
+    film: films.bridalHands,
+    poster: editorial.weddingHands,
+    title: "The day itself",
+    cta: "Shop engagement rings",
+    href: "/shop/engagement-rings",
   },
 ];
 
-/** Our own film, rendered from the 3D models in scripts/render (film.py). */
-const FILM_CHAPTER_SECONDS = 7.5;
-
-const filmChapters: FilmChapter[] = [
+const edit: { title: string; href: string; photo: EditorialPhoto }[] = [
+  { title: "Ready to ship", href: "/shop?ready=1", photo: editorial.ringBox },
   {
-    name: "Dawn",
-    title: "The first light, held forever.",
-    text: "Diamonds and gemstones, set by hand by three generations of jewellers.",
-    href: "/shop",
-    cta: "Discover the collection",
+    title: "Under US$1,000",
+    href: "/shop?max=1000",
+    photo: editorial.diamondEarrings,
   },
   {
-    name: "Shapes",
-    title: "Every shape of light.",
-    text: "Ten diamond shapes, lab-grown or natural, each one certified.",
-    href: "/guide#shapes",
-    cta: "Find your shape",
+    title: "Tennis & riviera",
+    href: "/collections/riviera",
+    photo: editorial.tennisLayers,
   },
   {
-    name: "The promise",
-    title: "One stone. One promise.",
-    text: "Solitaires made to order in our workshop, with IGI or GIA certificates from one carat.",
-    href: "/shop/engagement-rings",
-    cta: "Engagement rings",
-  },
-  {
-    name: "Halo",
-    title: "A circle of light.",
-    text: "Halo rings from the Luna collection, set stone by stone by hand.",
-    href: "/collections/luna",
-    cta: "The Luna collection",
-  },
-  {
-    name: "Colour",
-    title: "Colour, by nature.",
-    text: "Emerald, sapphire and ruby, each with a gemologist's report.",
+    title: "Coloured gemstones",
     href: "/collections/celeste",
-    cta: "Coloured gemstones",
+    photo: editorial.emeraldSet,
   },
   {
-    name: "Metal",
-    title: "Your gold, your country.",
-    text: "From 10KT to 22KT gold, platinum and silver, in the karats your country expects.",
-    href: "/guide#metals",
-    cta: "Metals and karats",
-  },
-  {
-    name: "Eternity",
-    title: "For always.",
-    text: "Wedding and eternity bands, made to match.",
+    title: "For him",
     href: "/shop/wedding-bands",
-    cta: "Wedding bands",
+    photo: editorial.weddingHands,
   },
-  {
-    name: "Made yours",
-    title: "Made yours.",
-    text: "Choose a style, a shape and a metal. A jeweller confirms every detail by video.",
-    href: "/customise",
-    cta: "Personalise a ring",
-  },
+];
+
+const comparison: [string, string, string][] = [
+  [
+    "What it is",
+    "Pure carbon crystal, grown in a laboratory over weeks",
+    "Pure carbon crystal, formed in the earth over a billion years",
+  ],
+  [
+    "Look and hardness",
+    "Identical: 10 on the Mohs scale, the same fire and sparkle",
+    "Identical: 10 on the Mohs scale, the same fire and sparkle",
+  ],
+  [
+    "Certification",
+    "IGI or GIA certificate from 1 ct; GIA-gemologist report below",
+    "IGI or GIA certificate from 1 ct; GIA-gemologist report below",
+  ],
+  [
+    "Price",
+    "Usually a fraction of a natural diamond of the same size",
+    "Higher, reflecting rarity",
+  ],
+  [
+    "Best for",
+    "A larger or finer stone for the budget",
+    "Heritage, rarity and tradition",
+  ],
+];
+
+const popular: [string, string][] = [
+  ["Oval engagement rings", "/shop/engagement-rings?shape=oval"],
+  ["Emerald cut engagement rings", "/shop/engagement-rings?shape=emerald"],
+  ["Halo engagement rings", "/collections/luna"],
+  ["Solitaire engagement rings", "/collections/aurora"],
+  ["Diamond tennis bracelets", "/collections/riviera"],
+  ["Diamond stud earrings", "/shop/earrings"],
+  ["Eternity rings", "/collections/eternity"],
+  ["Sapphire rings", "/shop?gem=blue-sapphire"],
+  ["Emerald jewellery", "/shop?gem=emerald"],
+  ["Natural diamond rings", "/shop?stone=natural-diamond"],
+  ["Lab-grown diamond necklaces", "/shop/necklaces?stone=lab-diamond"],
+  ["Men's wedding bands", "/shop/wedding-bands"],
 ];
 
 export default function Home() {
-  const signature = products
-    .filter((p) => p.bestseller && p.stoneType === "lab-diamond")
-    .slice(0, 4);
-  const natural = products
-    .filter((p) => p.stoneType === "natural-diamond" && p.isNew)
-    .slice(0, 4);
+  const signature = onePerDesign(products.filter((p) => p.bestseller)).slice(
+    0,
+    8,
+  );
+  const homeFaqs = faqs.slice(0, 6);
 
   return (
     <>
@@ -146,51 +192,79 @@ export default function Home() {
         }}
       />
 
-      {/* Hero: the film in eight chapters, each a slide with its own link */}
-      <HeroFilm
-        chapters={filmChapters}
-        seconds={FILM_CHAPTER_SECONDS}
-        base={asset("/film")}
-        label="Aurevane fine jewellery: lab-grown and natural diamonds and gemstones, handcrafted in India"
-      />
-
-      {/* House statement */}
-      <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
-        <p className="eyebrow">The house</p>
-        <p className="mt-8 font-display text-[1.7rem] leading-[1.45] sm:text-[2.1rem]">
-          Aurevane takes its name from the dawn: the moment light returns and
-          everything begins again. For three generations our family has shaped
-          that light into jewels, by hand, one stone at a time, to be worn every
-          day and treasured for a lifetime.
-        </p>
-        <Link href="/about" className="link-cta mt-10">
-          About us
-        </Link>
-      </section>
-
-      {/* Categories */}
-      <section className="mx-auto max-w-[1440px] px-4 pb-24 lg:px-10 lg:pb-32">
-        <div className="mb-10 flex items-end justify-between">
-          <h2 className="font-display text-3xl lg:text-[2.6rem]">
-            Shop by category
-          </h2>
-          <Link href="/shop" className="link-cta hidden sm:inline-flex">
-            View all
+      {/* Hero: three campaign films of models wearing the jewellery */}
+      <section className="relative h-[calc(100svh-6.25rem)] min-h-[560px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-8.5rem)] lg:min-h-[640px]">
+        <div className="absolute inset-0 grid lg:grid-cols-3">
+          {heroFilms.map((f, i) => (
+            <div
+              key={f.id}
+              className={`relative overflow-hidden ${i === 1 ? "" : "hidden lg:block"}`}
+            >
+              <Photo
+                id={heroPosters[i].id}
+                alt=""
+                priority={i === 1}
+                sizes="(min-width: 1024px) 34vw, 100vw"
+              />
+              <ModelVideo film={f} priority />
+            </div>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.7),rgba(12,10,10,0.05)_50%,rgba(12,10,10,0.2))]" />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-14 text-center lg:pb-20">
+          <p className="text-[0.68rem] uppercase tracking-[0.34em] text-white/85">
+            Aurevane · Fine jewellery, handcrafted in India
+          </p>
+          <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.3rem] uppercase leading-[1.08] tracking-[0.06em] sm:text-5xl xl:text-[4.2rem]">
+            Lab-grown &amp; natural diamonds
+          </h1>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/shop/engagement-rings" className="btn btn-light">
+              Engagement rings
+            </Link>
+            <Link href="/customise" className="btn btn-ghost-light">
+              Design your ring
+            </Link>
+          </div>
+          <Link
+            href="/shop"
+            className="mt-6 inline-block text-[0.7rem] uppercase tracking-[0.24em] underline-offset-8 hover:underline"
+          >
+            Fine jewellery
           </Link>
         </div>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
-          {categoryTiles.map((c) => (
-            <li key={c.href}>
+      </section>
+
+      {/* Promise strip */}
+      <section className="border-b border-line bg-white">
+        <ul className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-4 px-4 py-5 text-center text-[0.66rem] uppercase tracking-[0.2em] text-muted lg:grid-cols-4 lg:px-10">
+          {promises.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Shop by category */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">
+        <h2 className="text-center font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+          Shop by category
+        </h2>
+        <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
+          {categoryTiles.map((c, i) => (
+            <li
+              key={c.href}
+              className={i === 4 ? "col-span-2 sm:col-span-1" : ""}
+            >
               <Link href={c.href} className="group block">
                 <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
                   <Photo
                     id={c.photo.id}
                     alt={c.photo.alt}
-                    sizes="(min-width: 1024px) 30vw, 50vw"
+                    sizes="(min-width: 1024px) 20vw, 50vw"
                     className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                   />
                 </span>
-                <span className="mt-4 block text-center text-[0.74rem] uppercase tracking-[0.22em]">
+                <span className="mt-4 block text-center text-[0.72rem] uppercase tracking-[0.22em]">
                   {c.label}
                 </span>
               </Link>
@@ -199,58 +273,60 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Engagement split */}
-      <section className="grid bg-champagne lg:grid-cols-2">
-        <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[760px]">
-          <Photo
-            id={editorial.heroRing.id}
-            alt={editorial.heroRing.alt}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
+      {/* Design studio */}
+      <section className="grid bg-champagne lg:grid-cols-[1.15fr_1fr]">
+        <div className="relative grid aspect-[4/3] grid-cols-3 items-center gap-2 overflow-hidden px-6 lg:aspect-auto lg:min-h-[620px] lg:px-14">
+          {studioRings.map((src, i) => (
+            // biome-ignore lint/performance/noImgElement: our own static renders
+            <img
+              key={src}
+              src={asset(src)}
+              alt={studioAlts[i]}
+              loading="lazy"
+              className={`w-full object-contain mix-blend-multiply ${i === 1 ? "scale-110" : ""}`}
+            />
+          ))}
         </div>
-        <div className="flex flex-col justify-center px-6 py-16 text-center lg:px-20 xl:px-28">
-          <p className="eyebrow">Engagement</p>
-          <h2 className="mt-6 font-display text-4xl leading-tight lg:text-[3.1rem]">
-            The promise,
-            <br />
-            in its purest form.
+        <div className="flex flex-col justify-center px-6 py-16 text-center lg:px-20 lg:text-left xl:px-24">
+          <p className="eyebrow">Design studio</p>
+          <h2 className="mt-5 font-display text-4xl leading-tight lg:text-[3rem]">
+            Design a ring that feels like you.
           </h2>
-          <p className="mx-auto mt-6 max-w-md leading-relaxed text-muted">
-            Exceptional diamonds, lab-grown or natural, raised on settings
-            shaped by hand. Each ring is made for one hand only, and made to
-            outlast every one of our promises.
+          <p className="mx-auto mt-5 max-w-md leading-relaxed text-muted lg:mx-0">
+            Choose a setting, a diamond shape and your metal, lab-grown or
+            natural. A jeweller confirms every detail with you by video before
+            we begin.
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
-            <Link href="/shop/engagement-rings" className="btn btn-primary">
-              Discover engagement rings
+          <div className="mt-9 flex flex-col items-center gap-5 sm:flex-row lg:items-start">
+            <Link href="/customise" className="btn btn-primary">
+              Start designing
             </Link>
-            <Link href="/customise" className="link-cta">
-              Make it yours
+            <Link href="/bespoke" className="link-cta">
+              Fully bespoke
             </Link>
           </div>
         </div>
       </section>
 
-      {/* By shape */}
-      <section className="border-b border-line py-20 lg:py-24">
-        <div className="text-center">
-          <p className="eyebrow">Engagement rings</p>
-          <h2 className="mt-4 font-display text-3xl lg:text-[2.6rem]">
-            Find your shape
-          </h2>
-        </div>
-        <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-5 gap-y-8 px-4 lg:grid-cols-10">
+      {/* Browse by shape */}
+      <section className="py-20 lg:py-28">
+        <h2 className="text-center font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+          Browse by shape
+        </h2>
+        <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-5 gap-x-2 gap-y-8 px-4 lg:grid-cols-10">
           {shapes.map((s) => (
             <li key={s.id}>
               <Link
                 href={`/shop/engagement-rings?shape=${s.id}`}
-                className="swatch-tile text-[0.7rem] uppercase tracking-[0.16em]"
+                className="group flex flex-col items-center gap-3 text-[0.66rem] uppercase tracking-[0.16em] text-muted hover:text-ink"
               >
-                <ShapeIcon
-                  shape={s.id}
-                  alt={`${s.label} diamond`}
-                  className="h-14 w-14 lg:h-20 lg:w-20"
-                />
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-champagne transition-colors group-hover:bg-sand lg:h-[5.5rem] lg:w-[5.5rem]">
+                  <ShapeIcon
+                    shape={s.id}
+                    alt={`${s.label} diamond`}
+                    className="h-12 w-12 transition-transform duration-500 group-hover:scale-110 lg:h-16 lg:w-16"
+                  />
+                </span>
                 {s.label}
               </Link>
             </li>
@@ -258,172 +334,229 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Signature pieces */}
-      <section className="mx-auto max-w-[1440px] px-4 py-24 lg:px-10 lg:py-32">
-        <div className="text-center">
-          <p className="eyebrow">Signature pieces</p>
-          <h2 className="mt-4 font-display text-3xl lg:text-[2.6rem]">
-            Lab-grown diamonds
-          </h2>
+      {/* Worn by you: campaign films */}
+      <section className="bg-ink py-20 text-white lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-4 lg:px-10">
+          <div className="text-center">
+            <p className="text-[0.68rem] uppercase tracking-[0.3em] text-white/60">
+              Worn by you
+            </p>
+            <h2 className="mt-4 font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+              Made to be lived in
+            </h2>
+          </div>
+          <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+            {looks.map((l) => (
+              <li key={l.film.id}>
+                <Link href={l.href} className="group block">
+                  <span className="relative block aspect-[9/16] overflow-hidden bg-[#1c1918]">
+                    <Photo
+                      id={l.poster.id}
+                      alt=""
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                    />
+                    <ModelVideo film={l.film} />
+                  </span>
+                  <span className="mt-4 block font-display text-xl">
+                    {l.title}
+                  </span>
+                  <span className="mt-1 block text-[0.68rem] uppercase tracking-[0.22em] text-white/70 group-hover:text-white">
+                    {l.cta}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
+      </section>
+
+      {/* Collections */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+            Collections
+          </h2>
+          <Link href="/collections" className="link-cta">
+            All collections
+          </Link>
+        </div>
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4 lg:gap-x-5">
+          {collectionList.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/collections/${c.slug}`} className="group block">
+                <span className="relative block aspect-square overflow-hidden bg-champagne">
+                  {c.products[0] && (
+                    <ProductImage
+                      product={c.products[0]}
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+                    />
+                  )}
+                </span>
+                <span className="mt-4 block font-display text-2xl">
+                  {c.name}
+                </span>
+                <span className="mt-1 block text-sm text-muted first-letter:uppercase">
+                  {c.meaning}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* The edit */}
+      <section className="border-y border-line bg-champagne/60">
+        <div className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-24">
+          <h2 className="text-center font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+            The Aurevane edit
+          </h2>
+          <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+            {edit.map((e) => (
+              <li key={e.title}>
+                <Link href={e.href} className="group block">
+                  <span className="relative block aspect-square overflow-hidden bg-white">
+                    <Photo
+                      id={e.photo.id}
+                      alt={e.photo.alt}
+                      sizes="(min-width: 1024px) 20vw, 50vw"
+                      className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+                    />
+                  </span>
+                  <span className="mt-4 block text-center text-[0.72rem] uppercase tracking-[0.22em]">
+                    {e.title}
+                  </span>
+                  <span className="mt-1 block text-center text-[0.66rem] uppercase tracking-[0.2em] text-muted underline-offset-4 group-hover:underline">
+                    Shop now
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Best sellers */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+            Most loved
+          </h2>
+          <Link href="/shop" className="link-cta">
+            Shop all
+          </Link>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-12 lg:grid-cols-4 lg:gap-x-5">
           {signature.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
-        <div className="mt-14 text-center">
-          <Link href="/shop?stone=lab-diamond" className="btn btn-outline">
-            View all lab-grown diamonds
-          </Link>
-        </div>
       </section>
 
-      {/* Lab-grown and natural */}
+      {/* Appointment and film */}
       <section className="grid lg:grid-cols-2">
-        <div className="order-2 flex flex-col justify-center px-6 py-16 text-center lg:order-1 lg:px-20 xl:px-28">
-          <p className="eyebrow">Our diamonds</p>
-          <h2 className="mt-6 font-display text-4xl leading-tight lg:text-[3.1rem]">
-            Two origins,
-            <br />
-            one brilliance.
-          </h2>
-          <p className="mx-auto mt-6 max-w-md leading-relaxed text-muted">
-            A natural diamond carries a billion years within it. A lab-grown
-            diamond is the same crystal, created with modern artistry. We offer
-            both, chosen by the same exacting eye and always clearly described,
-            so the choice is yours alone.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
-            <Link href="/shop?stone=lab-diamond" className="link-cta">
-              Lab-grown diamonds
-            </Link>
-            <Link href="/shop?stone=natural-diamond" className="link-cta">
-              Natural diamonds
-            </Link>
-            <Link href="/guide" className="link-cta">
-              Diamond guide
-            </Link>
-          </div>
-        </div>
-        <div className="relative order-1 aspect-[4/5] bg-champagne lg:order-2 lg:aspect-auto lg:min-h-[760px]">
+        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[560px]">
           <Photo
-            id={editorial.neckAndRing.id}
-            alt={editorial.neckAndRing.alt}
+            id={editorial.faceJewels.id}
+            alt={editorial.faceJewels.alt}
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
         </div>
-      </section>
-
-      {/* Natural diamonds */}
-      <section className="mx-auto max-w-[1440px] px-4 py-24 lg:px-10 lg:py-32">
-        <div className="text-center">
-          <p className="eyebrow">New in</p>
-          <h2 className="mt-4 font-display text-3xl lg:text-[2.6rem]">
-            Natural diamonds
+        <div className="flex flex-col justify-center bg-maroon-deep px-6 py-16 text-center text-white lg:px-20 xl:px-24">
+          <p className="text-[0.68rem] uppercase tracking-[0.3em] text-white/60">
+            Private appointments
+          </p>
+          <h2 className="mt-5 font-display text-4xl leading-tight lg:text-[3rem]">
+            A jeweller, wherever you are.
           </h2>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
-          {natural.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-        <div className="mt-14 text-center">
-          <Link href="/shop?stone=natural-diamond" className="btn btn-outline">
-            View all natural diamonds
-          </Link>
-        </div>
-      </section>
-
-      {/* Craft */}
-      <section className="bg-maroon-deep text-white">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[680px]">
-            <Photo
-              id={editorial.craftBench.id}
-              alt={editorial.craftBench.alt}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </div>
-          <div className="flex flex-col justify-center px-6 py-16 text-center lg:px-20 xl:px-28">
-            <p className="text-[0.68rem] uppercase tracking-[0.24em] text-white/70">
-              Savoir-faire
-            </p>
-            <h2 className="mt-6 font-display text-4xl leading-tight lg:text-[3.1rem]">
-              Three generations
-              <br />
-              at the bench.
-            </h2>
-            <p className="mx-auto mt-6 max-w-md leading-relaxed text-white/75">
-              The patience of our grandfathers lives in every claw and every
-              polished edge. And for a jewel that exists only once, our bespoke
-              commissions begin with a conversation and end with an heirloom.
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
-              <Link href="/bespoke" className="btn btn-ghost-light">
-                Bespoke commissions
-              </Link>
-              <Link href="/about" className="link-cta">
-                Our story
-              </Link>
-            </div>
+          <p className="mx-auto mt-5 max-w-md leading-relaxed text-white/75">
+            See stones and settings live on a video call with one of our
+            jewellers, at a time that suits you. No charge, no obligation.
+          </p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-6 sm:flex-row">
+            <Link href="/contact#appointment" className="btn btn-light">
+              Book a video appointment
+            </Link>
+            <WatchFilm src={asset("/film/film.mp4")} className="text-white" />
           </div>
         </div>
       </section>
 
-      {/* Aurevane Light */}
-      <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
-        <p className="eyebrow">Aurevane Light</p>
-        <p className="mt-8 font-display text-[1.7rem] leading-[1.45] sm:text-[2.1rem]">
-          Every jewel we make carries a promise beyond its owner: a share of its
-          light returns to the children and families who need it most.
-        </p>
-        <Link href="/responsibility" className="link-cta mt-10">
-          Our commitment
-        </Link>
-      </section>
-
-      {/* Campaign pair */}
-      <section className="mx-auto grid max-w-[1440px] gap-4 px-4 py-24 sm:grid-cols-2 lg:gap-8 lg:px-10 lg:py-32">
-        {[
-          {
-            photo: editorial.diamondNecklaceModel,
-            title: "Necklaces",
-            href: "/shop/necklaces",
-          },
-          {
-            photo: editorial.heroEarrings,
-            title: "Earrings",
-            href: "/shop/earrings",
-          },
-        ].map((b) => (
-          <Link key={b.href} href={b.href} className="group block">
-            <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
-              <Photo
-                id={b.photo.id}
-                alt={b.photo.alt}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
-              />
-            </span>
-            <span className="mt-6 block text-center">
-              <span className="block font-display text-3xl">{b.title}</span>
-              <span className="link-cta mt-4">Discover</span>
-            </span>
+      {/* Lab-grown and natural, explained */}
+      <section className="mx-auto max-w-5xl px-6 py-20 lg:py-28">
+        <div className="text-center">
+          <p className="eyebrow">Our diamonds</p>
+          <h2 className="mt-4 font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+            Lab-grown or natural?
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted">
+            Both are real diamonds: the same crystal, the same hardness and the
+            same fire. The difference is where they were formed, and the price.
+            We offer both, always clearly described, so the choice is yours.
+          </p>
+        </div>
+        <div className="mt-12 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-ink">
+                <th className="py-4 pr-4 font-normal" />
+                <th className="py-4 pr-4 font-display text-xl font-normal">
+                  Lab-grown diamond
+                </th>
+                <th className="py-4 font-display text-xl font-normal">
+                  Natural diamond
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([k, lab, nat]) => (
+                <tr key={k} className="border-b border-line align-top">
+                  <th className="label-caps py-4 pr-4 font-normal text-muted">
+                    {k}
+                  </th>
+                  <td className="py-4 pr-4 leading-relaxed">{lab}</td>
+                  <td className="py-4 leading-relaxed">{nat}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-10 flex flex-wrap justify-center gap-6">
+          <Link href="/shop?stone=lab-diamond" className="link-cta">
+            Shop lab-grown
           </Link>
-        ))}
+          <Link href="/shop?stone=natural-diamond" className="link-cta">
+            Shop natural
+          </Link>
+          <Link href="/guide" className="link-cta">
+            Diamond guide
+          </Link>
+        </div>
       </section>
 
-      {/* Services */}
-      <section className="border-t border-line">
-        <ul className="mx-auto grid max-w-[1440px] gap-12 px-6 py-20 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
-          {services.map((s) => (
-            <li key={s.title} className="text-center">
-              <p className="font-display text-xl">{s.title}</p>
-              <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted">
-                {s.text}
-              </p>
-              <Link href={s.href} className="link-cta mt-5">
-                Learn more
+      {/* FAQ */}
+      <section className="border-t border-line bg-champagne/40">
+        <div className="mx-auto max-w-3xl px-6 py-20 lg:py-24">
+          <h2 className="text-center font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
+            Questions, answered
+          </h2>
+          <FaqList items={homeFaqs} />
+          <div className="mt-8 text-center">
+            <Link href="/guide#faq" className="link-cta">
+              More answers
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Popular searches */}
+      <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-10">
+        <h2 className="eyebrow">Popular searches</h2>
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+          {popular.map(([label, href]) => (
+            <li key={label}>
+              <Link href={href} className="hover:text-ink hover:underline">
+                {label}
               </Link>
             </li>
           ))}
