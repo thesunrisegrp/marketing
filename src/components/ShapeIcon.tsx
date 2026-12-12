@@ -21,8 +21,8 @@ export function ShapeIcon({
       src={asset(`/stones/${shape}.webp`)}
       alt={alt}
       aria-hidden={alt ? undefined : true}
-      width={80}
-      height={80}
+      width={160}
+      height={160}
       loading="lazy"
       decoding="async"
       className={`object-contain ${className}`}
@@ -49,8 +49,8 @@ export function GemIcon({
       src={src}
       alt={alt}
       aria-hidden={alt ? undefined : true}
-      width={80}
-      height={80}
+      width={160}
+      height={160}
       loading="lazy"
       decoding="async"
       className={`object-contain ${className}`}

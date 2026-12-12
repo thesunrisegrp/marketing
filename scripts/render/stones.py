@@ -125,7 +125,36 @@ def write_obj(V,F,path):
         for v in V: fh.write('v %f %f %f\n'%tuple(v))
         for f in F: fh.write('f %d %d %d\n'%tuple(f+1))
 
+BRIGHT = os.environ.get('BRIGHT', '1') == '1'
+ENV_PATH = '/tmp/r2/env_bright.exr' if BRIGHT else '/tmp/r2/env.exr'
+OUT_DIR = '/tmp/r2/out2' if BRIGHT else '/tmp/r2/out'
+GEM_DIR = '/tmp/r2/gems2' if BRIGHT else '/tmp/r2/gems'
+OUT_SIZE = int(os.environ.get('OUTSZ', '800'))
+
+
+def make_env_bright(path, w=2048, h=1024):
+    """A white studio: bright soft walls, strip lights, small hard highlights
+    and a few dark cards so the facets still read crisply."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    img = np.zeros((h, w, 3), np.float32) + float(os.environ.get('ENVBASE', '0.32'))
+    img += (np.clip((h * 0.5 - yy) / (h * 0.5), 0, 1) ** 1.5)[..., None] * float(os.environ.get('ENVGRAD', '0.7'))
+    rng = np.random.default_rng(7)
+    for k in range(12):
+        cx = int(w * (k + rng.uniform(0.2, 0.8)) / 12); bw = int(rng.uniform(10, 24))
+        y0 = int(h * rng.uniform(0.04, 0.18)); y1 = int(h * rng.uniform(0.32, 0.48))
+        img[y0:y1, max(cx - bw, 0):cx + bw] = rng.uniform(10, 20)
+    for k in range(70):
+        cx = rng.integers(0, w); cy = rng.integers(int(h * 0.02), int(h * 0.45)); r = int(rng.integers(2, 5))
+        img[max(cy - r, 0):cy + r, max(cx - r, 0):cx + r] = rng.uniform(25, 60)
+    for k in range(int(os.environ.get('CARDS', '9'))):
+        cx = rng.integers(0, w); cy = rng.integers(int(h * 0.1), int(h * 0.48)); bw = int(rng.uniform(40, 110))
+        img[max(cy - 55, 0):cy + 55, max(cx - bw, 0):cx + bw] = 0.02
+    mi.Bitmap(img).write(path)
+
+
 def make_env(path,w=2048,h=1024):
+    if BRIGHT:
+        return make_env_bright(path, w, h)
     yy,xx=np.mgrid[0:h,0:w].astype(np.float32)
     img=np.zeros((h,w,3),np.float32)+0.10
     # soft overhead gradient (above horizon = top half after rotation)
@@ -159,7 +188,7 @@ def render(shape, out, color=None, spp=256, res=640, ior=2.417):
         'to_world':mi.ScalarTransform4f().look_at(origin=[0,-2.3,5.7],target=[0,0,-0.05],up=[0,1,0]),
         'film':{'type':'hdrfilm','width':res,'height':res,'pixel_format':'rgba','rfilter':{'type':'gaussian'}},
         'sampler':{'type':'independent','sample_count':spp}},
-     'env':{'type':'envmap','filename':'/tmp/r2/env.exr','scale':1.0,
+     'env':{'type':'envmap','filename':ENV_PATH,'scale':1.0,
         'to_world':mi.ScalarTransform4f().rotate([1,0,0],90)},
      'stone':{'type':'obj','filename':objp,'face_normals':True,'bsdf':bsdf,
         'to_world':mi.ScalarTransform4f().rotate([0,0,1],0)},
@@ -177,7 +206,8 @@ def render(shape, out, color=None, spp=256, res=640, ior=2.417):
         a=np.array(mi.render(mi.load_dict(scene_dict)))
     rgb=a[...,:3]; al=np.clip(a[...,3],0,1)
     # tonemap
-    rgb=rgb*1.0/(1+rgb*0.18); rgb=np.clip(rgb,0,1)**(1/2.2); rgb=np.clip((rgb-0.5)*1.12+0.5,0,1)
+    ex = float(os.environ.get('EXPO', '1.0'))
+    rgb=rgb*ex/(1+rgb*ex*0.22); rgb=np.clip(rgb,0,1)**(1/2.2); rgb=np.clip((rgb-0.5)*1.12+0.5,0,1)
     out_a=np.dstack([rgb, al[...,None]]) 
     im=Image.fromarray((out_a*255).astype(np.uint8),'RGBA')
     # crop to content with margin
@@ -185,7 +215,7 @@ def render(shape, out, color=None, spp=256, res=640, ior=2.417):
     if bbox:
         x0,y0,x1,y1=bbox; s=max(x1-x0,y1-y0); m=int(s*0.08); cx=(x0+x1)//2; cy=(y0+y1)//2; half=s//2+m
         im=im.crop((cx-half,cy-half,cx+half,cy+half))
-    im=im.resize((400,400),Image.LANCZOS)
+    im=im.resize((OUT_SIZE,OUT_SIZE),Image.LANCZOS)
     im.save(out,'WEBP',quality=88,method=6)
 
 GEMS={
@@ -200,17 +230,17 @@ GEMS={
  'yellow-sapphire':('radiant',(1.0,0.85,0.30),1.77),
 }
 if __name__=='__main__' and os.environ.get('GEMS'):
-    os.makedirs('/tmp/r2/gems',exist_ok=True)
-    if not os.path.exists('/tmp/r2/env.exr'): make_env('/tmp/r2/env.exr')
+    os.makedirs(GEM_DIR,exist_ok=True)
+    if not os.path.exists(ENV_PATH): make_env(ENV_PATH)
     for g,(shape,col,ior) in GEMS.items():
         if sys.argv[1:] and g not in sys.argv[1:]: continue
-        render(shape,'/tmp/r2/gems/%s.webp'%g,color=col,ior=ior,spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
+        render(shape,GEM_DIR+'/%s.webp'%g,color=col,ior=ior,spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
         print('done',g,flush=True)
     sys.exit()
 if __name__=='__main__':
-    os.makedirs('/tmp/r2/out',exist_ok=True)
-    if not os.path.exists('/tmp/r2/env.exr'): make_env('/tmp/r2/env.exr')
+    os.makedirs(OUT_DIR,exist_ok=True)
+    if not os.path.exists(ENV_PATH): make_env(ENV_PATH)
     which=sys.argv[1:] or list(outlines)
     for s in which:
-        render(s,'/tmp/r2/out/%s.webp'%s, spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
+        render(s,OUT_DIR+'/%s.webp'%s, spp=int(os.environ.get('SPP','64')), res=int(os.environ.get('RES','400')))
         print('done',s,flush=True)
