@@ -74,7 +74,7 @@ export function Header() {
 
   return (
     <>
-      <div className="no-print border-b border-line bg-champagne text-center text-[0.68rem] tracking-[0.14em] text-ink">
+      <div className="no-print bg-ink text-center text-[0.68rem] tracking-[0.14em] text-white">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 lg:px-10">
           <div className="hidden items-center gap-5 uppercase lg:flex">
             <a
@@ -113,7 +113,7 @@ export function Header() {
               id="market"
               value={market.id}
               onChange={(e) => setMarket(e.target.value as MarketId)}
-              className="max-w-[11rem] cursor-pointer bg-transparent text-[0.68rem] uppercase tracking-[0.14em] lg:max-w-none"
+              className="max-w-[11rem] cursor-pointer bg-transparent text-white [&>option]:text-ink text-[0.68rem] uppercase tracking-[0.14em] lg:max-w-none"
             >
               {markets.map((m) => (
                 <option key={m.id} value={m.id}>

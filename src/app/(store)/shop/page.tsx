@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
 import { ShopView } from "@/components/ShopView";
+import { editorial } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Shop Fine Jewellery",
@@ -17,6 +18,7 @@ export default function ShopPage() {
         crumbs={[{ label: "Shop" }]}
         eyebrow="The collection"
         title="Every piece, made by hand"
+        photo={editorial.heroMain}
         intro="Sixty signature designs in eight collections, each in lab-grown or natural stones. Our workshop crafts every piece to order."
       />
       <div className="pt-8">
