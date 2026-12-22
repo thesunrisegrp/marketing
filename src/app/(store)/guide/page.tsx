@@ -6,6 +6,12 @@ import { RingSizer } from "@/components/guide/RingSizer";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { StonePicture } from "@/components/ShapeIcon";
+import {
+  certificateNote,
+  certificates,
+  gemstoneOnRequest,
+  reportNote,
+} from "@/lib/certification";
 import { faqs } from "@/lib/faq";
 import { ringDiameter, ringSizeTable } from "@/lib/markets";
 import { photos } from "@/lib/photos";
@@ -14,33 +20,17 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Diamond, Gemstone & Metal Guides",
   description:
-    "Three guides from third-generation jewellers: diamonds, gemstones and metals. With a ring size finder, certificates explained and answers to common questions.",
+    "Three guides from third-generation jewelers: diamonds, gemstones and metals. With a ring size finder, certificates explained and answers to common questions.",
   alternates: { canonical: "/guide" },
 };
 
-/** The colours scattered on the gemstone panel: name, left, top, width in %. */
+/** The colors scattered on the gemstone panel: name, left, top, width in %. */
 const scatter: [string, number, number, number][] = [
-  ["colour-oval", 8, 12, 40],
-  ["colour-emerald", 54, 6, 34],
-  ["colour-round", 50, 37, 42],
-  ["colour-pear", 14, 46, 30],
-  ["colour-radiant", 40, 68, 26],
-];
-
-const certificates = [
-  [
-    "Lab-grown diamonds",
-    "Graded for cut, colour, clarity and carat weight, and marked as lab-grown.",
-  ],
-  [
-    "Natural diamonds",
-    "Graded in the same way, marked as natural, and sourced in line with the Kimberley Process.",
-  ],
-  ["Lab-grown gemstones", "Identified by name and marked as lab-grown."],
-  [
-    "Natural gemstones",
-    "Identified by name, with any treatment disclosed in full.",
-  ],
+  ["color-oval", 5, 5, 40],
+  ["color-emerald", 57, 5, 33],
+  ["color-round", 57, 35, 38],
+  ["color-pear", 5, 40, 30],
+  ["color-radiant", 32, 38, 25],
 ];
 
 export default function GuidePage() {
@@ -62,7 +52,7 @@ export default function GuidePage() {
 
       <section className="mx-auto max-w-3xl px-6 pb-14 pt-16 text-center lg:pb-20 lg:pt-24">
         <h1 className="font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
-          Choose with a jeweller’s eye.
+          Choose with a jeweler’s eye.
         </h1>
         <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted">
           Everything we would tell you across the counter, in three short
@@ -110,7 +100,7 @@ export default function GuidePage() {
           <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(28,6,12,0.85),transparent)] p-8 pt-24 lg:p-10 lg:pt-28">
             <span className="block font-display text-4xl">Gemstones</span>
             <span className="mt-2 block text-sm text-white/75">
-              Colour, hardness, birthstones and how each stone is treated
+              Color, hardness, birthstones and how each stone is treated
             </span>
           </span>
         </Link>
@@ -194,33 +184,61 @@ export default function GuidePage() {
       {/* Certificates */}
       <section
         id="certification"
-        className="mx-auto grid max-w-[1200px] scroll-mt-28 gap-10 px-5 pt-24 lg:grid-cols-2 lg:gap-20 lg:pt-32"
+        className="mt-24 scroll-mt-20 bg-maroon-deep text-white lg:mt-32"
       >
-        <div className="relative aspect-[3/2] overflow-hidden bg-champagne lg:aspect-auto lg:min-h-[480px]">
-          <Photo
-            photo={photos.certificate}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
-        </div>
-        <div className="flex flex-col justify-center">
-          <h2 className="font-display text-4xl lg:text-5xl">
-            A complimentary certificate, with every order
-          </h2>
-          <p className="mt-5 leading-relaxed text-muted">
-            Your stones are examined by an independent laboratory. The
-            certificate travels with your piece in its presentation box, at no
-            extra cost.
-          </p>
-          <dl className="mt-8 divide-y divide-line border-y border-line">
-            {certificates.map(([t, d]) => (
-              <div key={t} className="grid gap-1 py-5 sm:grid-cols-[11rem_1fr]">
-                <dt className="font-display text-lg leading-snug">{t}</dt>
-                <dd className="text-[0.95rem] leading-relaxed text-muted">
-                  {d}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1fr_1.1fr]">
+          <div className="relative aspect-[4/5] overflow-hidden lg:sticky lg:top-36 lg:my-28 lg:ml-10 lg:self-start">
+            <Photo
+              photo={photos.certificateBox}
+              sizes="(min-width: 1024px) 48vw, 100vw"
+            />
+          </div>
+          <div className="px-5 py-20 lg:px-20 lg:py-28">
+            <h2 className="font-display text-4xl leading-tight lg:text-[3.4rem]">
+              Every stone, with its papers in order
+            </h2>
+            <p className="mt-6 max-w-xl leading-[1.8] text-white/75">
+              No Aurevane piece leaves without its certificate.{" "}
+              {certificateNote} It travels with your piece in the presentation
+              box.
+            </p>
+            <dl className="mt-12 divide-y divide-white/20 border-y border-white/20">
+              {certificates.map((c) => (
+                <div
+                  key={c.stones}
+                  className="grid gap-3 py-8 sm:grid-cols-[12rem_1fr] sm:gap-8"
+                >
+                  <dt>
+                    <span className="block font-display text-xl leading-snug">
+                      {c.stones}
+                    </span>
+                    <span className="mt-1 block text-sm text-white/60">
+                      {c.detail}
+                    </span>
+                  </dt>
+                  <dd>
+                    <span className="block font-display text-xl leading-snug text-[#ecd3a6]">
+                      {c.name}
+                    </span>
+                    <span className="mt-2 block text-[0.95rem] leading-relaxed text-white/75">
+                      {c.text}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 max-w-xl text-[0.95rem] leading-relaxed text-white/75">
+              {gemstoneOnRequest}
+            </p>
+            <div className="mt-6">
+              <Link href="/contact" className="link-cta">
+                Ask about a gemstone certificate
+              </Link>
+            </div>
+            <p className="mt-10 max-w-xl text-[0.82rem] leading-relaxed text-white/55">
+              {reportNote}
+            </p>
+          </div>
         </div>
       </section>
 

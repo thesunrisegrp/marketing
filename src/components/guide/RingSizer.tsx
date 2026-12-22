@@ -40,7 +40,7 @@ export function RingSizer() {
           max={LAST}
           value={i}
           onChange={(e) => setI(Number(e.target.value))}
-          aria-valuetext={`${mm.toFixed(1)} millimetres, US size ${row.us}`}
+          aria-valuetext={`${mm.toFixed(1)} millimeters, US size ${row.us}`}
           className="mt-7 h-11 w-full cursor-pointer accent-ink"
         />
         <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-ink pt-6">

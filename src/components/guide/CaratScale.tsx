@@ -5,7 +5,7 @@ import { ShapeIcon } from "@/components/ShapeIcon";
 import { type ShapeId, shapes, stoneSize } from "@/lib/stones";
 
 const CARATS = [0.5, 1, 1.5, 2, 3];
-/** Pixels for each millimetre, so that the sizes compare fairly. */
+/** Pixels for each millimeter, so that the sizes compare fairly. */
 const SCALE = 11;
 
 /** One shape at five weights, all drawn to the same scale. */
