@@ -21,7 +21,7 @@ export const shapes: {
   id: ShapeId;
   label: string;
   note: string;
-  /** Length and width of a one carat diamond in our proportions, in mm. */
+  /** Length and width of a well-cut one carat diamond, in mm. */
   mm: [number, number];
 }[] = [
   {
@@ -46,7 +46,7 @@ export const shapes: {
     id: "cushion",
     label: "Cushion",
     note: "Soft corners and a romantic, vintage glow.",
-    mm: [6.6, 6],
+    mm: [6.1, 5.5],
   },
   {
     id: "pear",
@@ -76,7 +76,7 @@ export const shapes: {
     id: "heart",
     label: "Heart",
     note: "The most romantic shape, cut with precision.",
-    mm: [7.4, 6.9],
+    mm: [6.8, 6.4],
   },
   {
     id: "asscher",
