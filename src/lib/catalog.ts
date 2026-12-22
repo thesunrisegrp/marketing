@@ -396,6 +396,8 @@ export type Product = {
   colours?: StoneColour[];
   /** The stone colour a coloured piece is first shown in. */
   defaultColour?: StoneColour;
+  /** Other coloured stones set in the same piece. */
+  beside: StoneColour[];
   /** False: price on request. */
   priced: boolean;
   /** Carat weight of the default variant, where weights are listed. */
@@ -593,19 +595,19 @@ const stoneTypesOf = (gem: string): StoneTypeId[] => {
 
 /** "Oval, pear and round". */
 const andList = (xs: string[]) =>
-  orList(xs.map((x, i) => (i ? lower(x) : x))).replace(
-    / or (?=[^ ]+$)/,
-    " and ",
+  orList(
+    xs.map((x, i) => (i ? lower(x) : x)),
+    "and",
   );
 
 const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
 
 /** "lab-grown or natural diamonds"; "lab-grown or natural emerald, sapphire or ruby". */
-function stonePhrase(colours?: StoneColour[]) {
+function stonePhrase(colours?: StoneColour[], beside: StoneColour[] = []) {
   if (!colours) return "lab-grown or natural diamonds";
   const both = colours.filter((c) => colourGem(c).origins.length > 1);
   const natural = colours.filter((c) => colourGem(c).origins.length === 1);
-  return [
+  const phrase = [
     both.length
       ? `lab-grown or natural ${orList(both.map((c) => lower(colourLabel(c))))}`
       : "",
@@ -615,6 +617,7 @@ function stonePhrase(colours?: StoneColour[]) {
   ]
     .filter(Boolean)
     .join(", or ");
+  return andList([phrase, ...beside.map(colourLabel)]);
 }
 
 /** The metal a design is first shown in. */
@@ -664,8 +667,10 @@ function buildCatalog(): Product[] {
           ...variants.flatMap((v) => Object.values(v.prices) as number[]),
         )
       : null;
-    const gems = colours ? colours.map((c) => colourGem(c).id) : ["diamond"];
-    const stoneTypes = [...new Set(gems.flatMap(stoneTypesOf))];
+    const beside = d.beside ?? [];
+    const main = colours ? colours.map((c) => colourGem(c).id) : ["diamond"];
+    const gems = [...main, ...beside.map((c) => colourGem(c).id)];
+    const stoneTypes = [...new Set(main.flatMap(stoneTypesOf))];
     const render: ProductRender = { kind: d.kind, file: d.shapes[0] };
     const defaultMetal = firstMetal(col.name, defaultColour);
     const carats = [...new Set(variants.map((v) => v.carat))].sort(
@@ -682,7 +687,7 @@ function buildCatalog(): Product[] {
     const description = [
       `${name} belongs to our ${col.name} collection: ${col.meaning}.`,
       craft,
-      `Made with ${stonePhrase(colours)}${
+      `Made with ${stonePhrase(colours, beside)}${
         known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""
       }${caratText ? `, ${caratText} in total` : ""}.`,
       "Each stone is set by hand in our workshop, then the piece is polished and inspected by hand.",
@@ -693,7 +698,9 @@ function buildCatalog(): Product[] {
       { label: "Collection", value: col.name },
       {
         label: "Stone",
-        value: stonePhrase(colours).replace(/^./, (c) => c.toUpperCase()),
+        value: stonePhrase(colours, beside).replace(/^./, (c) =>
+          c.toUpperCase(),
+        ),
       },
       {
         label: "Shape",
@@ -754,6 +761,7 @@ function buildCatalog(): Product[] {
       gems,
       colours,
       defaultColour,
+      beside,
       priced,
       carat: first?.carat,
       variants,
@@ -839,10 +847,14 @@ export function originsFor(p: Product, colour?: StoneColour): Origin[] {
   return gem.origins;
 }
 
-/** "Lab-grown or natural ruby", "Natural morganite". */
-export function originText(colour: StoneColour) {
+/** "Ruby", "Garnet and amethyst": the coloured stones of a piece. */
+export const colourText = (p: Product, colour: StoneColour) =>
+  andList([colour, ...p.beside].map(colourLabel));
+
+/** "Lab-grown or natural ruby", "Natural garnet and amethyst". */
+export function originText(p: Product, colour: StoneColour) {
   const both = colourGem(colour).origins.length > 1;
-  return `${both ? "Lab-grown or natural" : "Natural"} ${lower(colourLabel(colour))}`;
+  return `${both ? "Lab-grown or natural" : "Natural"} ${lower(colourText(p, colour))}`;
 }
 
 /** The stones a piece comes in, in a few words: for cards and lists. */
@@ -851,7 +863,7 @@ export function stoneLine(p: Product) {
   const names = p.colours.map((c) => colourLabel(c));
   if (names.length > 1 && names.every((n) => n.endsWith(" diamond")))
     return `${orList(names.map((n, i) => (i ? lower(n) : n).replace(/ diamond$/, "")))} diamond`;
-  if (names.length === 1) return originText(p.colours[0]);
+  if (names.length === 1) return originText(p, p.colours[0]);
   return orList(names.map((n, i) => (i ? lower(n) : n)));
 }
 

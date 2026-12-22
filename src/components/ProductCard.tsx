@@ -97,7 +97,7 @@ export function ProductCard({
           {p.name}
         </h3>
         <p className="mt-1.5 text-[0.78rem] leading-snug text-muted">
-          {fixed ? originText(fixed) : stoneLine(p)}
+          {fixed ? originText(p, fixed) : stoneLine(p)}
         </p>
         <p className="mt-1.5 text-[0.82rem] text-ink/80">
           {amount === null ? "Price on request" : price(amount)}

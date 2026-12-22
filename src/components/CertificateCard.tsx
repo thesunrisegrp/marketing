@@ -1,5 +1,6 @@
 import {
   colourGem,
+  colourText,
   type Origin,
   type Product,
   type ShapeId,
@@ -28,6 +29,7 @@ export function CertificateCard({
   carat?: number;
 }) {
   const gem = colour ? colourGem(colour) : null;
+  const name = colour ? colourText(p, colour) : "Diamond";
   const diamond = !gem || gem.kind === "diamond";
   const cert = certificationFor(
     `${origin}-${diamond ? "diamond" : "gemstone"}`,
@@ -57,7 +59,7 @@ export function CertificateCard({
         ["Report number", "Issued with your piece"],
       ]
     : [
-        ["Identification", `${from} ${gem.label.toLowerCase()}`],
+        ["Identification", `${from} ${name.toLowerCase()}`],
         ["Shape", shapeText],
         ["Carat weight", weight],
         ["Treatments", "Disclosed in full"],

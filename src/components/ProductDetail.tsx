@@ -15,7 +15,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   type CategoryId,
   colourGem,
-  colourLabel,
+  colourText,
   cutLabel,
   type MetalFamily,
   type MetalId,
@@ -197,7 +197,7 @@ export function ProductView({
     priceFor(p, m, c, colour, origin);
   const unit = amount(metal);
   const show = (n: number | null) => (n === null ? "On request" : price(n));
-  const stone = colour ? colourGem(colour).label.toLowerCase() : "diamonds";
+  const stone = colour ? colourText(p, colour).toLowerCase() : "diamonds";
   const stoneText = `${originLabel[origin]} ${stone}`;
   const wished = isWished(p.slug);
   const ships = p.readyToShip
@@ -332,7 +332,7 @@ export function ProductView({
               <legend className="mb-3 flex w-full justify-between text-sm">
                 <span className="font-semibold">Stone</span>
                 <span className="text-muted">
-                  {colour ? colourLabel(colour) : ""}
+                  {colour ? colourText(p, colour) : ""}
                 </span>
               </legend>
               <div className="flex flex-wrap gap-3">
@@ -352,7 +352,7 @@ export function ProductView({
                       style={{ background: colourGem(c).color }}
                       aria-hidden
                     />
-                    {colourLabel(c)}
+                    {colourText(p, c)}
                   </button>
                 ))}
               </div>

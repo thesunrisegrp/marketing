@@ -28,6 +28,8 @@ export type Design = {
   /** Other shapes set in the same piece, for search and the specification. */
   also?: ShapeId[];
   colours?: StoneColour[];
+  /** Other coloured stones set in the same piece, beside the one on offer. */
+  beside?: StoneColour[];
   collection: string;
   /** One line on how the piece is made (or CRAFT in catalog.ts, by kind). */
   craft?: string;

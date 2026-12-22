@@ -19,7 +19,10 @@ type Row = [
   collection: string,
   /** One line on how the piece is made. */
   craft: string,
-  /** Stone colours on offer, separated by spaces. Without: white diamonds. */
+  /**
+   * Stone colours on offer, separated by spaces. A plus sign joins stones set
+   * together in one piece ("garnet+amethyst"). Without: white diamonds.
+   */
   colours?: string,
 ];
 
@@ -475,7 +478,7 @@ const rings: Row[] = [
     "emerald+pear",
     "Celeste",
     "A step-cut garnet beside a pear-cut amethyst, in fine claws.",
-    "garnet",
+    "garnet+amethyst",
   ],
   [
     "Emerald-Cut and Colour Pear Ring",
@@ -511,7 +514,7 @@ const rings: Row[] = [
     "round",
     "Celeste",
     "A pink tourmaline, a violet tanzanite and a pink sapphire, each in its own polished bezel.",
-    "tourmaline",
+    "tourmaline+tanzanite+pink-sapphire",
   ],
   [
     "Cushion Ring with Sapphire Sides",
@@ -1281,7 +1284,11 @@ const bracelets: Row[] = [
   ],
 ];
 
-const words = (s: string) => s.split(" ");
+/** What is on offer: "oval+pear round" gives oval and round. */
+const offered = (s: string) => s.split(" ").map((w) => w.split("+")[0]);
+/** What is set beside it in the same piece: "oval+pear round" gives pear. */
+const joined = (s: string) =>
+  s.split(" ").flatMap((w) => w.split("+").slice(1));
 
 const build =
   (category: Design["category"]) =>
@@ -1290,9 +1297,10 @@ const build =
     category,
     type,
     kind,
-    shapes: words(shapes).map((w) => w.split("+")[0]) as (ShapeId | "mixed")[],
-    also: words(shapes).flatMap((w) => w.split("+").slice(1)) as ShapeId[],
-    colours: colours ? (words(colours) as StoneColour[]) : undefined,
+    shapes: offered(shapes) as (ShapeId | "mixed")[],
+    also: joined(shapes) as ShapeId[],
+    colours: colours ? (offered(colours) as StoneColour[]) : undefined,
+    beside: joined(colours ?? "") as StoneColour[],
     collection,
     craft,
     variants: [],

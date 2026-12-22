@@ -4,7 +4,7 @@ import { Lock, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  colourGem,
+  colourText,
   cutLabel,
   metalById,
   originLabel,
@@ -57,7 +57,7 @@ export function BagView() {
         amount: each === null ? null : each * b.qty,
         choice: choiceText(
           b,
-          `${originLabel[origin]} ${colour ? colourGem(colour).label.toLowerCase() : "diamonds"}`,
+          `${originLabel[origin]} ${colour ? colourText(product, colour).toLowerCase() : "diamonds"}`,
         ),
       },
     ];
