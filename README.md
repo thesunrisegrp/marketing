@@ -79,6 +79,15 @@ To open it on the live site, add the three settings marked below. Until then it 
 
 The homepage film is cut from free clips on Pexels. Its music is Erik Satie's Gymnopédie No. 1 (1888, public domain) in our own setting for piano, harp and strings, played with the MIT-licensed MuseScore General sounds. Browsers only play sound after a tap, so the film starts silent with a "Play music" button.
 
-## Static demo
+## Private review copy
 
-The same site can be exported without a server (`output: "export"`), for example for a private review copy. Set `NEXT_PUBLIC_BASE_PATH` to the folder it is served from and `NEXT_PUBLIC_DEMO=1` to keep it out of search engines. Country detection and AI search need the Vercel version, and the retailer section runs with its example logins.
+The site can also be exported without a server and locked with a password, to show it to a few people before it is live:
+
+```bash
+REVIEW_PASSWORD="four random words" \
+  scripts/review-copy/build.sh /marketing/p-<random>/ <new folder>
+```
+
+Put the new folder on the `gh-pages` branch under that name, with `scripts/review-copy/ended.html` as `404.html` and `index.html` beside it. Every file is encrypted before it leaves the computer that builds it; the browser of a visitor who knows the password decrypts them (`gate.html`, `sw.js`). To take the copy down, remove the folder. To update it, build into the same folder name with the same password. Never write the password in this repository, which is public.
+
+Country detection and AI search need the Vercel version, and the retailer section runs with its example logins.
