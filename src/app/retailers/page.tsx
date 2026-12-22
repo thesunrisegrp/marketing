@@ -65,7 +65,7 @@ export default async function TradeHome({
                   href="/retailers/portal"
                   className="btn btn-primary w-full"
                 >
-                  Open the trade catalogue
+                  Open the trade catalog
                 </Link>
               </div>
             ) : (

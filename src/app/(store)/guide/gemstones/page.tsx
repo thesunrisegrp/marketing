@@ -14,11 +14,11 @@ import { gemById } from "@/lib/stones";
 export const metadata: Metadata = {
   title: "Gemstone Guide: Sapphire, Ruby, Emerald & More",
   description:
-    "Twelve gemstones by colour, with hardness, birthstone months and treatments, lab-grown and natural stones compared, and how to wear and care for each.",
+    "Twelve gemstones by color, with hardness, birthstone months and treatments, lab-grown and natural stones compared, and how to wear and care for each.",
   alternates: { canonical: "/guide/gemstones" },
 };
 
-/** The stones in the order of the colour wheel, for the opening picture. */
+/** The stones in the order of the color wheel, for the opening picture. */
 const wheel = [
   "ruby",
   "garnet",
@@ -34,7 +34,7 @@ const wheel = [
   "emerald",
 ];
 
-/** A pale wash of a gem's colour. */
+/** A pale wash of a gem's color. */
 function wash(hex: string, strength: number) {
   const mix = [1, 3, 5].map((i) => {
     const c = Number.parseInt(hex.slice(i, i + 2), 16);
@@ -68,7 +68,7 @@ const wear = [
 ];
 
 const fancy: [id: string, text: string][] = [
-  ["pink-diamond", "From blush to bubble-gum; our most asked-for colour."],
+  ["pink-diamond", "From blush to bubble-gum; our most asked-for color."],
   ["yellow-diamond", "Lemon to canary, and brighter still in yellow gold."],
   ["blue-diamond", "Ice to deep ocean blue, crisp in platinum."],
   ["orange-diamond", "A rare, warm glow between apricot and fire."],
@@ -81,14 +81,14 @@ export default function GemstoneGuide() {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "Gemstone guide: colour, hardness, birthstones and care",
+          headline: "Gemstone guide: color, hardness, birthstones and care",
           author: { "@type": "Organization", name: site.brand },
           url: `${site.url}/guide/gemstones`,
           about: gemNotes.map((g) => gemById[g.id].label),
         }}
       />
 
-      {/* Opening: the colour wheel of gems */}
+      {/* Opening: the color wheel of gems */}
       <div className="bg-[radial-gradient(90%_110%_at_72%_40%,#5c1a2b,#2a0a13_70%)] text-white">
         <GuideNav current="/guide/gemstones" dark />
         <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-20 pt-14 lg:min-h-[680px] lg:grid-cols-[1fr_1.1fr] lg:px-10 lg:py-14">
@@ -97,7 +97,7 @@ export default function GemstoneGuide() {
               Gemstones
             </h1>
             <p className="mx-auto mt-6 max-w-md text-[1.05rem] leading-[1.8] text-white/75 lg:mx-0">
-              Start with the colour that moves you. Then see how hard the stone
+              Start with the color that moves you. Then see how hard the stone
               is, how it is treated, and whether to choose it lab-grown or
               natural.
             </p>
@@ -136,7 +136,7 @@ export default function GemstoneGuide() {
               <span className="text-center font-display text-3xl leading-tight text-white/90 sm:text-4xl">
                 Every
                 <br />
-                colour
+                color
               </span>
             </li>
           </ul>
@@ -170,7 +170,7 @@ export default function GemstoneGuide() {
                     {gem.label}
                   </span>
                   <span className="mt-3 block min-h-[3.2em] leading-relaxed">
-                    {g.colour}
+                    {g.color}
                   </span>
                   <dl
                     className="mt-6 grid grid-cols-[6.2rem_1fr] gap-x-4 gap-y-2.5 border-t pt-6 text-[0.9rem] leading-relaxed"
@@ -215,7 +215,7 @@ export default function GemstoneGuide() {
             <p>
               A lab-grown gemstone is not glass and not an imitation. It is the
               same mineral as the natural stone, grown from the same
-              ingredients, so it has the same colour, hardness and sparkle.
+              ingredients, so it has the same color, hardness and sparkle.
             </p>
             <p>
               We offer emerald, blue sapphire, ruby and pink sapphire both ways.
@@ -227,8 +227,8 @@ export default function GemstoneGuide() {
             </p>
           </div>
           <div className="mt-9">
-            <Link href="/shop?tone=colour" className="link-cta">
-              Shop gemstones and colour
+            <Link href="/shop?tone=color" className="link-cta">
+              Shop gemstones and color
             </Link>
           </div>
         </div>
@@ -281,13 +281,13 @@ export default function GemstoneGuide() {
         </div>
       </section>
 
-      {/* Coloured diamonds */}
+      {/* Colored diamonds */}
       <section className="mx-auto max-w-[1280px] px-5 py-20 lg:px-10 lg:py-28">
         <h2 className="max-w-2xl font-display text-4xl leading-tight lg:text-[3.4rem]">
-          Colour, with the hardness of diamond
+          Color, with the hardness of diamond
         </h2>
         <p className="mt-5 max-w-xl leading-[1.8] text-muted">
-          Diamonds have colours of their own. They wear like any diamond, and
+          Diamonds have colors of their own. They wear like any diamond, and
           come lab-grown or natural.
         </p>
         <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-10">
@@ -321,7 +321,7 @@ export default function GemstoneGuide() {
         </div>
         <div className="flex flex-col items-start justify-center px-6 py-16 lg:px-20 lg:py-24 xl:px-28">
           <h2 className="font-display text-4xl leading-tight lg:text-[3.4rem]">
-            Looking for one particular colour?
+            Looking for one particular color?
           </h2>
           <p className="mt-5 max-w-md leading-[1.8] text-white/75">
             Send us a photo or describe it, and we will film matching stones for

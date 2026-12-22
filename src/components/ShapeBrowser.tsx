@@ -8,7 +8,7 @@ import type { ShapeId, Tone } from "@/lib/catalog";
 export type ShapeTile = {
   id: ShapeId;
   label: string;
-  /** Designs in white diamonds and in colour. */
+  /** Designs in white diamonds and in color. */
   count: Record<Tone, number>;
   /** The gemstone this shape is shown in. */
   gem: string;
@@ -27,7 +27,7 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
         {(
           [
             ["white", "Diamonds"],
-            ["colour", "Gemstones"],
+            ["color", "Gemstones"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -49,11 +49,11 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
               className="group block text-center"
             >
               <span className="relative mx-auto block aspect-square w-full max-w-[148px]">
-                {(["white", "colour"] as const).map((t) => (
+                {(["white", "color"] as const).map((t) => (
                   <ShapeIcon
                     key={t}
                     shape={s.id}
-                    colour={t === "colour"}
+                    color={t === "color"}
                     alt={
                       t === tone
                         ? `${s.label} cut ${t === "white" ? "diamond" : s.gem.toLowerCase()}`
@@ -69,7 +69,7 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
               </span>
               <span className="mt-1 block text-[0.75rem] text-muted leading-relaxed">
                 {s.count[tone]} {s.count[tone] === 1 ? "design" : "designs"}
-                {tone === "colour" && (
+                {tone === "color" && (
                   <span className="block">Shown in {s.gem.toLowerCase()}</span>
                 )}
               </span>
@@ -79,7 +79,7 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
       </ul>
       <div className="mt-14 text-center">
         <Link href={`/shop?tone=${tone}`} className="link-cta">
-          {tone === "white" ? "All white diamonds" : "All coloured stones"}
+          {tone === "white" ? "All white diamonds" : "All colored stones"}
         </Link>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { Lock, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  colourText,
+  colorText,
   cutLabel,
   metalById,
   originLabel,
@@ -43,21 +43,21 @@ export function BagView() {
     // A saved bag can hold a piece, metal or stone that we no longer offer.
     const product = productBySlug.get(b.slug);
     if (!product || !metalById[b.metal]) return [];
-    const colour =
-      product.colours?.find((c) => c === b.colour) ?? product.defaultColour;
-    const origin = b.origin ?? originsFor(product, colour)[0];
-    const each = priceFor(product, b.metal, b.carat, colour, origin);
+    const color =
+      product.colors?.find((c) => c === b.color) ?? product.defaultColor;
+    const origin = b.origin ?? originsFor(product, color)[0];
+    const each = priceFor(product, b.metal, b.carat, color, origin);
     return [
       {
         ...b,
         product,
-        colour,
-        href: productHref(product, colour, b.metal),
+        color,
+        href: productHref(product, color, b.metal),
         // Null: price on request.
         amount: each === null ? null : each * b.qty,
         choice: choiceText(
           b,
-          `${originLabel[origin]} ${colour ? colourText(product, colour).toLowerCase() : "diamonds"}`,
+          `${originLabel[origin]} ${color ? colorText(product, color).toLowerCase() : "diamonds"}`,
         ),
       },
     ];
@@ -115,7 +115,7 @@ export function BagView() {
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <p className="font-display text-3xl">Your bag is empty</p>
         <p className="mt-2 text-muted">
-          Discover our signature designs, or save favourites to your wishlist.
+          Discover our signature designs, or save favorites to your wishlist.
         </p>
         <Link href="/shop" className="btn btn-primary mt-8">
           Shop the collection
@@ -155,7 +155,7 @@ export function BagView() {
                 product={l.product}
                 metal={l.metal}
                 shape={l.shape}
-                colour={l.colour}
+                color={l.color}
                 sizes="128px"
               />
             </Link>

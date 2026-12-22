@@ -32,7 +32,7 @@ const metals: {
     id: "14k-rose",
     name: "Rose gold",
     line: "Copper gives it the blush, and makes it a little tougher too.",
-    care: "Wipe with a soft cloth; the colour never wears off.",
+    care: "Wipe with a soft cloth; the color never wears off.",
   },
   {
     id: "14k-white",
@@ -63,12 +63,12 @@ const karats: { karat: string; share: number; text: string }[] = [
   {
     karat: "14KT",
     share: 58.5,
-    text: "The balance most people choose: rich colour that wears well.",
+    text: "The balance most people choose: rich color that wears well.",
   },
   {
     karat: "18KT",
     share: 75,
-    text: "Deeper colour and a heavier feel. The standard in Europe and the Gulf.",
+    text: "Deeper color and a heavier feel. The standard in Europe and the Gulf.",
   },
 ];
 
@@ -94,7 +94,7 @@ const pairs: [stone: string, metal: string, why: string][] = [
   [
     "Emerald and ruby",
     "Yellow gold",
-    "Rich colour against rich colour, the way old jewels were made.",
+    "Rich color against rich color, the way old jewels were made.",
   ],
   [
     "Sapphire, aquamarine and tanzanite",
@@ -202,7 +202,7 @@ export default function MetalGuide() {
               tells you how much of the piece is gold.
             </p>
             <p className="mt-4 max-w-lg leading-[1.8] text-ink/75">
-              More gold means a deeper colour and a heavier feel. Less gold
+              More gold means a deeper color and a heavier feel. Less gold
               means a tougher piece at a gentler price.
             </p>
           </div>
@@ -297,7 +297,7 @@ export default function MetalGuide() {
             Gold, country by country
           </h2>
           <p className="mt-5 max-w-lg leading-[1.8] text-muted">
-            Each country has its favourite karats. We show you the ones made for
+            Each country has its favorite karats. We show you the ones made for
             yours; platinum and silver are available everywhere.
           </p>
         </div>

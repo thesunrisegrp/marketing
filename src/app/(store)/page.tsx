@@ -19,7 +19,7 @@ import {
   productBySlug,
   products,
   type ShapeId,
-  type StoneColour,
+  type StoneColor,
   shapes,
   type Tone,
 } from "@/lib/catalog";
@@ -68,27 +68,27 @@ const promises: PromiseItem[] = [
   },
 ];
 
-/** The piece that stands for each category, in white diamonds and in colour. */
+/** The piece that stands for each category, in white diamonds and in color. */
 const faces: Record<CategoryId, Record<Tone, string>> = {
   rings: {
     white: "aurora-solitaire-ring",
-    colour: "celeste-oval-halo-ring-with-pear-sides",
+    color: "celeste-oval-halo-ring-with-pear-sides",
   },
   earrings: {
     white: "stella-round-studs",
-    colour: "celeste-heart-double-halo-studs",
+    color: "celeste-heart-double-halo-studs",
   },
   necklaces: {
     white: "riviera-tennis-necklace",
-    colour: "celeste-colour-centre-necklace",
+    color: "celeste-color-center-necklace",
   },
   bracelets: {
     white: "riviera-tennis-bracelet",
-    colour: "celeste-colour-line-bracelet",
+    color: "celeste-color-line-bracelet",
   },
   pendants: {
     white: "luna-halo-pendant",
-    colour: "celeste-colour-bezel-pendant",
+    color: "celeste-color-bezel-pendant",
   },
 };
 
@@ -159,7 +159,7 @@ const edit: {
   title: string;
   href: string;
   slug: string;
-  colour?: StoneColour;
+  color?: StoneColor;
 }[] = [
   {
     title: "Ready to ship",
@@ -187,10 +187,10 @@ const edit: {
     slug: "round-eternity-band",
   },
   {
-    title: "In colour",
-    href: "/shop?tone=colour",
-    slug: "celeste-colour-bezel-pendant",
-    colour: "emerald",
+    title: "In color",
+    href: "/shop?tone=color",
+    slug: "celeste-color-bezel-pendant",
+    color: "emerald",
   },
 ];
 
@@ -205,10 +205,10 @@ const popular: [string, string][] = [
   ["Diamond hoops", "/shop/earrings?type=hoops"],
   ["Tennis necklaces", "/shop/necklaces?type=tennis"],
   ["Tennis bracelets", "/shop/bracelets?type=tennis"],
-  ["Pink diamond jewellery", "/shop?gem=pink-diamond"],
-  ["Blue sapphire jewellery", "/shop?gem=blue-sapphire"],
-  ["Emerald jewellery", "/shop?gem=emerald"],
-  ["Ruby jewellery", "/shop?gem=ruby"],
+  ["Pink diamond jewelry", "/shop?gem=pink-diamond"],
+  ["Blue sapphire jewelry", "/shop?gem=blue-sapphire"],
+  ["Emerald jewelry", "/shop?gem=emerald"],
+  ["Ruby jewelry", "/shop?gem=ruby"],
 ];
 
 const H2 = "font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]";
@@ -233,7 +233,7 @@ export default function Home() {
         }}
       />
 
-      {/* One film of a model wearing the jewellery, 44 seconds long. With the
+      {/* One film of a model wearing the jewelry, 44 seconds long. With the
           bars above it, it fills the first screen exactly. */}
       <section className="relative h-[calc(100svh-6.25rem)] min-h-[440px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-181px)] lg:min-h-[480px]">
         <HomeFilm wide={films.homeWide} tall={films.homeTall} />
@@ -241,7 +241,7 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-8 lg:px-10 lg:pb-11">
           <h1 className="font-display text-[2.3rem] leading-none sm:text-5xl xl:text-[4rem]">
             Handcrafted
-            <span className="sr-only"> fine jewellery by Aurevane</span>
+            <span className="sr-only"> fine jewelry by Aurevane</span>
           </h1>
         </div>
       </section>
@@ -249,7 +249,7 @@ export default function Home() {
       {/* Our promises, each said once, with one picture or one film */}
       <PromiseStrip items={promises} />
 
-      {/* Five categories, in white diamonds or in colour */}
+      {/* Five categories, in white diamonds or in color */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">
         <h2 className={`text-center ${H2}`}>Shop by category</h2>
         <CategoryTiles
@@ -258,11 +258,11 @@ export default function Home() {
             label: c.label,
             piece: {
               white: piece(faces[c.id].white),
-              colour: piece(faces[c.id].colour),
+              color: piece(faces[c.id].color),
             },
             count: {
               white: inCategory(c.id, "white"),
-              colour: inCategory(c.id, "colour"),
+              color: inCategory(c.id, "color"),
             },
           }))}
         />
@@ -278,7 +278,7 @@ export default function Home() {
             gem: gemById[shapeGem[s.id]].label,
             count: {
               white: inShape(s.id, "white"),
-              colour: inShape(s.id, "colour"),
+              color: inShape(s.id, "color"),
             },
           }))}
         />
@@ -353,8 +353,8 @@ export default function Home() {
                   <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
                     <ProductImage
                       product={piece(e.slug)}
-                      colour={e.colour}
-                      metal={metalWith(piece(e.slug), e.colour)}
+                      color={e.color}
+                      metal={metalWith(piece(e.slug), e.color)}
                       sizes="(min-width: 1440px) 230px, (min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
                       className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                     />
@@ -393,11 +393,11 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-center bg-maroon-deep px-6 py-20 text-center text-white lg:px-20 xl:px-24">
           <h2 className="font-display text-4xl leading-tight lg:text-[3rem]">
-            A jeweller, wherever you are.
+            A jeweler, wherever you are.
           </h2>
           <p className="mx-auto mt-5 max-w-md leading-relaxed text-white/75">
             See stones and settings live on a private video call with one of our
-            jewellers, at a time that suits you. No charge, no obligation.
+            jewelers, at a time that suits you. No charge, no obligation.
           </p>
           <div className="mt-9">
             <Link href="/contact#appointment" className="btn btn-light">
@@ -427,7 +427,7 @@ export default function Home() {
           <OriginCompare
             guide={originGuides[1]}
             links={[
-              ["/shop?tone=colour", "Shop gemstones and colour"],
+              ["/shop?tone=color", "Shop gemstones and color"],
               ["/guide/gemstones", "Gemstone guide"],
             ]}
           />

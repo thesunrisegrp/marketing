@@ -26,7 +26,7 @@ const unitFor = (retail: number, qty: number) => {
   return Math.round((retail * TRADE_SHARE * (1 - (brk?.off ?? 0))) / 5) * 5;
 };
 
-export function TradeCatalogue({ items }: { items: TradeItem[] }) {
+export function TradeCatalog({ items }: { items: TradeItem[] }) {
   const [cat, setCat] = useState("all");
   const [stone, setStone] = useState("all");
   const [q, setQ] = useState("");
@@ -71,9 +71,9 @@ export function TradeCatalogue({ items }: { items: TradeItem[] }) {
           aria-label="Stone"
           className="field w-auto"
         >
-          <option value="all">White and colour</option>
+          <option value="all">White and color</option>
           <option value="white">White diamonds</option>
-          <option value="colour">Colour</option>
+          <option value="color">Color</option>
         </select>
         <span className="ml-auto text-sm text-muted">
           {list.length} designs

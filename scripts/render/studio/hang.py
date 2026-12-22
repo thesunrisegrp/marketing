@@ -477,12 +477,6 @@ def open_halo(shape, colour):
     return pair(g, 1.42)
 
 
-def heart_halo(shape, colour):
-    if not colour:
-        return open_halo("heart", None)
-    return halo_studs("heart", colour)
-
-
 def double_heart(shape, colour):
     g = Piece()
     s1, s2 = 0.38, 0.27
@@ -1201,7 +1195,8 @@ def bracelet_line(shape, s, spin=0.0, set_="claw", colour=None, alt=None, gap=0.
     return g, "bracelet"
 
 
-def tennis(shape, colour):
+def tennis(shape, colour, other=False):
+    """A line of matched stones; with other, every second one is a diamond."""
     if shape == "mixed":
         g, st = Piece(), loop()
         size = {"round": 0.185, "oval": 0.215, "emerald": 0.20, "pear": 0.22, "princess": 0.185, "marquise": 0.25}
@@ -1210,7 +1205,7 @@ def tennis(shape, colour):
         return g, "bracelet"
     s = {"round": 0.192, "emerald": 0.225, "pear": 0.255, "oval": 0.235, "princess": 0.180, "baguette": 0.27}[shape]
     spin = {"round": 45, "pear": 90}.get(shape, 0)
-    return bracelet_line(shape, s, spin, colour=colour, alt="diamond" if colour else None)
+    return bracelet_line(shape, s, spin, colour=colour, alt="diamond" if other and colour else None)
 
 
 def tennis_ew(shape, colour):
@@ -1499,7 +1494,8 @@ def clover_cuff(shape, colour):
 HANG = {
     # earrings
     "studs": studs, "martini-studs": martini, "bezel-studs": bezel_studs, "halo-studs": halo_studs, "cluster-studs": cluster_studs,
-    "illusion": illusion, "heart-halo-studs": heart_halo, "open-halo-studs": open_halo, "double-heart": double_heart,
+    "illusion": illusion, "heart-halo-studs": lambda s, c: open_halo("heart", c),
+    "heart-double-halo": lambda s, c: halo_studs("heart", c), "open-halo-studs": open_halo, "double-heart": double_heart,
     "duo-studs": duo_studs, "duo-studs-colour": lambda s, c: duo_studs("pear", c), "trio-studs": trio_studs,
     "hoop-inout": lambda s, c: hoops(0.92, 0.088, True), "hoop-inout-grand": lambda s, c: hoops(1.25, 0.082, True),
     "hoop-inout-colour": lambda s, c: hoops(0.92, 0.088, True, c), "hoop-out": lambda s, c: hoops(0.66, 0.098, True, inside=False, w=0.20),
@@ -1522,7 +1518,7 @@ HANG = {
     "half-riviera": half_riviera, "tennis-martini": martini_necklace, "tennis-mixed": tennis_mixed, "laurel": laurel,
     "tennis-bezel": tennis_bezel, "double-row": double_row, "paperclip": paperclip, "marquise-drop": marquise_drop,
     # bracelets
-    "tennis": tennis, "tennis-ew": tennis_ew, "tennis-channel": tennis_channel, "bezel-line": bezel_line, "bar-link": bar_link,
+    "tennis": tennis, "tennis-alternate": lambda s, c: tennis(s, c, True), "tennis-ew": tennis_ew, "tennis-channel": tennis_channel, "bezel-line": bezel_line, "bar-link": bar_link,
     "cup-link": cup_link, "gem-line": gem_line, "gem-duet": gem_duet, "gem-alternate": gem_alternate, "gem-eye": gem_eye,
     "gem-halo-link": gem_halo_link, "heart-row": heart_row, "heart-halo-row": heart_halo_row, "chain-solitaire": chain_solitaire,
     "chain-station": chain_station, "bangle": bangle, "bangle-claw": bangle_claw, "bangle-bar": bangle_bar, "bead-cuff": bead_cuff,

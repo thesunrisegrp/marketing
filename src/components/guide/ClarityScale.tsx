@@ -48,7 +48,7 @@ const GRADES: { grade: string; note: string; marks: Mark[] }[] = [
   },
 ];
 
-/** Five clarity grades as a jeweller sees them through a loupe. */
+/** Five clarity grades as a jeweler sees them through a loupe. */
 export function ClarityScale() {
   return (
     <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-7">

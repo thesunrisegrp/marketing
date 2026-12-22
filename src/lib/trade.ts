@@ -6,7 +6,7 @@ export type PricedProduct = Product & { fromPrice: number; carat: number };
 export const isPriced = (p: Product): p is PricedProduct => p.priced;
 
 /**
- * Indicative trade (wholesale) terms for the demo catalogue.
+ * Indicative trade (wholesale) terms for the demo catalog.
  * Trade price is a fixed share of the retail price; minimum order quantities
  * and volume breaks depend on the category and the price of the piece.
  * All figures are placeholders until Aurevane sets its price list.

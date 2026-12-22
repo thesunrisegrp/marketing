@@ -1,27 +1,27 @@
 import { asset } from "./asset";
-import { certificationFor } from "./certification";
 import { designs } from "./designs";
 import { newDesigns } from "./designs-new";
 import {
-  colourGem,
-  colourLabel,
   gemById,
-  type Origin,
+  gems,
+  isPlainDiamond,
   orList,
   type ShapeId,
-  type StoneColour,
-  type StoneTypeId,
   shapeLabel,
+  stoneSize,
 } from "./stones";
+import { ownRender, studioView } from "./studio";
 
 export * from "./stones";
 
 /**
- * The catalogue. The launch designs (lib/designs.ts) come in every carat
- * weight and stone colour on offer, priced for 10, 14 and 18KT gold, platinum
+ * The catalog. The launch designs (lib/designs.ts) are priced in US dollars
+ * for lab-grown diamonds, by carat weight, in 10, 14 and 18KT gold, platinum
  * and silver. The December designs (lib/designs-new.ts) have no prices yet
- * and read "price on request". Everything is shown with our own studio
- * pictures, one framing per category (scripts/render/studio).
+ * and read "price on request". Every design can be set with the stones that
+ * suit it (lib/stones.ts); carat weight and price differ by stone, so those
+ * are quoted. Everything is shown with our own studio pictures, one framing
+ * per category (scripts/render/studio).
  */
 
 export type CategoryId =
@@ -79,11 +79,11 @@ export type Metal = {
 export const metals: Metal[] = [
   ...([10, 14, 18] as const).flatMap((karat) =>
     (["yellow", "rose", "white"] as const).map((family): Metal => {
-      const colour = `${family[0].toUpperCase()}${family.slice(1)}`;
+      const color = `${family[0].toUpperCase()}${family.slice(1)}`;
       return {
         id: `${karat}k-${family}`,
-        label: `${karat}KT ${colour} Gold`,
-        short: `${karat}KT ${colour}`,
+        label: `${karat}KT ${color} Gold`,
+        short: `${karat}KT ${color}`,
         family,
         karat,
       };
@@ -146,18 +146,26 @@ export const metalFamilies: {
 /** Studio pictures come in two sizes: 720 and 1600 pixels wide. */
 export type RenderSize = 720 | 1600;
 
-/** Path of the studio picture of a piece in a metal, shape and stone colour. */
+/** The picture set of a design in a shape: "solitaire-oval". */
+export const viewName = (r: ProductRender, shape?: ShapeId) =>
+  `${r.kind}-${shape && r.file !== "mixed" ? shape : r.file}`;
+
+/**
+ * Path of the studio picture of a piece in a metal and shape. A few stones
+ * have a render of their own; for all others this is the piece in diamonds,
+ * and the page paints the chosen stone over it (components/StoneLayer.tsx).
+ */
 export function renderSrc(
   r: ProductRender,
   metal: MetalId,
   shape?: ShapeId,
-  colour?: StoneColour,
+  stone?: string,
   size: RenderSize = 720,
 ) {
   const file = shape && r.file !== "mixed" ? shape : r.file;
-  const tail = colour ? `-${colour}` : "";
+  const own = stone && ownRender(viewName(r, shape), stone);
   return asset(
-    `/studio/${size}/${r.kind}-${metalById[metal].family}-${file}${tail}.webp`,
+    `/studio/${size}/${r.kind}-${metalById[metal].family}-${file}${own ? `-${own}` : ""}.webp`,
   );
 }
 
@@ -198,7 +206,7 @@ export const categories: Category[] = [
       { id: "hoops", label: "Hoops & huggies" },
       { id: "drops", label: "Drops" },
     ],
-    synonyms: ["earring", "earrings", "jhumka", "tops"],
+    synonyms: ["earring", "earrings"],
   },
   {
     id: "necklaces",
@@ -212,7 +220,7 @@ export const categories: Category[] = [
       { id: "station", label: "Station" },
       { id: "drops", label: "Drops & fringe" },
     ],
-    synonyms: ["necklace", "necklaces", "chain", "choker", "haar"],
+    synonyms: ["necklace", "necklaces", "chain", "choker"],
   },
   {
     id: "bracelets",
@@ -248,13 +256,13 @@ export const typeLabel = (category: CategoryId, type: TypeId) =>
   categoryById[category].types.find((t) => t.id === type)?.label ?? type;
 
 /**
- * Pieces set with coloured stones, or with white diamonds only: every
- * category is split this way.
+ * The two ways to look at the catalog: every piece in diamonds, or every
+ * piece in color. Every category is split this way.
  */
-export type Tone = "white" | "colour";
+export type Tone = "diamond" | "color";
 export const tones: { id: Tone; label: string }[] = [
-  { id: "white", label: "White diamonds" },
-  { id: "colour", label: "Colour" },
+  { id: "diamond", label: "Diamonds" },
+  { id: "color", label: "Color" },
 ];
 
 /** The signature collections, each with its own story (used for SEO and search). */
@@ -269,7 +277,7 @@ export const collections: {
     name: "Aurora",
     meaning: "the first light of dawn, and our signature solitaires",
     story:
-      "Aurora is where Aurevane began: a single, exceptional diamond raised on a fine band, so that nothing stands between the stone and the light. Solitaires and trilogy rings, in lab-grown or natural diamonds.",
+      "Aurora is where Aurevane began: a single, exceptional diamond raised on a fine band, so that nothing stands between the stone and the light. Solitaires and trilogy rings, in natural or lab-grown diamonds, or in a gemstone of your choice.",
     motifs: ["dawn", "sunrise", "solitaire", "classic", "signature"],
     mood: ["signature", "classic"],
   },
@@ -277,7 +285,7 @@ export const collections: {
     name: "Luna",
     meaning: "the moon and the halo of light around it",
     story:
-      "Luna frames a centre diamond in a halo of smaller stones, the way the moon gathers light around it on a clear night. Halo rings, pendants and studs with a soft, luminous presence.",
+      "Luna frames a center diamond in a halo of smaller stones, the way the moon gathers light around it on a clear night. Halo rings, pendants and studs with a soft, luminous presence.",
     motifs: ["moon", "halo", "glow", "romantic"],
     mood: ["romantic", "celestial"],
   },
@@ -317,7 +325,7 @@ export const collections: {
     name: "Heirloom",
     meaning: "pieces made to be handed down",
     story:
-      "Heirloom draws on the jewellery our grandfathers made: domed bands, broad rims, chandelier lines and statement necklaces, made to be worn at the great occasions and handed down after them.",
+      "Heirloom draws on the jewelry our grandfathers made: domed bands, broad rims, chandelier lines and statement necklaces, made to be worn at the great occasions and handed down after them.",
     motifs: ["vintage", "heritage", "art deco", "statement", "bridal"],
     mood: ["vintage", "heritage"],
   },
@@ -325,7 +333,7 @@ export const collections: {
     name: "Eternity",
     meaning: "endless, unbroken: our wedding bands",
     story:
-      "Eternity holds our wedding bands: channel, pavé, bezel and claw-set bands made to sit beside an engagement ring and to be worn every day for the rest of a life.",
+      "Eternity holds our wedding bands: channel, pavé, bezel and prong-set bands made to sit beside an engagement ring and to be worn every day for the rest of a life.",
     motifs: ["wedding", "eternity", "band", "forever", "vow"],
     mood: ["bridal", "classic"],
   },
@@ -339,23 +347,23 @@ export const collections: {
   },
   {
     name: "Celeste",
-    meaning: "the colours of the sky: our coloured stones",
+    meaning: "the colors of the sky: our colored stones",
     story:
-      "Celeste brings colour into the house: pink, yellow and blue diamonds, and gemstones from sapphire, ruby and emerald to morganite and tanzanite, set alone or beside white diamonds.",
+      "Celeste brings color into the house: ruby, sapphire and emerald, tanzanite and morganite, and lab-grown diamonds in pink, yellow and blue, set alone or beside diamonds.",
     motifs: [
-      "colour",
+      "color",
       "pink diamond",
       "yellow diamond",
       "blue diamond",
       "gemstone",
     ],
-    mood: ["bold", "colour"],
+    mood: ["bold", "color"],
   },
 ];
 
-/** One carat weight (and, for coloured pieces, one stone colour) of a design. */
+/** One carat weight of a design in one stone, with its prices. */
 export type Variant = {
-  colour?: StoneColour;
+  stone: string;
   carat: number;
   prices: Partial<Record<MetalId, number>>;
 };
@@ -377,7 +385,7 @@ export type Product = {
   collectionMeaning: string;
   category: CategoryId;
   type: TypeId;
-  /** White diamonds only, or set with coloured stones. */
+  /** Drawn for diamonds, or for a colored stone. */
   tone: Tone;
   style: string;
   /** Primary shape (shown in the picture). */
@@ -388,21 +396,21 @@ export type Product = {
   also: ShapeId[];
   /** False for a piece set with several shapes at once. */
   shapeKnown: boolean;
-  /** Stone types the piece can be made with. */
-  stoneTypes: StoneTypeId[];
-  /** Gem ids on offer (lib/stones.ts). */
-  gems: string[];
-  /** Stone colours on offer, for coloured pieces. */
-  colours?: StoneColour[];
-  /** The stone colour a coloured piece is first shown in. */
-  defaultColour?: StoneColour;
-  /** Other coloured stones set in the same piece. */
-  beside: StoneColour[];
+  /** Every stone the piece can be set with (ids in lib/stones.ts). */
+  stones: string[];
+  /** The same for each of its shapes ("mixed" for a piece of several). */
+  stonesByShape: Record<string, string[]>;
+  /** The stone it is first shown in. */
+  stone: string;
+  /** The colored stones it was drawn with. */
+  drawn: string[];
+  /** Other colored stones set in the same piece, beside the chosen one. */
+  beside: string[];
   /** False: price on request. */
   priced: boolean;
   /** Carat weight of the default variant, where weights are listed. */
   carat?: number;
-  /** Every carat weight (and stone colour) on offer, with its prices. */
+  /** Every carat weight on offer, by stone, with its prices. */
   variants: Variant[];
   metals: MetalId[];
   defaultMetal: MetalId;
@@ -422,8 +430,6 @@ export type Product = {
   isNew: boolean;
   /** Place in the featured order, 0 to 1. */
   rank: number;
-  readyToShip: boolean;
-  leadDays: number;
 };
 
 export const slugify = (s: string) =>
@@ -491,83 +497,86 @@ export function pricesFrom(rawP10: number, rawP14: number, step: number) {
   return prices;
 }
 
-/** One line on how each piece is made, by render kind. */
+/**
+ * One line on how each launch design is made, by render kind. "The stone" is
+ * the one the client chooses.
+ */
 const CRAFT: Record<string, string> = {
   solitaire:
-    "A single diamond is raised in fine claws above a slim band, so the light reaches it from every side.",
+    "A single stone is raised in fine prongs above a slim band, so the light reaches it from every side.",
   "pave-eng":
-    "The centre diamond sits above a band set halfway round with pavé diamonds.",
+    "The center stone sits above a band set halfway round with pavé diamonds.",
   "three-stone":
-    "A centre diamond between two matched side stones: past, present and future.",
+    "A center stone between two matched side stones: past, present and future.",
   "trillion-side":
-    "The centre stone is flanked by two triangular trillion diamonds that lengthen the hand.",
-  eternity:
-    "Matched diamonds are set all the way round the band, each one by hand.",
+    "The center stone is flanked by two triangular trillion diamonds that lengthen the hand.",
+  eternity: "Matched stones are set all the way round the band, each by hand.",
   "five-stone":
-    "Five matched diamonds in a shared-claw row across the top of the band.",
+    "Five matched stones in a shared-prong row across the top of the band.",
   "seven-stone":
-    "Seven matched diamonds in a shared-claw row across the top of the band.",
-  "five-stone-colour":
-    "Five coloured diamonds in a row, each held in fine claws.",
-  "seven-stone-colour":
-    "Seven coloured diamonds in a row, each held in fine claws.",
-  studs: "Four-claw studs that hold the diamond high, with secure screw backs.",
-  "halo-studs": "Each stud frames its diamond in a halo of smaller stones.",
-  "cluster-studs": "Small diamonds gathered into a flower-like cluster.",
+    "Seven matched stones in a shared-prong row across the top of the band.",
+  "five-stone-color":
+    "Colored stones and diamonds take turns in a row of five, each held in fine prongs.",
+  "seven-stone-color":
+    "Colored stones and diamonds take turns in a row of seven, each held in fine prongs.",
+  studs: "Four-prong studs that hold the stone high, with secure screw backs.",
+  "halo-studs": "Each stud frames its center stone in a halo of diamonds.",
+  "cluster-studs": "Small stones gathered into a flower-like cluster.",
   illusion:
     "A bright setting that makes each stud look larger than its weight.",
   "hoop-inout":
-    "Diamonds set inside and outside the hoop, so they show from the front and the side.",
-  "hoop-inout-colour":
-    "Coloured and white diamonds alternate around the hoop, inside and out.",
+    "Stones set inside and outside the hoop, so they show from the front and the side.",
+  "hoop-inout-color":
+    "Colored stones and diamonds alternate around the hoop, inside and out.",
   "hoop-inout-grand":
-    "Larger hoops with diamonds inside and outside, so they show from the front and the side.",
-  "hoop-out": "A close-fitting huggie hoop with a row of diamonds.",
-  "three-stone-huggie":
-    "A small huggie hoop set with three graduated diamonds.",
+    "Larger hoops with stones inside and outside, so they show from the front and the side.",
+  "hoop-out": "A close-fitting huggie hoop with a row of stones.",
+  "three-stone-huggie": "A small huggie hoop set with three graduated stones.",
   drop: "A fancy-cut drop hangs below a round diamond stud.",
-  "drop-colour": "A coloured diamond drop in a halo, hung below a halo stud.",
+  "drop-color": "A colored drop in a diamond halo, hung below a halo stud.",
   "pendant-solitaire":
-    "A single diamond on a fine chain, adjustable at 16 and 18 inches.",
+    "A single stone on a fine chain, adjustable at 16 and 18 inches.",
   "pendant-halo":
-    "The diamond is framed by a halo of smaller stones, on a fine chain.",
-  cross: "A cross traced in diamonds, on a fine chain.",
-  "heart-outline": "An open heart traced in diamonds, on a fine chain.",
-  "circle-colour": "A circle of coloured diamonds, on a fine chain.",
+    "The stone is framed by a halo of small diamonds, on a fine chain.",
+  cross: "A cross traced in small stones, on a fine chain.",
+  "heart-outline": "An open heart traced in small stones, on a fine chain.",
+  "circle-color": "A circle of small stones, on a fine chain.",
   "tennis-necklace":
-    "A continuous line of matched diamonds, hand-set link by link.",
-  graduated: "Diamonds graduate in size towards the centre of the necklace.",
-  station: "Diamonds set at intervals along a fine chain.",
+    "A continuous line of matched stones, hand-set link by link.",
+  graduated: "Stones graduate in size toward the center of the necklace.",
+  station: "Stones set at intervals along a fine chain.",
   tennis:
-    "A line of matched diamonds, each in its own link, with a secure box clasp.",
-  bangle: "A flexible bangle set with diamonds, which opens to slip on.",
+    "A line of matched stones, each in its own link, with a secure box clasp.",
+  "tennis-alternate":
+    "Colored stones and diamonds, one after the other, each in its own link, with a secure box clasp.",
+  bangle:
+    "A flexible bangle set with a line of stones, which opens to slip on.",
   "bridal-oval-double":
-    "A coloured oval diamond inside two rows of white diamonds, on a pavé band.",
+    "An oval stone inside two rows of diamonds, on a pavé band.",
   "bridal-radiant-halo":
-    "A coloured radiant-cut diamond in a double halo, with a trillion diamond on each side.",
+    "A radiant-cut stone in a double halo, with a trillion diamond on each side.",
   "bridal-radiant-cluster":
-    "A coloured radiant-cut diamond in a frame of round white diamonds, each in its own claws.",
+    "A radiant-cut stone in a frame of round diamonds, each in its own prongs.",
   "bridal-heart-halo":
-    "A coloured heart diamond in a halo, with a small pear on each side.",
+    "A heart-cut stone in a halo, with a small pear diamond on each side.",
   "bridal-pear-chevron":
-    "A coloured pear diamond above a V-shaped pavé band that follows its curve.",
-  "bridal-pear-halo":
-    "A coloured pear diamond in a halo of white diamonds, on a pavé band.",
+    "A pear-cut stone above a V-shaped pavé band that follows its curve.",
+  "bridal-pear-halo": "A pear-cut stone in a halo of diamonds, on a pavé band.",
   "bridal-oval-halo-pears":
-    "A coloured oval diamond in a halo, with a white pear on each side.",
+    "An oval stone in a halo, with a pear diamond on each side.",
   "bridal-pear-halo-crown":
-    "A coloured pear diamond in a halo, with a pointed pavé band beneath it like a crown.",
+    "A pear-cut stone in a halo, with a pointed pavé band beneath it like a crown.",
   "bridal-radiant-trapezoid":
-    "A coloured radiant-cut diamond between two white trapezoids, on a pavé band.",
+    "A radiant-cut stone between two trapezoid diamonds, on a pavé band.",
   "bridal-pear-halo-pears":
-    "A coloured pear diamond in a halo, with a white pear on each side.",
+    "A pear-cut stone in a halo, with a pear diamond on each side.",
   "bridal-oval-trillion":
-    "A coloured oval diamond between two white trillions, on a pavé band.",
+    "An oval stone between two trillion diamonds, on a pavé band.",
   "bridal-oval-trapezoid":
-    "A coloured oval diamond between two white trapezoids, on a pavé band.",
+    "An oval stone between two trapezoid diamonds, on a pavé band.",
 };
 
-/** Bestsellers and ready-to-ship pieces, by launch design name. */
+/** Bestsellers, by launch design name. */
 const BESTSELLERS = new Set([
   "Solitaire Ring",
   "Round Studs",
@@ -578,20 +587,13 @@ const BESTSELLERS = new Set([
   "Fancy-Cut Solitaire Ring",
   "Inside-Out Hoops",
 ]);
-const READY = new Set([
-  "Round Studs",
-  "Solitaire Pendant",
-  "Tennis Bracelet",
-  "Huggie Hoops",
-]);
+
+/** Our delivery guarantee: days from order to door, for every design. */
+export const DELIVERY_DAYS = 15;
 
 const ctw = (n: number) => `${n % 1 === 0 ? n.toFixed(0) : String(n)} ct`;
 
-/** The stone types a gem comes in: lab-grown, natural or both. */
-const stoneTypesOf = (gem: string): StoneTypeId[] => {
-  const g = gemById[gem];
-  return g.origins.map((o): StoneTypeId => `${o}-${g.kind}`);
-};
+const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
 
 /** "Oval, pear and round". */
 const andList = (xs: string[]) =>
@@ -600,37 +602,50 @@ const andList = (xs: string[]) =>
     "and",
   );
 
-const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
+/** Outlines without straight sides, which a smooth dome can be cut to. */
+const CURVED = ["round", "oval", "pear", "marquise", "cushion", "heart"];
+/** Stones under this size, in mm across, are pavé and channel stones. */
+const PAVE_MM = 2.1;
 
-/** "lab-grown or natural diamonds"; "lab-grown or natural emerald, sapphire or ruby". */
-function stonePhrase(colours?: StoneColour[], beside: StoneColour[] = []) {
-  if (!colours) return "lab-grown or natural diamonds";
-  const both = colours.filter((c) => colourGem(c).origins.length > 1);
-  const natural = colours.filter((c) => colourGem(c).origins.length === 1);
-  const phrase = [
-    both.length
-      ? `lab-grown or natural ${orList(both.map((c) => lower(colourLabel(c))))}`
-      : "",
-    natural.length
-      ? `natural ${orList(natural.map((c) => lower(colourLabel(c))))}`
-      : "",
-  ]
-    .filter(Boolean)
-    .join(", or ");
-  return andList([phrase, ...beside.map(colourLabel)]);
+/**
+ * The stones that suit a design in one shape: small settings take only the
+ * stones that are also cut small, a rainbow needs a row, and a smooth dome
+ * needs an outline without corners. A stone the piece was drawn with is
+ * always there.
+ */
+function stonesFor(view: string, shape: string, drawn: string[]) {
+  const { count, across } = studioView(view);
+  return gems
+    .filter(
+      (g) =>
+        drawn.includes(g.id) ||
+        ((g.small || across >= PAVE_MM) &&
+          (!g.row || count >= 5) &&
+          (!g.dome || CURVED.includes(shape))),
+    )
+    .map((g) => g.id);
 }
 
-/** The metal a design is first shown in. */
-export function firstMetal(collection: string, c?: StoneColour): MetalId {
-  if (c) {
-    if (c === "pink" || c === "morganite" || c === "pink-sapphire")
-      return "14k-rose";
-    if (
-      ["yellow", "emerald", "ruby", "citrine", "garnet", "orange"].includes(c)
-    )
-      return "14k-yellow";
-    return "14k-white";
-  }
+/** The metal that sets off a stone best, for a first look. */
+export function firstMetal(collection: string, stone: string): MetalId {
+  if (
+    [
+      "lab-pink-diamond",
+      "morganite",
+      "pink-sapphire",
+      "pink-tourmaline",
+      "rose-quartz",
+      "brown-diamond",
+      "smoky-quartz",
+      "garnet",
+    ].includes(stone)
+  )
+    return "14k-rose";
+  if (
+    /yellow|emerald|ruby|citrine|peridot|tsavorite|turquoise|onyx/.test(stone)
+  )
+    return "14k-yellow";
+  if (!isPlainDiamond(stone)) return "14k-white";
   return ["Linea", "Duetto", "Camellia", "Stella"].includes(collection)
     ? "14k-yellow"
     : "14k-white";
@@ -639,7 +654,7 @@ export function firstMetal(collection: string, c?: StoneColour): MetalId {
 function buildCatalog(): Product[] {
   const usedNames = new Set<string>();
   const count = { launch: designs.length, new: newDesigns.length };
-  // Pieces that come in several colours take turns to show each of them.
+  // Pieces drawn in several colors take turns to show each of them.
   let turn = 0;
   return [...designs, ...newDesigns].map((d, i) => {
     const priced = d.variants.length > 0;
@@ -653,77 +668,43 @@ function buildCatalog(): Product[] {
     const mixed = d.shapes[0] === "mixed";
     const known = d.shapes.filter((s): s is ShapeId => s !== "mixed");
     const also = d.also ?? [];
+    const drawn = d.stones ?? [];
+    // Listed prices are for lab-grown diamonds; the rest starts with a diamond.
+    const stone = drawn.length
+      ? drawn[turn++ % drawn.length]
+      : priced
+        ? "lab-diamond"
+        : "diamond";
     const step = goldStep(d.variants);
     const variants: Variant[] = d.variants.map((v) => ({
-      colour: v.colour,
+      stone: v.stone ?? "lab-diamond",
       carat: v.carat,
       prices: pricesFrom(v.p10, v.p14, step),
     }));
-    const colours = d.colours;
-    const defaultColour = colours?.[turn++ % colours.length];
-    const first = variants.find((v) => v.colour === defaultColour);
+    const first = variants.find((v) => v.stone === stone);
     const fromPrice = priced
       ? Math.min(
           ...variants.flatMap((v) => Object.values(v.prices) as number[]),
         )
       : null;
-    const beside = d.beside ?? [];
-    const main = colours ? colours.map((c) => colourGem(c).id) : ["diamond"];
-    const gems = [...main, ...beside.map((c) => colourGem(c).id)];
-    const stoneTypes = [...new Set(main.flatMap(stoneTypesOf))];
     const render: ProductRender = { kind: d.kind, file: d.shapes[0] };
-    const defaultMetal = firstMetal(col.name, defaultColour);
-    const carats = [...new Set(variants.map((v) => v.carat))].sort(
-      (a, b) => a - b,
+    const byShape = Object.fromEntries(
+      d.shapes.map((s) => [s, stonesFor(`${d.kind}-${s}`, s, drawn)]),
     );
-    const caratText = !carats.length
-      ? ""
-      : carats.length > 1
-        ? `${ctw(carats[0])} to ${ctw(carats[carats.length - 1])}`
-        : ctw(carats[0]);
+    const stones = gems
+      .map((g) => g.id)
+      .filter((id) => d.shapes.some((s) => byShape[s].includes(id)));
+    const defaultMetal = firstMetal(col.name, stone);
     const shapeNames = known.map((s) => shapeLabel(s).toLowerCase());
     const craft = d.craft ?? CRAFT[d.kind] ?? "";
 
     const description = [
       `${name} belongs to our ${col.name} collection (${col.meaning}).`,
       craft,
-      `Made with ${stonePhrase(colours, beside)}${
-        known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""
-      }${caratText ? `, ${caratText} in total` : ""}.`,
+      `Choose it in a natural or lab-grown diamond, or in any of ${stones.filter((s) => !isPlainDiamond(s)).length} other stones that suit the design${known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""}.`,
       "Each stone is set by hand in our workshop, then the piece is polished and inspected by hand.",
-      "Made to order in 10KT, 14KT or 18KT yellow, rose or white gold, 950 platinum or 925 sterling silver, with a complimentary certificate.",
+      `Crafted to order in 10KT, 14KT or 18KT yellow, rose or white gold, 950 platinum or 925 sterling silver, and delivered within ${DELIVERY_DAYS} days, with a complimentary certificate.`,
     ].join(" ");
-
-    const details = [
-      { label: "Collection", value: col.name },
-      {
-        label: "Stone",
-        value: stonePhrase(colours, beside).replace(/^./, (c) =>
-          c.toUpperCase(),
-        ),
-      },
-      {
-        label: "Shape",
-        value: mixed
-          ? andList(also.map(shapeLabel))
-          : also.length
-            ? andList([...known, ...also].map(shapeLabel))
-            : known.map(shapeLabel).join(", "),
-      },
-      {
-        label: "Total carat weight",
-        value: caratText || "Chosen with you, to suit your size and budget",
-      },
-      {
-        label: "Certification",
-        value: certificationFor(stoneTypes[0]).label,
-      },
-      ...(d.category === "necklaces" || d.category === "pendants"
-        ? [{ label: "Chain", value: '16" or 18", adjustable' }]
-        : d.category === "bracelets"
-          ? [{ label: "Length", value: '7", other lengths on request' }]
-          : []),
-    ];
 
     const tags = [
       cat.label,
@@ -734,7 +715,6 @@ function buildCatalog(): Product[] {
       "lab grown lab created natural",
       ...shapeNames,
       ...also,
-      ...gems.flatMap((g) => [gemById[g].label, ...gemById[g].aliases]),
       ...cat.synonyms,
       ...col.motifs,
       ...col.mood,
@@ -751,17 +731,17 @@ function buildCatalog(): Product[] {
       collectionMeaning: col.meaning,
       category: d.category,
       type: d.type,
-      tone: colours ? "colour" : "white",
+      tone: drawn.length ? "color" : "diamond",
       style: d.name,
       shape: known[0] ?? "round",
       shapes: known,
       also,
       shapeKnown: !mixed,
-      stoneTypes,
-      gems,
-      colours,
-      defaultColour,
-      beside,
+      stones,
+      stonesByShape: byShape,
+      stone,
+      drawn,
+      beside: d.beside ?? [],
       priced,
       carat: first?.carat,
       variants,
@@ -769,18 +749,15 @@ function buildCatalog(): Product[] {
       defaultMetal,
       prices: first?.prices ?? {},
       fromPrice,
-      image: renderSrc(render, defaultMetal, undefined, defaultColour, 1600),
+      image: renderSrc(render, defaultMetal, undefined, stone, 1600),
       alt: `${name} in ${metalName(defaultMetal)}`,
       render,
       description,
-      details,
       tags,
       mood: col.mood,
       bestseller: priced && BESTSELLERS.has(d.name),
       isNew: !priced,
       rank: (n + 0.5) / (priced ? count.launch : count.new),
-      readyToShip: priced && READY.has(d.name),
-      leadDays: 12 + ((i * 7) % 9),
     } satisfies Product;
   });
 }
@@ -792,84 +769,184 @@ export const productBySlug = new Map(products.map((p) => [p.slug, p]));
 export const byFeatured = (a: Product, b: Product) =>
   Number(b.bestseller) - Number(a.bestseller) || a.rank - b.rank;
 
-/** The metal that suits a stone colour best, for a first look. */
-export const metalWith = (p: Product, colour?: StoneColour) =>
-  colour && colour !== p.defaultColour
-    ? firstMetal(p.collection, colour)
-    : p.defaultMetal;
+/** The metal that suits a stone best, for a first look at the piece. */
+export const metalWith = (p: Product, stone = p.stone) =>
+  stone === p.stone ? p.defaultMetal : firstMetal(p.collection, stone);
+
+/** The stones on offer for the piece in this shape. */
+export const stonesIn = (p: Product, shape: ShapeId) =>
+  p.stonesByShape[p.shapeKnown ? shape : "mixed"] ?? p.stones;
+
+/** The first shape of the piece that this stone can be cut to. */
+export const shapeWith = (p: Product, stone = p.stone) =>
+  p.shapes.find((s) => p.stonesByShape[s].includes(stone)) ?? p.shape;
+
+/** The colors that the "color" view of the catalog takes in turn. */
+const SHOWN_IN = [
+  "ruby",
+  "sapphire",
+  "emerald",
+  "pink-sapphire",
+  "tanzanite",
+  "yellow-sapphire",
+  "aquamarine",
+  "amethyst",
+];
+
+/** The stone a piece is shown in when only a tone is asked for. */
+export function stoneInTone(p: Product, tone?: Tone) {
+  if (tone === "diamond")
+    return isPlainDiamond(p.stone)
+      ? p.stone
+      : p.variants.some((v) => v.stone === "lab-diamond")
+        ? "lab-diamond"
+        : "diamond";
+  if (tone === "color" && isPlainDiamond(p.stone)) {
+    const fit = SHOWN_IN.filter((s) => p.stones.includes(s));
+    return fit[Number(p.id) % fit.length] ?? p.stone;
+  }
+  return p.stone;
+}
 
 /** The page of a piece, opened in this stone and metal. */
-export function productHref(p: Product, colour?: StoneColour, metal?: MetalId) {
+export function productHref(p: Product, stone?: string, metal?: MetalId) {
   const query = new URLSearchParams();
-  if (colour && colour !== p.defaultColour) query.set("stone", colour);
+  if (stone && stone !== p.stone) query.set("stone", stone);
   if (metal && metal !== p.defaultMetal) query.set("metal", metal);
   return `/product/${p.slug}${query.size ? `?${query}` : ""}`;
 }
 
-/** The first of these gems that the piece comes in, as its stone colour. */
-export const colourIn = (p: Product, gemIds: string[]) =>
-  gemIds
-    .map((id) => p.colours?.find((c) => colourGem(c).id === id))
-    .find((c) => c !== undefined);
+/** The first of these stones that the piece can be set with. */
+export const stoneIn = (p: Product, ids: string[]) =>
+  ids.find((id) => p.stones.includes(id));
 
-/** The variant of a product with this carat weight and stone colour (or the nearest). */
-export function variantFor(p: Product, carat?: number, colour?: StoneColour) {
-  return (
-    p.variants.find(
-      (v) =>
-        (carat === undefined || v.carat === carat) &&
-        (colour === undefined || v.colour === colour),
-    ) ??
-    p.variants.find((v) => colour === undefined || v.colour === colour) ??
-    (p.variants[0] as Variant | undefined)
-  );
+/** The listed carat weight nearest to the one asked for, in this stone. */
+export function variantFor(p: Product, carat?: number, stone = p.stone) {
+  const own = p.variants.filter((v) => v.stone === stone);
+  return own.find((v) => v.carat === carat) ?? (own[0] as Variant | undefined);
 }
 
+/** The sizes a design is made in, as the carat weights of a diamond. */
+export const sizesOf = (p: Product) => [
+  ...new Set(p.variants.map((v) => v.carat)),
+];
+
 /**
- * Price of a product in a metal, carat weight, stone colour and origin, or
- * null for price on request. The prices we list are for lab-grown stones;
- * natural stones are quoted one by one.
+ * Price of a product in a metal, carat weight and stone, or null for price on
+ * request. Only lab-grown diamonds have listed prices: carat weight and price
+ * differ from stone to stone, so every other stone is quoted.
  */
 export function priceFor(
   p: Product,
   metal: MetalId,
   carat?: number,
-  colour?: StoneColour,
-  origin: Origin = "lab",
+  stone = p.stone,
 ): number | null {
-  if (!p.priced || origin === "natural") return null;
-  return variantFor(p, carat, colour)?.prices[metal] ?? p.fromPrice;
+  return variantFor(p, carat, stone)?.prices[metal] ?? null;
 }
 
-/** Where the piece's stone can come from, for the chosen colour. */
-export function originsFor(p: Product, colour?: StoneColour): Origin[] {
-  const gem = colour ? colourGem(colour) : gemById[p.gems[0]];
-  return gem.origins;
+/** The stones of a piece in a sentence: "natural garnet with amethyst". */
+export function stoneText(p: Product, stone = p.stone) {
+  const main = gemById[stone].name;
+  return p.beside.length
+    ? `${main} with ${orList(
+        p.beside.map((b) => gemById[b].label.toLowerCase()),
+        "and",
+      )}`
+    : main;
 }
 
-/** "Ruby", "Garnet and amethyst": the coloured stones of a piece. */
-export const colourText = (p: Product, colour: StoneColour) =>
-  andList([colour, ...p.beside].map(colourLabel));
-
-/** "Lab-grown or natural ruby", "Natural garnet and amethyst". */
-export function originText(p: Product, colour: StoneColour) {
-  const both = colourGem(colour).origins.length > 1;
-  return `${both ? "Lab-grown or natural" : "Natural"} ${lower(colourText(p, colour))}`;
+/** The same at the start of a line, for cards and lists. */
+export function stoneLine(p: Product, stone?: string) {
+  // A design without a price is first shown in a diamond of either kind.
+  if (!stone && p.stone === "diamond") return "Natural or lab-grown diamond";
+  const t = stoneText(p, stone);
+  return t[0].toUpperCase() + t.slice(1);
 }
 
-/** The stones a piece comes in, in a few words: for cards and lists. */
-export function stoneLine(p: Product) {
-  if (!p.colours) return "Lab-grown or natural diamonds";
-  const names = p.colours.map((c) => colourLabel(c));
-  if (names.length > 1 && names.every((n) => n.endsWith(" diamond")))
-    return `${orList(names.map((n, i) => (i ? lower(n) : n).replace(/ diamond$/, "")))} diamond`;
-  if (names.length === 1) return originText(p, p.colours[0]);
-  return orList(names.map((n, i) => (i ? lower(n) : n)));
+/** What a client has chosen on the page of a piece. */
+export type Choice = {
+  stone: string;
+  shape: ShapeId;
+  metal: MetalId;
+  carat?: number;
+  /** As the page shows it, in the sizes of the client's country. */
+  size?: string;
+  engraving?: string;
+};
+
+/** Pieces with one stone, or a matched pair, whose size follows from the weight. */
+const SINGLE: Record<string, number> = {
+  solitaire: 1,
+  "pendant-solitaire": 1,
+  studs: 2,
+};
+
+/** "about 6.5 mm", "each about 5.2 mm": where a weight settles the size. */
+export function measureOf(p: Product, shape: ShapeId, carat?: number) {
+  const n = SINGLE[p.render.kind];
+  return n && carat
+    ? `${n > 1 ? "each " : ""}about ${stoneSize(shape, carat / n)}`
+    : "";
+}
+
+/** The specification of a piece, as chosen. */
+export function specsFor(p: Product, c: Choice): [string, string][] {
+  const gem = gemById[c.stone];
+  const listed = p.variants.some((v) => v.stone === c.stone);
+  const measure = measureOf(p, c.shape, c.carat);
+  const metal = metalById[c.metal];
+  const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+  const rows: [string, string | undefined | false][] = [
+    ["Stone", stoneLine(p, c.stone)],
+    [
+      "Origin",
+      gem.origin === "lab" ? "Grown in a laboratory" : "Formed in the earth",
+    ],
+    [
+      "Shape",
+      p.shapeKnown
+        ? p.also.length
+          ? andList([c.shape, ...p.also].map(shapeLabel))
+          : shapeLabel(c.shape)
+        : andList(p.also.map(shapeLabel)),
+    ],
+    [
+      "Total carat weight",
+      listed && c.carat
+        ? ctw(c.carat)
+        : c.carat
+          ? `Cut to the size of ${ctw(c.carat)} in diamond; its own weight comes with your price`
+          : "Chosen with you, to suit your size and budget",
+    ],
+    ["Stone size", measure && upper(measure)],
+    ["Metal", metal.label],
+    [
+      "Purity",
+      metal.karat
+        ? `${{ 10: "41.7", 14: "58.5", 18: "75" }[metal.karat]}% pure gold`
+        : metal.id === "platinum"
+          ? "95% pure platinum"
+          : "92.5% pure silver",
+    ],
+    ["Ring size", p.category === "rings" && (c.size || "Your choice")],
+    ["Engraving", c.engraving && `“${c.engraving}”`],
+    [
+      "Chain",
+      (p.category === "necklaces" || p.category === "pendants") &&
+        '16" or 18", adjustable',
+    ],
+    ["Length", p.category === "bracelets" && '7", other lengths on request'],
+    ["Collection", p.collection],
+    ["Certificate", "Complimentary"],
+    ["Item number", p.sku],
+  ];
+  return rows.filter((r): r is [string, string] => Boolean(r[1]));
 }
 
 /** The piece that stands for each collection, all different in kind. */
 const COVERS: Record<string, string> = {
-  Aurora: "aurora-six-claw-solitaire-ring",
+  Aurora: "aurora-six-prong-solitaire-ring",
   Luna: "luna-halo-studs",
   Duetto: "duetto-emerald-cut-and-heart-ring",
   Linea: "linea-bezel-tennis-bracelet",

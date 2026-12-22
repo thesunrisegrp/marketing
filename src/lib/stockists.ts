@@ -8,7 +8,7 @@ import {
 } from "./trade";
 
 /**
- * Public stockist programme: what a store sees before it has a login.
+ * Public stockist program: what a store sees before it has a login.
  * Every figure here is indicative and still to be confirmed by Aurevane.
  */
 
@@ -50,12 +50,12 @@ export const termsAtAGlance = [
 ] as const;
 
 /**
- * US duty: since 2026 jewellery made in India attracts an additional US
+ * US duty: since 2026 jewelry made in India attracts an additional US
  * tariff on top of the normal duty rate. Under DAP the US importer of record
  * pays it; under DDP we quote it on the pro forma.
  */
 export const usDutyNote =
-  "For US stores: jewellery made in India currently carries an additional US import tariff on top of the normal duty. On our default DAP terms the importer of record pays it on arrival. Ask for DDP and we quote the full duty on the pro forma, so the landed cost is fixed before you pay.";
+  "For US stores: jewelry made in India currently carries an additional US import tariff on top of the normal duty. On our default DAP terms the importer of record pays it on arrival. Ask for DDP and we quote the full duty on the pro forma, so the landed cost is fixed before you pay.";
 
 export const termsNote =
   "Indicative terms for this preview. Final terms are confirmed in writing with each approved partner.";
@@ -87,8 +87,8 @@ export function lineSheetRow(p: PricedProduct) {
     collection: p.collection,
     metal: metalById[p.defaultMetal].label,
     // The listed prices are for lab-grown diamonds.
-    stone: p.colours
-      ? "Lab-grown fancy colour diamond"
+    stone: p.colors
+      ? "Lab-grown fancy color diamond"
       : "Lab-grown white diamond",
     carat: p.carat,
     retail: p.prices[p.defaultMetal] ?? p.fromPrice,

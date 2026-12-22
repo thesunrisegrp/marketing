@@ -4,8 +4,8 @@ import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  colourGem,
-  colourLabel,
+  colorGem,
+  colorLabel,
   type MetalFamily,
   type MetalId,
   metalById,
@@ -15,14 +15,14 @@ import {
   type Product,
   priceFor,
   productHref,
-  type StoneColour,
+  type StoneColor,
   stoneLine,
 } from "@/lib/catalog";
 import { type Market, metalsFor, pickMetal } from "@/lib/markets";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
-/** One representative metal per colour family, so cards show simple swatches. */
+/** One representative metal per color family, so cards show simple swatches. */
 function familyOptions(p: Product, market: Market) {
   const map = new Map<MetalFamily, MetalId>();
   for (const m of metalsFor(market, p.metals)) {
@@ -36,23 +36,23 @@ function familyOptions(p: Product, market: Market) {
 
 export function ProductCard({
   product: p,
-  colour: fixed,
+  color: fixed,
   priority = false,
 }: {
   product: Product;
-  /** Show the piece in this stone colour (a grid with one card per colour). */
-  colour?: StoneColour;
+  /** Show the piece in this stone color (a grid with one card per color). */
+  color?: StoneColor;
   priority?: boolean;
 }) {
   const { price, toggleWish, isWished, market } = useStore();
   const opts = familyOptions(p, market);
   const wished = isWished(p.slug);
-  const [colour, setColour] = useState(fixed ?? p.defaultColour);
-  const [picked, setMetal] = useState<MetalId>(metalWith(p, colour));
+  const [color, setColor] = useState(fixed ?? p.defaultColor);
+  const [picked, setMetal] = useState<MetalId>(metalWith(p, color));
   const metal = pickMetal(market, p.metals, picked);
-  const amount = priceFor(p, metal, undefined, colour);
-  const href = productHref(p, colour, metal);
-  const stones = fixed ? [] : (p.colours ?? []);
+  const amount = priceFor(p, metal, undefined, color);
+  const href = productHref(p, color, metal);
+  const stones = fixed ? [] : (p.colors ?? []);
 
   return (
     <article className="group relative" data-priority={priority || undefined}>
@@ -65,7 +65,7 @@ export function ProductCard({
           <ProductImage
             product={p}
             metal={metal}
-            colour={colour}
+            color={color}
             priority={priority}
             className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
           />
@@ -112,15 +112,15 @@ export function ProductCard({
             <li key={c}>
               <button
                 type="button"
-                title={colourLabel(c)}
-                aria-label={colourLabel(c)}
-                aria-pressed={colour === c}
+                title={colorLabel(c)}
+                aria-label={colorLabel(c)}
+                aria-pressed={color === c}
                 onClick={() => {
-                  setColour(c);
+                  setColor(c);
                   setMetal(metalWith(p, c));
                 }}
-                className={`block h-[11px] w-[11px] rotate-45 rounded-[1.5px] outline-offset-2 transition ${colour === c ? "outline outline-1 outline-ink/60" : ""}`}
-                style={{ background: colourGem(c).color }}
+                className={`block h-[11px] w-[11px] rotate-45 rounded-[1.5px] outline-offset-2 transition ${color === c ? "outline outline-1 outline-ink/60" : ""}`}
+                style={{ background: colorGem(c).color }}
               />
             </li>
           ))}

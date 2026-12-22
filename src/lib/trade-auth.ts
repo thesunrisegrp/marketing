@@ -117,7 +117,7 @@ export async function verifyLogin(email: string, password: string) {
   }
   const acc = accounts().find((a) => a.email.toLowerCase() === e);
   if (!acc) {
-    await hashPassword(password, "timing-equaliser");
+    await hashPassword(password, "timing-equalizer");
     return null;
   }
   const h = await hashPassword(password, acc.salt);

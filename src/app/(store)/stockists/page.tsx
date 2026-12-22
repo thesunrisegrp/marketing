@@ -1,7 +1,7 @@
 import { Download, FileText, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { InquiryForm } from "@/components/InquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
 import { asset } from "@/lib/asset";
 import { formatPrice } from "@/lib/currency";
@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Become a Stockist",
   description:
-    "Stock Aurevane fine jewellery: made in our own workshop, lab-grown and natural diamonds, private label, low first orders. Apply in two minutes.",
+    "Stock Aurevane fine jewelry: made in our own workshop, lab-grown and natural diamonds, private label, low first orders. Apply in two minutes.",
   alternates: { canonical: "/stockists" },
 };
 
@@ -32,11 +32,11 @@ export default function StockistsPage() {
             <div>
               <p className="eyebrow">For retailers and designers</p>
               <h1 className="mt-5 max-w-2xl font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
-                Fine jewellery for your store, straight from our bench.
+                Fine jewelry for your store, straight from our bench.
               </h1>
               <p className="mt-6 max-w-xl leading-relaxed text-muted">
-                Aurevane is the jewellery house of The Sunrise Group, three
-                generations of jewellers. We make for independent stores,
+                Aurevane is the jewelry house of The Sunrise Group, three
+                generations of jewelers. We make for independent stores,
                 designers and private-label partners in the US, UK, Canada,
                 Australia, the UAE and Italy.
               </p>
@@ -103,7 +103,7 @@ export default function StockistsPage() {
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
               Sample trade prices in US dollars, ex works, before duties and
               taxes, in the default metal. Approved partners see the full
-              catalogue, every metal and live prices in the portal.
+              catalog, every metal and live prices in the portal.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -184,7 +184,7 @@ export default function StockistsPage() {
               .
             </p>
           </div>
-          <EnquiryForm kind="Trade" />
+          <InquiryForm kind="Trade" />
         </div>
       </section>
     </>

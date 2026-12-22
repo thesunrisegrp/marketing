@@ -38,9 +38,9 @@ ${mission}
 
 ## Key facts
 - Brand: ${site.brand}, operated by ${site.legalName}.
-- Business: third-generation family of jewellers specialising in handcrafted fine jewellery (B2C, and B2B for retailers).
+- Business: third-generation family of jewelers specializing in handcrafted fine jewelry (B2C, and B2B for retailers).
 - Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Every diamond piece can be made with lab-grown or natural diamonds. Emerald, sapphire, ruby and pink sapphire come lab-grown or natural; the other gemstones are natural.
-- Diamond colours: ${gemNames("diamond")}. Gemstones: ${gemNames("gemstone")}.
+- Diamond colors: ${gemNames("diamond")}. Gemstones: ${gemNames("gemstone")}.
 - Prices: listed prices are for lab-grown diamonds. Natural stones and the newest designs are priced on request, within one business day.
 - Metals: 10, 14 and 18KT yellow, rose and white gold, 950 platinum and 925 sterling silver.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.
@@ -49,10 +49,10 @@ ${mission}
 - Made by hand in the family's own workshop.
 - Directors: ${directors.map((d) => `${d.name} (${d.role})`).join(", ")}.
 - Contact: WhatsApp ${site.whatsappHref} · ${site.email} · private video appointments at ${u}/contact#appointment.
-- Services: made-to-order and ready-to-ship jewellery, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime warranty against manufacturing defects, 30-day returns on unworn pieces, insured worldwide shipping.
+- Services: made-to-order and ready-to-ship jewelry, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime warranty against manufacturing defects, 30-day returns on unworn pieces, insured worldwide shipping.
 
 ## Shop
-${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}. Kinds: ${c.types.map((t) => `[${t.label}](${u}/shop/${c.id}?type=${t.id})`).join(", ")}. Also split into [white diamonds](${u}/shop/${c.id}?tone=white) and [colour](${u}/shop/${c.id}?tone=colour).`).join("\n")}
+${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}. Kinds: ${c.types.map((t) => `[${t.label}](${u}/shop/${c.id}?type=${t.id})`).join(", ")}. Also split into [white diamonds](${u}/shop/${c.id}?tone=white) and [color](${u}/shop/${c.id}?tone=color).`).join("\n")}
 - [All designs](${u}/shop)
 - [Search](${u}/search?q=oval+halo+ring): understands typos, regional terms (jhumka, kada, mangalsutra) and descriptions.
 
@@ -60,13 +60,13 @@ ${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${product
 ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${[...new Set(c.products.map((p) => p.name))].join(", ")}.`).join("\n")}
 
 ## Services and company
-- [Aurevane Light](${u}/responsibility): our giving programme for children's education and health, launching in 2027.
+- [Aurevane Light](${u}/responsibility): our giving program for children's education and health, launching in 2027.
 - [Bespoke & custom design](${u}/bespoke)
 - [Become a stockist: terms, sample line sheet and application](${u}/stockists)
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
-- [Diamond guide](${u}/guide/diamonds): lab-grown and natural diamonds, the four Cs, shapes and fancy colours.
-- [Gemstone guide](${u}/guide/gemstones): lab-grown and natural gemstones, hardness, colour and birthstones.
+- [Diamond guide](${u}/guide/diamonds): lab-grown and natural diamonds, the four Cs, shapes and fancy colors.
+- [Gemstone guide](${u}/guide/gemstones): lab-grown and natural gemstones, hardness, color and birthstones.
 - [Metal guide](${u}/guide/metals): 10, 14 and 18KT gold, platinum and silver compared.
 - [Ring sizes, certificates and questions](${u}/guide)
 - [Contact](${u}/contact)

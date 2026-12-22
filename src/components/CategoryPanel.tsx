@@ -23,18 +23,18 @@ const GEM_ORDER = [
 
 /**
  * The wide menu under a category: its kinds of piece, white diamonds or
- * colour, the shapes it comes in, and one piece of each tone.
+ * color, the shapes it comes in, and one piece of each tone.
  */
 export function CategoryPanel({ id }: { id: CategoryId }) {
   const c = categoryById[id];
   const all = products.filter((p) => p.category === id).sort(byFeatured);
   const href = `/shop/${id}`;
-  const inColour = GEM_ORDER.filter((g) =>
+  const inColor = GEM_ORDER.filter((g) =>
     all.some((p) => p.gems.includes(g)),
   ).slice(0, 5);
   const cut = shapes.filter((s) => all.some((p) => p.shapes.includes(s.id)));
   const white = all.find((p) => p.tone === "white");
-  const colour = all.find((p) => p.tone === "colour");
+  const color = all.find((p) => p.tone === "color");
   return (
     <div className="mx-auto grid max-w-[1440px] grid-cols-[0.8fr_0.9fr_1.5fr_1.5fr] gap-12 px-10 py-10">
       <div>
@@ -59,7 +59,7 @@ export function CategoryPanel({ id }: { id: CategoryId }) {
         <ul className="space-y-3 text-[0.92rem]">
           {[
             ["White diamonds", `${href}?tone=white`, "diamond"],
-            ...inColour.map((g) => [
+            ...inColor.map((g) => [
               gems
                 .find((x) => x.id === g)
                 ?.label.replace(" Diamond", " diamond")
@@ -79,8 +79,8 @@ export function CategoryPanel({ id }: { id: CategoryId }) {
             </li>
           ))}
           <li>
-            <Link href={`${href}?tone=colour`} className="hover:text-maroon">
-              All colour
+            <Link href={`${href}?tone=color`} className="hover:text-maroon">
+              All color
             </Link>
           </li>
         </ul>
@@ -105,7 +105,7 @@ export function CategoryPanel({ id }: { id: CategoryId }) {
       <div className="grid grid-cols-2 gap-4">
         {[
           { p: white, label: "White diamonds", to: `${href}?tone=white` },
-          { p: colour, label: "Colour", to: `${href}?tone=colour` },
+          { p: color, label: "Color", to: `${href}?tone=color` },
         ].map(
           ({ p, label, to }) =>
             p && (

@@ -6,7 +6,7 @@ import { products } from "@/lib/catalog";
 import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Shop Fine Jewellery",
+  title: "Shop Fine Jewelry",
   description:
     "Rings, earrings, necklaces, bracelets and pendants in lab-grown and natural diamonds and gemstones, handcrafted in gold, platinum or silver.",
   alternates: { canonical: "/shop" },
@@ -20,7 +20,7 @@ export default function ShopPage() {
         eyebrow="The collection"
         title="Every piece, made by hand"
         photo={photos.shop}
-        intro={`${products.length} designs in white diamonds and in colour, with lab-grown or natural stones. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver.`}
+        intro={`${products.length} designs in white diamonds and in color, with lab-grown or natural stones. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver.`}
       />
       <div className="pt-8">
         <Suspense fallback={<ShopShelf />}>

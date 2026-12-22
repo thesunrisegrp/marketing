@@ -4,16 +4,16 @@ import { useId, useState } from "react";
 import { StonePicture } from "@/components/ShapeIcon";
 import { asset } from "@/lib/asset";
 
-/** Colour grades with the tint they lend the stone, and what they look like. */
+/** Color grades with the tint they lend the stone, and what they look like. */
 const GRADES: [grade: string, tint: string, note: string][] = [
-  ["D", "#ffffff", "Colourless: the rarest and whitest grade."],
-  ["E", "#fffefb", "Colourless. Only a trained eye tells it from D."],
-  ["F", "#fffdf5", "Colourless, even beside a whiter stone."],
-  ["G", "#fffaeb", "Near colourless: looks white once it is set."],
+  ["D", "#ffffff", "Colorless: the rarest and whitest grade."],
+  ["E", "#fffefb", "Colorless. Only a trained eye tells it from D."],
+  ["F", "#fffdf5", "Colorless, even beside a whiter stone."],
+  ["G", "#fffaeb", "Near colorless: looks white once it is set."],
   [
     "H",
     "#fff7e0",
-    "Near colourless: looks white, above all in yellow or rose gold.",
+    "Near colorless: looks white, above all in yellow or rose gold.",
   ],
   ["I", "#fff2d0", "A first hint of warmth, seen from the side."],
   ["J", "#ffedbf", "Gently warm; lovely in yellow gold."],
@@ -23,7 +23,7 @@ const GRADES: [grade: string, tint: string, note: string][] = [
 ];
 
 /** Slide from D to M and watch the same stone turn warmer. */
-export function ColourScale() {
+export function ColorScale() {
   const id = useId();
   const [i, setI] = useState(1);
   const [grade, tint, note] = GRADES[i];
@@ -56,7 +56,7 @@ export function ColourScale() {
         <p className="font-display text-6xl leading-none">{grade}</p>
         <p className="mt-4 min-h-[3.2em] leading-relaxed text-muted">{note}</p>
         <label htmlFor={id} className="sr-only">
-          Colour grade, from D to M
+          Color grade, from D to M
         </label>
         <input
           id={id}

@@ -7,9 +7,9 @@ import {
   TRADE_SHARE,
   volumeBreaks,
 } from "@/lib/trade";
-import { TradeCatalogue, type TradeItem } from "./TradeCatalogue";
+import { TradeCatalog, type TradeItem } from "./TradeCatalog";
 
-export const metadata: Metadata = { title: "Retailer Catalogue" };
+export const metadata: Metadata = { title: "Retailer Catalog" };
 
 export default function PortalPage() {
   const items: TradeItem[] = products.filter(isPriced).map((p) => ({
@@ -18,11 +18,11 @@ export default function PortalPage() {
     sku: p.sku,
     category: p.category,
     tone: p.tone,
-    stone: p.colours
-      ? "Lab-grown fancy colour diamond"
+    stone: p.colors
+      ? "Lab-grown fancy color diamond"
       : "Lab-grown white diamond",
     carat: p.carat,
-    image: renderSrc(p.render, p.defaultMetal, undefined, p.defaultColour),
+    image: renderSrc(p.render, p.defaultMetal, undefined, p.defaultColor),
     alt: p.alt,
     moq: moq(p),
     lead: leadTime(p),
@@ -38,7 +38,7 @@ export default function PortalPage() {
     <div className="mx-auto max-w-[1440px] px-4 py-10 lg:px-10">
       <div className="flex flex-col justify-between gap-4 border-b border-line pb-8 lg:flex-row lg:items-end">
         <div>
-          <p className="eyebrow">Retailer catalogue</p>
+          <p className="eyebrow">Retailer catalog</p>
           <h1 className="mt-3 font-display text-4xl">{items.length} designs</h1>
         </div>
         <p className="max-w-xl text-sm text-muted">
@@ -53,7 +53,7 @@ export default function PortalPage() {
           new designs, and natural stones in any design, are quoted on request.
         </p>
       </div>
-      <TradeCatalogue items={items} />
+      <TradeCatalog items={items} />
     </div>
   );
 }

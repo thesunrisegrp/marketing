@@ -9,7 +9,7 @@ import type { CategoryId, Product, Tone } from "@/lib/catalog";
 export type CategoryTile = {
   id: CategoryId;
   label: string;
-  /** The piece that stands for the category, in white diamonds and in colour. */
+  /** The piece that stands for the category, in white diamonds and in color. */
   piece: Record<Tone, Product>;
   count: Record<Tone, number>;
 };
@@ -17,7 +17,7 @@ export type CategoryTile = {
 /**
  * The five categories as five equal tiles: every piece is photographed at the
  * same size and in the same place, and one switch changes them all from white
- * diamonds to colour.
+ * diamonds to color.
  */
 export function CategoryTiles({ tiles }: { tiles: CategoryTile[] }) {
   const [tone, setTone] = useState<Tone>("white");
@@ -37,7 +37,7 @@ export function CategoryTiles({ tiles }: { tiles: CategoryTile[] }) {
               className="group block text-center"
             >
               <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
-                {(["white", "colour"] as const).map((t) => (
+                {(["white", "color"] as const).map((t) => (
                   <span
                     key={t}
                     className={`absolute inset-0 transition-opacity duration-700 ${tone === t ? "opacity-100" : "opacity-0"}`}
@@ -65,7 +65,7 @@ export function CategoryTiles({ tiles }: { tiles: CategoryTile[] }) {
             className="flex aspect-[4/5] flex-col items-center justify-center bg-champagne px-4 text-center"
           >
             <span className="font-display text-2xl leading-tight">
-              All jewellery
+              All jewelry
             </span>
             <span className="link-cta mt-5">Shop all</span>
           </Link>

@@ -1,7 +1,7 @@
 /**
  * Photographs on the site: our own copies in /public/photos, each in several
  * widths so that it is sharp on every screen. Pictures of people are free to
- * use under the Pexels and Unsplash licences and credited on /credits. Those
+ * use under the Pexels and Unsplash licenses and credited on /credits. Those
  * without a credit are our own studio pictures (scripts/render/studio).
  */
 export type PhotoCredit = {
@@ -169,7 +169,7 @@ export const photos = {
   ),
   bespoke: photo(
     "bespoke",
-    "A jeweller setting a green pear-shaped stone in a halo ring",
+    "A jeweler setting a green pear-shaped stone in a halo ring",
     {
       credit: pexels(
         "Tima Miroshnichenko",
@@ -179,7 +179,7 @@ export const photos = {
   ),
   conversation: photo(
     "conversation",
-    "A jeweller showing a customer a ring at the bench",
+    "A jeweler showing a customer a ring at the bench",
     {
       credit: pexels(
         "Antoni Shkraba",
@@ -193,13 +193,13 @@ export const photos = {
       "exquisite-lab-grown-diamond-in-tweezers-close-up-32492519",
     ),
   }),
-  drawing: photo("drawing", "A designer drawing jewellery on paper", {
+  drawing: photo("drawing", "A designer drawing jewelry on paper", {
     credit: pexels(
       "Andrea Piacquadio",
       "jewelry-designer-designs-jewelries-on-paper-1050312",
     ),
   }),
-  bench: photo("bench", "A jeweller filing the inside of a gold ring", {
+  bench: photo("bench", "A jeweler filing the inside of a gold ring", {
     credit: pexels(
       "Tima Miroshnichenko",
       "close-up-photo-of-person-designing-a-ring-6262835",

@@ -14,8 +14,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   type CategoryId,
-  colourGem,
-  colourText,
+  colorGem,
+  colorText,
   cutLabel,
   type MetalFamily,
   type MetalId,
@@ -27,7 +27,7 @@ import {
   type Product,
   priceFor,
   type ShapeId,
-  type StoneColour,
+  type StoneColor,
   shapeLabel,
   stoneSize,
   variantFor,
@@ -139,18 +139,18 @@ export function ProductView({
   );
   const [view, setView] = useState<0 | 1 | 2>(0);
   const [shape, setShape] = useState<ShapeId>(p.shape);
-  const asked = askedStone as StoneColour | null | undefined;
-  const [colour, setColour] = useState<StoneColour | undefined>(
-    asked && p.colours?.includes(asked) ? asked : p.defaultColour,
+  const asked = askedStone as StoneColor | null | undefined;
+  const [color, setColor] = useState<StoneColor | undefined>(
+    asked && p.colors?.includes(asked) ? asked : p.defaultColor,
   );
-  const origins = originsFor(p, colour);
+  const origins = originsFor(p, color);
   const [pickedOrigin, setOrigin] = useState<Origin>("lab");
   const origin = origins.includes(pickedOrigin) ? pickedOrigin : origins[0];
-  // Carat weights on offer for the chosen stone colour (priced designs only).
-  const [carat, setCarat] = useState(variantFor(p, undefined, colour)?.carat);
-  const variant = variantFor(p, carat, colour);
+  // Carat weights on offer for the chosen stone color (priced designs only).
+  const [carat, setCarat] = useState(variantFor(p, undefined, color)?.carat);
+  const variant = variantFor(p, carat, color);
   const carats = p.variants
-    .filter((v) => !colour || v.colour === colour)
+    .filter((v) => !color || v.color === color)
     .map((v) => v.carat);
   const stones = SINGLE_SIZE[p.render.kind];
   const measure =
@@ -194,10 +194,10 @@ export function ProductView({
 
   // Null means price on request: new designs, and natural stones.
   const amount = (m: MetalId, c = variant?.carat) =>
-    priceFor(p, m, c, colour, origin);
+    priceFor(p, m, c, color, origin);
   const unit = amount(metal);
   const show = (n: number | null) => (n === null ? "On request" : price(n));
-  const stone = colour ? colourText(p, colour).toLowerCase() : "diamonds";
+  const stone = color ? colorText(p, color).toLowerCase() : "diamonds";
   const stoneText = `${originLabel[origin]} ${stone}`;
   const wished = isWished(p.slug);
   const ships = p.readyToShip
@@ -219,7 +219,7 @@ export function ProductView({
       metal,
       shape: p.shapes.length > 1 ? shape : undefined,
       carat: variant?.carat,
-      colour,
+      color,
       origin,
       size: size || undefined,
       engraving: engraving || undefined,
@@ -243,7 +243,7 @@ export function ProductView({
               product={p}
               metal={metal}
               shape={shape}
-              colour={colour}
+              color={color}
               priority
               sizes={view === 1 ? "1600px" : "(min-width: 1024px) 55vw, 100vw"}
               className={
@@ -276,7 +276,7 @@ export function ProductView({
                   product={p}
                   metal={metal}
                   shape={shape}
-                  colour={colour}
+                  color={color}
                   alt=""
                   sizes="160px"
                   className={v === 1 ? `scale-[1.9] ${zoom[p.category]}` : ""}
@@ -286,7 +286,7 @@ export function ProductView({
           ))}
         </div>
         <p className="mt-3 text-center text-xs text-muted">
-          Studio picture in your chosen metal{colour ? " and stone" : ""}.
+          Studio picture in your chosen metal{color ? " and stone" : ""}.
           Photos and a film of your exact piece are sent for approval before
           dispatch.
         </p>
@@ -327,32 +327,32 @@ export function ProductView({
         </p>
 
         <div className="mt-8 space-y-7">
-          {p.colours && (
+          {p.colors && (
             <fieldset>
               <legend className="mb-3 flex w-full justify-between text-sm">
                 <span className="font-semibold">Stone</span>
                 <span className="text-muted">
-                  {colour ? colourText(p, colour) : ""}
+                  {color ? colorText(p, color) : ""}
                 </span>
               </legend>
               <div className="flex flex-wrap gap-3">
-                {p.colours.map((c) => (
+                {p.colors.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => {
-                      setColour(c);
+                      setColor(c);
                       setCarat(variantFor(p, carat, c)?.carat);
                     }}
-                    aria-pressed={colour === c}
-                    className={`flex min-h-11 items-center gap-2 border px-4 text-sm transition ${colour === c ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
+                    aria-pressed={color === c}
+                    className={`flex min-h-11 items-center gap-2 border px-4 text-sm transition ${color === c ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
                   >
                     <span
                       className="h-4 w-4 rotate-45 rounded-[2px] shadow-inner"
-                      style={{ background: colourGem(c).color }}
+                      style={{ background: colorGem(c).color }}
                       aria-hidden
                     />
-                    {colourText(p, c)}
+                    {colorText(p, c)}
                   </button>
                 ))}
               </div>
@@ -365,7 +365,7 @@ export function ProductView({
                 <span className="font-semibold">Lab-grown or natural</span>
                 <Link
                   href={
-                    colour && colourGem(colour).kind === "gemstone"
+                    color && colorGem(color).kind === "gemstone"
                       ? "/guide/gemstones#lab-or-natural"
                       : "/guide/diamonds#lab-or-natural"
                   }
@@ -385,7 +385,7 @@ export function ProductView({
                   >
                     {originLabel[o]}
                     <span className="block text-[0.68rem] text-muted">
-                      {show(priceFor(p, metal, variant?.carat, colour, o))}
+                      {show(priceFor(p, metal, variant?.carat, color, o))}
                     </span>
                   </button>
                 ))}
@@ -590,7 +590,7 @@ export function ProductView({
             rel="noopener noreferrer"
             className="btn btn-outline w-full"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden /> Ask a jeweller on
+            <MessageCircle className="h-4 w-4" aria-hidden /> Ask a jeweler on
             WhatsApp
           </a>
 
@@ -603,7 +603,7 @@ export function ProductView({
                 </strong>{" "}
                 {
                   certificationFor(
-                    colour && colourGem(colour).kind === "gemstone"
+                    color && colorGem(color).kind === "gemstone"
                       ? `${origin}-gemstone`
                       : `${origin}-diamond`,
                   ).text
@@ -659,7 +659,7 @@ export function ProductView({
             <CertificateCard
               product={p}
               shape={shape}
-              colour={colour}
+              color={color}
               origin={origin}
               carat={variant?.carat}
             />

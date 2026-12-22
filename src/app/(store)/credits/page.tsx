@@ -85,15 +85,15 @@ export default function CreditsPage() {
       <PageHero
         crumbs={[{ label: "Photography credits" }]}
         title="Photography"
-        intro="Pictures of our pieces, loose stones, certificate and presentation box are our own studio images. Until our own campaign is photographed, the people on this site come from photographers who share their work for free commercial use. The jewellery they wear is similar to ours; your own piece is photographed for your approval before dispatch."
+        intro="Pictures of our pieces, loose stones, certificate and presentation box are our own studio images. Until our own campaign is photographed, the people on this site come from photographers who share their work for free commercial use. The jewelry they wear is similar to ours; your own piece is photographed for your approval before dispatch."
       />
       <div className="mx-auto grid max-w-5xl gap-14 px-6 py-16 md:grid-cols-2 lg:py-20">
         <section>
           <h2 className="font-display text-3xl">Films</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Cut, slowed and colour-graded by us from clips on Pexels, under the{" "}
+            Cut, slowed and color-graded by us from clips on Pexels, under the{" "}
             <a href="https://www.pexels.com/license/" {...out}>
-              Pexels licence
+              Pexels license
             </a>
             .
           </p>
@@ -110,7 +110,7 @@ export default function CreditsPage() {
             <a href="https://unsplash.com/license" {...out}>
               Unsplash
             </a>{" "}
-            licences.
+            licenses.
           </p>
           <CreditList lines={pictures} />
         </section>

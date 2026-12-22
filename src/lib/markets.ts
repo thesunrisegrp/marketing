@@ -45,7 +45,7 @@ export const markets: Market[] = [
     ringSizes: "US",
     countries: ["US"],
     karats: [10, 14, 18],
-    // US import duty (including the additional duty on Indian jewellery in
+    // US import duty (including the additional duty on Indian jewelry in
     // force since July 2026) and sales tax are shown before payment.
     priceFactor: 1,
     priceNote: "Import duty and sales tax confirmed before payment.",

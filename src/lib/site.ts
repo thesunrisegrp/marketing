@@ -5,16 +5,16 @@ export const site = {
   brand: "Aurevane",
   shortName: "Aurevane",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
-  tagline: "Third-generation jewellers. Handcrafted fine jewellery.",
+  tagline: "Third-generation jewelers. Handcrafted fine jewelry.",
   description:
-    "Fine jewellery handcrafted by third-generation jewellers: lab-grown and natural diamonds and gemstones, each with a complimentary certificate, delivered worldwide.",
+    "Fine jewelry handcrafted by third-generation jewelers: lab-grown and natural diamonds and gemstones, each with a complimentary certificate, delivered worldwide.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
   email: "info@thesunrisegrp.com",
   address: {
     line1: "Shop No. 2, Chapel Road",
-    // TODO: add city, state and postcode once confirmed.
+    // TODO: add city, state and postal code once confirmed.
     full: "Shop No. 2, Chapel Road",
   },
   // TODO: add opening hours once confirmed.
@@ -78,7 +78,7 @@ export const directors: Director[] = [
 ];
 
 export const mission =
-  "Our aim is to provide exquisite, honestly priced jewellery to the world, handcrafted with the care of three generations and made to be worn for a lifetime.";
+  "Our aim is to provide exquisite, honestly priced jewelry to the world, handcrafted with the care of three generations and made to be worn for a lifetime.";
 
 /** Pages under "Guides" in the menu. */
 export const guideLinks: [href: string, label: string][] = [

@@ -14,23 +14,23 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Diamond, Gemstone & Metal Guides",
   description:
-    "Three guides from third-generation jewellers: diamonds, gemstones and metals. With a ring size finder, certificates explained and answers to common questions.",
+    "Three guides from third-generation jewelers: diamonds, gemstones and metals. With a ring size finder, certificates explained and answers to common questions.",
   alternates: { canonical: "/guide" },
 };
 
-/** The colours scattered on the gemstone panel: name, left, top, width in %. */
+/** The colors scattered on the gemstone panel: name, left, top, width in %. */
 const scatter: [string, number, number, number][] = [
-  ["colour-oval", 8, 12, 40],
-  ["colour-emerald", 54, 6, 34],
-  ["colour-round", 50, 37, 42],
-  ["colour-pear", 14, 46, 30],
-  ["colour-radiant", 40, 68, 26],
+  ["color-oval", 8, 12, 40],
+  ["color-emerald", 54, 6, 34],
+  ["color-round", 50, 37, 42],
+  ["color-pear", 14, 46, 30],
+  ["color-radiant", 40, 68, 26],
 ];
 
 const certificates = [
   [
     "Lab-grown diamonds",
-    "Graded for cut, colour, clarity and carat weight, and marked as lab-grown.",
+    "Graded for cut, color, clarity and carat weight, and marked as lab-grown.",
   ],
   [
     "Natural diamonds",
@@ -62,7 +62,7 @@ export default function GuidePage() {
 
       <section className="mx-auto max-w-3xl px-6 pb-14 pt-16 text-center lg:pb-20 lg:pt-24">
         <h1 className="font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
-          Choose with a jeweller’s eye.
+          Choose with a jeweler’s eye.
         </h1>
         <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted">
           Everything we would tell you across the counter, in three short
@@ -110,7 +110,7 @@ export default function GuidePage() {
           <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(28,6,12,0.85),transparent)] p-8 pt-24 lg:p-10 lg:pt-28">
             <span className="block font-display text-4xl">Gemstones</span>
             <span className="mt-2 block text-sm text-white/75">
-              Colour, hardness, birthstones and how each stone is treated
+              Color, hardness, birthstones and how each stone is treated
             </span>
           </span>
         </Link>

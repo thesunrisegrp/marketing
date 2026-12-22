@@ -1,35 +1,35 @@
 import {
-  colourGem,
-  colourText,
+  colorGem,
+  colorText,
   type Origin,
   type Product,
   type ShapeId,
-  type StoneColour,
+  type StoneColor,
   shapeLabel,
 } from "@/lib/catalog";
 import { certificationFor } from "@/lib/certification";
 
 /**
  * An illustration of what the piece's certificate records. It is clearly
- * labelled as an illustration: the real document, with its own report number,
+ * labeled as an illustration: the real document, with its own report number,
  * is sent with the piece and shared before dispatch.
  */
 export function CertificateCard({
   product: p,
   shape = p.shape,
-  colour,
+  color,
   origin,
   carat,
 }: {
   product: Product;
   /** The choices made on the product page. */
   shape?: ShapeId;
-  colour?: StoneColour;
+  color?: StoneColor;
   origin: Origin;
   carat?: number;
 }) {
-  const gem = colour ? colourGem(colour) : null;
-  const name = colour ? colourText(p, colour) : "Diamond";
+  const gem = color ? colorGem(color) : null;
+  const name = color ? colorText(p, color) : "Diamond";
   const diamond = !gem || gem.kind === "diamond";
   const cert = certificationFor(
     `${origin}-${diamond ? "diamond" : "gemstone"}`,
@@ -47,9 +47,9 @@ export function CertificateCard({
         ["Shape and cut", shapeText],
         ["Carat weight", weight],
         [
-          "Colour grade",
+          "Color grade",
           gem
-            ? "Fancy colour, graded"
+            ? "Fancy color, graded"
             : origin === "lab"
               ? "D–G"
               : "G–H or better",

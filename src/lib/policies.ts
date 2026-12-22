@@ -1,6 +1,6 @@
 /**
- * Store policies. Written for this site and modelled on common practice among
- * leading online fine-jewellery retailers. DRAFT: have them reviewed by a
+ * Store policies. Written for this site and modeled on common practice among
+ * leading online fine-jewelry retailers. DRAFT: have them reviewed by a
  * lawyer for each market (US, UK, AU, UAE, EU/Italy, India) before launch,
  * then set POLICY_STATUS to "final".
  */
@@ -43,9 +43,9 @@ export const policies: Policy[] = [
         heading: "What cannot be returned",
         body: [
           [
-            "Engraved, monogrammed or personalised pieces.",
-            "Bespoke and custom-designed jewellery, and pieces changed at your request (for example a different stone or setting).",
-            "Rings resized or altered after delivery, by us or by another jeweller.",
+            "Engraved, monogrammed or personalized pieces.",
+            "Bespoke and custom-designed jewelry, and pieces changed at your request (for example a different stone or setting).",
+            "Rings resized or altered after delivery, by us or by another jeweler.",
             "Pieces received as an exchange.",
             "Trade (B2B) orders, which follow the terms of the trade agreement.",
             "Gift cards.",
@@ -58,9 +58,9 @@ export const policies: Policy[] = [
         body: [
           [
             `Email info@thesunrisegrp.com or message us on WhatsApp with your order number within 30 days of delivery.`,
-            "We send a return authorisation and a prepaid, insured shipping label for eligible returns from the USA, UK, Australia, UAE and Italy. For other countries we arrange the pickup and tell you any cost in advance.",
+            "We send a return authorization and a prepaid, insured shipping label for eligible returns from the USA, UK, Australia, UAE and Italy. For other countries we arrange the pickup and tell you any cost in advance.",
             "Pack the piece securely in its original packaging inside a plain outer box, and keep the shipping receipt until we confirm arrival.",
-            "Parcels sent without a return authorisation, or without insurance, are sent at your own risk.",
+            "Parcels sent without a return authorization, or without insurance, are sent at your own risk.",
           ],
         ],
       },
@@ -118,7 +118,7 @@ export const policies: Policy[] = [
       {
         heading: "Cost and insurance",
         body: [
-          "Shipping is complimentary on orders over US$500 (or the equivalent). Below that, the shipping cost is shown before you pay. Every parcel is fully insured until it is signed for, and is packed discreetly with no mention of jewellery on the outside.",
+          "Shipping is complimentary on orders over US$500 (or the equivalent). Below that, the shipping cost is shown before you pay. Every parcel is fully insured until it is signed for, and is packed discreetly with no mention of jewelry on the outside.",
         ],
       },
       {
@@ -155,7 +155,7 @@ export const policies: Policy[] = [
             "Normal wear and tear, such as scratches, thinning of prongs or bands over time, and fading of rhodium plating on white gold.",
             "Damage from accidents, impact, misuse, chemicals, chlorine, or improper cleaning and storage.",
             "Loss or theft, including the loss of stones caused by impact or damage.",
-            "Pieces repaired, resized or altered by another jeweller.",
+            "Pieces repaired, resized or altered by another jeweler.",
           ],
           "For these, we gladly provide a repair quote before doing any work.",
         ],
@@ -168,11 +168,11 @@ export const policies: Policy[] = [
         ],
       },
       {
-        heading: "Caring for your jewellery",
+        heading: "Caring for your jewelry",
         body: [
           [
             "Clean with warm water, a little mild soap and a soft brush, then dry with a lint-free cloth.",
-            "Take jewellery off before swimming, the gym, gardening or cleaning, and put it on after perfume and lotions.",
+            "Take jewelry off before swimming, the gym, gardening or cleaning, and put it on after perfume and lotions.",
             "Store pieces separately in their pouch so harder stones do not scratch softer metals.",
             "Sterling silver naturally tarnishes over time; a silver cloth restores its shine.",
           ],
@@ -196,7 +196,7 @@ export const policies: Policy[] = [
         heading: "What we collect",
         body: [
           [
-            "Details you give us when you enquire or order: your name, email, phone number, delivery address and order preferences such as ring size.",
+            "Details you give us when you inquire or order: your name, email, phone number, delivery address and order preferences such as ring size.",
             "Your bag, wishlist and currency choice, stored only in your own browser (local storage) so they are there when you come back. They are not sent to us unless you send an order request.",
             "Basic technical data from our hosting provider, such as IP address and browser type, used to keep the site secure and working.",
             "Search text you type into our AI stylist, which is sent to our AI provider to interpret your request. Please do not include personal details in searches.",
@@ -207,7 +207,7 @@ export const policies: Policy[] = [
         heading: "How we use it",
         body: [
           [
-            "To answer your enquiries and process, ship and support your orders.",
+            "To answer your inquiries and process, ship and support your orders.",
             "To meet legal, tax and export obligations.",
             "To send marketing only if you ask us to; you can unsubscribe at any time.",
           ],
@@ -228,7 +228,7 @@ export const policies: Policy[] = [
       {
         heading: "Retention and security",
         body: [
-          "We keep order records for as long as tax and accounting law requires, and enquiries for up to two years. The site is served over HTTPS with security headers, and access to customer data is restricted to the staff who need it.",
+          "We keep order records for as long as tax and accounting law requires, and inquiries for up to two years. The site is served over HTTPS with security headers, and access to customer data is restricted to the staff who need it.",
         ],
       },
     ],
@@ -249,7 +249,7 @@ export const policies: Policy[] = [
       {
         heading: "Product descriptions",
         body: [
-          "Product photographs on this site show comparable pieces; we send photos or a video of your actual piece before dispatch. Natural and lab-grown stones are always disclosed as such. Carat weights are approximate within industry tolerances, and natural stones vary slightly in colour and character.",
+          "Product photographs on this site show comparable pieces; we send photos or a video of your actual piece before dispatch. Natural and lab-grown stones are always disclosed as such. Carat weights are approximate within industry tolerances, and natural stones vary slightly in color and character.",
         ],
       },
       {

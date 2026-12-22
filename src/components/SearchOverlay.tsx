@@ -4,7 +4,7 @@ import { ArrowRight, Search, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { colourIn, metalWith, productHref } from "@/lib/catalog";
+import { colorIn, metalWith, productHref } from "@/lib/catalog";
 import { quickSuggestions, search } from "@/lib/search";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
@@ -159,19 +159,19 @@ export function SearchOverlay({
               {res.results.length > 0 ? (
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {res.results.map((p) => {
-                    const colour = colourIn(p, res.stones);
-                    const metal = metalWith(p, colour);
+                    const color = colorIn(p, res.stones);
+                    const metal = metalWith(p, color);
                     return (
                       <li key={p.id}>
                         <Link
-                          href={productHref(p, colour, metal)}
+                          href={productHref(p, color, metal)}
                           onClick={onClose}
                           className="group block"
                         >
                           <div className="relative aspect-square overflow-hidden bg-champagne">
                             <ProductImage
                               product={p}
-                              colour={colour}
+                              color={color}
                               metal={metal}
                               sizes="180px"
                               className="transition-transform duration-500 group-hover:scale-105"

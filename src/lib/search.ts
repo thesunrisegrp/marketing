@@ -27,7 +27,7 @@ import {
 export type SearchFilters = {
   categories?: CategoryId[];
   types?: TypeId[];
-  /** White diamonds only, or coloured stones. */
+  /** White diamonds only, or colored stones. */
   tone?: Tone;
   shapes?: ShapeId[];
   stoneTypes?: StoneTypeId[];
@@ -42,13 +42,13 @@ export type SearchResult = {
   results: Product[];
   interpreted: SearchFilters;
   terms: string[];
-  /** Coloured stones named in the query (gem ids), so results can be shown in them. */
+  /** Colored stones named in the query (gem ids), so results can be shown in them. */
   stones: string[];
   suggestion?: string;
 };
 
 const STOP = new Set(
-  "a an the and or with for in on of to my me i we our her his their him she he want wants looking look show find need something like some any please that this those these is are be from by at it its as best nice beautiful pretty gift gifts buy cheap affordable piece pieces jewellery jewelry jewel jewels design designs one cut cuts shape shaped".split(
+  "a an the and or with for in on of to my me i we our her his their him she he want wants looking look show find need something like some any please that this those these is are be from by at it its as best nice beautiful pretty gift gifts buy cheap affordable piece pieces jewelry jewelry jewel jewels design designs one cut cuts shape shaped".split(
     " ",
   ),
 );
@@ -128,12 +128,12 @@ const SYNONYMS: Record<string, string[]> = {
   gemstone: ["gemstone"],
   gemstones: ["gemstone"],
   gem: ["gemstone"],
-  coloured: ["coloured"],
-  colored: ["coloured"],
-  color: ["coloured"],
-  colour: ["coloured"],
-  colourful: ["coloured"],
-  colorful: ["coloured"],
+  colored: ["colored"],
+  colored: ["colored"],
+  color: ["colored"],
+  color: ["colored"],
+  colorful: ["colored"],
+  colorful: ["colored"],
   // "Emerald" is the gemstone first and the emerald cut second.
   emerald: ["panna", "emerald"],
   emeralds: ["panna", "emerald"],
@@ -271,7 +271,7 @@ function productTokens(p: Product): Map<string, number> {
   if (p.category === "pendants") canon.push("pendant", "necklace");
   for (const t of p.stoneTypes)
     canon.push(t.startsWith("lab") ? "labgrown" : "natural");
-  if (p.tone === "colour") canon.push("coloured");
+  if (p.tone === "color") canon.push("colored");
   for (const id of p.gems) {
     canon.push(gemById[id].kind, compact(id), ...id.split("-"));
   }
@@ -337,7 +337,7 @@ function matchScore(term: string, tokens: Map<string, number>, known: boolean) {
   return best;
 }
 
-/** Pulls hard facts out of a query: price limits, karat, metal colour, shape, category. */
+/** Pulls hard facts out of a query: price limits, karat, metal color, shape, category. */
 export function interpret(query: string): {
   filters: SearchFilters;
   rest: string;
@@ -434,14 +434,14 @@ function expand(term: string): string[] {
   return SYNONYMS[term] ?? [term];
 }
 
-/** The coloured stones a search names, best match first: "emerald ring", "blue earrings". */
+/** The colored stones a search names, best match first: "emerald ring", "blue earrings". */
 function stonesNamed(terms: string[], shapeIds: ShapeId[] = []): string[] {
   const said = new Set(terms.flatMap((t) => [t, ...expand(t)]));
   if (said.has("panna") && !shapeIds.includes("emerald")) said.add("emerald");
   else said.delete("emerald");
   const score = (id: string) => {
     const words = id.split("-").filter((w) => said.has(w));
-    // "Diamond" alone does not name a colour.
+    // "Diamond" alone does not name a color.
     return words.every((w) => w === "diamond") ? 0 : words.length;
   };
   return gems

@@ -107,7 +107,7 @@ export function Header() {
               className="flex items-center gap-2 hover:underline"
             >
               <MessageCircle className="h-3 w-3" aria-hidden /> WhatsApp a
-              jeweller
+              jeweler
             </a>
             <Link
               href="/contact#appointment"

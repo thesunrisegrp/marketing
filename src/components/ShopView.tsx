@@ -8,7 +8,7 @@ import {
   type CategoryId,
   categories,
   categoryById,
-  colourIn,
+  colorIn,
   gems,
   type Karat,
   type MetalFamily,
@@ -16,7 +16,7 @@ import {
   type Product,
   products,
   type ShapeId,
-  type StoneColour,
+  type StoneColor,
   type StoneTypeId,
   shapes,
   stoneTypes,
@@ -84,7 +84,7 @@ function Shelf({
       ? [fixedCategory]
       : (list(params.get("category")) as CategoryId[]),
     type: list(params.get("type")) as TypeId[],
-    tone: tone === "white" || tone === "colour" ? (tone as Tone) : undefined,
+    tone: tone === "white" || tone === "color" ? (tone as Tone) : undefined,
     shape: list(params.get("shape")) as ShapeId[],
     stone: list(params.get("stone")) as StoneTypeId[],
     gem: list(params.get("gem")),
@@ -98,7 +98,7 @@ function Shelf({
 
   useEffect(() => {
     if (!wantAi || !q) return;
-    let cancelled = false;
+    let canceled = false;
     setAi({ status: "loading" });
     fetch("/api/search", {
       method: "POST",
@@ -107,7 +107,7 @@ function Shelf({
     })
       .then((r) => r.json())
       .then((data) => {
-        if (cancelled) return;
+        if (canceled) return;
         if (data?.filters)
           setAi({
             status: "done",
@@ -117,9 +117,9 @@ function Shelf({
           });
         else setAi({ status: "error", note: data?.error });
       })
-      .catch(() => !cancelled && setAi({ status: "error" }));
+      .catch(() => !canceled && setAi({ status: "error" }));
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [q, wantAi]);
 
@@ -175,21 +175,21 @@ function Shelf({
         : [...current, value],
     );
 
-  // A short list in colour shows every stone colour as a card of its own.
+  // A short list in color shows every stone color as a card of its own.
   const spread =
-    f.tone === "colour" && f.gem.length === 0 && result.results.length < 10;
-  const cards: { p: Product; colour?: StoneColour }[] = spread
+    f.tone === "color" && f.gem.length === 0 && result.results.length < 10;
+  const cards: { p: Product; color?: StoneColor }[] = spread
     ? result.results.flatMap((p) =>
-        (p.colours ?? []).map((colour) => ({ p, colour })),
+        (p.colors ?? []).map((color) => ({ p, color })),
       )
     : result.results.map((p) => ({
         p,
         // Show the piece in the stone that was picked, or named in the search.
-        colour: colourIn(p, f.gem.length > 0 ? f.gem : result.stones),
+        color: colorIn(p, f.gem.length > 0 ? f.gem : result.stones),
       }));
 
   const found = result.results.length;
-  const count = `${found} ${found === 1 ? "design" : "designs"}${cards.length > found ? ", shown in every colour" : ""}`;
+  const count = `${found} ${found === 1 ? "design" : "designs"}${cards.length > found ? ", shown in every color" : ""}`;
 
   // Only offer what the pieces in view can actually be made in.
   const range = fixedCategory
@@ -427,7 +427,7 @@ function Shelf({
           {!fixedCategory && (
             <ChipRow
               label="Category"
-              all="All jewellery"
+              all="All jewelry"
               options={categories}
               value={f.category}
               onAll={() => pickCategory()}
@@ -502,7 +502,7 @@ function Shelf({
               <p className="font-display text-3xl">Nothing matches just yet</p>
               <p className="mt-2 text-muted">
                 Try fewer filters, or tell us what you have in mind and our
-                jewellers will design it for you.
+                jewelers will design it for you.
               </p>
               <div className="mt-6 flex justify-center gap-3">
                 <button
@@ -521,11 +521,11 @@ function Shelf({
             <>
               <h2 className="sr-only">Designs</h2>
               <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3">
-                {cards.slice(0, shown).map(({ p, colour }) => (
+                {cards.slice(0, shown).map(({ p, color }) => (
                   <ProductCard
-                    key={`${p.id}-${colour ?? ""}`}
+                    key={`${p.id}-${color ?? ""}`}
                     product={p}
-                    colour={colour}
+                    color={color}
                   />
                 ))}
               </div>

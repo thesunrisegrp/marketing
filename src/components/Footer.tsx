@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 
 const groups: [string, [string, string][]][] = [
   [
-    "Jewellery",
+    "Jewelry",
     [
       ...categories.map((c): [string, string] => [`/shop/${c.id}`, c.label]),
       ["/collections", "Collections"],
@@ -89,7 +89,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="hover:text-white"
             >
-              Message a jeweller
+              Message a jeweler
             </a>
           </p>
         </div>

@@ -9,11 +9,26 @@ from rings import RINGS
 
 
 def build(kind, shape, colour):
+    if colour == "clear" and kind in FIXED:
+        return cleared(*build(kind, shape, None), kind)
     if kind in RINGS:
         return RINGS[kind](shape, colour).tidy(), "ring"
     from hang import HANG
     piece, view = HANG[kind](shape, colour)
     return piece.tidy(), view
+
+
+# Designs drawn with several coloured stones at once: only one of them changes.
+FIXED = {"duo-garnet-amethyst", "trio-bezel"}
+
+
+def cleared(piece, view, kind):
+    """The piece with a clear stone in the place of the one that can change."""
+    import stonemap
+    piece = stonemap.choose(piece, kind)
+    for key in [k for k in piece.parts if k[0].startswith("probe")]:
+        piece.parts.setdefault((key[0].replace("probe", "clear"), key[1]), []).extend(piece.parts.pop(key))
+    return piece, view
 
 
 def fit(piece, direction, up, target_box, aspect, fov, shift=0.0):

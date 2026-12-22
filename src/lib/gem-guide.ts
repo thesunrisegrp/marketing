@@ -5,7 +5,7 @@
 export type GemNote = {
   /** Gem id in lib/stones.ts. */
   id: string;
-  colour: string;
+  color: string;
   hardness: string;
   /** Where it sits on the hardness scale. */
   at: number;
@@ -16,15 +16,15 @@ export type GemNote = {
 export const gemNotes: GemNote[] = [
   {
     id: "blue-sapphire",
-    colour: "Royal to cornflower blue, deep but never black",
+    color: "Royal to cornflower blue, deep but never black",
     hardness: "9",
     at: 9,
     month: "September",
-    treatment: "Most natural sapphires are gently heated to even the colour.",
+    treatment: "Most natural sapphires are gently heated to even the color.",
   },
   {
     id: "ruby",
-    colour: "Pure red with a warm inner glow",
+    color: "Pure red with a warm inner glow",
     hardness: "9",
     at: 9,
     month: "July",
@@ -32,7 +32,7 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "emerald",
-    colour: "Lush green, often with a ‘garden’ of fine marks inside",
+    color: "Lush green, often with a ‘garden’ of fine marks inside",
     hardness: "7.5 to 8",
     at: 7.75,
     month: "May",
@@ -40,7 +40,7 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "pink-sapphire",
-    colour: "From soft rose to vivid magenta",
+    color: "From soft rose to vivid magenta",
     hardness: "9",
     at: 9,
     month: "September",
@@ -48,14 +48,14 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "morganite",
-    colour: "Peach to blush pink, made for rose gold",
+    color: "Peach to blush pink, made for rose gold",
     hardness: "7.5 to 8",
     at: 7.75,
     treatment: "Commonly heated to a cleaner pink.",
   },
   {
     id: "aquamarine",
-    colour: "Clear sea blue, light and calm",
+    color: "Clear sea blue, light and calm",
     hardness: "7.5 to 8",
     at: 7.75,
     month: "March",
@@ -63,7 +63,7 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "tanzanite",
-    colour: "Violet blue that shifts as it turns",
+    color: "Violet blue that shifts as it turns",
     hardness: "6 to 7",
     at: 6.5,
     month: "December",
@@ -71,7 +71,7 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "amethyst",
-    colour: "Lilac to deep royal purple",
+    color: "Lilac to deep royal purple",
     hardness: "7",
     at: 7,
     month: "February",
@@ -79,7 +79,7 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "citrine",
-    colour: "Honey, gold and warm amber",
+    color: "Honey, gold and warm amber",
     hardness: "7",
     at: 7,
     month: "November",
@@ -87,7 +87,7 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "garnet",
-    colour: "Deep red, like wine held to the light",
+    color: "Deep red, like wine held to the light",
     hardness: "6.5 to 7.5",
     at: 7.1,
     month: "January",
@@ -95,16 +95,16 @@ export const gemNotes: GemNote[] = [
   },
   {
     id: "blue-topaz",
-    colour: "Bright sky blue, crisp and clear",
+    color: "Bright sky blue, crisp and clear",
     hardness: "8",
     at: 8,
     month: "November",
     treatment:
-      "Colourless topaz, turned blue for good by irradiation and heat.",
+      "Colorless topaz, turned blue for good by irradiation and heat.",
   },
   {
     id: "tourmaline",
-    colour: "Raspberry to bright, sweet pink",
+    color: "Raspberry to bright, sweet pink",
     hardness: "7 to 7.5",
     at: 7.25,
     month: "October",

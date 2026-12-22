@@ -66,7 +66,7 @@ export const originGuides: OriginGuide[] = [
     id: "gemstones",
     title: "Gemstones",
     intro:
-      "A lab-grown sapphire, ruby or emerald is the same mineral as a natural one, not an imitation. Colour, character and price are what set them apart.",
+      "A lab-grown sapphire, ruby or emerald is the same mineral as a natural one, not an imitation. Color, character and price are what set them apart.",
     pictures: { lab: "gem-blue-sapphire", natural: "gem-emerald" },
     types: { lab: "lab-gemstone", natural: "natural-gemstone" },
     facts: [
@@ -83,8 +83,8 @@ export const originGuides: OriginGuide[] = [
       },
       {
         topic: "How it looks",
-        lab: "Vivid, even colour with very few marks",
-        natural: "Living colour, with small marks that make each stone unique",
+        lab: "Vivid, even color with very few marks",
+        natural: "Living color, with small marks that make each stone unique",
       },
       {
         topic: "Hardness",
@@ -93,8 +93,8 @@ export const originGuides: OriginGuide[] = [
       },
       {
         topic: "Price",
-        lab: "Far less than a natural stone of the same colour",
-        natural: "Set by the stone, its colour and its rarity",
+        lab: "Far less than a natural stone of the same color",
+        natural: "Set by the stone, its color and its rarity",
       },
       {
         topic: "Certificate",
@@ -103,7 +103,7 @@ export const originGuides: OriginGuide[] = [
       },
       {
         topic: "Choose it for",
-        lab: "Intense colour within your budget",
+        lab: "Intense color within your budget",
         natural: "Birthstones, rarity and a stone like no other",
       },
     ],

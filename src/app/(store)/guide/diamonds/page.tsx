@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CaratScale } from "@/components/guide/CaratScale";
 import { ClarityScale } from "@/components/guide/ClarityScale";
-import { ColourScale } from "@/components/guide/ColourScale";
+import { ColorScale } from "@/components/guide/ColorScale";
 import { GuideNav } from "@/components/guide/GuideNav";
 import { JsonLd } from "@/components/JsonLd";
 import { OriginCompare } from "@/components/OriginCompare";
@@ -14,14 +14,14 @@ import { shapes } from "@/lib/stones";
 export const metadata: Metadata = {
   title: "Diamond Guide: Lab-Grown & Natural, the 4 Cs, Shapes",
   description:
-    "How to choose a diamond: lab-grown or natural, cut, colour, clarity and carat shown on real sizes, and twelve shapes with their measurements.",
+    "How to choose a diamond: lab-grown or natural, cut, color, clarity and carat shown on real sizes, and twelve shapes with their measurements.",
   alternates: { canonical: "/guide/diamonds" },
 };
 
 const chapters: [string, string][] = [
   ["#lab-or-natural", "Lab-grown or natural"],
   ["#cut", "Cut"],
-  ["#colour", "Colour"],
+  ["#color", "Color"],
   ["#clarity", "Clarity"],
   ["#carat", "Carat"],
   ["#shapes", "Shapes"],
@@ -41,7 +41,7 @@ const cuts: [picture: string, title: string, text: string][] = [
   [
     "cut-deep",
     "Too deep",
-    "Light is lost at the sides, and the centre of the stone goes dark.",
+    "Light is lost at the sides, and the center of the stone goes dark.",
   ],
 ];
 
@@ -103,7 +103,7 @@ export default function DiamondGuide() {
             "Lab-grown diamonds",
             "Natural diamonds",
             "Diamond cut",
-            "Diamond colour",
+            "Diamond color",
             "Diamond clarity",
             "Carat weight",
             "Diamond shapes",
@@ -161,7 +161,7 @@ export default function DiamondGuide() {
             <div className="mt-6 max-w-lg space-y-4 leading-[1.8] text-muted">
               <p>
                 Put the two side by side and you will not see a difference. Even
-                a jeweller needs an instrument to tell them apart, because both
+                a jeweler needs an instrument to tell them apart, because both
                 are the same crystal.
               </p>
               <p>
@@ -171,7 +171,7 @@ export default function DiamondGuide() {
               </p>
               <p>
                 Pink, yellow, blue and orange diamonds come both ways too. In
-                nature those colours are very rare; grown above ground, they
+                nature those colors are very rare; grown above ground, they
                 become possible for far more people.
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function DiamondGuide() {
               ["/shop?tone=white", "Shop white diamonds"],
               [
                 "/shop?gem=pink-diamond,yellow-diamond,blue-diamond,orange-diamond",
-                "Shop coloured diamonds",
+                "Shop colored diamonds",
               ],
             ]}
             bare
@@ -214,12 +214,12 @@ export default function DiamondGuide() {
         </ul>
       </Facet>
       <Facet
-        id="colour"
-        title="Colour"
-        text="White diamonds are graded from D, with no colour at all, to Z. The steps are small. Move the slider and watch the same stone turn warmer."
+        id="color"
+        title="Color"
+        text="White diamonds are graded from D, with no color at all, to Z. The steps are small. Move the slider and watch the same stone turn warmer."
         advice="D to F look icy, and suit white gold and platinum. G and H look white once set, and are fine value."
       >
-        <ColourScale />
+        <ColorScale />
       </Facet>
       <Facet
         id="clarity"
@@ -248,7 +248,7 @@ export default function DiamondGuide() {
           </h2>
           <p className="mt-4 max-w-xl leading-[1.8] text-muted">
             Each with the size of a one carat stone in our proportions. A
-            hand-cut stone may differ by a few tenths of a millimetre.
+            hand-cut stone may differ by a few tenths of a millimeter.
           </p>
           <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-16">
             {shapes.map((s) => (
