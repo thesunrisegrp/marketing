@@ -39,6 +39,7 @@ import {
 import { metalsFor, pickMetal, ringSizeTable, sizeLabel } from "@/lib/markets";
 import type { SceneKind, Scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
+import { studioView } from "@/lib/studio";
 import { ProductImage } from "./ProductImage";
 import { SceneImage } from "./SceneImage";
 import { ShapeIcon } from "./ShapeIcon";
@@ -56,14 +57,30 @@ function deliveredBy() {
   });
 }
 
-/** Where the stone sits in each category's studio picture, for the close-up. */
-const zoom: Record<CategoryId, string> = {
-  rings: "origin-[47%_26%]",
-  earrings: "origin-[50%_45%]",
-  necklaces: "origin-[50%_72%]",
-  bracelets: "origin-[50%_66%]",
-  pendants: "origin-[50%_62%]",
+/** Where the stone sits in each category's studio picture, in % from the left
+ * and the top. The close-up grows from this point. */
+const zoom: Record<CategoryId, [number, number]> = {
+  rings: [47, 26],
+  earrings: [50, 45],
+  necklaces: [50, 72],
+  bracelets: [50, 66],
+  pendants: [50, 62],
 };
+const CLOSER = 1.9;
+
+/** The point the close-up grows from. A tall stone keeps some air above it,
+ * and a stone at the side of a ring moves into view. */
+function closeUpFrom(category: CategoryId, view: string) {
+  let [x, y] = zoom[category];
+  if (category === "rings") {
+    const [left, top, width] = studioView(view).box;
+    const middle = (left + width / 2) / 16;
+    const seen = x + CLOSER * (middle - x);
+    if (seen < 10) x = Math.max(0, (CLOSER * middle - 32) / (CLOSER - 1));
+    y = Math.max(0, Math.min(y, (CLOSER * (top / 20) - 5) / (CLOSER - 1)));
+  }
+  return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+}
 
 /** The four pictures of a piece, all of the same piece as chosen. */
 const VIEWS = ["Studio picture", "Close-up", "Worn", "In its box"] as const;
@@ -185,7 +202,8 @@ export function ProductView({
     engraving: engraving.trim(),
   };
   const words = choiceWords(p, choice);
-  const scene = scenes[viewName(p.render, p.shapeKnown ? shape : undefined)];
+  const studioName = viewName(p.render, p.shapeKnown ? shape : undefined);
+  const scene = scenes[studioName];
 
   /** What the certificate in the picture says. */
   const lines = [
@@ -244,27 +262,30 @@ export function ProductView({
         />
       );
     return (
-      <ProductImage
-        product={p}
-        metal={metal}
-        shape={p.shapeKnown ? shape : undefined}
-        stone={stone}
-        priority={!thumb}
-        detail={!thumb}
-        alt={thumb ? "" : undefined}
-        sizes={
-          thumb
-            ? "160px"
-            : v === 1
-              ? "1600px"
-              : "(min-width: 1024px) 55vw, 100vw"
-        }
-        className={
-          v === 1
-            ? `scale-[1.9] ${thumb ? "" : "transition-transform duration-700"} ${zoom[p.category]}`
-            : ""
-        }
-      />
+      <span
+        className={`absolute inset-0 ${thumb ? "" : "transition-transform duration-700"}`}
+        style={{
+          transformOrigin: closeUpFrom(p.category, studioName),
+          transform: v === 1 ? `scale(${CLOSER})` : undefined,
+        }}
+      >
+        <ProductImage
+          product={p}
+          metal={metal}
+          shape={p.shapeKnown ? shape : undefined}
+          stone={stone}
+          priority={!thumb}
+          detail={!thumb}
+          alt={thumb ? "" : undefined}
+          sizes={
+            thumb
+              ? "160px"
+              : v === 1
+                ? "1600px"
+                : "(min-width: 1024px) 55vw, 100vw"
+          }
+        />
+      </span>
     );
   };
 
