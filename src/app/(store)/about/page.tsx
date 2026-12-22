@@ -8,9 +8,9 @@ import { photos, type SitePhoto } from "@/lib/photos";
 import { directors, mission, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us: Third-Generation Jewellers",
+  title: "About Us: Third-Generation Jewelers",
   description:
-    "Aurevane (say or-uh-VAHN) is a family house of third-generation jewellers. See how a ring is made, meet our directors and read about Aurevane Light.",
+    "Aurevane (say or-uh-VAHN) is a family house of third-generation jewelers. See how a ring is made, meet our directors and read about Aurevane Light.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ const making: { photo: SitePhoto; title: string; text: string }[] = [
   {
     photo: photos.drawn,
     title: "Drawn",
-    text: "It begins as lines on paper, drawn around one stone and measured to a tenth of a millimetre.",
+    text: "It begins as lines on paper, drawn around one stone and measured to a tenth of a millimeter.",
   },
   {
     photo: photos.cast,
@@ -29,7 +29,7 @@ const making: { photo: SitePhoto; title: string; text: string }[] = [
   {
     photo: photos.finished,
     title: "Set",
-    text: "Each stone is set under a loupe, claw by claw, and the piece is polished until it holds the light.",
+    text: "Each stone is set under a loupe, prong by prong, and the piece is polished until it holds the light.",
   },
 ];
 
@@ -72,7 +72,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.78),rgba(12,10,10,0.12)_62%)]" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 lg:px-10 lg:pb-20">
           <h1 className="max-w-4xl font-display text-[2.7rem] leading-[1.04] sm:text-6xl xl:text-[5.2rem]">
-            Three generations at the jeweller’s bench
+            Three generations at the jeweler’s bench
           </h1>
         </div>
       </section>
@@ -92,19 +92,20 @@ export default function AboutPage() {
         </div>
         <div className="space-y-6 text-[1.08rem] leading-[1.85] text-muted">
           <p className="font-display text-[1.7rem] leading-[1.45] text-ink lg:text-[2.1rem]">
-            We are a family house of jewellers. The craft has passed from
+            We are a family house of jewelers. The craft has passed from
             grandfather to father to the generation that leads the house today.
           </p>
           <p>
-            We make fine jewellery by hand, in lab-grown and natural diamonds
-            and gemstones, set in 10KT, 14KT and 18KT gold, platinum and
-            sterling silver. Every piece leaves our workshop only when it is
-            worthy of our own family.
+            We make fine jewelry by hand, in lab-grown and natural diamonds and
+            gemstones, set in 10KT, 14KT and 18KT gold, platinum and sterling
+            silver. Every piece leaves our workshop only when it is worthy of
+            our own family.
           </p>
           <p>
-            Today we make for private clients and for fine jewellers in the
-            United States, Canada, the United Kingdom, Australia, the United
-            Arab Emirates and Italy.
+            Our headquarters are in the United States. From there we look after
+            private clients and fine jewelers around the world, from New York to
+            London, Dubai and Sydney. Every piece is crafted to order and
+            delivered within 15 days.
           </p>
         </div>
       </section>
@@ -163,24 +164,21 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl lg:text-[3.4rem]">
             Our directors
           </h2>
-          <ul className="mt-12 grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
             {directors.map((d) => (
-              <li
-                key={d.name}
-                className="flex min-h-[230px] flex-col justify-between border-b border-white/20 py-8 sm:px-7 sm:odd:border-r lg:min-h-[340px] lg:border-b-0 lg:border-r lg:last:border-r-0"
-              >
-                <p
-                  aria-hidden
-                  className="font-display text-7xl leading-none text-white/25 lg:text-[6.5rem]"
-                >
-                  {d.initials}
-                </p>
-                <div>
-                  <p className="font-display text-[1.75rem] leading-tight">
-                    {d.name}
-                  </p>
-                  <p className="mt-1.5 text-white/70">{d.role}</p>
+              <li key={d.name}>
+                <div className="relative aspect-[4/5] overflow-hidden bg-white/10">
+                  <Photo
+                    photo={photos[d.photo]}
+                    sizes="(min-width: 1024px) 23vw, 46vw"
+                  />
                 </div>
+                <p className="mt-5 font-display text-[1.4rem] leading-tight sm:text-[1.75rem]">
+                  {d.name}
+                </p>
+                <p className="mt-1.5 text-[0.95rem] text-white/70 sm:text-base">
+                  {d.role}
+                </p>
               </li>
             ))}
           </ul>
