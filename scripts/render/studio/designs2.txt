@@ -46,7 +46,7 @@ Oval Half-Eternity Band|rings|band|half-oval|oval|white|Eternity
 Pavé Half-Eternity Band|rings|band|half-pave|round|white|Eternity
 Claw Half-Eternity Band|rings|band|half-claw|round|white|Eternity
 Bezel Eternity Band|rings|band|eternity-bezel|emerald,heart,marquise,oval,pear,round|white|Eternity
-Channel Eternity Band|rings|band|eternity-channel|baguette,princess|white|Eternity
+Channel Eternity Band|rings|band|eternity-channel|baguette,princess,round|white|Eternity
 Claw Eternity Band|rings|band|eternity-claw|heart,pear,cushion|white|Eternity
 Pavé Eternity Band|rings|band|eternity-pave|round|white|Eternity
 # --- rings: statement and halo

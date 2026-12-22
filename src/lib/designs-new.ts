@@ -377,9 +377,9 @@ const rings: Row[] = [
     "Channel Eternity Band",
     "band",
     "eternity-channel",
-    "baguette princess",
+    "round princess baguette",
     "Eternity",
-    "Straight-sided diamonds set edge to edge in a channel, all the way round.",
+    "Diamonds set edge to edge between two smooth rails, all the way round.",
   ],
   [
     "Claw Eternity Band",

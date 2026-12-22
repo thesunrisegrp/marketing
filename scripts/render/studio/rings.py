@@ -607,6 +607,8 @@ def eternity_bezel(shape, colour=None):
 def eternity_channel(shape, colour=None):
     if shape == "baguette":
         return row_band("baguette", 0.155, "channel", 360, orient="ns", w=0.40, t=0.14, gap=0.03, colour=colour)
+    if shape == "round":
+        return row_band("round", 0.128, "channel", 360, w=0.34, t=0.15, gap=0.05, colour=colour)
     return row_band("princess", 0.115, "channel", 360, w=0.32, t=0.15, colour=colour)
 
 
