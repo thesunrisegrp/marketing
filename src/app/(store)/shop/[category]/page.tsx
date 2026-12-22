@@ -38,7 +38,7 @@ export async function generateMetadata({
   return {
     title: `${cat.label} in Lab-Grown & Natural Diamonds`,
     description: metaClip(
-      `${cat.blurb} Handcrafted in India in gold, platinum and silver, certified and delivered insured.`,
+      `${cat.blurb} Handcrafted in India in gold, platinum and silver, with a complimentary certificate and insured delivery.`,
     ),
     alternates: { canonical: `/shop/${cat.id}` },
   };

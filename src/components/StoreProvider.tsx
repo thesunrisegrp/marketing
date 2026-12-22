@@ -64,7 +64,6 @@ function guessCurrency(): CurrencyCode {
   if (lang.endsWith("AU")) return "AUD";
   if (lang.endsWith("AE") || lang.startsWith("ar")) return "AED";
   if (lang.startsWith("it")) return "EUR";
-  if (lang.endsWith("IN")) return "INR";
   return "USD";
 }
 

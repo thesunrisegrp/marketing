@@ -1,11 +1,4 @@
-export type CurrencyCode =
-  | "USD"
-  | "GBP"
-  | "EUR"
-  | "AUD"
-  | "AED"
-  | "INR"
-  | "CAD";
+export type CurrencyCode = "USD" | "GBP" | "EUR" | "AUD" | "AED" | "CAD";
 
 /**
  * Indicative display rates from USD. Final prices are confirmed on the
@@ -56,13 +49,6 @@ export const currencies: Record<
     rate: 1.37,
     locale: "en-CA",
     flag: "🇨🇦",
-  },
-  INR: {
-    label: "Indian Rupee",
-    market: "India",
-    rate: 84,
-    locale: "en-IN",
-    flag: "🇮🇳",
   },
 };
 

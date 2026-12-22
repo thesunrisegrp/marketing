@@ -38,7 +38,7 @@ export default function StockistsPage() {
                 Aurevane is the jewellery house of The Sunrise Group, three
                 generations of jewellers. We make for independent stores,
                 designers and private-label partners in the US, UK, Canada,
-                Australia, the UAE, Italy and India.
+                Australia, the UAE and Italy.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">

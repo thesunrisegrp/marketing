@@ -23,7 +23,7 @@ export function generateStaticParams() {
 }
 
 /** Countries we deliver to, for shipping and returns structured data. */
-const SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "AE", "IT", "IN"];
+const SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "AE", "IT"];
 
 export async function generateMetadata({
   params,

@@ -102,8 +102,7 @@ export function Header() {
             <MessageCircle className="h-3 w-3" aria-hidden /> WhatsApp us
           </a>
           <p className="hidden flex-1 truncate text-left uppercase sm:block lg:flex-none lg:text-center">
-            Complimentary insured delivery
-            <span className="hidden sm:inline"> to {market.to}</span>
+            Handcrafted to order, worldwide
           </p>
           <div className="flex items-center gap-5">
             <label className="sr-only" htmlFor="market">

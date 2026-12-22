@@ -7,7 +7,7 @@ import { editorial } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Shop Fine Jewellery",
   description:
-    "Sixty signature designs: engagement rings, wedding bands, earrings, necklaces and bracelets in certified lab-grown and natural diamonds and gemstones.",
+    "Sixty signature designs: engagement rings, wedding bands, earrings, necklaces and bracelets in lab-grown and natural diamonds and gemstones.",
   alternates: { canonical: "/shop" },
 };
 

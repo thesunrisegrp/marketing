@@ -34,7 +34,7 @@ export const policies: Policy[] = [
         body: [
           [
             "The piece must be unworn, unaltered and in the condition it was delivered in.",
-            "Please include the original box, pouch, certificate (for example an IGI or GIA report), invoice and any gift that came with the order. Missing certificates may be charged at their replacement cost.",
+            "Please include the original box, pouch, certificate, invoice and any gift that came with the order. Missing certificates may be charged at their replacement cost.",
             "Every return is inspected by our quality team before a refund is issued.",
           ],
         ],
@@ -101,7 +101,7 @@ export const policies: Policy[] = [
       {
         heading: "Where we ship",
         body: [
-          "We ship to the United States, United Kingdom, Australia, United Arab Emirates, Italy and within India. We can usually ship to other countries on request; please contact us first.",
+          "We ship to the United States, United Kingdom, Australia, United Arab Emirates, and Italy. We can usually ship to other countries on request; please contact us first.",
         ],
       },
       {

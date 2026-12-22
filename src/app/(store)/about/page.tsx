@@ -7,7 +7,7 @@ import { directors, mission, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us · Third-Generation Jewellers",
   description:
-    "Aurevane (say or-uh-VAHN) is a third-generation family of jewellers in India. Meet our directors and see how every piece is made and certified.",
+    "Aurevane (say or-uh-VAHN) is a third-generation family of jewellers in India. Meet our directors and see how every piece is made.",
   alternates: { canonical: "/about" },
 };
 
@@ -15,7 +15,7 @@ const facts: [string, string][] = [
   ["Generations", "Three, at the bench"],
   ["Made in", "Our family workshop, India"],
   ["Stones", "Lab-grown and natural"],
-  ["Certified", "IGI or GIA from 1 ct"],
+  ["Certificate", "Complimentary, every order"],
   ["Delivering to", "Seven countries"],
 ];
 
@@ -28,7 +28,7 @@ const values = [
   {
     n: "II",
     t: "Honest stones",
-    d: "Lab-grown or natural, every stone is disclosed as what it is, and every piece is certified: IGI or GIA from one carat, a GIA-gemologist report below.",
+    d: "Lab-grown or natural, every stone is disclosed as what it is, and every order comes with a complimentary certificate.",
   },
   {
     n: "III",
@@ -117,9 +117,9 @@ export default function AboutPage() {
           <p>
             Today we make jewellery for private clients and for fine jewellers
             across the United States, the United Kingdom, Canada, Australia, the
-            United Arab Emirates, Italy and India. And from 2027, through
-            Aurevane Light, a share of every piece we sell will go to children
-            and families in India who need it most.
+            United Arab Emirates and Italy. And from 2027, through Aurevane
+            Light, a share of every piece we sell will go to children and
+            families in India who need it most.
           </p>
         </div>
       </section>

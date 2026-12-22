@@ -5,7 +5,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you sell natural diamonds and gemstones too?",
-    a: "Yes. Every design can be made with a lab-grown or a natural diamond, and many with lab-grown or natural coloured gemstones such as emerald, sapphire and ruby. Every piece is certified: diamonds of 1 ct and above, natural or lab-grown, come with an IGI or GIA certificate, smaller diamonds with a report from a GIA-trained gemologist, and coloured gemstones with a gemologist's report (an IGI certificate can be added for US$175).",
+    a: "Yes. Every design can be made with a lab-grown or a natural diamond, and many with lab-grown or natural coloured gemstones such as emerald, sapphire and ruby. Every order comes with a complimentary certificate from an independent laboratory, for diamonds and gemstones alike.",
   },
   {
     q: "Which metals can I choose?",

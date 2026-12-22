@@ -7,7 +7,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
   tagline: "Third-generation jewellers. Handcrafted fine jewellery.",
   description:
-    "Fine jewellery handcrafted in India by third-generation jewellers: lab-grown and natural diamonds and gemstones, certified, delivered to seven countries.",
+    "Fine jewellery handcrafted in India by third-generation jewellers: lab-grown and natural diamonds and gemstones, each with a complimentary certificate, delivered worldwide.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
@@ -32,7 +32,6 @@ export const site = {
     "United Arab Emirates",
     "Canada",
     "Italy",
-    "India",
   ],
 } as const;
 

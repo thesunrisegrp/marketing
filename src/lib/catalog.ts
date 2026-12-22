@@ -94,7 +94,7 @@ export const metals: Metal[] = (
     ),
   )
   .concat(
-    // High-karat yellow gold for the UAE (21KT) and India (22KT).
+    // High-karat yellow gold for the UAE (21KT; 22KT kept for bespoke orders).
     (
       [
         [21, 112],

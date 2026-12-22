@@ -37,9 +37,7 @@ export function CertificateCard({ product: p }: { product: Product }) {
     <div>
       <div className="relative border border-line bg-[#fbfaf7] p-6">
         <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-          <p className="font-display text-lg">
-            {cert.label.replace(" report", " Report")}
-          </p>
+          <p className="font-display text-lg">Certificate</p>
           <span className="text-[0.6rem] uppercase tracking-[0.2em] text-muted">
             Illustration
           </span>

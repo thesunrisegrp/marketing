@@ -461,9 +461,9 @@ export function ProductDetail({
               <Award className="h-5 w-5 shrink-0 text-maroon" aria-hidden />
               <span>
                 <strong className="font-medium">
-                  {certificationFor(p.stoneType, p.carat).label}.
+                  Complimentary certificate with every order.
                 </strong>{" "}
-                Every Aurevane piece is certified.
+                {certificationFor(p.stoneType, p.carat).text}
               </span>
             </li>
             <li className="flex gap-3">
