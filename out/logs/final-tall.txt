@@ -20,7 +20,7 @@ Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 10
 Svt[info]: SVT [config]: bit-depth / color format 					: 10 / YUV420
 Svt[info]: SVT [config]: preset / tune / pred struct 					: 4 / VQ / random access
 Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 120 / 32 / key frame
-Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 31 
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 36 
 Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
 Svt[info]: SVT [config]: film grain synth / denoising / level 				: 1 / 0 / 6
 Svt[info]: -------------------------------------------
