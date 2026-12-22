@@ -26,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...page(`/product/${p.slug}`, 0.8),
       images: [`${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200`],
     })),
-    page("/customise", 0.8),
     page("/responsibility", 0.5, "monthly"),
     page("/bespoke", 0.7, "monthly"),
     page("/stockists", 0.5, "monthly"),

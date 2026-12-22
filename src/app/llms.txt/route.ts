@@ -54,7 +54,6 @@ ${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${onePerD
 ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${[...new Set(c.products.map((p) => p.name))].join(", ")}.`).join("\n")}
 
 ## Services and company
-- [Personalise a signature ring](${u}/customise): choose one of five signature styles, a diamond shape, a carat range and a gold colour; a jeweller confirms by video call.
 - [Aurevane Light](${u}/responsibility): our giving programme for children's education and health, launching in 2027.
 - [Bespoke & custom design](${u}/bespoke)
 - [Become a stockist: terms, sample line sheet and application](${u}/stockists)
