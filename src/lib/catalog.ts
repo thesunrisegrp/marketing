@@ -2,6 +2,7 @@ import { asset } from "./asset";
 import { designs } from "./designs";
 import { newDesigns } from "./designs-new";
 import {
+  cutLabel,
   gemById,
   gems,
   isPlainDiamond,
@@ -423,7 +424,6 @@ export type Product = {
   alt: string;
   render: ProductRender;
   description: string;
-  details: { label: string; value: string }[];
   tags: string[];
   mood: string[];
   bestseller: boolean;
@@ -826,10 +826,48 @@ export function variantFor(p: Product, carat?: number, stone = p.stone) {
   return own.find((v) => v.carat === carat) ?? (own[0] as Variant | undefined);
 }
 
+/**
+ * Carat weights to ask for where a design has no price list yet, by category
+ * and kind of piece. They guide the quote; they are not a price list.
+ */
+const WISHES: Record<CategoryId, Partial<Record<TypeId, number[]>>> = {
+  rings: {
+    solitaire: [1, 1.5, 2, 3],
+    halo: [1, 1.5, 2, 3],
+    "two-stone": [1, 1.5, 2, 3],
+    "three-stone": [1, 1.5, 2, 3],
+    band: [0.5, 1, 2, 3],
+    open: [0.5, 1, 1.5, 2],
+  },
+  earrings: {
+    studs: [1, 2, 3, 4],
+    hoops: [0.5, 1, 2, 3],
+    drops: [1, 2, 3, 5],
+  },
+  necklaces: {
+    tennis: [5, 8, 10, 15],
+    half: [2, 3, 5, 8],
+    station: [1, 2, 3, 5],
+    drops: [2, 3, 5, 8],
+  },
+  bracelets: {
+    tennis: [3, 5, 8, 10],
+    chain: [0.5, 1, 2, 3],
+    cuff: [1, 2, 3, 5],
+  },
+  pendants: {
+    solitaire: [0.5, 1, 1.5, 2],
+    halo: [0.5, 1, 1.5, 2],
+    heart: [0.25, 0.5, 1, 2],
+    motif: [0.25, 0.5, 1, 2],
+  },
+};
+
 /** The sizes a design is made in, as the carat weights of a diamond. */
-export const sizesOf = (p: Product) => [
-  ...new Set(p.variants.map((v) => v.carat)),
-];
+export const sizesOf = (p: Product) =>
+  p.priced
+    ? [...new Set(p.variants.map((v) => v.carat))].sort((a, b) => a - b)
+    : (WISHES[p.category][p.type] ?? []);
 
 /**
  * Price of a product in a metal, carat weight and stone, or null for price on
@@ -890,6 +928,22 @@ export function measureOf(p: Product, shape: ShapeId, carat?: number) {
     : "";
 }
 
+/** The choice in a few words, for the bag, a message or the certificate. */
+export function choiceWords(p: Product, c: Omit<Choice, "metal">) {
+  const listed = p.variants.some((v) => v.stone === c.stone);
+  return [
+    stoneLine(p, c.stone),
+    p.shapeKnown ? cutLabel(c.shape) : "",
+    c.carat
+      ? listed || isPlainDiamond(c.stone)
+        ? ctw(c.carat)
+        : `the size of ${ctw(c.carat)}`
+      : "",
+    c.size ? `ring size ${c.size}` : "",
+    c.engraving ? `engraved “${c.engraving}”` : "",
+  ].filter(Boolean);
+}
+
 /** The specification of a piece, as chosen. */
 export function specsFor(p: Product, c: Choice): [string, string][] {
   const gem = gemById[c.stone];
@@ -913,11 +967,13 @@ export function specsFor(p: Product, c: Choice): [string, string][] {
     ],
     [
       "Total carat weight",
-      listed && c.carat
-        ? ctw(c.carat)
-        : c.carat
-          ? `Cut to the size of ${ctw(c.carat)} in diamond; its own weight comes with your price`
-          : "Chosen with you, to suit your size and budget",
+      !c.carat
+        ? "Chosen with you, to suit your size and budget"
+        : listed
+          ? ctw(c.carat)
+          : isPlainDiamond(c.stone)
+            ? `About ${ctw(c.carat)}, confirmed with your price`
+            : `The size of ${ctw(c.carat)} in diamond; its own weight is confirmed with your price`,
     ],
     ["Stone size", measure && upper(measure)],
     ["Metal", metal.label],

@@ -7,7 +7,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
   tagline: "Third-generation jewelers. Handcrafted fine jewelry.",
   description:
-    "Fine jewelry handcrafted by third-generation jewelers: lab-grown and natural diamonds and gemstones, each with a complimentary certificate, delivered worldwide.",
+    "Fine jewelry handcrafted to order by third-generation jewelers: natural and lab-grown diamonds and gemstones, certified, and delivered worldwide in 15 days.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
@@ -19,6 +19,7 @@ export const site = {
   },
   // TODO: add opening hours once confirmed.
   hours: "We reply to every message within one business day",
+  headquarters: "United States",
   /**
    * Optional free booking page for video appointments (for example a Google
    * Calendar appointment schedule, Cal.com or Calendly free plan). Without

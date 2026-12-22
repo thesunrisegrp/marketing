@@ -29,7 +29,7 @@ export function MarketNotice() {
     <div className="no-print border-b border-line bg-white text-[0.78rem]">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 lg:px-10">
         <p>
-          {market.flag} Showing prices for {market.name} in {market.currency}.{" "}
+          {market.flag} We ship to {market.to}.{" "}
           <span className="text-muted">{market.priceNote}</span>{" "}
           <label htmlFor="market" className="cursor-pointer underline">
             Change

@@ -55,7 +55,7 @@ export const photos = {
   ),
   warranty: photo(
     "warranty",
-    "Close-up of the six claws that hold a round diamond in its ring",
+    "Close-up of the six prongs that hold a round diamond in its ring",
   ),
 
   // About us, our own studio pictures of one ring.
@@ -70,6 +70,11 @@ export const photos = {
   }),
 
   // Guides, our own studio pictures.
+  certificateBox: photo(
+    "certificate-box",
+    "An Aurevane ring box with a diamond ring, and its certificate beside it",
+    { widths: MOMENTS },
+  ),
   metals: photo(
     "metals",
     "Five bands, one on another: yellow, rose and white gold, platinum and silver",

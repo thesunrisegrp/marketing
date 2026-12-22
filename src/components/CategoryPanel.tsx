@@ -3,38 +3,34 @@ import {
   byFeatured,
   type CategoryId,
   categoryById,
-  gems,
+  gemById,
   products,
   shapes,
+  stoneInTone,
+  tones,
 } from "@/lib/catalog";
 import { ProductImage } from "./ProductImage";
 import { GemIcon, ShapeIcon } from "./ShapeIcon";
 
 /** The stones most people ask for first. */
-const GEM_ORDER = [
-  "pink-diamond",
-  "yellow-diamond",
-  "blue-diamond",
-  "blue-sapphire",
+const ASKED_FOR = [
   "ruby",
+  "sapphire",
   "emerald",
-  "morganite",
+  "tanzanite",
+  "lab-pink-diamond",
 ];
 
 /**
- * The wide menu under a category: its kinds of piece, white diamonds or
- * color, the shapes it comes in, and one piece of each tone.
+ * The wide menu under a category: its kinds of piece, diamonds or color, the
+ * shapes it comes in, and one piece in each.
  */
 export function CategoryPanel({ id }: { id: CategoryId }) {
   const c = categoryById[id];
   const all = products.filter((p) => p.category === id).sort(byFeatured);
   const href = `/shop/${id}`;
-  const inColor = GEM_ORDER.filter((g) =>
-    all.some((p) => p.gems.includes(g)),
-  ).slice(0, 5);
   const cut = shapes.filter((s) => all.some((p) => p.shapes.includes(s.id)));
-  const white = all.find((p) => p.tone === "white");
-  const color = all.find((p) => p.tone === "color");
+  const faces = [all[0], all.find((p) => p.tone === "color") ?? all[1]];
   return (
     <div className="mx-auto grid max-w-[1440px] grid-cols-[0.8fr_0.9fr_1.5fr_1.5fr] gap-12 px-10 py-10">
       <div>
@@ -58,15 +54,8 @@ export function CategoryPanel({ id }: { id: CategoryId }) {
         <p className="eyebrow mb-5">By stone</p>
         <ul className="space-y-3 text-[0.92rem]">
           {[
-            ["White diamonds", `${href}?tone=white`, "diamond"],
-            ...inColor.map((g) => [
-              gems
-                .find((x) => x.id === g)
-                ?.label.replace(" Diamond", " diamond")
-                .replace(" Sapphire", " sapphire") ?? g,
-              `${href}?gem=${g}`,
-              g,
-            ]),
+            ["Diamonds", `${href}?tone=diamond`, "diamond"],
+            ...ASKED_FOR.map((g) => [gemById[g].label, `${href}?gem=${g}`, g]),
           ].map(([label, to, gem]) => (
             <li key={to}>
               <Link
@@ -103,26 +92,25 @@ export function CategoryPanel({ id }: { id: CategoryId }) {
         </ul>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        {[
-          { p: white, label: "White diamonds", to: `${href}?tone=white` },
-          { p: color, label: "Color", to: `${href}?tone=color` },
-        ].map(
-          ({ p, label, to }) =>
-            p && (
-              <Link key={label} href={to} className="group block">
-                <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
-                  <ProductImage
-                    product={p}
-                    sizes="240px"
-                    className="transition-transform duration-700 group-hover:scale-105"
-                  />
-                </span>
-                <span className="mt-3 block text-center text-[0.68rem] uppercase tracking-[0.18em]">
-                  {label}
-                </span>
-              </Link>
-            ),
-        )}
+        {tones.map((t, i) => (
+          <Link
+            key={t.id}
+            href={`${href}?tone=${t.id}`}
+            className="group block"
+          >
+            <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
+              <ProductImage
+                product={faces[i]}
+                stone={stoneInTone(faces[i], t.id)}
+                sizes="240px"
+                className="transition-transform duration-700 group-hover:scale-105"
+              />
+            </span>
+            <span className="mt-3 block text-center text-[0.68rem] uppercase tracking-[0.18em]">
+              {t.label}
+            </span>
+          </Link>
+        ))}
       </div>
     </div>
   );

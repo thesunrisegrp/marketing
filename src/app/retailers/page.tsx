@@ -5,40 +5,69 @@ import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
 import { termsAtAGlance } from "@/lib/stockists";
 import {
-  DEMO_ACCOUNT,
-  demoEnabled,
+  portalPreview,
+  portalReady,
   readSession,
   TRADE_COOKIE,
 } from "@/lib/trade-auth";
+import { login } from "./actions";
 import { LoginForm } from "./LoginForm";
+import { PreviewLogin } from "./preview/PreviewLogin";
 
 export const metadata: Metadata = {
   title: "For Retailers: Sign In",
   description:
-    "Sign in to the Aurevane retailer portal for wholesale prices, minimum order quantities and order sheets. Access is by invitation.",
+    "The Aurevane retailer portal: wholesale prices, minimum quantities and order sheets, for partners with a personal login.",
 };
 
 const benefits = [
-  ["Wholesale price list", "Trade prices on every design, with volume breaks."],
+  [
+    "Your own catalog",
+    "The designs chosen for your store, and nothing you do not need.",
+  ],
+  [
+    "Your own prices",
+    "Trade prices agreed with you, with volume breaks from ten pieces.",
+  ],
   [
     "Order sheets",
-    "Build an order by quantity, metal and karat, then send it.",
+    "Build an order by quantity, metal and stone, then send it to us.",
   ],
-  ["Private label", "Your hallmark and packaging, made in our workshop."],
   [
     "Export paperwork",
-    "Invoices and documents for the USA, UK, AU, UAE and EU.",
+    "Invoices and documents for the United States, the UK, Australia, the UAE and Europe.",
   ],
 ];
 
-export default async function TradeHome({
-  searchParams,
-}: {
-  searchParams: Promise<{ next?: string }>;
-}) {
-  const { next } = await searchParams;
+/** Where a login leads, or the sign-in form for those without one. */
+async function SignIn() {
+  if (portalPreview()) return <PreviewLogin />;
+  if (!portalReady())
+    return (
+      <p className="border border-line p-6 leading-relaxed">
+        The retailer section opens shortly. If you have been promised a login,
+        please{" "}
+        <Link href="/contact" className="underline">
+          contact us
+        </Link>
+        .
+      </p>
+    );
   const session = await readSession((await cookies()).get(TRADE_COOKIE)?.value);
+  if (!session) return <LoginForm action={login} />;
+  return (
+    <Link
+      href={
+        session.role === "owner" ? "/retailers/manage" : "/retailers/portal"
+      }
+      className="btn btn-primary w-full"
+    >
+      {session.role === "owner" ? "Manage retailers" : "Open your catalog"}
+    </Link>
+  );
+}
 
+export default function RetailersHome() {
   return (
     <>
       <section className="grid lg:min-h-[640px] lg:grid-cols-2">
@@ -46,47 +75,18 @@ export default async function TradeHome({
           <Photo photo={photos.retailers} priority sizes="50vw" />
         </div>
         <div className="flex flex-col justify-center px-6 py-16 lg:px-20 xl:px-28">
-          <p className="eyebrow">For Retailers · by invitation</p>
-          <h1 className="mt-5 font-display text-[2.4rem] leading-[1.1] sm:text-5xl">
-            For retailers and designers.
+          <h1 className="font-display text-[2.4rem] leading-[1.1] sm:text-5xl">
+            For our retailers
           </h1>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
-            Approved trade partners sign in here to see wholesale prices,
-            minimum quantities and lead times, and to send order sheets.
+            By invitation. Every login is issued personally by Aurevane and
+            opens the designs and prices agreed with your store.
           </p>
-
           <div className="mt-10 max-w-md">
-            {session ? (
-              <div className="space-y-4 border border-line p-6">
-                <p>
-                  Signed in as <strong>{session.company}</strong>.
-                </p>
-                <Link
-                  href="/retailers/portal"
-                  className="btn btn-primary w-full"
-                >
-                  Open the trade catalog
-                </Link>
-              </div>
-            ) : (
-              <>
-                <LoginForm next={next} />
-                {demoEnabled() && (
-                  <p className="mt-5 border border-line bg-champagne p-4 text-sm leading-relaxed">
-                    <span className="eyebrow mb-1 block text-ink">
-                      Preview access
-                    </span>
-                    Email <code>{DEMO_ACCOUNT.email}</code>
-                    <br />
-                    Password <code>{DEMO_ACCOUNT.password}</code>
-                    <br />
-                    <span className="text-muted">
-                      This demo login only exists on preview deployments.
-                    </span>
-                  </p>
-                )}
-              </>
-            )}
+            <SignIn />
+            <p className="mt-6 text-sm leading-relaxed text-muted">
+              Lost your password? Ask your contact at Aurevane for a new one.
+            </p>
           </div>
         </div>
       </section>
@@ -96,7 +96,7 @@ export default async function TradeHome({
           {benefits.map(([t, d]) => (
             <li key={t}>
               <p className="font-display text-xl">{t}</p>
-              <p className="mt-2 text-sm text-muted">{d}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
             </li>
           ))}
         </ul>
@@ -104,11 +104,10 @@ export default async function TradeHome({
 
       <section className="mx-auto grid max-w-[1440px] gap-12 px-6 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-24 lg:px-10">
         <div>
-          <p className="eyebrow">Not a partner yet?</p>
-          <h2 className="mt-5 font-display text-4xl">Become a stockist</h2>
+          <h2 className="font-display text-4xl">Not a partner yet?</h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
             See why stores stock Aurevane, our terms at a glance and a sample
-            line sheet, then apply in two minutes. We answer within two working
+            line sheet, then apply in two minutes. We answer within two business
             days.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -123,7 +122,7 @@ export default async function TradeHome({
         <dl className="divide-y divide-line border-y border-line text-sm">
           {termsAtAGlance.slice(0, 5).map(([k, v]) => (
             <div key={k} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr]">
-              <dt className="label-caps text-muted">{k}</dt>
+              <dt className="text-muted">{k}</dt>
               <dd>{v}</dd>
             </div>
           ))}

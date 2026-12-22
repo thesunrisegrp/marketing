@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { stoneNotes } from "@/lib/gem-guide";
+import { gemNotes } from "@/lib/gem-guide";
 import { gemById, type StoneGroupId, stoneGroups } from "@/lib/stones";
 import { GemIcon } from "./ShapeIcon";
 
@@ -60,7 +60,7 @@ export function StonePicker({
           ))}
       </div>
       <p className="mt-3 text-sm leading-relaxed text-muted" aria-live="polite">
-        {stoneNotes[value]}
+        {gemNotes[value].note}
       </p>
     </fieldset>
   );

@@ -142,7 +142,7 @@ export function Header() {
             >
               {markets.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.flag} {m.name} · {m.currency}
+                  {m.flag} {m.name}
                 </option>
               ))}
             </select>
@@ -322,7 +322,7 @@ export function Header() {
               >
                 {markets.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.flag} {m.name} · {m.currency}
+                    {m.flag} {m.name}
                   </option>
                 ))}
               </select>

@@ -9,7 +9,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can I choose lab-grown or natural stones?",
-    a: "Yes, for diamonds and for gemstones. White, pink, yellow and blue diamonds, emeralds, sapphires and rubies come lab-grown or natural, and you choose on the product page. Other gemstones, such as morganite, aquamarine and tanzanite, are natural. We always tell you which one you are buying.",
+    a: "Yes. Every design can be set with a natural or a lab-grown diamond, and with the gemstones that suit it: from ruby, sapphire and emerald to tanzanite, morganite and lab-created alexandrite. You choose on the page of each piece, and we always tell you which one you are buying.",
   },
   {
     q: "Which metals can I choose?",
@@ -17,11 +17,19 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Is everything handcrafted?",
-    a: "Yes. Each piece is cast, assembled, stone-set and polished by hand in our family workshop, where we have been making jewelry for three generations. Most designs are made to order in 12 to 21 business days; pieces marked ‘Ships in 48h’ are ready now.",
+    a: "Yes. Each piece is cast, assembled, stone-set and polished by hand in our family workshop, where we have been making jewelry for three generations. Nothing is taken from a shelf: every piece is crafted to order for the person who will wear it.",
+  },
+  {
+    q: "How long will my order take?",
+    a: "Fifteen days at most, from your order to your door, wherever you are: that is our delivery guarantee. For a bespoke piece the 15 days begin when you approve the final design and stone. Should we ever need longer, we tell you before the date, and you may wait or cancel for a full refund.",
+  },
+  {
+    q: "Which certificate comes with my piece?",
+    a: "Every order comes with a complimentary certificate. Diamonds of 1 carat and above, natural or lab-grown, come with a GIA or IGI certificate. Smaller diamonds and all gemstones come with the Aurevane Gemologist’s Report, our own in-house report written by a GIA-credentialed gemologist.",
   },
   {
     q: "Where do you ship, and are duties included?",
-    a: "We ship fully insured to the United States, Canada, the United Kingdom, Australia, the United Arab Emirates and Italy, and on request to most other countries. Delivery is complimentary on orders above US$500. Duties and import taxes depend on your country; we confirm them before you pay, so there are no surprises.",
+    a: "Worldwide. Our headquarters are in the United States, and we ship fully insured to clients everywhere, from the United Kingdom and Australia to the Gulf and Europe. Shipping is complimentary on orders above US$500. Prices are in US dollars. Duties and import taxes depend on your country; we confirm them before you pay, so there are no surprises.",
   },
   {
     q: "What is your return policy?",
@@ -33,7 +41,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Why do some pieces say ‘Price on request’?",
-    a: "Our newest designs are shown before their prices are set, and natural stones are priced one by one. Choose your metal, stone and size and ask for the price; a jeweler replies within one business day.",
+    a: "Because carat weight and price differ from stone to stone. Listed prices are for lab-grown diamonds; every other stone, and our newest designs, are quoted for you. Choose your stone, size and metal and ask for the price; a jeweler replies within one business day.",
   },
   {
     q: "Can you make a custom design?",

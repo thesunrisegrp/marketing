@@ -1,16 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import {
-  categories,
-  collections,
-  gems,
-  shapes,
-  stoneTypes,
-} from "@/lib/catalog";
+import { categories, collections, gems, shapes } from "@/lib/catalog";
 import type { SearchFilters } from "@/lib/search";
 
 /**
- * AI stylist: turns a free-text wish ("something delicate for my mum, she
+ * AI stylist: turns a free-text wish ("something delicate for my mom, she
  * loves green") into catalog filters plus keywords. The browser then runs
  * the normal smart search with them, so results always come from our real
  * catalog. Needs ANTHROPIC_API_KEY in the Vercel project settings; without
@@ -29,7 +23,6 @@ const schema = {
     "note",
     "categories",
     "shapes",
-    "stoneTypes",
     "gems",
     "metalFamilies",
     "karats",
@@ -55,10 +48,6 @@ const schema = {
       type: "array",
       items: { type: "string", enum: shapes.map((s) => s.id) },
     },
-    stoneTypes: {
-      type: "array",
-      items: { type: "string", enum: stoneTypes.map((s) => s.id) },
-    },
     gems: {
       type: "array",
       items: { type: "string", enum: gems.map((g) => g.id) },
@@ -80,8 +69,7 @@ const SYSTEM = `You are the search assistant for Aurevane, a third-generation fa
 Turn the shopper's message into catalog filters for our search engine. Only set a filter when the shopper clearly implies it; leave arrays empty otherwise, because every filter narrows the results.
 Catalog facts:
 - Categories: ${categories.map((c) => `${c.id} (${c.label})`).join(", ")}.
-- Stone types: lab-diamond, natural-diamond, lab-gemstone, natural-gemstone. "Real" or "mined" means natural; "CVD", "HPHT", "man-made" means lab. Most pieces can be made either way, so only set this when the shopper asks for one.
-- Gems: ${gems.map((g) => `${g.id} (${g.label}; ${g.aliases.join(", ")})`).join("; ")}.
+- Stones (nearly every piece can be set with any of them, so only name one when the shopper does): ${gems.map((g) => `${g.id} (${g.name}; ${g.aliases.join(", ")})`).join("; ")}. "Real" or "mined" means the natural stone; "CVD", "HPHT" and "man-made" mean the lab one.
 - Shapes: ${shapes.map((s) => s.id).join(", ")}.
 - Metals: 10/14/18KT yellow, rose or white gold; 925 silver; 950 platinum.
 - Collections and their motifs (use motif or collection words as keywords when the shopper describes a theme): ${collections.map((c) => `${c.name}: ${c.motifs.slice(0, 3).join("/")}`).join("; ")}.
@@ -162,7 +150,6 @@ export async function POST(req: Request) {
     const filters: SearchFilters = {
       categories: data.categories,
       shapes: data.shapes,
-      stoneTypes: data.stoneTypes,
       gems: data.gems,
       metalFamilies: data.metalFamilies,
       karats: data.karats,

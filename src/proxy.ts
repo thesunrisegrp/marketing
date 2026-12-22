@@ -4,21 +4,23 @@ import {
   MARKET_NOTICE_COOKIE,
   marketForCountry,
 } from "@/lib/markets";
-import { readSession, TRADE_COOKIE } from "@/lib/trade-auth";
+import { portalPreview, readSession, TRADE_COOKIE } from "@/lib/trade-auth";
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // The retailer portal is only for partners we have given a login.
-  if (pathname.startsWith("/retailers/portal")) {
-    const session = await readSession(req.cookies.get(TRADE_COOKIE)?.value);
-    if (!session) {
-      const url = req.nextUrl.clone();
-      url.pathname = "/retailers";
-      url.search = `?next=${encodeURIComponent(pathname)}`;
-      return NextResponse.redirect(url);
-    }
-    return NextResponse.next();
+  // The retailer section is only for the owner and for partners with a login.
+  // The pages check again what each login may see.
+  if (/^\/retailers\/(portal|manage)/.test(pathname)) {
+    if (
+      portalPreview() ||
+      (await readSession(req.cookies.get(TRADE_COOKIE)?.value))
+    )
+      return NextResponse.next();
+    const url = req.nextUrl.clone();
+    url.pathname = "/retailers";
+    url.search = "";
+    return NextResponse.redirect(url);
   }
 
   // First visit: choose the visitor's market from the country Vercel

@@ -82,6 +82,60 @@ body {
   outline-offset: 3px;
 }
 
+/* The word on the homepage film: it settles like the title of a film, and
+   then a glint of gold passes over it now and again. */
+@keyframes title-settle {
+  from {
+    opacity: 0;
+    letter-spacing: 0.44em;
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.2em;
+    filter: blur(0);
+  }
+}
+
+@keyframes title-glint {
+  0%,
+  62% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+.film-title {
+  /* the last letter's own spacing would push the word off center */
+  margin-right: -0.2em;
+  letter-spacing: 0.2em;
+  color: #fff;
+  background:
+    linear-gradient(
+      105deg,
+      #fff 40%,
+      #f6dfae 47%,
+      #fffdf6 50%,
+      #f0cf92 53%,
+      #fff 60%
+    )
+    130% 0 / 260% 100% no-repeat #fff;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    title-settle 2.6s cubic-bezier(0.16, 0.7, 0.2, 1) 0.5s both,
+    title-glint 9s ease-in-out 3.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-title {
+    animation: none;
+  }
+}
+
 @layer components {
   .font-display {
     font-family: var(--font-display);

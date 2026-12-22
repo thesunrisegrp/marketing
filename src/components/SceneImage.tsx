@@ -18,9 +18,9 @@ import { placed, StoneLayer } from "./StoneLayer";
  * 840 by 1160 on the paper (matrix() in scripts/render/studio/gift.py).
  */
 const PAPER: Record<string, string> = {
-  ring: "matrix(1 0 0 1 0 0)",
-  small: "matrix(1 0 0 1 0 0)",
-  large: "matrix(1 0 0 1 0 0)",
+  ring: "matrix(0.89457 -0.06753 0.03993 0.86746 89.45936 281.62154)",
+  small: "matrix(0.879 -0.06642 0.03924 0.85221 96.4038 295.8236)",
+  large: "matrix(0.75258 -0.0568 0.03393 0.72971 136.61923 354.75262)",
 };
 /** The four ruled lines of the certificate, in that drawing. */
 const LINES = [484, 553, 622, 690];
@@ -92,7 +92,7 @@ export function SceneImage({
         <svg
           viewBox="0 0 1600 2000"
           className="absolute inset-0 h-full w-full"
-          aria-hidden
+          aria-hidden="true"
         >
           <g
             transform={PAPER[scene.base]}

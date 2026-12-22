@@ -154,7 +154,7 @@ export function InquiryForm({ kind = "General" }: { kind?: Kind }) {
         Thank you. Your message is ready in{" "}
         {sent === "email" ? "your email app" : "WhatsApp"}; press send there and
         we will reply to {form.email} within{" "}
-        {kind === "Trade" ? "two working days" : "one business day"}. You can
+        {kind === "Trade" ? "two business days" : "one business day"}. You can
         also call us on {site.phone}.
       </div>
     );

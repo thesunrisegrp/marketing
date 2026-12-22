@@ -10,7 +10,7 @@ import {
   lineSheetRow,
   termsAtAGlance,
   termsNote,
-  usDutyNote,
+  dutyNote,
   whyStock,
 } from "@/lib/stockists";
 
@@ -81,7 +81,7 @@ export default function StockistsPage() {
               {termsNote}
             </p>
             <p className="mt-8 max-w-md border-l-2 border-maroon pl-5 text-sm leading-relaxed">
-              {usDutyNote}
+              {dutyNote}
             </p>
           </div>
           <dl className="divide-y divide-line border-y border-line">
@@ -173,7 +173,7 @@ export default function StockistsPage() {
             <h2 className="mt-5 font-display text-4xl">Apply to stock</h2>
             <p className="mt-5 max-w-md leading-relaxed text-muted">
               Tell us about your store. We answer every application within two
-              working days, and approved partners receive a personal login to
+              business days, and approved partners receive a personal login to
               the retailer portal with trade prices and order sheets.
             </p>
             <p className="mt-6 text-sm text-muted">

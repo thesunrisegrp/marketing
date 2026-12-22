@@ -29,7 +29,7 @@ export async function generateMetadata({
   return {
     title: `${cat.label}: Lab-Grown & Natural Diamonds and Gemstones`,
     description: metaClip(
-      `${cat.blurb} Handcrafted in gold, platinum and silver, in white diamonds or in color, with a complimentary certificate.`,
+      `${cat.blurb} Handcrafted in gold, platinum and silver, in diamonds or in color, with a complimentary certificate.`,
     ),
     alternates: { canonical: `/shop/${cat.id}` },
   };

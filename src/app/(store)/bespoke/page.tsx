@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { InquiryForm } from "@/components/InquiryForm";
 import { FaqList } from "@/components/FaqList";
+import { InquiryForm } from "@/components/InquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const bespokeFaqs = [
   {
     q: "How long does a bespoke piece take?",
-    a: "Usually three to five weeks from approving your render, depending on the stone and complexity. Tell us your date and we will plan backward from it.",
+    a: "Fifteen days at most, from the day you approve the final design and the stone to the day it reaches you, anywhere in the world. Tell us your date and we will plan backward from it.",
   },
   {
     q: "Is there a minimum budget?",
@@ -48,7 +48,7 @@ const chapters = [
     photo: photos.drawing,
     eyebrow: "Chapter three",
     title: "The design",
-    text: "Your piece is drawn by hand around that stone, then refined in a precise render down to the width of a claw. It will exist only once. Nothing is made until it is exactly as you imagined it, and often a little more.",
+    text: "Your piece is drawn by hand around that stone, then refined in a precise render down to the width of a prong. It will exist only once. Nothing is made until it is exactly as you imagined it, and often a little more.",
   },
   {
     photo: photos.bench,
@@ -75,8 +75,8 @@ export default function BespokePage() {
           </h1>
           <p className="mx-auto mt-7 max-w-md leading-relaxed text-muted">
             A bespoke Aurevane piece is the rarest thing we make: a jewel with a
-            single owner and a single story. One jeweler stays with you from
-            the first conversation to the final polish.
+            single owner and a single story. One jeweler stays with you from the
+            first conversation to the final polish.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
             <a href="#begin" className="btn btn-primary">

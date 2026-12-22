@@ -1,5 +1,3 @@
-import type { StoneTypeId } from "./stones";
-
 /**
  * Lab-grown beside natural, once for diamonds and once for gemstones. Used on
  * the homepage and in the diamond and gemstone guides.
@@ -12,7 +10,6 @@ export type OriginGuide = {
   intro: string;
   /** Stone picture shown above each column. */
   pictures: { lab: string; natural: string };
-  types: { lab: StoneTypeId; natural: StoneTypeId };
   facts: OriginFact[];
 };
 
@@ -23,7 +20,6 @@ export const originGuides: OriginGuide[] = [
     intro:
       "Both are real diamonds, with the same hardness and the same fire. They differ in where they formed, how rare they are and what they cost.",
     pictures: { lab: "round", natural: "oval" },
-    types: { lab: "lab-diamond", natural: "natural-diamond" },
     facts: [
       {
         topic: "What it is",
@@ -67,8 +63,7 @@ export const originGuides: OriginGuide[] = [
     title: "Gemstones",
     intro:
       "A lab-grown sapphire, ruby or emerald is the same mineral as a natural one, not an imitation. Color, character and price are what set them apart.",
-    pictures: { lab: "gem-blue-sapphire", natural: "gem-emerald" },
-    types: { lab: "lab-gemstone", natural: "natural-gemstone" },
+    pictures: { lab: "gem-lab-sapphire", natural: "gem-emerald" },
     facts: [
       {
         topic: "What it is",

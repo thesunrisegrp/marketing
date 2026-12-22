@@ -1,28 +1,30 @@
 "use client";
 
 import { useActionState } from "react";
-import { type LoginState, login } from "./actions";
+import type { LoginState } from "./actions";
 
-export function LoginForm({ next }: { next?: string }) {
-  const [state, action, pending] = useActionState<LoginState, FormData>(
-    login,
-    {},
-  );
+/** One sign-in for the owner and for retailers: the login ID tells them apart. */
+export function LoginForm({
+  action,
+}: {
+  action: (before: LoginState, form: FormData) => Promise<LoginState>;
+}) {
+  const [state, submit, pending] = useActionState(action, {});
   return (
-    <form action={action} className="space-y-4">
-      <input type="hidden" name="next" value={next ?? "/retailers/portal"} />
+    <form action={submit} className="space-y-5">
       <label className="block">
-        <span className="eyebrow mb-2 block">Email</span>
+        <span className="mb-2 block text-sm">Login ID</span>
         <input
-          name="email"
-          type="email"
+          name="id"
           required
           autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
           className="field"
         />
       </label>
       <label className="block">
-        <span className="eyebrow mb-2 block">Password</span>
+        <span className="mb-2 block text-sm">Password</span>
         <input
           name="password"
           type="password"

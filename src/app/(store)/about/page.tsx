@@ -29,7 +29,7 @@ const making: { photo: SitePhoto; title: string; text: string }[] = [
   {
     photo: photos.finished,
     title: "Set",
-    text: "Each stone is set under a loupe, claw by claw, and the piece is polished until it holds the light.",
+    text: "Each stone is set under a loupe, prong by prong, and the piece is polished until it holds the light.",
   },
 ];
 
@@ -96,15 +96,16 @@ export default function AboutPage() {
             grandfather to father to the generation that leads the house today.
           </p>
           <p>
-            We make fine jewelry by hand, in lab-grown and natural diamonds
-            and gemstones, set in 10KT, 14KT and 18KT gold, platinum and
-            sterling silver. Every piece leaves our workshop only when it is
-            worthy of our own family.
+            We make fine jewelry by hand, in lab-grown and natural diamonds and
+            gemstones, set in 10KT, 14KT and 18KT gold, platinum and sterling
+            silver. Every piece leaves our workshop only when it is worthy of
+            our own family.
           </p>
           <p>
-            Today we make for private clients and for fine jewelers in the
-            United States, Canada, the United Kingdom, Australia, the United
-            Arab Emirates and Italy.
+            Our headquarters are in the United States. From there we look after
+            private clients and fine jewelers around the world, from New York
+            to London, Dubai and Sydney. Every piece is crafted to order and
+            delivered within 15 days.
           </p>
         </div>
       </section>

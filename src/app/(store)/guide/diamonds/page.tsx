@@ -179,7 +179,7 @@ export default function DiamondGuide() {
           <OriginCompare
             guide={originGuides[0]}
             links={[
-              ["/shop?tone=white", "Shop white diamonds"],
+              ["/shop?tone=diamond", "Shop diamonds"],
               [
                 "/shop?gem=pink-diamond,yellow-diamond,blue-diamond,orange-diamond",
                 "Shop colored diamonds",
@@ -216,7 +216,7 @@ export default function DiamondGuide() {
       <Facet
         id="color"
         title="Color"
-        text="White diamonds are graded from D, with no color at all, to Z. The steps are small. Move the slider and watch the same stone turn warmer."
+        text="Diamonds are graded from D, with no color at all, to Z. The steps are small. Move the slider and watch the same stone turn warmer."
         advice="D to F look icy, and suit white gold and platinum. G and H look white once set, and are fine value."
       >
         <ColorScale />

@@ -82,12 +82,12 @@ const stamps: [stamp: string, meaning: string][] = [
 
 const pairs: [stone: string, metal: string, why: string][] = [
   [
-    "Icy white diamonds, D to F",
+    "Icy diamonds, D to F",
     "Platinum or white gold",
     "Nothing warm nearby, so the stone stays crisp.",
   ],
   [
-    "White diamonds, G to J",
+    "Diamonds, G to J",
     "Yellow or rose gold",
     "The gold lends its warmth and the stone looks whiter.",
   ],
@@ -202,8 +202,8 @@ export default function MetalGuide() {
               tells you how much of the piece is gold.
             </p>
             <p className="mt-4 max-w-lg leading-[1.8] text-ink/75">
-              More gold means a deeper color and a heavier feel. Less gold
-              means a tougher piece at a gentler price.
+              More gold means a deeper color and a heavier feel. Less gold means
+              a tougher piece at a gentler price.
             </p>
           </div>
           <ul className="space-y-9">

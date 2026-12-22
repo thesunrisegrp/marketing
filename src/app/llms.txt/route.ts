@@ -1,15 +1,15 @@
 import {
   categories,
   collectionList,
-  gems,
+  DELIVERY_DAYS,
   products,
   shapes,
-  stoneTypes,
 } from "@/lib/catalog";
 import { certificationSummary } from "@/lib/certification";
 import { faqs } from "@/lib/faq";
 import { policies } from "@/lib/policies";
 import { directors, mission, site } from "@/lib/site";
+import { gemsIn, stoneGroups } from "@/lib/stones";
 
 /**
  * /llms.txt: a plain-language map of the site for AI assistants
@@ -25,11 +25,6 @@ export function GET() {
       .flatMap((p) => p.fromPrice ?? []);
     return `from US$${Math.min(...list).toLocaleString("en-US")} to US$${Math.max(...list).toLocaleString("en-US")}, newer designs priced on request`;
   };
-  const gemNames = (kind: string) =>
-    gems
-      .filter((g) => g.kind === kind)
-      .map((g) => g.label.toLowerCase())
-      .join(", ");
   const text = `# ${site.brand}
 
 > ${site.description}
@@ -39,20 +34,21 @@ ${mission}
 ## Key facts
 - Brand: ${site.brand}, operated by ${site.legalName}.
 - Business: third-generation family of jewelers specializing in handcrafted fine jewelry (B2C, and B2B for retailers).
-- Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Every diamond piece can be made with lab-grown or natural diamonds. Emerald, sapphire, ruby and pink sapphire come lab-grown or natural; the other gemstones are natural.
-- Diamond colors: ${gemNames("diamond")}. Gemstones: ${gemNames("gemstone")}.
-- Prices: listed prices are for lab-grown diamonds. Natural stones and the newest designs are priced on request, within one business day.
+- Headquarters: United States. Ships worldwide, fully insured; shipping is complimentary on orders above US$500.
+- Delivery guarantee: every piece is crafted to order and delivered within ${DELIVERY_DAYS} days. For bespoke pieces the ${DELIVERY_DAYS} days begin when the client approves the final design and stone.
+- Stones: every design can be set with the stones that suit it, chosen on its page. ${stoneGroups.map((g) => `${g.label}: ${gemsIn(g.id).map((x) => x.label.toLowerCase()).join(", ")}.`).join(" ")}
+- Prices: in US dollars. Listed prices are for lab-grown diamonds. Carat weight and price differ by stone, so other stones and the newest designs are quoted on request, within one business day.
 - Metals: 10, 14 and 18KT yellow, rose and white gold, 950 platinum and 925 sterling silver.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.
-- Markets: ${site.markets.join(", ")}.
+- Ships to: ${site.markets.join(", ")} and most other countries.
 - Certification: ${certificationSummary}
 - Made by hand in the family's own workshop.
 - Directors: ${directors.map((d) => `${d.name} (${d.role})`).join(", ")}.
 - Contact: WhatsApp ${site.whatsappHref} · ${site.email} · private video appointments at ${u}/contact#appointment.
-- Services: made-to-order and ready-to-ship jewelry, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime warranty against manufacturing defects, 30-day returns on unworn pieces, insured worldwide shipping.
+- Services: jewelry crafted to order, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime warranty against manufacturing defects, 30-day returns on unworn pieces, insured worldwide shipping.
 
 ## Shop
-${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}. Kinds: ${c.types.map((t) => `[${t.label}](${u}/shop/${c.id}?type=${t.id})`).join(", ")}. Also split into [white diamonds](${u}/shop/${c.id}?tone=white) and [color](${u}/shop/${c.id}?tone=color).`).join("\n")}
+${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}. Kinds: ${c.types.map((t) => `[${t.label}](${u}/shop/${c.id}?type=${t.id})`).join(", ")}. Shown in [diamonds](${u}/shop/${c.id}?tone=diamond) or in [color](${u}/shop/${c.id}?tone=color).`).join("\n")}
 - [All designs](${u}/shop)
 - [Search](${u}/search?q=oval+halo+ring): understands typos, regional terms (jhumka, kada, mangalsutra) and descriptions.
 
@@ -66,7 +62,7 @@ ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.mean
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
 - [Diamond guide](${u}/guide/diamonds): lab-grown and natural diamonds, the four Cs, shapes and fancy colors.
-- [Gemstone guide](${u}/guide/gemstones): lab-grown and natural gemstones, hardness, color and birthstones.
+- [Gemstone guide](${u}/guide/gemstones): lab-grown and natural gemstones, hardness, color, birthstones and treatments of every stone we set.
 - [Metal guide](${u}/guide/metals): 10, 14 and 18KT gold, platinum and silver compared.
 - [Ring sizes, certificates and questions](${u}/guide)
 - [Contact](${u}/contact)

@@ -4,38 +4,27 @@ import { Lock, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  colorText,
-  cutLabel,
+  choiceWords,
+  DELIVERY_DAYS,
   metalById,
-  originLabel,
-  originsFor,
   priceFor,
   productBySlug,
   productHref,
+  sizesOf,
 } from "@/lib/catalog";
-import { currencies } from "@/lib/currency";
+import { markets } from "@/lib/markets";
 import { site } from "@/lib/site";
 import { ProductImage } from "./ProductImage";
-import { type BagItem, useStore } from "./StoreProvider";
-
-const COUNTRIES = [
-  "United States",
-  "United Kingdom",
-  "Canada",
-  "Australia",
-  "United Arab Emirates",
-  "Italy",
-  "Other",
-];
+import { useStore } from "./StoreProvider";
 
 export function BagView() {
-  const { bag, updateQty, removeFromBag, price, currency, ready } = useStore();
+  const { bag, updateQty, removeFromBag, price, market, ready } = useStore();
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    country: currencies[currency].market,
+    country: "",
     notes: "",
   });
 
@@ -43,22 +32,29 @@ export function BagView() {
     // A saved bag can hold a piece, metal or stone that we no longer offer.
     const product = productBySlug.get(b.slug);
     if (!product || !metalById[b.metal]) return [];
-    const color =
-      product.colors?.find((c) => c === b.color) ?? product.defaultColor;
-    const origin = b.origin ?? originsFor(product, color)[0];
-    const each = priceFor(product, b.metal, b.carat, color, origin);
+    const stone = product.stones.includes(b.stone) ? b.stone : product.stone;
+    const carat = sizesOf(product).find((c) => c === b.carat);
+    const each = priceFor(product, b.metal, carat, stone);
     return [
       {
         ...b,
         product,
-        color,
-        href: productHref(product, color, b.metal),
+        stone,
+        href: productHref(product, stone, b.metal),
         // Null: price on request.
         amount: each === null ? null : each * b.qty,
-        choice: choiceText(
-          b,
-          `${originLabel[origin]} ${color ? colorText(product, color).toLowerCase() : "diamonds"}`,
-        ),
+        choice: [
+          metalById[b.metal].label,
+          ...choiceWords(product, {
+            stone,
+            shape: b.shape ?? product.shape,
+            carat,
+            size:
+              b.size &&
+              (b.size === "unsure" ? "to be measured" : `US ${b.size}`),
+            engraving: b.engraving,
+          }),
+        ],
       },
     ];
   });
@@ -68,6 +64,7 @@ export function BagView() {
   const show = (n: number | null) =>
     n === null ? "Price on request" : price(n);
   const shippingFree = subtotal >= 500;
+  const country = form.country || market.name;
 
   if (!ready)
     return (
@@ -85,7 +82,7 @@ export function BagView() {
         <p className="mt-4 text-muted">
           Your request is in your email app, ready to send to {site.email}. Our
           team replies within one business day with prices, availability, duties
-          for {form.country} and a secure payment link.
+          for your country and a secure payment link.
         </p>
         <p className="mt-3 text-sm text-muted">
           Email app didn’t open? Write to{" "}
@@ -132,12 +129,12 @@ export function BagView() {
     .join("\n");
   const totalText = allToQuote
     ? "Price on request"
-    : `${price(subtotal)} (${currency}, indicative)${toQuote ? " plus the pieces priced on request" : ""}`;
+    : `${price(subtotal)} (US dollars)${toQuote ? " plus the pieces priced on request" : ""}`;
   const kind = allToQuote ? "Price request" : "Order request";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const body = `${kind}\n\n${summary}\n\nSubtotal: ${totalText}\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nShip to: ${form.country}\nNotes: ${form.notes || "-"}`;
+    const body = `${kind}\n\n${summary}\n\nSubtotal: ${totalText}\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nShip to: ${country}\nNotes: ${form.notes || "-"}`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${kind} from ${form.name}`)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -155,7 +152,7 @@ export function BagView() {
                 product={l.product}
                 metal={l.metal}
                 shape={l.shape}
-                color={l.color}
+                stone={l.stone}
                 sizes="128px"
               />
             </Link>
@@ -221,8 +218,16 @@ export function BagView() {
             </p>
           )}
           <div className="flex justify-between">
-            <dt className="text-muted">Insured shipping</dt>
+            <dt className="text-muted">Insured worldwide shipping</dt>
             <dd>{shippingFree ? "Complimentary" : "Quoted with your order"}</dd>
+          </div>
+          <div className="flex justify-between">
+            <dt className="text-muted">Certificate</dt>
+            <dd>Complimentary</dd>
+          </div>
+          <div className="flex justify-between">
+            <dt className="text-muted">Delivery</dt>
+            <dd>Within {DELIVERY_DAYS} days, guaranteed</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-muted">Duties & taxes</dt>
@@ -264,12 +269,12 @@ export function BagView() {
           />
           <select
             className="field"
-            value={form.country}
+            value={country}
             onChange={(e) => setForm({ ...form, country: e.target.value })}
             aria-label="Ship to"
           >
-            {COUNTRIES.map((c) => (
-              <option key={c}>{c}</option>
+            {markets.map((m) => (
+              <option key={m.id}>{m.name}</option>
             ))}
           </select>
           <textarea
@@ -300,20 +305,4 @@ export function BagView() {
       </aside>
     </div>
   );
-}
-
-/** What was chosen for a piece, in the order it is shown. */
-function choiceText(b: BagItem, stone: string) {
-  return [
-    metalById[b.metal].label,
-    stone,
-    b.shape ? cutLabel(b.shape) : "",
-    b.carat ? `${b.carat} ct` : "",
-    b.size
-      ? b.size === "unsure"
-        ? "Ring sizer needed"
-        : `Size US ${b.size}`
-      : "",
-    b.engraving ? `“${b.engraving}”` : "",
-  ].filter(Boolean);
 }

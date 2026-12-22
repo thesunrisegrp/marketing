@@ -3,7 +3,7 @@ import type { ShapeId } from "@/lib/catalog";
 
 /**
  * Pictures of loose stones: our own studio renders on a transparent ground
- * (scripts/render/studio/stones.py). Names are a shape for a white diamond,
+ * (scripts/render/studio/stones.py). Names are a shape for a diamond,
  * "gem-<id>" for a gem, or "color-<shape>" for a gemstone in that shape.
  */
 export function StonePicture({
@@ -42,7 +42,7 @@ export function StonePicture({
 
 type IconProps = { className?: string; alt?: string; sizes?: string };
 
-/** A white diamond in a shape, or a gemstone in that shape. */
+/** A diamond in a shape, or a gemstone in that shape. */
 export function ShapeIcon({
   shape,
   color = false,

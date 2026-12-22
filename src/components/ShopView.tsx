@@ -8,22 +8,22 @@ import {
   type CategoryId,
   categories,
   categoryById,
-  colorIn,
-  gems,
   type Karat,
   type MetalFamily,
   metalFamilies,
+  metalWith,
   type Product,
+  priceFor,
   products,
   type ShapeId,
-  type StoneColor,
-  type StoneTypeId,
   shapes,
-  stoneTypes,
+  stoneIn,
+  stoneInTone,
   type Tone,
   type TypeId,
 } from "@/lib/catalog";
 import { type SearchFilters, search } from "@/lib/search";
+import { gemById, gemsIn, type StoneGroupId, stoneGroups } from "@/lib/stones";
 import { ProductCard } from "./ProductCard";
 import { GemIcon, ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
@@ -84,15 +84,13 @@ function Shelf({
       ? [fixedCategory]
       : (list(params.get("category")) as CategoryId[]),
     type: list(params.get("type")) as TypeId[],
-    tone: tone === "white" || tone === "color" ? (tone as Tone) : undefined,
+    tone: tone === "diamond" || tone === "color" ? (tone as Tone) : undefined,
     shape: list(params.get("shape")) as ShapeId[],
-    stone: list(params.get("stone")) as StoneTypeId[],
-    gem: list(params.get("gem")),
+    gem: list(params.get("gem")).filter((id) => id in gemById),
     metal: list(params.get("metal")) as MetalFamily[],
     karat: list(params.get("karat")).map(Number) as Karat[],
     min: params.get("min") ? Number(params.get("min")) : undefined,
     max: params.get("max") ? Number(params.get("max")) : undefined,
-    ready: params.get("ready") === "1",
     sort: (params.get("sort") as Sort) || "featured",
   };
 
@@ -131,9 +129,7 @@ function Shelf({
     const manual: SearchFilters = {
       categories: f.category,
       types: f.type,
-      tone: f.tone,
       shapes: f.shape,
-      stoneTypes: f.stone,
       gems: f.gem,
       metalFamilies: f.metal,
       karats: f.karat,
@@ -144,9 +140,7 @@ function Shelf({
     const base = useAi
       ? search(ai.query ?? "", { ...ai.filters, ...stripEmpty(manual) })
       : search(q, manual);
-    const sorted = f.ready
-      ? base.results.filter((p) => p.readyToShip)
-      : [...base.results];
+    const sorted = [...base.results];
     // Designs that are priced on request come after the priced ones.
     if (f.sort === "price-asc")
       sorted.sort(
@@ -156,7 +150,14 @@ function Shelf({
       sorted.sort((a, b) => (b.fromPrice ?? 0) - (a.fromPrice ?? 0));
     if (f.sort === "new")
       sorted.sort((a, b) => Number(b.isNew) - Number(a.isNew));
-    if (f.sort === "featured" && !q && !useAi) sorted.sort(byFeatured);
+    // Pieces drawn for the tone in view come first.
+    if (f.sort === "featured" && !q && !useAi)
+      sorted.sort(
+        (a, b) =>
+          (f.tone
+            ? Number(b.tone === f.tone) - Number(a.tone === f.tone)
+            : 0) || byFeatured(a, b),
+      );
     return { ...base, results: sorted };
   }, [params.toString(), q, ai, fixedCategory]);
 
@@ -175,21 +176,23 @@ function Shelf({
         : [...current, value],
     );
 
-  // A short list in color shows every stone color as a card of its own.
-  const spread =
-    f.tone === "color" && f.gem.length === 0 && result.results.length < 10;
-  const cards: { p: Product; color?: StoneColor }[] = spread
-    ? result.results.flatMap((p) =>
-        (p.colors ?? []).map((color) => ({ p, color })),
-      )
-    : result.results.map((p) => ({
-        p,
-        // Show the piece in the stone that was picked, or named in the search.
-        color: colorIn(p, f.gem.length > 0 ? f.gem : result.stones),
-      }));
+  // Show each piece in the stone that was picked, or named in the search.
+  const cards: { p: Product; stone?: string }[] = result.results
+    .map((p) => ({
+      p,
+      stone:
+        stoneIn(p, f.gem.length > 0 ? f.gem : result.stones) ??
+        (f.tone && stoneInTone(p, f.tone)),
+    }))
+    // A price range leaves out the stones that are priced on request.
+    .filter(
+      ({ p, stone }) =>
+        !(f.min || f.max) ||
+        priceFor(p, metalWith(p, stone), undefined, stone) !== null,
+    );
 
-  const found = result.results.length;
-  const count = `${found} ${found === 1 ? "design" : "designs"}${cards.length > found ? ", shown in every color" : ""}`;
+  const found = cards.length;
+  const count = `${found} ${found === 1 ? "design" : "designs"}${f.gem.length === 1 ? ` in ${gemById[f.gem[0]].label.toLowerCase()}` : ""}`;
 
   // Only offer what the pieces in view can actually be made in.
   const range = fixedCategory
@@ -197,12 +200,6 @@ function Shelf({
     : products;
   const shapeOptions = shapes.filter((x) =>
     range.some((p) => p.shapes.includes(x.id) || p.also.includes(x.id)),
-  );
-  const stoneOptions = stoneTypes.filter((x) =>
-    range.some((p) => p.stoneTypes.includes(x.id)),
-  );
-  const gemOptions = gems.filter((g) =>
-    range.some((p) => p.gems.includes(g.id)),
   );
   // One category in view: offer its kinds of piece.
   const single = f.category.length === 1 ? categoryById[f.category[0]] : null;
@@ -212,12 +209,10 @@ function Shelf({
     f.type.length +
     (f.tone ? 1 : 0) +
     f.shape.length +
-    f.stone.length +
     f.gem.length +
     f.metal.length +
     f.karat.length +
-    (f.min || f.max ? 1 : 0) +
-    (f.ready ? 1 : 0);
+    (f.min || f.max ? 1 : 0);
 
   const pickCategory = (id?: CategoryId) => {
     const next = new URLSearchParams(params.toString());
@@ -271,39 +266,8 @@ function Shelf({
           ))}
         </div>
       </FilterGroup>
-      {stoneOptions.length > 1 && (
-        <FilterGroup title="Lab-grown or natural">
-          <div className="flex flex-wrap gap-2">
-            {stoneOptions.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className="chip"
-                aria-pressed={f.stone.includes(s.id)}
-                onClick={() => toggle("stone", f.stone, s.id)}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-        </FilterGroup>
-      )}
       <FilterGroup title="Stone">
-        <div className="grid grid-cols-4 gap-x-1 gap-y-3">
-          {gemOptions.map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              aria-pressed={f.gem.includes(g.id)}
-              onClick={() => toggle("gem", f.gem, g.id)}
-              className="swatch-tile text-center"
-              title={g.label}
-            >
-              <GemIcon gem={g.id} className="h-10 w-10" />
-              <span className="leading-tight">{g.label}</span>
-            </button>
-          ))}
-        </div>
+        <StoneFilter picked={f.gem} onPick={(id) => toggle("gem", f.gem, id)} />
       </FilterGroup>
       <FilterGroup title="Metal">
         <div className="flex flex-wrap gap-4">
@@ -362,15 +326,6 @@ function Shelf({
           })}
         </div>
       </FilterGroup>
-      <label className="flex cursor-pointer items-center gap-3 text-sm">
-        <input
-          type="checkbox"
-          checked={f.ready}
-          onChange={() => setParam("ready", f.ready ? undefined : "1")}
-          className="h-5 w-5 accent-maroon"
-        />
-        Ready to ship in 48 hours
-      </label>
     </div>
   );
 
@@ -438,14 +393,7 @@ function Shelf({
             <ChipRow
               label="Kind of piece"
               all={`All ${single.label.toLowerCase()}`}
-              options={single.types.filter((t) =>
-                products.some(
-                  (p) =>
-                    p.category === single.id &&
-                    p.type === t.id &&
-                    (!f.tone || p.tone === f.tone),
-                ),
-              )}
+              options={single.types}
               value={f.type}
               onAll={() => setParam("type", undefined)}
               onPick={(id) =>
@@ -497,7 +445,7 @@ function Shelf({
             />
           </div>
           <p className="mb-4 text-sm text-muted lg:hidden">{count}</p>
-          {result.results.length === 0 ? (
+          {found === 0 ? (
             <div className=" bg-white p-10 text-center">
               <p className="font-display text-3xl">Nothing matches just yet</p>
               <p className="mt-2 text-muted">
@@ -521,11 +469,11 @@ function Shelf({
             <>
               <h2 className="sr-only">Designs</h2>
               <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3">
-                {cards.slice(0, shown).map(({ p, color }) => (
+                {cards.slice(0, shown).map(({ p, stone }) => (
                   <ProductCard
-                    key={`${p.id}-${color ?? ""}`}
+                    key={`${p.id}-${stone ?? ""}`}
                     product={p}
-                    color={color}
+                    stone={stone}
                   />
                 ))}
               </div>
@@ -597,7 +545,7 @@ function Shelf({
                 onClick={() => setDrawer(false)}
                 className="btn btn-primary flex-1"
               >
-                Show {result.results.length}
+                Show {found}
               </button>
             </div>
           </div>
@@ -656,6 +604,51 @@ function ChipRow({
         ))}
       </div>
     </fieldset>
+  );
+}
+
+/** The stones to filter by, one family open at a time. */
+function StoneFilter({
+  picked,
+  onPick,
+}: {
+  picked: string[];
+  onPick: (id: string) => void;
+}) {
+  const [open, setOpen] = useState<StoneGroupId>(
+    picked.length ? gemById[picked[0]].group : "diamonds",
+  );
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
+        {stoneGroups.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={open === g.id}
+            onClick={() => setOpen(g.id)}
+            className={`min-h-8 border-b text-[0.8rem] transition ${open === g.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-4 gap-x-1 gap-y-3">
+        {gemsIn(open).map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={picked.includes(g.id)}
+            onClick={() => onPick(g.id)}
+            className="swatch-tile text-center"
+            title={g.label}
+          >
+            <GemIcon gem={g.id} className="h-10 w-10" />
+            <span className="leading-tight">{g.label}</span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
 

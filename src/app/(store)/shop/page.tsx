@@ -20,7 +20,7 @@ export default function ShopPage() {
         eyebrow="The collection"
         title="Every piece, made by hand"
         photo={photos.shop}
-        intro={`${products.length} designs in white diamonds and in color, with lab-grown or natural stones. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver.`}
+        intro={`${products.length} designs in diamonds and in color, set with the stone you choose, natural or lab-grown. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver.`}
       />
       <div className="pt-8">
         <Suspense fallback={<ShopShelf />}>

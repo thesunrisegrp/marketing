@@ -1,13 +1,13 @@
 import type { Karat, MetalId } from "./catalog";
-import type { CurrencyCode } from "./currency";
 
 /**
- * The markets we serve. Visitors are matched to one automatically from the
- * country Vercel detects for their IP address (the free x-vercel-ip-country
- * header), and can switch at any time. Each market has its own currency,
- * gold karats, ring sizes and price display.
+ * The countries we ship to most, and everywhere else. Visitors are matched to
+ * one automatically from the country Vercel detects for their IP address (the
+ * free x-vercel-ip-country header), and can switch at any time. A country sets
+ * the ring sizes, the gold it wears and its hallmarking and duty notes. Prices
+ * are the same everywhere, in US dollars.
  */
-export type MarketId = "us" | "uk" | "ca" | "au" | "ae" | "it";
+export type MarketId = "us" | "uk" | "ca" | "au" | "ae" | "it" | "ww";
 
 export type RingSizeSystem = "US" | "UK" | "EU";
 
@@ -17,23 +17,18 @@ export type Market = {
   /** The name as it reads after "to", e.g. "the United States". */
   to: string;
   flag: string;
-  currency: CurrencyCode;
   ringSizes: RingSizeSystem;
   countries: string[];
   /** Gold karats offered, following each market's hallmarking norms. */
   karats: Karat[];
-  /**
-   * Multiplier applied to the base (export) price so that the price shown is
-   * the final price where shoppers expect it: VAT or GST plus import duty.
-   * Indicative rates, to be confirmed with the shipping entity's customs
-   * adviser before launch.
-   */
-  priceFactor: number;
   /** The short line shown under prices. */
   priceNote: string;
   /** Hallmarking line for product pages, where the market requires one. */
   hallmark?: string;
 };
+
+const abroad =
+  "Priced in US dollars. Any import duty and taxes are confirmed before you pay.";
 
 export const markets: Market[] = [
   {
@@ -41,26 +36,21 @@ export const markets: Market[] = [
     name: "United States",
     to: "the United States",
     flag: "🇺🇸",
-    currency: "USD",
     ringSizes: "US",
     countries: ["US"],
     karats: [10, 14, 18],
-    // US import duty (including the additional duty on Indian jewelry in
-    // force since July 2026) and sales tax are shown before payment.
-    priceFactor: 1,
-    priceNote: "Import duty and sales tax confirmed before payment.",
+    priceNote:
+      "In US dollars. Any duty and sales tax are confirmed before you pay.",
   },
   {
     id: "uk",
     name: "United Kingdom",
     to: "the United Kingdom",
     flag: "🇬🇧",
-    currency: "GBP",
     ringSizes: "UK",
     countries: ["GB", "IE"],
     karats: [14, 18],
-    priceFactor: 1.23,
-    priceNote: "Including VAT and duties.",
+    priceNote: abroad,
     hallmark: "Gold is hallmarked by a UK assay office before delivery.",
   },
   {
@@ -68,48 +58,50 @@ export const markets: Market[] = [
     name: "Canada",
     to: "Canada",
     flag: "🇨🇦",
-    currency: "CAD",
     ringSizes: "US",
     countries: ["CA"],
     karats: [10, 14, 18],
-    priceFactor: 1.18,
-    priceNote: "Including duties and taxes. Nothing to pay on delivery.",
+    priceNote: abroad,
   },
   {
     id: "au",
     name: "Australia",
     to: "Australia",
     flag: "🇦🇺",
-    currency: "AUD",
     ringSizes: "UK",
     countries: ["AU", "NZ"],
     karats: [14, 18],
-    priceFactor: 1.1,
-    priceNote: "Including GST and duties.",
+    priceNote: abroad,
   },
   {
     id: "ae",
     name: "United Arab Emirates",
     to: "the UAE",
     flag: "🇦🇪",
-    currency: "AED",
     ringSizes: "US",
     countries: ["AE", "SA", "QA", "KW", "BH", "OM"],
     karats: [18],
-    priceFactor: 1.05,
-    priceNote: "Including VAT. Customs duty confirmed before payment.",
+    priceNote: abroad,
   },
   {
     id: "it",
     name: "Italy & Europe",
     to: "Italy and Europe",
     flag: "🇮🇹",
-    currency: "EUR",
     ringSizes: "EU",
     countries: ["IT", "FR", "DE", "ES", "NL", "BE", "AT", "PT", "CH"],
     karats: [18],
-    priceFactor: 1.25,
-    priceNote: "Including IVA and duties.",
+    priceNote: abroad,
+  },
+  {
+    id: "ww",
+    name: "Everywhere else",
+    to: "your country",
+    flag: "🌍",
+    ringSizes: "US",
+    countries: [],
+    karats: [10, 14, 18],
+    priceNote: abroad,
   },
 ];
 
@@ -121,9 +113,11 @@ export const marketById = Object.fromEntries(
   markets.map((m) => [m.id, m]),
 ) as Record<MarketId, Market>;
 
+/** Unknown visitors see the United States, our home. */
 export function marketForCountry(country?: string | null): MarketId {
-  const c = (country ?? "").toUpperCase();
-  return markets.find((m) => m.countries.includes(c))?.id ?? "us";
+  if (!country) return "us";
+  const c = country.toUpperCase();
+  return markets.find((m) => m.countries.includes(c))?.id ?? "ww";
 }
 
 /** The metals a market sees: gold only in its karats; silver and platinum everywhere. */

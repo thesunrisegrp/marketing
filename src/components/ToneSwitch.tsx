@@ -5,17 +5,13 @@ import { GemIcon } from "./ShapeIcon";
 
 const OPTIONS: { id: Tone | "all"; label: string; gems: string[] }[] = [
   { id: "all", label: "All", gems: [] },
-  { id: "white", label: "White diamonds", gems: ["diamond"] },
-  {
-    id: "color",
-    label: "Color",
-    gems: ["ruby", "blue-sapphire", "emerald"],
-  },
+  { id: "diamond", label: "Diamonds", gems: ["diamond"] },
+  { id: "color", label: "Color", gems: ["ruby", "sapphire", "emerald"] },
 ];
 
 /**
- * The switch between white diamonds and colored stones, used on every
- * category page and above the category tiles on the homepage.
+ * The switch between diamonds and colored stones, used on every category
+ * page and above the category tiles on the homepage.
  */
 export function ToneSwitch({
   value,
@@ -33,7 +29,7 @@ export function ToneSwitch({
     <fieldset
       className={`flex w-fit max-w-full border border-ink/80 p-1 ${className}`}
     >
-      <legend className="sr-only">White diamonds or colored stones</legend>
+      <legend className="sr-only">Diamonds or colored stones</legend>
       {OPTIONS.filter((o) => withAll || o.id !== "all").map((o) => (
         <button
           key={o.id}
