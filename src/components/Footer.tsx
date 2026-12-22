@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 
 const groups: [string, [string, string][]][] = [
   [
-    "Jewellery",
+    "Jewelry",
     [
       ...categories.map((c): [string, string] => [`/shop/${c.id}`, c.label]),
       ["/collections", "Collections"],
@@ -33,7 +33,7 @@ const groups: [string, [string, string][]][] = [
       ["/about#directors", "Our directors"],
       ["/stockists", "Become a stockist"],
       ["/retailers", "Retailer sign in"],
-      ["/credits", "Photography credits"],
+      ["/credits", "Photo & music credits"],
     ],
   ],
 ];
@@ -89,16 +89,18 @@ export function Footer() {
               rel="noopener noreferrer"
               className="hover:text-white"
             >
-              Message a jeweller
+              Message a jeweler
             </a>
           </p>
         </div>
         <div className="mt-10 flex flex-col gap-3 text-[0.68rem] uppercase tracking-[0.16em] text-white/50 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name} · {site.legalName} ·
-            Handcrafted
+            © {new Date().getFullYear()} {site.name} · {site.legalName}
           </p>
-          <p>{site.markets.join(" · ")}</p>
+          <p>
+            Headquartered in the {site.headquarters} · Handcrafted to order ·
+            Shipped worldwide
+          </p>
         </div>
       </div>
     </footer>

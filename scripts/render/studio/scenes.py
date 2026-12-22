@@ -146,10 +146,10 @@ def bow(mat="ribbon", w=0.62, seed=3):
     return g
 
 
-def tied(h, w=6.6, d=6.2, mat="ribbon", rw=0.62):
-    """Two ribbon bands around a closed box and a bow on top."""
+def tied(h, w=6.6, d=6.2, mat="ribbon", rw=0.62, bands=2):
+    """A ribbon around a closed box, once or crossed, and a bow on top."""
     g = B.Piece()
-    for span, across in ((w, 0), (d, 1)):
+    for span, across in ((w, 0), (d, 1))[:bands]:
         a, r = span / 2 + 0.02, 0.12
         pts = [(-a, 0.0), (-a, h * 0.5), (-a, h - r)] + [(-a + r - r * math.cos(t), h - r + (r + 0.02) * math.sin(t)) for t in np.linspace(0.2, math.pi / 2, 6)]
         pts += [(x, h + 0.02) for x in np.linspace(-a + 0.4, a - 0.4, 12)]
@@ -286,15 +286,18 @@ def scene_box(size, spp, open_deg=104.0):
 
 
 def scene_returns(size, spp):
-    """30-day returns: the tied box, and the ring in front of it."""
+    """30-day returns: the Aurevane box tied with ribbon, and the ring in front of it."""
+    import gift
     g = B.Piece()
     X.sweep_wall(g, "cream", y=19)
     b = B.Piece()
     b.place(X.box(0.0))
-    b.place(tied(X.BASE + X.LID))
+    # one band only, so that the name on the front stays free
+    b.place(tied(X.BASE + X.LID, bands=1))
+    gift.stamp(b, "AUREVANE", 0.56 * X.W, (0, -X.D / 2, X.BASE * 0.47), (1, 0, 0), (0, 0, 1))
     g.place(b, B.rot((0, 0, 1), 24), (2.1, 4.6, 0))
     g.place(lying(R.RINGS["halo-pave"]("oval", None), -100), None, (-2.5, -2.3, 0), 1.0)
-    st = shot(g, (0.2, 0.4, 2.35), -92, 19, 30, 25, size, spp, focus=(-2.5, -3.1, 0.5), aperture=0.16,
+    st = shot(g, (0.2, 0.4, 2.35), -92, 19, 30, 25, size, spp, focus=(-1.6, -2.0, 0.6), aperture=0.07,
               env_m=room(0.24, 13, 0.85, top=1.15))
     return develop(st, 1.0, curve=0.25)
 

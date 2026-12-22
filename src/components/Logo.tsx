@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 /**
  * Brand wordmark: classic capitals with generous letter-spacing,
- * in the manner of the great jewellery houses. No icon, no colour.
+ * in the manner of the great jewelry houses. No icon, no color.
  */
 export function Logo({
   light = false,

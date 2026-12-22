@@ -19,31 +19,29 @@ import {
   productBySlug,
   products,
   type ShapeId,
-  type StoneColour,
   shapes,
-  type Tone,
 } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
 import { type Film, films } from "@/lib/films";
 import { originGuides } from "@/lib/origin-facts";
 import { photos } from "@/lib/photos";
-import { gemById } from "@/lib/stones";
+import { gemById, gems } from "@/lib/stones";
 
 const promises: PromiseItem[] = [
   {
     id: "certificate",
     title: "Complimentary certificate",
     detail:
-      "Every order comes with a certificate from an independent laboratory, for diamonds and gemstones alike, at no extra cost. It travels with your piece in the presentation box.",
+      "Every order comes with its certificate, with our compliments. We provide GIA and IGI certificates, and a complimentary report by a GIA-credentialed gemologist, for diamonds and gemstones alike. It travels with your piece in the presentation box.",
     href: "/guide#certification",
-    cta: "How we certify",
+    cta: "Our certificates",
     media: { photo: photos.certificate },
   },
   {
     id: "delivery",
     title: "Insured delivery",
     detail:
-      "Your piece travels in our presentation box, fully insured until you sign for it, and delivery is complimentary on orders over US$500. Before it leaves the workshop we send you photos or a video of the piece itself.",
+      "Crafted to order and with you within 15 days, anywhere in the world: we guarantee it. Your piece travels in our presentation box, fully insured until you sign for it, and shipping is complimentary on orders above US$500.",
     href: "/policies/shipping",
     cta: "Delivery and duties",
     media: { film: films.delivery },
@@ -52,7 +50,7 @@ const promises: PromiseItem[] = [
     id: "returns",
     title: "30-day returns",
     detail:
-      "If it is not quite right, return it within 30 days for a refund or an exchange. Bespoke pieces, and pieces changed at your request, are made just for you and cannot be returned.",
+      "If it is not quite right, return it within 30 days for a refund or an exchange. Any stone, metal and size you choose on the product page can come back. Bespoke and engraved pieces are made for you alone and cannot be returned.",
     href: "/policies/returns-and-refunds",
     cta: "Returns and refunds",
     media: { photo: photos.returns },
@@ -68,28 +66,13 @@ const promises: PromiseItem[] = [
   },
 ];
 
-/** The piece that stands for each category, in white diamonds and in colour. */
-const faces: Record<CategoryId, Record<Tone, string>> = {
-  rings: {
-    white: "aurora-solitaire-ring",
-    colour: "celeste-oval-halo-ring-with-pear-sides",
-  },
-  earrings: {
-    white: "stella-round-studs",
-    colour: "celeste-heart-double-halo-studs",
-  },
-  necklaces: {
-    white: "riviera-tennis-necklace",
-    colour: "celeste-colour-centre-necklace",
-  },
-  bracelets: {
-    white: "riviera-tennis-bracelet",
-    colour: "celeste-colour-line-bracelet",
-  },
-  pendants: {
-    white: "luna-halo-pendant",
-    colour: "celeste-colour-bezel-pendant",
-  },
+/** The piece that stands for each category, shown in any stone. */
+const faces: Record<CategoryId, string> = {
+  rings: "celeste-oval-halo-ring-with-pear-sides",
+  earrings: "luna-halo-studs",
+  necklaces: "riviera-tennis-necklace",
+  bracelets: "riviera-oval-tennis-bracelet",
+  pendants: "luna-halo-pendant",
 };
 
 const piece = (slug: string): Product => {
@@ -98,25 +81,30 @@ const piece = (slug: string): Product => {
   return p;
 };
 
-const inCategory = (id: CategoryId, tone: Tone) =>
-  products.filter((p) => p.category === id && p.tone === tone).length;
+/** How many designs of a category can be set with each stone. */
+const inStone = (id: CategoryId) =>
+  Object.fromEntries(
+    gems.map((g) => [
+      g.id,
+      products.filter((p) => p.category === id && p.stones.includes(g.id))
+        .length,
+    ]),
+  );
 
-const inShape = (id: ShapeId, tone: Tone) =>
-  products.filter(
-    (p) => p.tone === tone && (p.shapes.includes(id) || p.also.includes(id)),
-  ).length;
+const inShape = (id: ShapeId) =>
+  products.filter((p) => p.shapes.includes(id) || p.also.includes(id)).length;
 
 /** The gemstone each shape is photographed in (scripts/render/studio/stones.py). */
 const shapeGem: Record<ShapeId, string> = {
   round: "ruby",
-  oval: "blue-sapphire",
+  oval: "sapphire",
   emerald: "emerald",
   cushion: "pink-sapphire",
   pear: "aquamarine",
   radiant: "citrine",
   princess: "amethyst",
   marquise: "tanzanite",
-  heart: "tourmaline",
+  heart: "pink-tourmaline",
   asscher: "blue-topaz",
   trillion: "garnet",
   baguette: "morganite",
@@ -159,12 +147,12 @@ const edit: {
   title: string;
   href: string;
   slug: string;
-  colour?: StoneColour;
+  stone?: string;
 }[] = [
   {
-    title: "Ready to ship",
-    href: "/shop?ready=1",
-    slug: "stella-huggie-hoops",
+    title: "New designs",
+    href: "/shop?sort=new",
+    slug: "aurora-cathedral-solitaire-ring",
   },
   {
     title: "Under US$1,000",
@@ -187,15 +175,15 @@ const edit: {
     slug: "round-eternity-band",
   },
   {
-    title: "In colour",
-    href: "/shop?tone=colour",
-    slug: "celeste-colour-bezel-pendant",
-    colour: "emerald",
+    title: "In color",
+    href: "/shop?tone=color",
+    slug: "celeste-emerald-cut-halo-ring",
+    stone: "emerald",
   },
 ];
 
 const popular: [string, string][] = [
-  ["Oval diamond rings", "/shop/rings?tone=white&shape=oval"],
+  ["Oval diamond rings", "/shop/rings?tone=diamond&shape=oval"],
   ["Emerald cut rings", "/shop/rings?shape=emerald"],
   ["Solitaire rings", "/shop/rings?type=solitaire"],
   ["Halo rings", "/shop/rings?type=halo"],
@@ -205,10 +193,10 @@ const popular: [string, string][] = [
   ["Diamond hoops", "/shop/earrings?type=hoops"],
   ["Tennis necklaces", "/shop/necklaces?type=tennis"],
   ["Tennis bracelets", "/shop/bracelets?type=tennis"],
-  ["Pink diamond jewellery", "/shop?gem=pink-diamond"],
-  ["Blue sapphire jewellery", "/shop?gem=blue-sapphire"],
-  ["Emerald jewellery", "/shop?gem=emerald"],
-  ["Ruby jewellery", "/shop?gem=ruby"],
+  ["Pink diamond jewelry", "/shop?gem=lab-pink-diamond"],
+  ["Sapphire jewelry", "/shop?gem=sapphire"],
+  ["Emerald jewelry", "/shop?gem=emerald"],
+  ["Ruby jewelry", "/shop?gem=ruby"],
 ];
 
 const H2 = "font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]";
@@ -233,15 +221,19 @@ export default function Home() {
         }}
       />
 
-      {/* One film of a model wearing the jewellery, 44 seconds long. With the
+      {/* One film of a model wearing the jewelry, 44 seconds long. With the
           bars above it, it fills the first screen exactly. */}
       <section className="relative h-[calc(100svh-6.25rem)] min-h-[440px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-181px)] lg:min-h-[480px]">
-        <HomeFilm wide={films.homeWide} tall={films.homeTall} />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.55),rgba(12,10,10,0)_38%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-8 lg:px-10 lg:pb-11">
-          <h1 className="font-display text-[2.3rem] leading-none sm:text-5xl xl:text-[4rem]">
-            Handcrafted
-            <span className="sr-only"> fine jewellery by Aurevane</span>
+        <HomeFilm
+          wide={films.homeWide}
+          tall={films.homeTall}
+          music="home-music"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.66),rgba(12,10,10,0.28)_26%,rgba(12,10,10,0)_52%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden pb-[6.4rem] text-center lg:pb-[6.6rem]">
+          <h1 className="font-display text-[min(8.6vw,7.2rem)] uppercase leading-[1.1]">
+            <span className="film-title inline-block">Handcrafted</span>
+            <span className="sr-only"> fine jewelry by Aurevane</span>
           </h1>
         </div>
       </section>
@@ -249,21 +241,15 @@ export default function Home() {
       {/* Our promises, each said once, with one picture or one film */}
       <PromiseStrip items={promises} />
 
-      {/* Five categories, in white diamonds or in colour */}
+      {/* Five categories, in diamonds or in any colored stone */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">
         <h2 className={`text-center ${H2}`}>Shop by category</h2>
         <CategoryTiles
           tiles={categories.map((c) => ({
             id: c.id,
             label: c.label,
-            piece: {
-              white: piece(faces[c.id].white),
-              colour: piece(faces[c.id].colour),
-            },
-            count: {
-              white: inCategory(c.id, "white"),
-              colour: inCategory(c.id, "colour"),
-            },
+            piece: piece(faces[c.id]),
+            count: inStone(c.id),
           }))}
         />
       </section>
@@ -276,10 +262,7 @@ export default function Home() {
             id: s.id,
             label: s.label,
             gem: gemById[shapeGem[s.id]].label,
-            count: {
-              white: inShape(s.id, "white"),
-              colour: inShape(s.id, "colour"),
-            },
+            count: inShape(s.id),
           }))}
         />
       </section>
@@ -353,8 +336,8 @@ export default function Home() {
                   <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
                     <ProductImage
                       product={piece(e.slug)}
-                      colour={e.colour}
-                      metal={metalWith(piece(e.slug), e.colour)}
+                      stone={e.stone}
+                      metal={metalWith(piece(e.slug), e.stone)}
                       sizes="(min-width: 1440px) 230px, (min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
                       className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                     />
@@ -393,11 +376,11 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-center bg-maroon-deep px-6 py-20 text-center text-white lg:px-20 xl:px-24">
           <h2 className="font-display text-4xl leading-tight lg:text-[3rem]">
-            A jeweller, wherever you are.
+            A jeweler, wherever you are.
           </h2>
           <p className="mx-auto mt-5 max-w-md leading-relaxed text-white/75">
             See stones and settings live on a private video call with one of our
-            jewellers, at a time that suits you. No charge, no obligation.
+            jewelers, at a time that suits you. No charge, no obligation.
           </p>
           <div className="mt-9">
             <Link href="/contact#appointment" className="btn btn-light">
@@ -420,14 +403,14 @@ export default function Home() {
           <OriginCompare
             guide={originGuides[0]}
             links={[
-              ["/shop?tone=white", "Shop diamonds"],
+              ["/shop?tone=diamond", "Shop diamonds"],
               ["/guide/diamonds", "Diamond guide"],
             ]}
           />
           <OriginCompare
             guide={originGuides[1]}
             links={[
-              ["/shop?tone=colour", "Shop gemstones and colour"],
+              ["/shop?tone=color", "Shop gemstones and color"],
               ["/guide/gemstones", "Gemstone guide"],
             ]}
           />

@@ -49,7 +49,7 @@ export function PageHero({
   title: string;
   intro?: string;
   crumbs?: { href?: string; label: string }[];
-  /** A photograph beside the title, so that words never cover the jewellery. */
+  /** A photograph beside the title, so that words never cover the jewelry. */
   photo?: SitePhoto;
   children?: React.ReactNode;
 }) {

@@ -1,7 +1,7 @@
 /**
  * Every film on the site. Each one is used in a single place, so no film is
- * ever seen twice. Films of people are free-licence clips that we cut, slowed
- * and colour-graded (credited on /credits); the others are our own studio
+ * ever seen twice. Films of people are free-license clips that we cut, slowed
+ * and color-graded (credited on /credits); the others are our own studio
  * films. Each film is stored in /public/film as <file>.av1.mp4 for current
  * browsers, <file>.mp4 for the rest, and <file>.webp for its first picture.
  */
@@ -79,7 +79,7 @@ export const films = {
   /** About us. */
   bench: {
     file: "bench",
-    label: "A jeweller polishing a gold ring",
+    label: "A jeweler polishing a gold ring",
     credits: [
       pexels(
         "Tima Miroshnichenko",

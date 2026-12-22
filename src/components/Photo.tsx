@@ -33,7 +33,7 @@ export function Photo({
 }) {
   const [first] = photo.widths;
   const img = (
-    // biome-ignore lint/performance/noImgElement: our own copies at fixed widths, no optimiser needed
+    // biome-ignore lint/performance/noImgElement: our own copies at fixed widths, no optimizer needed
     <img
       src={src(photo, first)}
       srcSet={srcSet(photo)}

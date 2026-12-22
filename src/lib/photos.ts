@@ -1,7 +1,7 @@
 /**
  * Photographs on the site: our own copies in /public/photos, each in several
  * widths so that it is sharp on every screen. Pictures of people are free to
- * use under the Pexels and Unsplash licences and credited on /credits. Those
+ * use under the Pexels and Unsplash licenses and credited on /credits. Those
  * without a credit are our own studio pictures (scripts/render/studio).
  */
 export type PhotoCredit = {
@@ -43,11 +43,14 @@ const unsplash = (name: string, id: string): PhotoCredit => ({
 
 const MOMENTS = [700, 1200, 1600];
 
+const portrait = (file: string, name: string) =>
+  photo(`director-${file}`, `Portrait of ${name}`, { widths: [400, 800] });
+
 export const photos = {
   // Homepage promises, our own studio pictures.
   certificate: photo(
-    "certificate",
-    "A diamond certificate with a loose round diamond resting on it",
+    "certificate-wide",
+    "A diamond ring in an open Aurevane box, with its certificate beside it",
   ),
   returns: photo(
     "returns",
@@ -55,7 +58,7 @@ export const photos = {
   ),
   warranty: photo(
     "warranty",
-    "Close-up of the six claws that hold a round diamond in its ring",
+    "Close-up of the six prongs that hold a round diamond in its ring",
   ),
 
   // About us, our own studio pictures of one ring.
@@ -69,7 +72,18 @@ export const photos = {
     widths: MOMENTS,
   }),
 
+  // About us: the directors, from their own photographs.
+  abhishek: portrait("abhishek", "Abhishek Waghela"),
+  krish: portrait("krish", "Krish Parekh"),
+  mike: portrait("mike", "Mike Patel"),
+  harry: portrait("harry", "Mr. Harry"),
+
   // Guides, our own studio pictures.
+  certificateBox: photo(
+    "certificate-box",
+    "An Aurevane ring box with a diamond ring, and its certificate beside it",
+    { widths: MOMENTS },
+  ),
   metals: photo(
     "metals",
     "Five bands, one on another: yellow, rose and white gold, platinum and silver",
@@ -112,43 +126,6 @@ export const photos = {
     credit: unsplash("Diai Desai", "1749125380446-60fd7c5ba4cb"),
   }),
 
-  // Shown on product pages, for scale.
-  wornRing: photo("worn-ring", "An oval and pear diamond ring worn on a hand", {
-    credit: pexels(
-      "The Glorious Studio",
-      "diamond-ring-on-persons-hand-8680199",
-    ),
-  }),
-  wornEarrings: photo(
-    "worn-earrings",
-    "A woman wearing diamond drop earrings",
-    {
-      credit: pexels(
-        "Nilufar Kurbanova",
-        "portrait-of-woman-wearing-red-dress-in-sunlight-22475821",
-      ),
-    },
-  ),
-  wornNecklace: photo("worn-necklace", "A woman wearing a diamond necklace", {
-    credit: pexels(
-      "Déjà vu Studio",
-      "elegant-diamond-necklace-on-woman-s-neck-34760894",
-    ),
-  }),
-  wornBracelet: photo(
-    "worn-bracelet",
-    "A woman wearing a diamond bracelet and rings",
-    {
-      credit: pexels(
-        "Lucky Digital",
-        "young-woman-posing-and-wearing-rings-and-a-bracelet-17301151",
-      ),
-    },
-  ),
-  wornPendant: photo("worn-pendant", "A solitaire diamond pendant, worn", {
-    widths: [700, 1200, 1721],
-    credit: unsplash("Shoham Avisrur", "1762505464446-c0760d740aee"),
-  }),
   gemsWorn: photo(
     "gems-worn",
     "A woman wearing an emerald and diamond necklace with matching earrings",
@@ -169,7 +146,7 @@ export const photos = {
   ),
   bespoke: photo(
     "bespoke",
-    "A jeweller setting a green pear-shaped stone in a halo ring",
+    "A jeweler setting a green pear-shaped stone in a halo ring",
     {
       credit: pexels(
         "Tima Miroshnichenko",
@@ -179,7 +156,7 @@ export const photos = {
   ),
   conversation: photo(
     "conversation",
-    "A jeweller showing a customer a ring at the bench",
+    "A jeweler showing a customer a ring at the bench",
     {
       credit: pexels(
         "Antoni Shkraba",
@@ -193,13 +170,13 @@ export const photos = {
       "exquisite-lab-grown-diamond-in-tweezers-close-up-32492519",
     ),
   }),
-  drawing: photo("drawing", "A designer drawing jewellery on paper", {
+  drawing: photo("drawing", "A designer drawing jewelry on paper", {
     credit: pexels(
       "Andrea Piacquadio",
       "jewelry-designer-designs-jewelries-on-paper-1050312",
     ),
   }),
-  bench: photo("bench", "A jeweller filing the inside of a gold ring", {
+  bench: photo("bench", "A jeweler filing the inside of a gold ring", {
     credit: pexels(
       "Tima Miroshnichenko",
       "close-up-photo-of-person-designing-a-ring-6262835",
@@ -209,3 +186,44 @@ export const photos = {
     credit: pexels("The Glorious Studio", "19895205"),
   }),
 } satisfies Record<string, SitePhoto>;
+
+/**
+ * Photographs we work into our own pictures: the models who wear our rendered
+ * pieces on product pages (scripts/render/studio/worn.py), and the office and
+ * business clothing in the directors' portraits.
+ */
+export const models: { label: string; credit: PhotoCredit }[] = [
+  {
+    label: "The hand that wears our rings",
+    credit: pexels("Photo Tora", "close-up-photo-of-woman-s-hands-6683151"),
+  },
+  {
+    label: "The ear that wears our earrings",
+    credit: pexels("Kaboompics", "close-up-photo-of-a-person-s-ear-8092973"),
+  },
+  {
+    label: "The neck that wears our necklaces and pendants",
+    credit: pexels(
+      "Arash Kh",
+      "elegant-female-portrait-with-styled-hair-and-makeup-38253201",
+    ),
+  },
+  {
+    label: "The wrist that wears our bracelets",
+    credit: pexels(
+      "Vera Emilie",
+      "close-up-of-a-hand-of-a-woman-against-a-white-background-20805378",
+    ),
+  },
+  {
+    label: "An office interior in soft focus",
+    credit: pexels("Karl Solano", "photo-of-a-wooden-bookshelf-2883049"),
+  },
+  {
+    label: "A dark blazer and gray turtleneck",
+    credit: pexels(
+      "Augusto Carneiro Junior",
+      "professional-woman-in-black-blazer-portrait-30479371",
+    ),
+  },
+];

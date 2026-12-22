@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { type Film, films } from "@/lib/films";
-import { photos, type SitePhoto } from "@/lib/photos";
+import { models, photos, type SitePhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Photography Credits",
+  title: "Photo & Music Credits",
   description:
     "Credits for the films and photographs on the Aurevane website, with the maker of each one.",
   alternates: { canonical: "/credits" },
@@ -68,13 +68,19 @@ export default function CreditsPage() {
     ),
   );
   const pictures = byLabel(
-    (Object.values(photos) as SitePhoto[]).flatMap((p) =>
-      p.credit
+    [
+      ...(Object.values(photos) as SitePhoto[]).map((p) => ({
+        label: p.alt,
+        credit: p.credit,
+      })),
+      ...models,
+    ].flatMap(({ label, credit }) =>
+      credit
         ? [
             {
-              label: p.alt,
-              name: `${p.credit.name} / ${p.credit.source}`,
-              url: p.credit.url,
+              label,
+              name: `${credit.name} / ${credit.source}`,
+              url: credit.url,
             },
           ]
         : [],
@@ -83,21 +89,28 @@ export default function CreditsPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Photography credits" }]}
-        title="Photography"
-        intro="Pictures of our pieces, loose stones, certificate and presentation box are our own studio images. Until our own campaign is photographed, the people on this site come from photographers who share their work for free commercial use. The jewellery they wear is similar to ours; your own piece is photographed for your approval before dispatch."
+        crumbs={[{ label: "Credits" }]}
+        title="Credits"
+        intro="Pictures of our pieces, loose stones, certificate and presentation box are our own studio images. The people on this site come from photographers who share their work for free commercial use. On product pages we place our own piece in their photograph; elsewhere the jewelry they wear is similar to ours. Your own piece is photographed for your approval before it ships."
       />
       <div className="mx-auto grid max-w-5xl gap-14 px-6 py-16 md:grid-cols-2 lg:py-20">
         <section>
           <h2 className="font-display text-3xl">Films</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Cut, slowed and colour-graded by us from clips on Pexels, under the{" "}
+            Cut, slowed and color-graded by us from clips on Pexels, under the{" "}
             <a href="https://www.pexels.com/license/" {...out}>
-              Pexels licence
+              Pexels license
             </a>
             .
           </p>
           <CreditList lines={clips} />
+          <h2 className="mt-14 font-display text-3xl">Music</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            The film on the homepage plays Erik Satie’s Gymnopédie No. 1, from
+            1888, in our own setting for piano, harp and strings. The work is in
+            the public domain. The instruments are the free MuseScore General
+            sounds.
+          </p>
         </section>
         <section>
           <h2 className="font-display text-3xl">Photographs</h2>
@@ -110,7 +123,7 @@ export default function CreditsPage() {
             <a href="https://unsplash.com/license" {...out}>
               Unsplash
             </a>{" "}
-            licences.
+            licenses.
           </p>
           <CreditList lines={pictures} />
         </section>
