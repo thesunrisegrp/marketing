@@ -18,10 +18,13 @@ while read -r id src; do
     done
   fi
   if [[ -z "$ok" ]]; then echo "$id,missing" >> out/scout.csv; continue; fi
-  read -r w h r d < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate:format=duration -of csv=p=0:s=' ' "$f" | tr '\n' ' ')
+  w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=nk=1:nw=1 "$f" </dev/null | head -1)
+  h=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=nk=1:nw=1 "$f" </dev/null | head -1)
+  r=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 "$f" </dev/null | head -1)
+  d=$(ffprobe -v error -show_entries format=duration -of default=nk=1:nw=1 "$f" </dev/null | head -1)
   echo "$id,$w,$h,$r,$d,$ok" >> out/scout.csv
   if (( w > h )); then tw=480; t=3x3; else tw=300; t=5x2; fi
   n=$([[ $t == 3x3 ]] && echo 9 || echo 10)
-  ffmpeg -v error -y -i "$f" -vf "fps=$n/$d,scale=$tw:-2,tile=$t:padding=4" -frames:v 1 -q:v 4 "out/scout/$id.jpg"
+  ffmpeg -nostdin -v error -y -i "$f" -vf "fps=$n/$d,scale=$tw:-2,tile=$t:padding=4" -frames:v 1 -q:v 4 "out/scout/$id.jpg"
 done < studio/clips.txt
 cat out/scout.csv
