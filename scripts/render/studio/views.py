@@ -10,9 +10,10 @@ from rings import RINGS
 
 def build(kind, shape, colour):
     if kind in RINGS:
-        return RINGS[kind](shape, colour), "ring"
+        return RINGS[kind](shape, colour).tidy(), "ring"
     from hang import HANG
-    return HANG[kind](shape, colour)
+    piece, view = HANG[kind](shape, colour)
+    return piece.tidy(), view
 
 
 def fit(piece, direction, up, target_box, aspect, fov, shift=0.0):

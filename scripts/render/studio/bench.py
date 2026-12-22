@@ -121,6 +121,47 @@ class Piece:
         V = np.vstack([v for items in self.parts.values() for v, _, _ in items])
         return V
 
+    def tidy(self, small=0.1, limit=0.13):
+        """Takes out the small stones that cut into another one, where two rows
+        of pave meet or pass under a larger stone."""
+        from scipy.spatial import cKDTree
+        found = [(key, i) for key, items in self.parts.items() if key[1] and "metal" not in key[0] for i, it in enumerate(items) if len(it[1]) > 8]
+        shapes = [self.parts[k][i][:2] for k, i in found]
+        if len(shapes) < 2:
+            return self
+        mid = np.array([V.mean(0) for V, _ in shapes])
+        rad = np.array([np.linalg.norm(V - c, axis=1).max() for (V, _), c in zip(shapes, mid)])
+        faces, points = [], []
+        for (V, F), c in zip(shapes, mid):
+            a, b, d = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+            n = np.cross(b - a, d - a)
+            size = np.linalg.norm(n, axis=1)
+            n, a = n[size > 1e-12] / size[size > 1e-12, None], a[size > 1e-12]
+            h = np.einsum("ij,ij->i", n, a)
+            sg = np.where(h - n @ c < 0, -1.0, 1.0)
+            faces.append((n * sg[:, None], h * sg))
+            points.append(np.vstack([V, V[F].mean(1), (V[F[:, 0]] + V[F[:, 1]]) / 2]))
+        near = cKDTree(mid)
+        meets = {i: set() for i in range(len(shapes))}
+        for i in np.flatnonzero(rad < small):
+            for j in near.query_ball_point(mid[i], rad[i] + rad.max()):
+                if j == i or np.linalg.norm(mid[i] - mid[j]) > rad[i] + rad[j]:
+                    continue
+                depth = max((-(points[x] @ faces[y][0].T - faces[y][1]).max(1)).max() for x, y in ((i, j), (j, i)))
+                if depth > limit * min(rad[i], rad[j]):
+                    meets[i].add(j)
+        gone = set()
+        while True:
+            left = {i: len(m - gone) for i, m in meets.items() if i not in gone}
+            i = max(left, key=left.get)
+            if not left[i]:
+                break
+            gone.add(i)
+        for key in {found[i][0] for i in gone}:
+            out = {found[i][1] for i in gone if found[i][0] == key}
+            self.parts[key] = [it for i, it in enumerate(self.parts[key]) if i not in out]
+        return self
+
     # --------------------------------------------------------------- metal
     def sweep(self, path, radius, mat="metal", closed=False, m=14, squash=(1.0, 1.0), normals=None, caps=True, power=1.0):
         """A tube along a path. radius: number or one per point."""

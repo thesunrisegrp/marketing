@@ -245,15 +245,15 @@ def cluster_studs(shape, colour):
 def illusion(shape, colour):
     g = Piece()
     L = at(g)
-    s = 0.205
+    s = 0.177  # the four stones touch, edge to edge
     for i, (x, y) in enumerate([(-1, 1), (1, 1), (-1, -1), (1, -1)]):
-        g.stone("princess", L.w((x * s * 0.735, y * s * 0.735, 0)), s, L.d((0, 0, 1)), 0, colour or "diamond", UP)
-    P, N, _ = B.offset_outline("princess", s * 1.76, 0.008, 260)
+        g.stone("princess", L.w((x * s * 1.012, y * s * 1.012, 0)), s, L.d((0, 0, 1)), 0, colour or "diamond", UP)
+    P, N, _ = B.offset_outline("princess", s * 2.04, 0.008, 260)
     prof = [(0, 0.05), (0.028, 0.045), (0.046, 0.0), (0.040, -0.16), (0.0, -0.18), (-0.02, -0.05)]
     g.profile_loop(L.w(np.c_[P, np.zeros(260)]), L.d(np.c_[N, np.zeros(260)]), L.d(np.tile([0, 0, 1.0], (260, 1))), prof)
-    L.row("princess", s * 1.76, 0.100, 0.050, z=-0.02)
+    L.row("princess", s * 2.04, 0.100, 0.050, z=-0.02)
     for x, y in ((-1, 1), (1, 1), (-1, -1), (1, -1)):
-        c = np.array([x * s * 1.44, y * s * 1.44, 0.02])
+        c = np.array([x * s * 1.68, y * s * 1.68, 0.02])
         g.ball(L.w(c), 0.035)
     post(g, 0.20)
     return pair(g, 1.26)
@@ -1482,17 +1482,17 @@ def loop_cuff(shape, colour):
 def clover_cuff(shape, colour):
     g, st = Piece(), loop(gap=0.0001)
     c = st.L / 2
-    _beaded(g, st, 0.0, c - 1.42)
-    _beaded(g, st, c + 1.42, st.L)
+    _beaded(g, st, 0.0, c - 1.52)
+    _beaded(g, st, c + 1.52, st.L)
     for sg in (-1, 1):
         p, R = st.at(c + sg * 0.72)
         for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             u = bezel("round", 0.185, colour or "diamond", 0, 0.16, n=150)
             g.place(u.g, R, p + R[:, 0] * x * 0.265 + R[:, 1] * y * 0.265)
         g.ball(p + R[:, 2] * 0.0, 0.075)
-        d = c + sg * 1.22
+        d = c + sg * 1.34
         st.put(g, bezel("round", 0.115, colour or "diamond", 0, 0.2), d)
-        g.sweep(st.sub(c + sg * 0.9, c + sg * 1.45, 0.05), 0.05, m=10)
+        g.sweep(st.sub(c + sg * 0.9, c + sg * 1.55, 0.05), 0.05, m=10)
     return g, "bracelet"
 
 
