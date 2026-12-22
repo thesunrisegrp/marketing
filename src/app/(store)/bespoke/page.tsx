@@ -3,7 +3,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { FaqList } from "@/components/FaqList";
 import { Breadcrumbs } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { editorial } from "@/lib/photos";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Bespoke & Custom Jewellery",
@@ -27,31 +27,31 @@ const bespokeFaqs = [
   },
   {
     q: "Can I return a bespoke piece?",
-    a: "Because it is made for you, a bespoke piece is final sale. You approve every detail before production, and it is covered by our lifetime manufacturing warranty.",
+    a: "Because it is made for you, a bespoke piece is final sale. You approve every detail before production, and it is covered by our lifetime warranty against manufacturing defects.",
   },
 ];
 
 const chapters = [
   {
-    photo: editorial.faceJewels,
+    photo: photos.conversation,
     eyebrow: "Chapter one",
     title: "The conversation",
     text: "Every commission begins with a conversation, never a form. Over a private video call, your jeweller listens: to the person it is for, the moment it will mark, the way they dress and move and laugh. There is no charge and no obligation, only time and attention.",
   },
   {
-    photo: editorial.ringBox,
+    photo: photos.stone,
     eyebrow: "Chapter two",
     title: "The stone",
     text: "Then we search for the stone. Not the largest, but the one with life: a diamond, lab-grown or natural, or a coloured gem of rare depth. We film each candidate turning in daylight so you can choose the one that speaks to you.",
   },
   {
-    photo: editorial.craftDesign,
+    photo: photos.drawing,
     eyebrow: "Chapter three",
     title: "The design",
     text: "Your piece is drawn by hand around that stone, then refined in a precise render down to the width of a claw. It will exist only once. Nothing is made until it is exactly as you imagined it, and often a little more.",
   },
   {
-    photo: editorial.craftBench,
+    photo: photos.bench,
     eyebrow: "Chapter four",
     title: "The making",
     text: "At the bench, three generations of knowledge meet your design. It is cast, set and polished by hand, inspected under the loupe, and placed in our presentation box, to arrive insured, at your door, as if it had always been yours.",
@@ -86,8 +86,7 @@ export default function BespokePage() {
         </div>
         <div className="relative order-1 aspect-[4/5] bg-champagne lg:order-2 lg:aspect-auto">
           <Photo
-            id={editorial.pinkRing.id}
-            alt={editorial.pinkRing.alt}
+            photo={photos.bespoke}
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
@@ -111,8 +110,7 @@ export default function BespokePage() {
                 className={`relative aspect-[4/3] bg-champagne ${i % 2 ? "lg:order-2" : ""}`}
               >
                 <Photo
-                  id={c.photo.id}
-                  alt={c.photo.alt}
+                  photo={c.photo}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               </div>

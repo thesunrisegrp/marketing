@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { navCategories, site } from "@/lib/site";
+import { categories } from "@/lib/catalog";
+import { guideLinks, site } from "@/lib/site";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -7,26 +8,17 @@ const groups: [string, [string, string][]][] = [
   [
     "Jewellery",
     [
-      ...navCategories.map((c): [string, string] => [
-        `/shop/${c.slug}`,
-        c.label,
-      ]),
+      ...categories.map((c): [string, string] => [`/shop/${c.id}`, c.label]),
       ["/collections", "Collections"],
+      ["/bespoke", "Bespoke"],
     ],
   ],
-  [
-    "Services",
-    [
-      ["/bespoke", "Bespoke commissions"],
-      ["/contact#appointment", "Book a video appointment"],
-      ["/guide", "Diamond & metal guide"],
-      ["/guide#ring-size", "Ring size guide"],
-    ],
-  ],
+  ["Guides", guideLinks],
   [
     "Client care",
     [
       ["/contact", "Contact us"],
+      ["/contact#appointment", "Book a video appointment"],
       ["/policies/shipping", "Delivery & duties"],
       ["/policies/returns-and-refunds", "Returns & refunds"],
       ["/policies/warranty-and-care", "Warranty & care"],
@@ -37,8 +29,8 @@ const groups: [string, [string, string][]][] = [
     "The house",
     [
       ["/about", "About us"],
-      ["/about#directors", "Our directors"],
       ["/responsibility", "Aurevane Light"],
+      ["/about#directors", "Our directors"],
       ["/stockists", "Become a stockist"],
       ["/retailers", "Retailer sign in"],
       ["/credits", "Photography credits"],
@@ -104,7 +96,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-3 text-[0.68rem] uppercase tracking-[0.16em] text-white/50 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name} · {site.legalName} ·
-            Handcrafted in India
+            Handcrafted
           </p>
           <p>{site.markets.join(" · ")}</p>
         </div>

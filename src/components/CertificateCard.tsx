@@ -1,46 +1,65 @@
-import type { Product } from "@/lib/catalog";
+import {
+  colourGem,
+  type Origin,
+  type Product,
+  type ShapeId,
+  type StoneColour,
+  shapeLabel,
+} from "@/lib/catalog";
 import { certificationFor } from "@/lib/certification";
 
 /**
- * An illustration of what the piece's certificate or report records. It is
- * clearly labelled as an illustration: the real document, with its own
- * report number, is sent with the piece and shared before dispatch.
+ * An illustration of what the piece's certificate records. It is clearly
+ * labelled as an illustration: the real document, with its own report number,
+ * is sent with the piece and shared before dispatch.
  */
 export function CertificateCard({
   product: p,
-  carat = p.carat,
+  shape = p.shape,
+  colour,
+  origin,
+  carat,
 }: {
   product: Product;
-  /** The carat weight chosen on the product page. */
+  /** The choices made on the product page. */
+  shape?: ShapeId;
+  colour?: StoneColour;
+  origin: Origin;
   carat?: number;
 }) {
-  const cert = certificationFor(p.stoneType, carat);
-  const diamond = p.stoneType.endsWith("diamond");
-  const origin = p.stoneType.startsWith("lab") ? "Laboratory-grown" : "Natural";
+  const gem = colour ? colourGem(colour) : null;
+  const diamond = !gem || gem.kind === "diamond";
+  const cert = certificationFor(
+    `${origin}-${diamond ? "diamond" : "gemstone"}`,
+  );
+  const from = origin === "lab" ? "Laboratory-grown" : "Natural";
+  const shapeText = p.shapeKnown
+    ? shapeLabel(shape)
+    : "Recorded for each stone";
+  const weight = carat
+    ? `${carat.toFixed(2)} ct (total)`
+    : "Recorded for your piece";
   const rows: [string, string][] = diamond
     ? [
-        ["Origin", origin],
-        ["Shape and cut", `${shapeName(p.shape)} brilliant`],
-        ["Carat weight", `${carat.toFixed(2)} ct (total)`],
+        ["Origin", from],
+        ["Shape and cut", shapeText],
+        ["Carat weight", weight],
         [
           "Colour grade",
-          p.colours
+          gem
             ? "Fancy colour, graded"
-            : p.stoneType === "lab-diamond"
+            : origin === "lab"
               ? "D–G"
               : "G–H or better",
         ],
-        [
-          "Clarity grade",
-          p.stoneType === "lab-diamond" ? "VVS–VS" : "VS2 or better",
-        ],
+        ["Clarity grade", origin === "lab" ? "VVS–VS" : "VS2 or better"],
         ["Cut, polish, symmetry", "Excellent or Very Good"],
         ["Report number", "Issued with your piece"],
       ]
     : [
-        ["Identification", `${origin} ${gemName(p.gem)}`],
-        ["Shape", shapeName(p.shape)],
-        ["Carat weight", `${carat.toFixed(2)} ct (total)`],
+        ["Identification", `${from} ${gem.label.toLowerCase()}`],
+        ["Shape", shapeText],
+        ["Carat weight", weight],
         ["Treatments", "Disclosed in full"],
         ["Report number", "Issued with your piece"],
       ];
@@ -65,12 +84,4 @@ export function CertificateCard({
       <p className="mt-3 text-sm leading-relaxed text-muted">{cert.text}</p>
     </div>
   );
-}
-
-function shapeName(s: string) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
-
-function gemName(g: string) {
-  return g.replace("-", " ");
 }

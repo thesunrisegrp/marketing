@@ -45,7 +45,7 @@ export default function Lookbook() {
           const r = lineSheetRow(p);
           return (
             <li key={p.sku} className="lb-item">
-              <div className="relative aspect-square overflow-hidden bg-champagne">
+              <div className="relative aspect-[4/5] overflow-hidden bg-champagne">
                 <ProductImage product={p} sizes="25vw" />
               </div>
               <p className="mt-3 font-display text-lg leading-tight">

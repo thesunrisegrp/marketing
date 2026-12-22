@@ -1,100 +1,90 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { films } from "@/lib/films";
-import { editorial, pexelsPage } from "@/lib/photos";
+import { type Film, films } from "@/lib/films";
+import { photos, type SitePhoto } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Photo Credits",
+  title: "Photography Credits",
   description:
-    "Credits for the photography and 3D renders used on the Aurevane website, with the photographers and licences for each image.",
+    "Credits for the films and photographs on the Aurevane website, with the maker of each one.",
   alternates: { canonical: "/credits" },
   robots: { index: false },
 };
 
+const out = {
+  rel: "noopener noreferrer",
+  target: "_blank",
+  className: "underline underline-offset-4 hover:text-maroon",
+};
+
+/** Each credited clip or photo once, even where two crops of it are used. */
+const once = <T extends { url: string }>(list: T[]) => [
+  ...new Map(list.map((x) => [x.url, x])).values(),
+];
+
 export default function CreditsPage() {
-  const all = [
-    ...new Map(
-      [
-        ...Object.values(editorial).map((e) => ({
-          id: e.id,
-          alt: e.alt,
-          credit: e.credit,
-        })),
-      ].map((p) => [p.id, p]),
-    ).values(),
-  ];
+  const clips = once(
+    (Object.values(films) as Film[]).flatMap((f) =>
+      f.credits.map((c) => ({ ...c, label: f.label })),
+    ),
+  );
+  const pictures = once(
+    (Object.values(photos) as SitePhoto[]).flatMap((p) =>
+      p.credit ? [{ ...p.credit, label: p.alt }] : [],
+    ),
+  );
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Photo credits" }]}
-        eyebrow="Credits"
+        crumbs={[{ label: "Photography credits" }]}
         title="Photography"
-        intro="Every product image, our own 60-second film, and the diamond and gemstone images are Aurevane's own studio renders. Until our own campaign photography is ready, this site also uses photographs and films published on Unsplash, Pexels and Mixkit under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
+        intro="Pictures of our pieces, loose stones, certificate and presentation box are our own studio images. Until our own campaign is photographed, the people on this site come from photographers who share their work for free commercial use. The jewellery they wear is similar to ours; your own piece is photographed for your approval before dispatch."
       />
-      <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8">
-        <p className="mb-3 text-sm text-muted">
-          The Aurevane film is our own, rendered from our 3D models of our
-          diamonds, gemstones and rings. Homepage campaign films:
-        </p>
-        <ul className="mb-8 list-disc space-y-1 pl-5 text-sm text-muted">
-          {Object.values(films).map((f) => (
-            <li key={f.id}>
-              {f.label}, by {f.credit.name} on{" "}
-              <a
-                href={f.credit.url}
-                rel="noopener noreferrer"
-                target="_blank"
-                className="underline underline-offset-4"
-              >
-                {f.credit.source}
-              </a>
-              .
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm text-muted">
-          Licence:{" "}
-          <a
-            className="text-maroon underline"
-            href="https://www.pexels.com/license/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            pexels.com/license
-          </a>
-          . Studio:{" "}
-          <a
-            className="text-maroon underline"
-            href="https://www.pexels.com/@the-glorious-studio-3584518/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            The Glorious Studio on Pexels
-          </a>
-          .
-        </p>
-        <ul className="mt-8 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          {all.map((p) => (
-            <li key={p.id}>
-              <a
-                href={
-                  typeof p.id === "number"
-                    ? pexelsPage(p.id)
-                    : "https://unsplash.com/license"
-                }
-                className="hover:text-maroon hover:underline"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {p.alt}
-              </a>
-              <span className="text-muted">
-                {" "}
-                · {p.credit === "Pexels" ? "Pexels" : `${p.credit} / Unsplash`}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto grid max-w-5xl gap-14 px-6 py-16 md:grid-cols-2 lg:py-20">
+        <section>
+          <h2 className="font-display text-3xl">Films</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Cut, slowed and colour-graded by us from clips on Pexels, under the{" "}
+            <a href="https://www.pexels.com/license/" {...out}>
+              Pexels licence
+            </a>
+            .
+          </p>
+          <ul className="mt-6 divide-y divide-line border-y border-line text-sm">
+            {clips.map((c) => (
+              <li key={c.url} className="flex justify-between gap-6 py-3">
+                <span className="text-muted">{c.label}</span>
+                <a href={c.url} {...out}>
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="font-display text-3xl">Photographs</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Under the{" "}
+            <a href="https://www.pexels.com/license/" {...out}>
+              Pexels
+            </a>{" "}
+            and{" "}
+            <a href="https://unsplash.com/license" {...out}>
+              Unsplash
+            </a>{" "}
+            licences.
+          </p>
+          <ul className="mt-6 divide-y divide-line border-y border-line text-sm">
+            {pictures.map((c) => (
+              <li key={c.url} className="flex justify-between gap-6 py-3">
+                <span className="text-muted">{c.label}</span>
+                <a href={c.url} {...out}>
+                  {c.name} / {c.source}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </>
   );

@@ -12,25 +12,31 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { shapes } from "@/lib/catalog";
+import { type CategoryId, categories } from "@/lib/catalog";
 import { type MarketId, markets } from "@/lib/markets";
-import { editorial } from "@/lib/photos";
-import { navCategories, site } from "@/lib/site";
+import { aboutLinks, guideLinks, site } from "@/lib/site";
+import { CategoryPanel } from "./CategoryPanel";
 import { Logo } from "./Logo";
-import { Photo } from "./Photo";
 import { SearchOverlay } from "./SearchOverlay";
-import { ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
 
-type Panel = "engagement" | "jewellery" | null;
+type NavItem = {
+  label: string;
+  href: string;
+  /** A category opens the wide panel; other items open a short list. */
+  category?: CategoryId;
+  links?: [href: string, label: string][];
+};
 
-const nav: { label: string; href: string; panel?: Panel }[] = [
-  { label: "Engagement", href: "/shop/engagement-rings", panel: "engagement" },
-  { label: "Wedding", href: "/shop/wedding-bands" },
-  { label: "Jewellery", href: "/shop", panel: "jewellery" },
+const nav: NavItem[] = [
+  ...categories.map((c) => ({
+    label: c.label,
+    href: `/shop/${c.id}`,
+    category: c.id,
+  })),
   { label: "Collections", href: "/collections" },
-  { label: "Bespoke", href: "/bespoke" },
-  { label: "About us", href: "/about" },
+  { label: "Guides", href: "/guide", links: guideLinks },
+  { label: "About us", href: "/about", links: aboutLinks },
   { label: "Contact us", href: "/contact" },
 ];
 
@@ -38,7 +44,9 @@ export function Header() {
   const { bag, wishlist, market, setMarket } = useStore();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [panel, setPanel] = useState<Panel>(null);
+  /** The label of the open menu item. */
+  const [panel, setPanel] = useState<string | null>(null);
+  const wide = nav.find((n) => n.label === panel)?.category;
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const count = bag.reduce((n, b) => n + b.qty, 0);
@@ -91,6 +99,9 @@ export function Header() {
               className="flex items-center gap-2 hover:underline"
             >
               <Video className="h-3 w-3" aria-hidden /> Video appointment
+            </Link>
+            <Link href="/bespoke" className="hover:underline">
+              Bespoke
             </Link>
           </div>
           <a
@@ -194,121 +205,51 @@ export function Header() {
           className={`hidden border-b border-line lg:block ${scrolled ? "" : ""}`}
           aria-label="Main"
         >
-          <ul className="mx-auto flex h-12 max-w-[1440px] items-center justify-center gap-10 px-10 text-[0.72rem] uppercase tracking-[0.2em]">
+          <ul className="mx-auto flex h-12 max-w-[1440px] items-center justify-center gap-6 px-6 text-[0.68rem] uppercase tracking-[0.15em] xl:gap-9 xl:px-10 xl:text-[0.72rem] xl:tracking-[0.2em]">
             {nav.map((n) => (
-              <li key={n.label}>
+              <li
+                key={n.label}
+                className="relative"
+                onMouseEnter={() =>
+                  setPanel(n.category || n.links ? n.label : null)
+                }
+                onFocus={() => setPanel(n.category || n.links ? n.label : null)}
+              >
                 <Link
                   href={n.href}
-                  onMouseEnter={() => setPanel(n.panel ?? null)}
-                  onFocus={() => setPanel(n.panel ?? null)}
-                  aria-expanded={n.panel ? panel === n.panel : undefined}
-                  className={`relative flex h-12 items-center after:absolute after:inset-x-0 after:bottom-[-1px] after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:after:scale-x-100 ${pathname === n.href ? "after:scale-x-100" : ""}`}
+                  aria-expanded={
+                    n.category || n.links ? panel === n.label : undefined
+                  }
+                  className={`relative flex h-12 items-center whitespace-nowrap after:absolute after:inset-x-0 after:bottom-[-1px] after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:after:scale-x-100 ${pathname === n.href ? "after:scale-x-100" : ""}`}
                 >
                   {n.label}
                 </Link>
+                {n.links && (
+                  <ul
+                    className={`absolute left-1/2 top-full z-10 min-w-56 -translate-x-1/2 border border-t-0 border-line bg-white px-7 py-6 text-[0.92rem] normal-case tracking-normal transition-all duration-300 ${panel === n.label ? "visible opacity-100" : "invisible opacity-0"}`}
+                  >
+                    {n.links.map(([href, label]) => (
+                      <li key={href}>
+                        <Link
+                          href={href}
+                          className="block whitespace-nowrap py-2 hover:text-maroon"
+                        >
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Mega panels */}
+        {/* The category in view: kinds, stones, shapes and one piece */}
         <div
-          className={`absolute inset-x-0 top-full hidden border-b border-line bg-white transition-all duration-300 lg:block ${panel ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+          className={`absolute inset-x-0 top-full hidden border-b border-line bg-white transition-all duration-300 lg:block ${wide ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
         >
-          <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_1.35fr_1fr_1.3fr] gap-12 px-10 py-10">
-            {panel === "engagement" && (
-              <>
-                <MenuCol
-                  title="Engagement rings"
-                  links={[
-                    ["/shop/engagement-rings", "All engagement rings"],
-                    [
-                      "/shop/engagement-rings?stone=lab-diamond",
-                      "Lab-grown diamond",
-                    ],
-                    ["/shop/engagement-rings?shape=oval", "Oval solitaires"],
-                    ["/shop/rings", "Coloured diamond rings"],
-                    ["/bespoke", "Natural diamonds, by commission"],
-                  ]}
-                />
-                <div>
-                  <p className="eyebrow mb-5">By shape</p>
-                  <ul className="grid grid-cols-5 gap-x-2 gap-y-3">
-                    {shapes.map((s) => (
-                      <li key={s.id}>
-                        <Link
-                          href={`/shop/engagement-rings?shape=${s.id}`}
-                          className="swatch-tile"
-                          title={s.label}
-                        >
-                          <ShapeIcon shape={s.id} className="h-11 w-11" />
-                          {s.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <MenuCol
-                  title="Guidance"
-                  links={[
-                    ["/guide", "Diamond guide"],
-                    ["/guide#metals", "Metal guide"],
-                    ["/guide#ring-size", "Ring size guide"],
-                    ["/contact#appointment", "Book a video appointment"],
-                  ]}
-                />
-                <MenuFeature
-                  href="/bespoke"
-                  photo={editorial.ringOnHand}
-                  title="Bespoke"
-                  text="A one-of-a-kind piece, designed with you by video."
-                />
-              </>
-            )}
-            {panel === "jewellery" && (
-              <>
-                <MenuCol
-                  title="Jewellery"
-                  links={[
-                    ...navCategories.map((c): [string, string] => [
-                      `/shop/${c.slug}`,
-                      c.label,
-                    ]),
-                    ["/shop", "View all"],
-                  ]}
-                />
-                <MenuCol
-                  title="By stone"
-                  links={[
-                    ["/shop?gem=diamond", "White diamonds"],
-                    [
-                      "/shop?gem=pink-diamond,yellow-diamond,blue-diamond",
-                      "Coloured diamonds",
-                    ],
-                    ["/shop?gem=pink-diamond", "Pink diamonds"],
-                    ["/shop?gem=yellow-diamond", "Yellow diamonds"],
-                    ["/shop?gem=blue-diamond", "Blue diamonds"],
-                    ["/bespoke", "Gemstones, by commission"],
-                  ]}
-                />
-                <MenuCol
-                  title="Discover"
-                  links={[
-                    ["/shop?sort=new", "New arrivals"],
-                    ["/shop?ready=1", "Ready to ship"],
-                    ["/collections", "Collections"],
-                    ["/guide", "Diamond & metal guide"],
-                  ]}
-                />
-                <MenuFeature
-                  href="/shop/necklaces"
-                  photo={editorial.heroNecklace}
-                  title="Necklaces"
-                  text="Pendants, rivières and tennis necklaces."
-                />
-              </>
-            )}
-          </div>
+          {wide && <CategoryPanel key={wide} id={wide} />}
         </div>
       </header>
 
@@ -339,25 +280,23 @@ export function Header() {
             </button>
           </div>
           <nav className="flex-1 px-6 py-6" aria-label="Mobile">
-            <ul className="space-y-1">
-              {[
-                ["/responsibility", "Aurevane Light"],
-                ...navCategories.map((c) => [`/shop/${c.slug}`, c.label]),
-                ["/collections", "Collections"],
-                ["/bespoke", "Bespoke"],
-                ["/guide", "Diamond & metal guide"],
-                ["/about", "About us"],
-                ["/contact", "Contact us"],
-              ].map(([href, label]) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="flex min-h-12 items-center font-display text-[1.35rem]"
-                  >
-                    {label}
-                  </Link>
-                </li>
+            <ul>
+              {categories.map((c) => (
+                <MobileLink key={c.id} href={`/shop/${c.id}`}>
+                  {c.label}
+                </MobileLink>
               ))}
+            </ul>
+            <ul className="mt-5 border-t border-line pt-5">
+              <MobileLink href="/collections">Collections</MobileLink>
+              <MobileLink href="/bespoke">Bespoke</MobileLink>
+              <MobileLink href="/guide" links={guideLinks}>
+                Guides
+              </MobileLink>
+              <MobileLink href="/about" links={aboutLinks}>
+                About us
+              </MobileLink>
+              <MobileLink href="/contact">Contact us</MobileLink>
             </ul>
             <div className="mt-8 border-t border-line pt-6">
               <label className="eyebrow mb-2 block" htmlFor="market-m">
@@ -396,59 +335,37 @@ export function Header() {
   );
 }
 
-function MenuCol({
-  title,
-  links,
-  columns = false,
-}: {
-  title: string;
-  links: string[][];
-  columns?: boolean;
-}) {
-  return (
-    <div>
-      <p className="eyebrow mb-5">{title}</p>
-      <ul
-        className={`text-[0.92rem] ${columns ? "grid grid-cols-2 gap-x-6 gap-y-3" : "space-y-3"}`}
-      >
-        {links.map(([href, label]) => (
-          <li key={href}>
-            <Link href={href} className="hover:text-maroon">
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function MenuFeature({
+/** A line of the mobile menu, with its pages listed underneath. */
+function MobileLink({
   href,
-  photo,
-  title,
-  text,
+  links,
+  children,
 }: {
   href: string;
-  photo: { id: number | string; alt: string };
-  title: string;
-  text: string;
+  links?: [href: string, label: string][];
+  children: React.ReactNode;
 }) {
   return (
-    <Link href={href} className="group grid grid-cols-[1fr_1fr] gap-6">
-      <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
-        <Photo
-          id={photo.id}
-          alt={photo.alt}
-          sizes="240px"
-          className="transition-transform duration-700 group-hover:scale-105"
-        />
-      </span>
-      <span className="self-center">
-        <span className="block font-display text-2xl">{title}</span>
-        <span className="mt-2 block text-sm text-muted">{text}</span>
-        <span className="link-cta mt-5">Discover</span>
-      </span>
-    </Link>
+    <li>
+      <Link
+        href={href}
+        className="flex min-h-12 items-center font-display text-[1.35rem]"
+      >
+        {children}
+      </Link>
+      {links && (
+        <ul className="mb-2 border-l border-line pl-4 text-[0.95rem] text-muted">
+          {links
+            .filter(([to]) => to !== href)
+            .map(([to, label]) => (
+              <li key={to}>
+                <Link href={to} className="flex min-h-10 items-center">
+                  {label}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      )}
+    </li>
   );
 }

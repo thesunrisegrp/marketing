@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
+import type { Film } from "@/lib/films";
+
+/** The two files of a film: AV1 where the browser plays it, else H.264. */
+export function FilmSources({ file }: { file: string }) {
+  return (
+    <>
+      <source
+        src={asset(`/film/${file}.av1.mp4`)}
+        type='video/mp4; codecs="av01.0.08M.08"'
+      />
+      <source src={asset(`/film/${file}.mp4`)} type="video/mp4" />
+    </>
+  );
+}
+
+/**
+ * A silent, looping film that fills its (relatively positioned) parent. Its
+ * first picture shows at once; the film loads when it is about to be seen,
+ * plays while it is on screen, and stays still for visitors who prefer
+ * reduced motion.
+ */
+export function LoopFilm({
+  film,
+  className = "",
+  position = "center",
+}: {
+  film: Film;
+  className?: string;
+  position?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [load, setLoad] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setLoad(true);
+          video.current?.play().catch(() => {});
+        } else video.current?.pause();
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const fill = "absolute inset-0 h-full w-full object-cover";
+  return (
+    <div ref={box} className={`absolute inset-0 overflow-hidden ${className}`}>
+      {/* biome-ignore lint/performance/noImgElement: static first picture of the film */}
+      <img
+        src={asset(`/film/${film.file}.webp`)}
+        alt={film.label}
+        loading="lazy"
+        decoding="async"
+        className={fill}
+        style={{ objectPosition: position }}
+      />
+      {load && (
+        <video
+          ref={video}
+          className={`${fill} transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
+          style={{ objectPosition: position }}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          aria-hidden
+          onPlaying={() => setPlaying(true)}
+        >
+          <FilmSources file={film.file} />
+        </video>
+      )}
+    </div>
+  );
+}

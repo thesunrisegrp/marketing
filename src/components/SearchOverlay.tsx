@@ -9,14 +9,14 @@ import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
 const popular = [
-  "oval engagement ring",
-  "emerald studs",
+  "oval solitaire",
+  "emerald ring",
   "tennis bracelet",
-  "rose gold",
-  "vintage",
-  "moon",
+  "pink diamond",
+  "two stone ring",
+  "heart pendant",
+  "sapphire",
   "under $1000",
-  "jhumka",
 ];
 
 export function SearchOverlay({
@@ -167,6 +167,7 @@ export function SearchOverlay({
                         <div className="relative aspect-square overflow-hidden bg-champagne">
                           <ProductImage
                             product={p}
+                            sizes="180px"
                             className="transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
@@ -174,7 +175,9 @@ export function SearchOverlay({
                           {p.name}
                         </p>
                         <p className="text-xs text-muted">
-                          from {price(p.fromPrice)}
+                          {p.fromPrice === null
+                            ? "Price on request"
+                            : `from ${price(p.fromPrice)}`}
                         </p>
                       </Link>
                     </li>

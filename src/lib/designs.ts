@@ -1,11 +1,12 @@
-import type { CategoryId, StoneColour } from "./catalog";
+import type { CategoryId, ShapeId, StoneColour, TypeId } from "./catalog";
 
 /**
  * The launch catalogue (December 2026): every design the directors chose,
  * with its carat weights and our prices in USD for 10KT and 14KT gold.
  * 18KT gold, platinum and silver are priced from these in catalog.ts
- * (pricesFrom).
- * Pieces are shown with our own studio renders (scripts/render).
+ * (pricesFrom). The designs that came later, without prices, are in
+ * designs-new.ts. Pieces are shown with our own studio renders
+ * (scripts/render/studio).
  */
 export type DesignVariant = {
   colour?: StoneColour;
@@ -18,24 +19,30 @@ export type DesignVariant = {
 export type Design = {
   name: string;
   category: CategoryId;
-  /** Render set: rings (ring studio) or pieces (pieces.py). */
-  art: "rings" | "pieces";
+  /** Kind of piece within its category (solitaire, studs, tennis…). */
+  type: TypeId;
+  /** Studio picture set: public/studio/<size>/<kind>-<metal>-<shape>.webp. */
   kind: string;
   /** Shapes on offer; "mixed" for a piece set with several shapes. */
-  shapes: string[];
+  shapes: (ShapeId | "mixed")[];
+  /** Other shapes set in the same piece, for search and the specification. */
+  also?: ShapeId[];
   colours?: StoneColour[];
   collection: string;
+  /** One line on how the piece is made (or CRAFT in catalog.ts, by kind). */
+  craft?: string;
+  /** Carat weights with their prices. None: price on request. */
   variants: DesignVariant[];
 };
 
 export const designs: Design[] = [
   {
     name: "Solitaire Ring",
-    category: "engagement-rings",
+    category: "rings",
+    type: "solitaire",
     kind: "solitaire",
     shapes: ["round"],
     collection: "Aurora",
-    art: "rings",
     variants: [
       {
         carat: 0.5,
@@ -77,10 +84,10 @@ export const designs: Design[] = [
   {
     name: "Round Studs",
     category: "earrings",
+    type: "studs",
     kind: "studs",
     shapes: ["round"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 0.5,
@@ -122,10 +129,10 @@ export const designs: Design[] = [
   {
     name: "Flex Bangle",
     category: "bracelets",
+    type: "cuff",
     kind: "bangle",
     shapes: ["round"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 1.5,
@@ -156,11 +163,11 @@ export const designs: Design[] = [
   },
   {
     name: "Solitaire Pendant",
-    category: "necklaces",
+    category: "pendants",
+    type: "solitaire",
     kind: "pendant-solitaire",
     shapes: ["round"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 0.5,
@@ -206,11 +213,11 @@ export const designs: Design[] = [
   },
   {
     name: "Three-Stone Ring",
-    category: "engagement-rings",
+    category: "rings",
+    type: "three-stone",
     kind: "three-stone",
     shapes: ["round"],
     collection: "Aurora",
-    art: "rings",
     variants: [
       {
         carat: 1.0,
@@ -231,11 +238,11 @@ export const designs: Design[] = [
   },
   {
     name: "Five-Stone Ring",
-    category: "wedding-bands",
+    category: "rings",
+    type: "band",
     kind: "five-stone",
     shapes: ["round"],
     collection: "Eternity",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -256,11 +263,11 @@ export const designs: Design[] = [
   },
   {
     name: "Seven-Stone Ring",
-    category: "wedding-bands",
+    category: "rings",
+    type: "band",
     kind: "seven-stone",
     shapes: ["round"],
     collection: "Eternity",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -282,10 +289,10 @@ export const designs: Design[] = [
   {
     name: "Station Necklace",
     category: "necklaces",
+    type: "station",
     kind: "station",
     shapes: ["round"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -302,10 +309,10 @@ export const designs: Design[] = [
   {
     name: "Tennis Necklace",
     category: "necklaces",
+    type: "tennis",
     kind: "tennis-necklace",
     shapes: ["round"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 5.0,
@@ -327,10 +334,10 @@ export const designs: Design[] = [
   {
     name: "Tennis Bracelet",
     category: "bracelets",
+    type: "tennis",
     kind: "tennis",
     shapes: ["round"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -362,10 +369,10 @@ export const designs: Design[] = [
   {
     name: "Graduated Necklace",
     category: "necklaces",
+    type: "tennis",
     kind: "graduated",
     shapes: ["round"],
     collection: "Heirloom",
-    art: "pieces",
     variants: [
       {
         carat: 7.0,
@@ -391,11 +398,11 @@ export const designs: Design[] = [
   },
   {
     name: "Cross Pendant",
-    category: "necklaces",
+    category: "pendants",
+    type: "motif",
     kind: "cross",
     shapes: ["round"],
     collection: "Camellia",
-    art: "pieces",
     variants: [
       {
         carat: 0.5,
@@ -426,11 +433,11 @@ export const designs: Design[] = [
   },
   {
     name: "Heart Pendant",
-    category: "necklaces",
+    category: "pendants",
+    type: "heart",
     kind: "heart-outline",
     shapes: ["round"],
     collection: "Camellia",
-    art: "pieces",
     variants: [
       {
         carat: 0.25,
@@ -456,11 +463,11 @@ export const designs: Design[] = [
   },
   {
     name: "Round Eternity Band",
-    category: "wedding-bands",
+    category: "rings",
+    type: "band",
     kind: "eternity",
     shapes: ["round"],
     collection: "Eternity",
-    art: "rings",
     variants: [
       {
         carat: 1.0,
@@ -490,12 +497,12 @@ export const designs: Design[] = [
     ],
   },
   {
-    name: "Pav\u00e9 Solitaire Ring",
-    category: "engagement-rings",
+    name: "Pavé Solitaire Ring",
+    category: "rings",
+    type: "solitaire",
     kind: "pave-eng",
     shapes: ["round"],
     collection: "Aurora",
-    art: "rings",
     variants: [
       {
         carat: 1.0,
@@ -522,10 +529,10 @@ export const designs: Design[] = [
   {
     name: "Cluster Studs",
     category: "earrings",
+    type: "studs",
     kind: "cluster-studs",
     shapes: ["round"],
     collection: "Camellia",
-    art: "pieces",
     variants: [
       {
         carat: 0.25,
@@ -557,10 +564,10 @@ export const designs: Design[] = [
   {
     name: "Inside-Out Hoops",
     category: "earrings",
+    type: "hoops",
     kind: "hoop-inout",
     shapes: ["round"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 2.0,
@@ -577,10 +584,10 @@ export const designs: Design[] = [
   {
     name: "Grand Inside-Out Hoops",
     category: "earrings",
-    kind: "hoop-inout",
+    type: "hoops",
+    kind: "hoop-inout-grand",
     shapes: ["round"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 2.0,
@@ -607,10 +614,10 @@ export const designs: Design[] = [
   {
     name: "Huggie Hoops",
     category: "earrings",
+    type: "hoops",
     kind: "hoop-out",
     shapes: ["round"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 2.0,
@@ -636,11 +643,11 @@ export const designs: Design[] = [
   },
   {
     name: "Emerald-Cut Eternity Band",
-    category: "wedding-bands",
+    category: "rings",
+    type: "band",
     kind: "eternity",
     shapes: ["emerald"],
     collection: "Eternity",
-    art: "pieces",
     variants: [
       {
         carat: 2.0,
@@ -656,11 +663,11 @@ export const designs: Design[] = [
   },
   {
     name: "Radiant-Cut Eternity Band",
-    category: "wedding-bands",
+    category: "rings",
+    type: "band",
     kind: "eternity",
     shapes: ["radiant"],
     collection: "Eternity",
-    art: "pieces",
     variants: [
       {
         carat: 2.0,
@@ -677,10 +684,10 @@ export const designs: Design[] = [
   {
     name: "Emerald-Cut Tennis Bracelet",
     category: "bracelets",
+    type: "tennis",
     kind: "tennis",
     shapes: ["emerald"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 5.0,
@@ -701,11 +708,11 @@ export const designs: Design[] = [
   },
   {
     name: "Oval Eternity Band",
-    category: "wedding-bands",
+    category: "rings",
+    type: "band",
     kind: "eternity",
     shapes: ["oval"],
     collection: "Eternity",
-    art: "pieces",
     variants: [
       {
         carat: 2.0,
@@ -727,10 +734,10 @@ export const designs: Design[] = [
   {
     name: "Pear Tennis Bracelet",
     category: "bracelets",
+    type: "tennis",
     kind: "tennis",
     shapes: ["pear"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 5.0,
@@ -747,10 +754,10 @@ export const designs: Design[] = [
   {
     name: "Oval Tennis Bracelet",
     category: "bracelets",
+    type: "tennis",
     kind: "tennis",
     shapes: ["oval"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 5.5,
@@ -771,11 +778,11 @@ export const designs: Design[] = [
   },
   {
     name: "Fancy-Cut Solitaire Ring",
-    category: "engagement-rings",
+    category: "rings",
+    type: "solitaire",
     kind: "solitaire",
     shapes: ["radiant", "pear", "oval", "princess"],
     collection: "Aurora",
-    art: "rings",
     variants: [
       {
         carat: 1.0,
@@ -806,11 +813,12 @@ export const designs: Design[] = [
   },
   {
     name: "Emerald-Cut Ring with Trillion Side Stones",
-    category: "engagement-rings",
+    category: "rings",
+    type: "three-stone",
     kind: "trillion-side",
     shapes: ["emerald"],
+    also: ["trillion"],
     collection: "Aurora",
-    art: "pieces",
     variants: [
       {
         carat: 3.0,
@@ -821,11 +829,11 @@ export const designs: Design[] = [
   },
   {
     name: "Radiant Three-Stone Ring",
-    category: "engagement-rings",
+    category: "rings",
+    type: "three-stone",
     kind: "three-stone",
     shapes: ["radiant"],
     collection: "Aurora",
-    art: "rings",
     variants: [
       {
         carat: 1.0,
@@ -842,10 +850,10 @@ export const designs: Design[] = [
   {
     name: "Fancy-Cut Studs",
     category: "earrings",
+    type: "studs",
     kind: "studs",
     shapes: ["princess", "oval", "radiant", "heart"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -876,11 +884,12 @@ export const designs: Design[] = [
   },
   {
     name: "Oval Ring with Trillion Side Stones",
-    category: "engagement-rings",
+    category: "rings",
+    type: "three-stone",
     kind: "trillion-side",
     shapes: ["oval"],
+    also: ["trillion"],
     collection: "Aurora",
-    art: "pieces",
     variants: [
       {
         carat: 3.0,
@@ -891,11 +900,11 @@ export const designs: Design[] = [
   },
   {
     name: "Oval Three-Stone Ring",
-    category: "engagement-rings",
+    category: "rings",
+    type: "three-stone",
     kind: "three-stone",
     shapes: ["oval"],
     collection: "Aurora",
-    art: "rings",
     variants: [
       {
         carat: 1.0,
@@ -911,11 +920,11 @@ export const designs: Design[] = [
   },
   {
     name: "Halo Pendant",
-    category: "necklaces",
+    category: "pendants",
+    type: "halo",
     kind: "pendant-halo",
     shapes: ["round"],
     collection: "Luna",
-    art: "pieces",
     variants: [
       {
         carat: 0.5,
@@ -937,10 +946,10 @@ export const designs: Design[] = [
   {
     name: "Halo Studs",
     category: "earrings",
+    type: "studs",
     kind: "halo-studs",
     shapes: ["round"],
     collection: "Luna",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -962,10 +971,10 @@ export const designs: Design[] = [
   {
     name: "Three-Stone Huggies",
     category: "earrings",
+    type: "hoops",
     kind: "three-stone-huggie",
     shapes: ["round"],
     collection: "Stella",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -987,10 +996,10 @@ export const designs: Design[] = [
   {
     name: "Illusion Studs",
     category: "earrings",
+    type: "studs",
     kind: "illusion",
     shapes: ["princess"],
     collection: "Heirloom",
-    art: "pieces",
     variants: [
       {
         carat: 1.0,
@@ -1017,10 +1026,11 @@ export const designs: Design[] = [
   {
     name: "Emerald and Round Drops",
     category: "earrings",
+    type: "drops",
     kind: "drop",
     shapes: ["emerald"],
+    also: ["round"],
     collection: "Heirloom",
-    art: "pieces",
     variants: [
       {
         carat: 4.0,
@@ -1037,10 +1047,11 @@ export const designs: Design[] = [
   {
     name: "Oval and Round Drops",
     category: "earrings",
+    type: "drops",
     kind: "drop",
     shapes: ["oval"],
+    also: ["round"],
     collection: "Heirloom",
-    art: "pieces",
     variants: [
       {
         carat: 4.0,
@@ -1057,10 +1068,11 @@ export const designs: Design[] = [
   {
     name: "Pear and Round Drops",
     category: "earrings",
+    type: "drops",
     kind: "drop",
     shapes: ["pear"],
+    also: ["round"],
     collection: "Heirloom",
-    art: "pieces",
     variants: [
       {
         carat: 4.0,
@@ -1077,10 +1089,11 @@ export const designs: Design[] = [
   {
     name: "Mixed-Shape Tennis Bracelet",
     category: "bracelets",
+    type: "tennis",
     kind: "tennis",
     shapes: ["mixed"],
+    also: ["oval", "emerald", "pear", "round", "princess", "marquise"],
     collection: "Riviera",
-    art: "pieces",
     variants: [
       {
         carat: 7.0,
@@ -1097,10 +1110,10 @@ export const designs: Design[] = [
   {
     name: "Five-Stone Ring",
     category: "rings",
+    type: "band",
     kind: "five-stone-colour",
     shapes: ["round"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1162,10 +1175,10 @@ export const designs: Design[] = [
   {
     name: "Alternating Hoops",
     category: "earrings",
+    type: "hoops",
     kind: "hoop-inout-colour",
     shapes: ["round"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1227,10 +1240,10 @@ export const designs: Design[] = [
   {
     name: "Seven-Stone Ring",
     category: "rings",
+    type: "band",
     kind: "seven-stone-colour",
     shapes: ["round"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1292,10 +1305,10 @@ export const designs: Design[] = [
   {
     name: "Oval Halo Studs",
     category: "earrings",
+    type: "studs",
     kind: "halo-studs",
     shapes: ["oval"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1321,10 +1334,10 @@ export const designs: Design[] = [
   {
     name: "Halo Drop Earrings",
     category: "earrings",
+    type: "drops",
     kind: "drop-colour",
     shapes: ["emerald"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1349,11 +1362,11 @@ export const designs: Design[] = [
   },
   {
     name: "Circle Pendant",
-    category: "necklaces",
+    category: "pendants",
+    type: "motif",
     kind: "circle-colour",
     shapes: ["round"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1415,10 +1428,10 @@ export const designs: Design[] = [
   {
     name: "Tennis Bracelet",
     category: "bracelets",
+    type: "tennis",
     kind: "tennis",
     shapes: ["round"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1516,10 +1529,10 @@ export const designs: Design[] = [
   {
     name: "Four-Prong Studs",
     category: "earrings",
+    type: "studs",
     kind: "studs",
     shapes: ["round"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1599,10 +1612,10 @@ export const designs: Design[] = [
   {
     name: "Oval Double-Halo Ring",
     category: "rings",
+    type: "halo",
     kind: "bridal-oval-double",
     shapes: ["oval"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1628,10 +1641,11 @@ export const designs: Design[] = [
   {
     name: "Radiant Halo Ring with Side Stones",
     category: "rings",
+    type: "halo",
     kind: "bridal-radiant-halo",
     shapes: ["radiant"],
+    also: ["trillion"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1657,10 +1671,10 @@ export const designs: Design[] = [
   {
     name: "Radiant Cluster Ring",
     category: "rings",
+    type: "halo",
     kind: "bridal-radiant-cluster",
     shapes: ["radiant"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1686,10 +1700,10 @@ export const designs: Design[] = [
   {
     name: "Heart Halo Ring",
     category: "rings",
+    type: "halo",
     kind: "bridal-heart-halo",
     shapes: ["heart"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1715,10 +1729,10 @@ export const designs: Design[] = [
   {
     name: "Pear Chevron Ring",
     category: "rings",
+    type: "solitaire",
     kind: "bridal-pear-chevron",
     shapes: ["pear"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1744,10 +1758,10 @@ export const designs: Design[] = [
   {
     name: "Pear Halo Ring",
     category: "rings",
+    type: "halo",
     kind: "bridal-pear-halo",
     shapes: ["pear"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1773,10 +1787,11 @@ export const designs: Design[] = [
   {
     name: "Oval Halo Ring with Pear Sides",
     category: "rings",
+    type: "halo",
     kind: "bridal-oval-halo-pears",
     shapes: ["oval"],
+    also: ["pear"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1802,10 +1817,10 @@ export const designs: Design[] = [
   {
     name: "Pear Halo Crown Ring",
     category: "rings",
+    type: "halo",
     kind: "bridal-pear-halo-crown",
     shapes: ["pear"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1831,10 +1846,10 @@ export const designs: Design[] = [
   {
     name: "Radiant Ring with Trapezoid Sides",
     category: "rings",
+    type: "three-stone",
     kind: "bridal-radiant-trapezoid",
     shapes: ["radiant"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1860,10 +1875,11 @@ export const designs: Design[] = [
   {
     name: "Pear Halo Ring with Pear Sides",
     category: "rings",
+    type: "halo",
     kind: "bridal-pear-halo-pears",
     shapes: ["pear"],
+    also: ["pear"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1889,10 +1905,11 @@ export const designs: Design[] = [
   {
     name: "Oval Ring with Trillion Sides",
     category: "rings",
+    type: "three-stone",
     kind: "bridal-oval-trillion",
     shapes: ["oval"],
+    also: ["trillion"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",
@@ -1918,10 +1935,10 @@ export const designs: Design[] = [
   {
     name: "Oval Ring with Trapezoid Sides",
     category: "rings",
+    type: "three-stone",
     kind: "bridal-oval-trapezoid",
     shapes: ["oval"],
     collection: "Celeste",
-    art: "pieces",
     variants: [
       {
         colour: "pink",

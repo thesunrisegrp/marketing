@@ -6,14 +6,16 @@ import { Breadcrumbs } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetail } from "@/components/ProductDetail";
 import {
+  byFeatured,
   categoryById,
   gemById,
   metalById,
-  onePerDesign,
+  type Product,
   productBySlug,
   products,
   shapeLabel,
   stoneLabel,
+  stoneLine,
 } from "@/lib/catalog";
 import { metaClip, site } from "@/lib/site";
 
@@ -32,20 +34,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = productBySlug.get(slug);
   if (!p) return {};
-  const shapeText =
-    p.shapes.length > 1
-      ? `in ${p.shapes.length} diamond shapes`
-      : `${shapeLabel(p.shape).toLowerCase()} cut`;
   const carats = p.variants.map((v) => v.carat);
-  const caratText =
-    Math.min(...carats) === Math.max(...carats)
-      ? `${p.carat} ct`
-      : `${Math.min(...carats)} to ${Math.max(...carats)} ct`;
+  const caratText = !carats.length
+    ? ""
+    : Math.min(...carats) === Math.max(...carats)
+      ? `, ${carats[0]} ct`
+      : `, ${Math.min(...carats)} to ${Math.max(...carats)} ct`;
   const desc = metaClip(
-    `${p.name}: ${stoneLabel(p.stoneType).toLowerCase()}s ${shapeText}, ${caratText}, in gold, platinum or silver. Handcrafted from US$${p.fromPrice.toLocaleString("en-US")}, with a complimentary certificate and 30-day returns.`,
+    `${p.name}: ${stoneLine(p)[0].toLowerCase()}${stoneLine(p).slice(1)}${caratText}, handcrafted in gold, platinum or silver${p.fromPrice ? ` from US$${p.fromPrice.toLocaleString("en-US")}` : ""}, with a complimentary certificate and 30-day returns.`,
   );
   return {
-    title: `${p.name} · ${stoneLabel(p.stoneType)}`,
+    title: `${p.name} · ${stoneLine(p)}`,
     description: desc,
     alternates: { canonical: `/product/${p.slug}` },
     openGraph: {
@@ -55,13 +54,85 @@ export async function generateMetadata({
       images: [
         {
           url: `${site.url}${p.image}`,
-          width: 1200,
-          height: 1500,
+          width: 1600,
+          height: 2000,
           alt: p.alt,
         },
       ],
     },
   };
+}
+
+/** The schema.org offer of a priced design. */
+function offerFor(p: Product, fromPrice: number) {
+  const url = `${site.url}/product/${p.slug}`;
+  return {
+    "@type": "Offer",
+    priceCurrency: "USD",
+    price: fromPrice,
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      priceCurrency: "USD",
+      minPrice: fromPrice,
+      maxPrice: Math.max(
+        ...p.variants.flatMap((v) => Object.values(v.prices) as number[]),
+      ),
+    },
+    availability: p.readyToShip
+      ? "https://schema.org/InStock"
+      : "https://schema.org/MadeToOrder",
+    itemCondition: "https://schema.org/NewCondition",
+    url,
+    seller: { "@id": `${site.url}/#organization` },
+    shippingDetails: SHIP_COUNTRIES.map((country) => ({
+      "@type": "OfferShippingDetails",
+      shippingRate: {
+        "@type": "MonetaryAmount",
+        value: 0,
+        currency: "USD",
+      },
+      shippingDestination: {
+        "@type": "DefinedRegion",
+        addressCountry: country,
+      },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: {
+          "@type": "QuantitativeValue",
+          minValue: p.readyToShip ? 1 : p.leadDays,
+          maxValue: p.readyToShip ? 3 : p.leadDays + 5,
+          unitCode: "DAY",
+        },
+        transitTime: {
+          "@type": "QuantitativeValue",
+          minValue: 3,
+          maxValue: 7,
+          unitCode: "DAY",
+        },
+      },
+    })),
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: SHIP_COUNTRIES,
+      returnPolicyCategory:
+        "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 30,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/FreeReturn",
+    },
+  };
+}
+
+/** Four pieces to show beside this one: same kind first, then same collection. */
+function relatedTo(p: Product) {
+  const others = products.filter((x) => x.id !== p.id).sort(byFeatured);
+  const score = (x: Product) =>
+    (x.category === p.category ? 2 : 0) +
+    (x.type === p.type ? 2 : 0) +
+    (x.tone === p.tone ? 2 : 0) +
+    (x.collection === p.collection ? 1 : 0) +
+    (x.gems[0] === p.gems[0] ? 1 : 0);
+  return others.sort((a, b) => score(b) - score(a)).slice(0, 4);
 }
 
 export default async function ProductPage({
@@ -73,21 +144,7 @@ export default async function ProductPage({
   const p = productBySlug.get(slug);
   if (!p) notFound();
   const cat = categoryById[p.category];
-  const sameCollection = products.filter(
-    (x) =>
-      x.collection === p.collection &&
-      x.id !== p.id &&
-      x.designId !== p.designId,
-  );
-  const similar = products
-    .filter(
-      (x) =>
-        x.category === p.category &&
-        x.designId !== p.designId &&
-        x.stoneType === p.stoneType,
-    )
-    .slice(0, 8 - sameCollection.length);
-  const related = onePerDesign([...sameCollection, ...similar]).slice(0, 4);
+  const related = relatedTo(p);
   const url = `${site.url}/product/${p.slug}`;
 
   return (
@@ -109,86 +166,39 @@ export default async function ProductPage({
               {
                 "@type": "PropertyValue",
                 name: "Stone",
-                value: stoneLabel(p.stoneType),
+                value: p.stoneTypes.map(stoneLabel).join(", "),
               },
               {
                 "@type": "PropertyValue",
                 name: "Gemstone",
-                value: gemById[p.gem]?.label,
+                value: p.gems.map((g) => gemById[g].label).join(", "),
               },
               {
                 "@type": "PropertyValue",
                 name: "Shape",
-                value: shapeLabel(p.shape),
+                value: (p.shapeKnown ? p.shapes : p.also)
+                  .map(shapeLabel)
+                  .join(", "),
               },
-              {
-                "@type": "PropertyValue",
-                name: "Carat weight",
-                value: `${p.carat.toFixed(2)} ct`,
-              },
+              ...(p.carat
+                ? [
+                    {
+                      "@type": "PropertyValue",
+                      name: "Carat weight",
+                      value: `${p.carat.toFixed(2)} ct`,
+                    },
+                  ]
+                : []),
               {
                 "@type": "PropertyValue",
                 name: "Collection",
                 value: p.collection,
               },
             ],
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "USD",
-              price: p.fromPrice,
-              priceSpecification: {
-                "@type": "PriceSpecification",
-                priceCurrency: "USD",
-                minPrice: p.fromPrice,
-                maxPrice: Math.max(
-                  ...p.variants.flatMap(
-                    (v) => Object.values(v.prices) as number[],
-                  ),
-                ),
-              },
-              availability: p.readyToShip
-                ? "https://schema.org/InStock"
-                : "https://schema.org/MadeToOrder",
-              itemCondition: "https://schema.org/NewCondition",
-              url,
-              seller: { "@id": `${site.url}/#organization` },
-              shippingDetails: SHIP_COUNTRIES.map((country) => ({
-                "@type": "OfferShippingDetails",
-                shippingRate: {
-                  "@type": "MonetaryAmount",
-                  value: 0,
-                  currency: "USD",
-                },
-                shippingDestination: {
-                  "@type": "DefinedRegion",
-                  addressCountry: country,
-                },
-                deliveryTime: {
-                  "@type": "ShippingDeliveryTime",
-                  handlingTime: {
-                    "@type": "QuantitativeValue",
-                    minValue: p.readyToShip ? 1 : p.leadDays,
-                    maxValue: p.readyToShip ? 3 : p.leadDays + 5,
-                    unitCode: "DAY",
-                  },
-                  transitTime: {
-                    "@type": "QuantitativeValue",
-                    minValue: 3,
-                    maxValue: 7,
-                    unitCode: "DAY",
-                  },
-                },
-              })),
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: SHIP_COUNTRIES,
-                returnPolicyCategory:
-                  "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 30,
-                returnMethod: "https://schema.org/ReturnByMail",
-                returnFees: "https://schema.org/FreeReturn",
-              },
-            },
+            // Designs that are priced on request carry no offer.
+            ...(p.fromPrice === null
+              ? {}
+              : { offers: offerFor(p, p.fromPrice) }),
           },
           {
             "@context": "https://schema.org",

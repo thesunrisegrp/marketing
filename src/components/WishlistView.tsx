@@ -23,7 +23,7 @@ function Inner() {
     const url = `${window.location.origin}/wishlist?items=${wishlist.join(",")}`;
     try {
       if (navigator.share)
-        await navigator.share({ title: "My Sunrise wishlist", url });
+        await navigator.share({ title: "My Aurevane wishlist", url });
       else {
         await navigator.clipboard.writeText(url);
         showToast("Link copied");

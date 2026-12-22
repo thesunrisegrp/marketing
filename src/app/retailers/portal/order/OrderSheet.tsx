@@ -131,7 +131,7 @@ export function OrderSheet() {
         </button>
         <a
           href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
-          download="sunrise-jewels-trade-order.csv"
+          download="aurevane-trade-order.csv"
           className="btn btn-outline w-full"
         >
           Download as CSV

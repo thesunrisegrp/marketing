@@ -3,19 +3,19 @@
 import { Award, Gem, RotateCcw, Truck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { ModelVideo } from "@/components/ModelVideo";
+import { LoopFilm } from "@/components/LoopFilm";
 import { Photo } from "@/components/Photo";
-import type { ModelFilm } from "@/lib/films";
-import type { EditorialPhoto } from "@/lib/photos";
+import type { Film } from "@/lib/films";
+import type { SitePhoto } from "@/lib/photos";
 
 export type PromiseItem = {
-  id: string;
+  id: "certificate" | "delivery" | "returns" | "warranty";
   title: string;
   detail: string;
   href: string;
   cta: string;
-  photo: EditorialPhoto;
-  film?: ModelFilm;
+  /** One picture or one film, never both. */
+  media: { photo: SitePhoto } | { film: Film };
 };
 
 const ICONS = {
@@ -23,16 +23,15 @@ const ICONS = {
   delivery: Truck,
   returns: RotateCcw,
   warranty: Gem,
-} as const;
+};
 
 /**
- * Our four promises, each said once. Choosing one opens a short note with a
- * photograph or film, so delivery, returns and the rest are explained in one
+ * Our four promises, each said once. Choosing one opens a short note beside a
+ * picture or a film, so delivery, returns and the rest are explained in one
  * place instead of being repeated across the page.
  */
 export function PromiseStrip({ items }: { items: PromiseItem[] }) {
   const [open, setOpen] = useState(items[0].id);
-  const active = items.find((p) => p.id === open) ?? items[0];
   return (
     <section className="border-b border-line bg-white">
       <div
@@ -41,51 +40,64 @@ export function PromiseStrip({ items }: { items: PromiseItem[] }) {
         className="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4"
       >
         {items.map((p) => {
-          const Icon = ICONS[p.id as keyof typeof ICONS] ?? Award;
+          const Icon = ICONS[p.id];
           const on = p.id === open;
           return (
             <button
               key={p.id}
               type="button"
               role="tab"
+              id={`promise-${p.id}`}
               aria-selected={on}
-              aria-controls="promise-panel"
+              aria-controls={`promise-panel-${p.id}`}
               onClick={() => setOpen(p.id)}
               onMouseEnter={() => setOpen(p.id)}
-              className={`flex items-center justify-center gap-3 border-b-2 px-3 py-5 text-[0.66rem] uppercase tracking-[0.2em] transition-colors ${on ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+              className={`flex min-h-16 items-center justify-center gap-3 border-b-2 px-3 text-[0.66rem] uppercase tracking-[0.18em] transition-colors lg:min-h-20 lg:text-[0.7rem] ${on ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              <Icon
+                className="h-[1.15rem] w-[1.15rem] shrink-0"
+                strokeWidth={1.4}
+                aria-hidden
+              />
               {p.title}
             </button>
           );
         })}
       </div>
-      <div
-        id="promise-panel"
-        role="tabpanel"
-        className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 pb-10 pt-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:px-10"
-      >
-        <div className="relative aspect-[16/10] overflow-hidden bg-champagne">
-          <Photo
-            key={active.photo.id}
-            id={active.photo.id}
-            alt={active.photo.alt}
-            sizes="(min-width: 768px) 40vw, 100vw"
-          />
-          {active.film ? (
-            <ModelVideo key={active.film.id} film={active.film} />
-          ) : null}
+      {items.map((p) => (
+        <div
+          key={p.id}
+          id={`promise-panel-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`promise-${p.id}`}
+          hidden={p.id !== open}
+          className="bg-champagne"
+        >
+          <div className="mx-auto grid max-w-[1440px] items-stretch md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div className="relative aspect-[3/2] overflow-hidden bg-sand">
+              {"film" in p.media ? (
+                <LoopFilm film={p.media.film} />
+              ) : (
+                <Photo
+                  photo={p.media.photo}
+                  sizes="(min-width: 1440px) 840px, (min-width: 768px) 58vw, 100vw"
+                />
+              )}
+            </div>
+            <div className="flex flex-col items-start justify-center px-6 py-12 lg:px-16 xl:px-20">
+              <p className="font-display text-3xl leading-tight lg:text-[2.6rem]">
+                {p.title}
+              </p>
+              <p className="mt-5 max-w-md leading-relaxed text-muted">
+                {p.detail}
+              </p>
+              <Link href={p.href} className="link-cta mt-8">
+                {p.cta}
+              </Link>
+            </div>
+          </div>
         </div>
-        <div className="max-w-xl">
-          <p className="font-display text-2xl uppercase tracking-[0.06em] lg:text-3xl">
-            {active.title}
-          </p>
-          <p className="mt-4 leading-relaxed text-muted">{active.detail}</p>
-          <Link href={active.href} className="btn btn-outline mt-7">
-            {active.cta}
-          </Link>
-        </div>
-      </div>
+      ))}
     </section>
   );
 }

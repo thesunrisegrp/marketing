@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { editorial } from "@/lib/photos";
+import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -104,11 +104,7 @@ export default function ContactPage() {
           </div>
         </div>
         <div className="relative hidden aspect-[4/5] bg-champagne lg:block">
-          <Photo
-            id={editorial.faceJewels.id}
-            alt={editorial.faceJewels.alt}
-            sizes="45vw"
-          />
+          <Photo photo={photos.contact} sizes="45vw" />
         </div>
       </section>
     </>

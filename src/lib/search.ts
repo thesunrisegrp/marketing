@@ -11,6 +11,7 @@
 import {
   type CategoryId,
   categories,
+  gemById,
   gems,
   type Karat,
   type MetalFamily,
@@ -19,10 +20,15 @@ import {
   type ShapeId,
   type StoneTypeId,
   shapes,
+  type Tone,
+  type TypeId,
 } from "./catalog";
 
 export type SearchFilters = {
   categories?: CategoryId[];
+  types?: TypeId[];
+  /** White diamonds only, or coloured stones. */
+  tone?: Tone;
   shapes?: ShapeId[];
   stoneTypes?: StoneTypeId[];
   gems?: string[];
@@ -40,7 +46,7 @@ export type SearchResult = {
 };
 
 const STOP = new Set(
-  "a an the and or with for in on of to my me i we our her his their him she he want wants looking look show find need something like some any please that this those these is are be from by at it its as best nice beautiful pretty gift gifts buy cheap affordable piece pieces jewellery jewelry jewel jewels design designs one".split(
+  "a an the and or with for in on of to my me i we our her his their him she he want wants looking look show find need something like some any please that this those these is are be from by at it its as best nice beautiful pretty gift gifts buy cheap affordable piece pieces jewellery jewelry jewel jewels design designs one cut cuts shape shaped".split(
     " ",
   ),
 );
@@ -54,15 +60,16 @@ const PHRASES: [RegExp, string][] = [
   [/\byellow\s*gold\b/g, " yellowgold "],
   [/\brose\s*gold\b|\bpink\s*gold\b|\bred\s*gold\b/g, " rosegold "],
   [/\bwhite\s*gold\b/g, " whitegold "],
-  [/\bblack\s*gold\b/g, " blackgold "],
   [/\b(sterling\s*)?silver\b|\b925\b/g, " silver "],
   [/\bplat(inum|inium)?\b|\bpt\s*950\b/g, " platinum "],
-  [/\b(10|14|18|21|22)\s*(k|kt|ct|carat|karat)\s*gold\b/g, " $1k "],
-  [/\b(10|14|18|21|22)\s*(k|kt|karat)\b/g, " $1k "],
-  [/\btoi\s*(et)?\s*moi\b|\byou\s*and\s*me\b/g, " toietmoi "],
+  [/\b(10|14|18)\s*(k|kt|ct|carat|karat)\s*gold\b/g, " $1k "],
+  [/\b(10|14|18)\s*(k|kt|karat)\b/g, " $1k "],
+  [/\btoi\s*(et)?\s*moi\b|\byou\s*and\s*me\b/g, " twostone "],
+  [/\btwo[\s-]*stone\b|\b2[\s-]*stone\b/g, " twostone "],
   [/\bthree[\s-]*stone\b|\btrilogy\b|\b3[\s-]*stone\b/g, " threestone "],
-  [/\bhidden[\s-]*halo\b/g, " hiddenhalo "],
   [/\bhalf[\s-]*eternity\b/g, " halfeternity "],
+  [/\bjhumk(a|i)s?\b/g, " drop earrings "],
+  [/\bmangalsutra\b/g, " pendant "],
   [/\btennis\s*(bracelet)\b/g, " tennis bracelet "],
   [/\btennis\s*(necklace|chain)\b/g, " tennis necklace "],
 ];
@@ -94,8 +101,6 @@ const SYNONYMS: Record<string, string[]> = {
   drops: ["drop"],
   dangle: ["drop"],
   dangling: ["drop"],
-  jhumka: ["chandelier", "earrings"],
-  jhumki: ["chandelier", "earrings"],
   necklace: ["necklace"],
   necklaces: ["necklace"],
   chain: ["necklace", "chain"],
@@ -104,7 +109,6 @@ const SYNONYMS: Record<string, string[]> = {
   locket: ["pendant"],
   choker: ["necklace"],
   haar: ["necklace"],
-  mangalsutra: ["necklace", "pendant"],
   bracelet: ["bracelet"],
   bracelets: ["bracelet"],
   bangle: ["bangle"],
@@ -122,31 +126,35 @@ const SYNONYMS: Record<string, string[]> = {
   gemstone: ["gemstone"],
   gemstones: ["gemstone"],
   gem: ["gemstone"],
-  coloured: ["gemstone"],
-  colored: ["gemstone"],
-  color: ["gemstone"],
-  colour: ["gemstone"],
-  panna: ["emerald"],
+  coloured: ["coloured"],
+  colored: ["coloured"],
+  color: ["coloured"],
+  colour: ["coloured"],
+  colourful: ["coloured"],
+  colorful: ["coloured"],
+  // "Emerald" is the gemstone first and the emerald cut second.
+  emerald: ["panna", "emerald"],
+  emeralds: ["panna", "emerald"],
   neelam: ["bluesapphire"],
-  pukhraj: ["yellowsapphire"],
+  pukhraj: ["yellowdiamond"],
   manik: ["ruby"],
   sapphire: ["sapphire"],
   sapphires: ["sapphire"],
-  blue: ["bluesapphire", "blue"],
-  pink: ["pinksapphire", "morganite", "pink"],
-  red: ["ruby"],
-  green: ["emerald"],
+  blue: ["blue"],
+  pink: ["pink"],
+  red: ["ruby", "garnet"],
+  green: ["panna"],
   purple: ["amethyst", "tanzanite"],
-  violet: ["tanzanite"],
-  yellow: ["yellowgold", "yellowsapphire"],
+  violet: ["tanzanite", "amethyst"],
+  orange: ["orange", "citrine"],
+  yellow: ["yellow", "yellowgold"],
   gold: ["gold"],
   rose: ["rosegold"],
   white: ["whitegold", "diamond"],
-  black: ["blackgold"],
-  vintage: ["vintage", "milgrain"],
+  vintage: ["vintage"],
   antique: ["vintage"],
-  retro: ["vintage", "artdeco"],
-  deco: ["artdeco"],
+  retro: ["vintage"],
+  deco: ["artdeco", "vintage"],
   minimal: ["minimal"],
   minimalist: ["minimal"],
   simple: ["minimal", "solitaire"],
@@ -155,10 +163,10 @@ const SYNONYMS: Record<string, string[]> = {
   everyday: ["everyday"],
   daily: ["everyday"],
   office: ["everyday", "minimal"],
-  statement: ["bold", "cocktail"],
-  big: ["bold", "cocktail"],
+  statement: ["bold", "statement"],
+  big: ["bold", "statement"],
   chunky: ["bold"],
-  party: ["glamour", "cocktail"],
+  party: ["glamour", "bold"],
   glam: ["glamour"],
   royal: ["royal"],
   regal: ["royal"],
@@ -249,29 +257,27 @@ function productTokens(p: Product): Map<string, number> {
   add(p.collectionMeaning, 0.6);
   const cat = categories.find((c) => c.id === p.category);
   if (cat) add([cat.singular, cat.label], 2);
-  const canon: string[] = [];
-  if (p.category === "engagement-rings")
-    canon.push("engagementring", "ring", "solitaire");
-  if (p.category === "wedding-bands") canon.push("weddingband", "ring", "band");
-  if (p.category === "rings") canon.push("ring", "fashionring");
+  const canon: string[] = [compact(p.type)];
+  if (p.category === "rings") {
+    canon.push("ring");
+    if (p.type === "band") canon.push("weddingband", "band");
+    else if (p.type !== "open") canon.push("engagementring");
+  }
   if (p.category === "earrings") canon.push("earrings");
   if (p.category === "necklaces") canon.push("necklace");
   if (p.category === "bracelets") canon.push("bracelet");
-  canon.push(p.stoneType.startsWith("lab") ? "labgrown" : "natural");
-  canon.push(
-    p.gem === "diamond" ? "diamond" : "gemstone",
-    p.gem.replace(/-/g, ""),
-  );
-  if (p.gem.includes("sapphire")) canon.push("sapphire");
-  canon.push(...p.shapes);
-  if (p.style.includes("Three")) canon.push("threestone");
-  if (p.style.includes("Toi")) canon.push("toietmoi");
-  if (p.style.includes("Hidden")) canon.push("hiddenhalo");
-  if (p.style.includes("Half")) canon.push("halfeternity");
-  if (p.style.includes("Huggie")) canon.push("huggie", "hoops");
-  if (p.style.includes("Drop") || p.style.includes("Chandelier"))
-    canon.push("drop");
-  if (p.style.includes("Milgrain")) canon.push("vintage", "milgrain");
+  if (p.category === "pendants") canon.push("pendant", "necklace");
+  for (const t of p.stoneTypes)
+    canon.push(t.startsWith("lab") ? "labgrown" : "natural");
+  if (p.tone === "colour") canon.push("coloured");
+  for (const id of p.gems) {
+    canon.push(gemById[id].kind, compact(id), ...id.split("-"));
+  }
+  canon.push(...p.shapes, ...p.also);
+  if (p.name.includes("Half-Eternity")) canon.push("halfeternity");
+  if (p.name.includes("Hugg")) canon.push("huggie", "hoops");
+  if (p.type === "drops") canon.push("drop");
+  if (p.type === "cuff") canon.push("bangle", "cuff");
   for (const m of p.metals) {
     if (m === "silver" || m === "platinum") canon.push(m);
     else {
@@ -281,6 +287,7 @@ function productTokens(p: Product): Map<string, number> {
   }
   for (const m of p.mood) canon.push(compact(m));
   for (const c of canon) t.set(c, Math.max(t.get(c) ?? 0, 2.2));
+  if (p.gems.includes("emerald")) t.set("panna", 3.4);
   return t;
 }
 
@@ -300,21 +307,22 @@ function index() {
   return INDEX;
 }
 
-function matchScore(term: string, tokens: Map<string, number>) {
+/** How well a word matches a product. Known words are not matched by sound or typo. */
+function matchScore(term: string, tokens: Map<string, number>, known: boolean) {
   const exact = tokens.get(term);
   if (exact) return exact * 3;
   let best = 0;
   const sk = skeleton(term);
   for (const [tok, w] of tokens) {
-    if (
-      tok.length >= 3 &&
-      term.length >= 3 &&
-      (tok.startsWith(term) || (term.length >= 5 && term.startsWith(tok)))
-    ) {
+    if (tok.length >= 3 && term.length >= 3 && tok.startsWith(term)) {
       best = Math.max(best, w * 2.2);
       continue;
     }
-    if (term.length >= 4 && tok.length >= 4) {
+    if (tok.length >= 4 && term.length >= 5 && term.startsWith(tok)) {
+      best = Math.max(best, w * 1.4);
+      continue;
+    }
+    if (!known && term.length >= 4 && tok.length >= 4) {
       const max = term.length >= 7 ? 2 : 1;
       if (editDistance(term, tok, max) <= max) {
         best = Math.max(best, w * 1.7);
@@ -360,12 +368,15 @@ export function interpret(query: string): {
   const shapeIds: ShapeId[] = [];
   for (const w of words) {
     if (/^(10|14|18)k$/.test(w)) karats.push(Number(w.slice(0, 2)) as Karat);
-    const fam = w.match(/^(yellow|rose|white|black)gold$/)?.[1] as
+    const fam = w.match(/^(yellow|rose|white)gold$/)?.[1] as
       | MetalFamily
       | undefined;
     if (fam) families.push(fam);
     if (w === "silver" || w === "platinum") families.push(w);
     const shape = shapes.find((s) => s.id === w || `${s.id}s` === w);
+    // "Emerald" alone can be the gemstone or the cut, so it stays a search word.
+    if (shape?.id === "emerald" && !/emerald[\s-]*(cut|shape)/.test(q))
+      continue;
     if (shape && !(w === "heart" && /love/.test(q))) shapeIds.push(shape.id);
   }
   if (karats.length) filters.karats = karats;
@@ -378,15 +389,19 @@ export function applyFilters(list: Product[], f: SearchFilters) {
   return list.filter((p) => {
     if (f.categories?.length && !f.categories.includes(p.category))
       return false;
-    if (f.shapes?.length && !p.shapes.some((sh) => f.shapes?.includes(sh)))
-      return false;
-    if (f.stoneTypes?.length && !f.stoneTypes.includes(p.stoneType))
+    if (f.types?.length && !f.types.includes(p.type)) return false;
+    if (f.tone && p.tone !== f.tone) return false;
+    if (
+      f.shapes?.length &&
+      ![...p.shapes, ...p.also].some((sh) => f.shapes?.includes(sh))
+    )
       return false;
     if (
-      f.gems?.length &&
-      !f.gems.includes(p.gem) &&
-      !p.colours?.some((c) => f.gems?.includes(`${c}-diamond`))
+      f.stoneTypes?.length &&
+      !p.stoneTypes.some((t) => f.stoneTypes?.includes(t))
     )
+      return false;
+    if (f.gems?.length && !p.gems.some((g) => f.gems?.includes(g)))
       return false;
     if (f.metalFamilies?.length || f.karats?.length) {
       const ok = p.metals.some((m) => {
@@ -406,8 +421,9 @@ export function applyFilters(list: Product[], f: SearchFilters) {
       });
       if (!ok) return false;
     }
-    if (f.maxPrice && p.fromPrice > f.maxPrice) return false;
-    if (f.minPrice && p.fromPrice < f.minPrice) return false;
+    // A price range leaves out the designs that are priced on request.
+    if (f.maxPrice && (p.fromPrice ?? Infinity) > f.maxPrice) return false;
+    if (f.minPrice && (p.fromPrice ?? 0) < f.minPrice) return false;
     return true;
   });
 }
@@ -486,8 +502,8 @@ export function search(
     for (const term of terms) {
       let best = 0;
       for (const alt of expand(term))
-        best = Math.max(best, matchScore(alt, tokens));
-      if (best === 0) best = matchScore(term, tokens);
+        best = Math.max(best, matchScore(alt, tokens, vocabSet.has(alt)));
+      if (best === 0) best = matchScore(term, tokens, vocabSet.has(term));
       if (best > 0) hits++;
       score += best;
     }
@@ -500,8 +516,10 @@ export function search(
   }
   const needed =
     terms.length <= 2 ? terms.length : Math.ceil(terms.length * 0.6);
-  let ranked = scored.filter((s) => s.hits >= needed);
-  if (!ranked.length) ranked = scored; // fall back to partial matches
+  // Pieces that match every word; failing that, most of them; failing that, any.
+  let ranked = scored.filter((s) => s.hits === terms.length);
+  if (!ranked.length) ranked = scored.filter((s) => s.hits >= needed);
+  if (!ranked.length) ranked = scored;
   ranked.sort((a, b) => b.hits - a.hits || b.score - a.score);
 
   const suggestion =

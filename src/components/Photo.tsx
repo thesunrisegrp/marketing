@@ -1,40 +1,40 @@
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
-import { photoSrc } from "@/lib/photo-src";
+import { asset } from "@/lib/asset";
+import type { SitePhoto } from "@/lib/photos";
 
 /**
- * A real photograph that fills its (relatively positioned) parent.
- * Give the parent a size or aspect ratio. If a photo fails to load, the
- * parent's background shows instead of a broken image.
+ * A photograph that fills its (relatively positioned) parent. Give the parent
+ * a size or an aspect ratio. The browser picks the copy that is sharp at the
+ * size it is shown.
  */
 export function Photo({
-  id,
-  alt,
+  photo,
+  alt = photo.alt,
   sizes = "(min-width: 1024px) 25vw, 50vw",
   className = "",
   priority = false,
-  position,
+  position = photo.position,
 }: {
-  id: number | string;
-  alt: string;
+  photo: SitePhoto;
+  /** Pass "" where the photo only decorates. */
+  alt?: string;
   sizes?: string;
   className?: string;
   priority?: boolean;
   position?: string;
 }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
+  const src = (w: number) => asset(`/photos/${photo.file}-${w}.webp`);
+  const [first] = photo.widths;
   return (
-    <Image
-      src={photoSrc(id)}
-      alt={alt}
-      fill
+    // biome-ignore lint/performance/noImgElement: our own copies at fixed widths, no optimiser needed
+    <img
+      src={src(first)}
+      srcSet={photo.widths.map((w) => `${src(w)} ${w}w`).join(", ")}
       sizes={sizes}
-      priority={priority}
-      onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      alt={alt}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
+      className={`absolute inset-0 h-full w-full object-cover ${className}`}
       style={position ? { objectPosition: position } : undefined}
     />
   );
