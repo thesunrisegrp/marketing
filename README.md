@@ -56,6 +56,7 @@ bun run lint     # Biome
 ## Before launch
 
 - Confirm the prices, including the 18KT, platinum and silver estimates, and price the new designs.
+- Confirm which pieces are in stock. Four designs say "Ready to ship" (`READY` in `src/lib/catalog.ts`).
 - Confirm Mr. Harry's full name and role, and the full address (city and postcode), in `src/lib/site.ts`.
 - Confirm the terms on `/stockists`, and the partner and share for Aurevane Light.
 - Have the policies reviewed by a lawyer, then set `POLICY_STATUS = "final"` in `src/lib/policies.ts`.
