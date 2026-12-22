@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { FaqList } from "@/components/FaqList";
 import { Breadcrumbs } from "@/components/PageHero";
@@ -83,9 +82,6 @@ export default function BespokePage() {
             <a href="#begin" className="btn btn-primary">
               Begin your commission
             </a>
-            <Link href="/customise" className="link-cta">
-              Or personalise a signature ring
-            </Link>
           </div>
         </div>
         <div className="relative order-1 aspect-[4/5] bg-champagne lg:order-2 lg:aspect-auto">

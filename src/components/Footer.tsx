@@ -17,7 +17,6 @@ const groups: [string, [string, string][]][] = [
   [
     "Services",
     [
-      ["/customise", "Personalise a ring"],
       ["/bespoke", "Bespoke commissions"],
       ["/contact#appointment", "Book a video appointment"],
       ["/guide", "Diamond & metal guide"],

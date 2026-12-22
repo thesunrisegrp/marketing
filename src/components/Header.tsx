@@ -230,7 +230,6 @@ export function Header() {
                       "/shop/engagement-rings?stone=natural-diamond",
                       "Natural diamond",
                     ],
-                    ["/customise", "Personalise a signature ring"],
                     ["/bespoke", "Bespoke commission"],
                   ]}
                 />
@@ -261,10 +260,10 @@ export function Header() {
                   ]}
                 />
                 <MenuFeature
-                  href="/customise"
+                  href="/bespoke"
                   photo={editorial.ringOnHand}
-                  title="Made yours"
-                  text="A signature style, your diamond shape and your gold."
+                  title="Bespoke"
+                  text="A one-of-a-kind piece, designed with you by video."
                 />
               </>
             )}
@@ -344,7 +343,6 @@ export function Header() {
           <nav className="flex-1 px-6 py-6" aria-label="Mobile">
             <ul className="space-y-1">
               {[
-                ["/customise", "Personalise a ring"],
                 ["/responsibility", "Aurevane Light"],
                 ...navCategories.map((c) => [`/shop/${c.slug}`, c.label]),
                 ["/collections", "Collections"],

@@ -89,18 +89,12 @@ const categoryTiles: { href: string; label: string; photo: EditorialPhoto }[] =
       label: "Bracelets",
       photo: editorial.braceletWrist,
     },
+    {
+      href: "/shop/rings",
+      label: "Coloured rings",
+      photo: editorial.pinkRing,
+    },
   ];
-
-const studioRings = [
-  "/rings/halo-white-oval.webp",
-  "/rings/solitaire-yellow-round.webp",
-  "/rings/three-stone-rose-pear.webp",
-];
-const studioAlts = [
-  "Halo ring with an oval diamond in white gold",
-  "Solitaire ring with a round diamond in yellow gold",
-  "Three-stone ring with a pear diamond in rose gold",
-];
 
 const looks: {
   film: ModelFilm;
@@ -265,18 +259,15 @@ export default function Home() {
         <h2 className="text-center font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
           Shop by category
         </h2>
-        <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
-          {categoryTiles.map((c, i) => (
-            <li
-              key={c.href}
-              className={i === 4 ? "col-span-2 sm:col-span-1" : ""}
-            >
+        <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-5">
+          {categoryTiles.map((c) => (
+            <li key={c.href}>
               <Link href={c.href} className="group block">
                 <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
                   <Photo
                     id={c.photo.id}
                     alt={c.photo.alt}
-                    sizes="(min-width: 1024px) 20vw, 50vw"
+                    sizes="(min-width: 1024px) 17vw, (min-width: 640px) 33vw, 50vw"
                     className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                   />
                 </span>
@@ -287,41 +278,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Design studio */}
-      <section className="grid bg-champagne lg:grid-cols-[1.15fr_1fr]">
-        <div className="relative grid aspect-[4/3] grid-cols-3 items-center gap-2 overflow-hidden px-6 lg:aspect-auto lg:min-h-[620px] lg:px-14">
-          {studioRings.map((src, i) => (
-            // biome-ignore lint/performance/noImgElement: our own static renders
-            <img
-              key={src}
-              src={asset(src)}
-              alt={studioAlts[i]}
-              loading="lazy"
-              className={`w-full object-contain mix-blend-multiply ${i === 1 ? "scale-110" : ""}`}
-            />
-          ))}
-        </div>
-        <div className="flex flex-col justify-center px-6 py-16 text-center lg:px-20 lg:text-left xl:px-24">
-          <p className="eyebrow">Design studio</p>
-          <h2 className="mt-5 font-display text-4xl leading-tight lg:text-[3rem]">
-            Design a ring that feels like you.
-          </h2>
-          <p className="mx-auto mt-5 max-w-md leading-relaxed text-muted lg:mx-0">
-            Choose a setting, a diamond shape and your metal, lab-grown or
-            natural. A jeweller confirms every detail with you by video before
-            we begin.
-          </p>
-          <div className="mt-9 flex flex-col items-center gap-5 sm:flex-row lg:items-start">
-            <Link href="/customise" className="btn btn-primary">
-              Start designing
-            </Link>
-            <Link href="/bespoke" className="link-cta">
-              Fully bespoke
-            </Link>
-          </div>
-        </div>
       </section>
 
       {/* Browse by shape */}

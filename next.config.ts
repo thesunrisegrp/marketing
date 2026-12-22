@@ -30,7 +30,9 @@ const nextConfig: NextConfig = {
     return [
       // Old trading-company page.
       { source: "/sunrise-cares", destination: "/responsibility", permanent: true },
-      { source: "/ring-builder", destination: "/customise", permanent: true },
+      // The ring designer is off the site for now (Dec 2026); it will return.
+      { source: "/ring-builder", destination: "/bespoke", permanent: false },
+      { source: "/customise", destination: "/bespoke", permanent: false },
       { source: "/trade", destination: "/retailers", permanent: true },
       { source: "/trade/:path*", destination: "/retailers/:path*", permanent: true },
     ];
