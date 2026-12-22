@@ -23,16 +23,16 @@ FADE = 27  # frames of dissolve between shots (0.9 s)
 # (centre x, centre y, width) in fractions of the source, start -> end,
 # for the wide 16:9 film and for the tall 9:16 film; then the grade.
 SHOTS = [
-    ("31291157", 1.0, 4.2, ((.50, .355, 1.0), (.50, .372, .86)), ((.50, .42, .96), (.49, .36, .74)), {}),
-    ("31405445", 0.7, 3.2, ((.50, .715, 1.0), (.50, .535, .95)), ((.48, .60, .80), (.50, .53, .80)), {}),
-    ("20594247", 4.6, 7.3, ((.50, .44, 1.0), (.52, .42, .94)), ((.55, .44, .80), (.56, .42, .74)), {}),
-    ("31291163", 0.9, 3.4, ((.50, .55, 1.0), (.50, .58, .92)), ((.50, .52, .92), (.50, .54, .78)), {}),
-    ("31291134", 5.5, 8.1, ((.48, .56, .98), (.48, .56, .90)), ((.46, .52, .90), (.46, .54, .78)), {}),
-    ("31405448", 1.0, 4.0, ((.60, .73, .80), (.56, .66, .92)), ((.56, .66, .70), (.54, .58, .84)), {}),
-    ("31291145", 3.6, 6.5, ((.46, .53, 1.0), (.46, .55, .92)), ((.46, .50, .92), (.44, .53, .78)), {}),
-    ("20594247", 10.2, 12.9, ((.52, .41, .90), (.54, .42, 1.0)), ((.50, .42, .70), (.52, .43, .80)), {}),
-    ("31291134", 1.9, 4.5, ((.50, .49, 1.0), (.50, .57, .90)), ((.50, .46, .94), (.50, .54, .78)), {}),
-    ("31291163", 4.9, 7.4, ((.50, .61, 1.0), (.50, .51, .95)), ((.48, .60, .86), (.48, .52, .86)), {}),
+    ("31291157", 1.0, 4.2, ((.50, .385, 1.0), (.50, .385, .93)), ((.50, .42, .96), (.49, .36, .74)), {}),
+    ("31405445", 0.7, 3.2, ((.50, .725, 1.0), (.50, .535, .97)), ((.48, .60, .80), (.50, .53, .80)), {}),
+    ("20594247", 4.6, 7.3, ((.50, .40, 1.0), (.52, .41, .94)), ((.55, .44, .80), (.56, .42, .74)), {}),
+    ("31291163", 0.9, 3.4, ((.50, .56, 1.0), (.50, .585, .92)), ((.50, .52, .92), (.50, .54, .78)), {"gain": 1.05}),
+    ("31291134", 5.5, 8.1, ((.48, .52, .98), (.48, .60, .92)), ((.46, .52, .90), (.46, .54, .78)), {}),
+    ("31405448", 1.0, 4.0, ((.61, .735, .78), (.57, .70, .88)), ((.56, .66, .70), (.54, .58, .84)), {"noblue": True}),
+    ("31291145", 3.6, 6.5, ((.46, .50, 1.0), (.46, .60, .94)), ((.46, .50, .92), (.44, .53, .78)), {"wb": (1.01, 1.0, 1.025), "gain": 1.02}),
+    ("20594247", 10.2, 12.9, ((.52, .42, .90), (.54, .42, 1.0)), ((.50, .42, .70), (.52, .43, .80)), {}),
+    ("31291134", 1.9, 4.5, ((.50, .49, 1.0), (.50, .62, .94)), ((.50, .46, .94), (.50, .54, .78)), {}),
+    ("31291163", 4.9, 7.4, ((.50, .64, 1.0), (.50, .495, .98)), ((.48, .60, .86), (.48, .52, .86)), {"gain": 1.05}),
 ]
 
 SIZES = {"wide": (1920, 1080), "tall": (1080, 1920)}
@@ -112,7 +112,24 @@ def look(g):
     return lut
 
 
-def grade(img, lut, sat, sharp):
+def calm(img):
+    """Turns a blue prop at the left edge of the studio into a dark neutral."""
+    w = int(img.shape[1] * 0.36)
+    part = img[:, :w].astype(np.float32)
+    x = np.linspace(0, 1, w, dtype=np.float32)
+    edge = 1 - np.clip((x - 0.72) / 0.28, 0, 1)
+    m = np.clip((part[..., 0] - part[..., 2] - 4) / 26, 0, 1) * edge
+    m = cv2.GaussianBlur(m, (0, 0), 2.0)[..., None]
+    grey = part.min(axis=2, keepdims=True) * np.float32([0.62, 0.64, 0.68])
+    out = img.copy()
+    out[:, :w] = np.clip(part * (1 - m) + grey * m, 0, 255).astype(np.uint8)
+    return out
+
+
+def grade(img, lut, g):
+    sat, sharp = g.get("sat", 1.04), g.get("sharp", 0.35)
+    if g.get("noblue"):
+        img = calm(img)
     out = cv2.LUT(img, lut)
     if sharp:
         blur = cv2.GaussianBlur(out, (0, 0), 1.3)
@@ -137,7 +154,7 @@ def render(i, name):
     size, move, g = SIZES[name], s[3] if name == "wide" else s[4], s[5]
     lut = look(g)
     for k, f in enumerate(frames(path, s[1], n, w, h)):
-        yield grade(shoot(f, window(move, k / max(n - 1, 1)), size), lut, g.get("sat", 1.04), g.get("sharp", 0.35))
+        yield grade(shoot(f, window(move, k / max(n - 1, 1)), size), lut, g)
 
 
 def stills():
@@ -155,7 +172,7 @@ def stills():
             for q in (0.0, 0.5, 1.0):
                 t = s[1] + (s[2] - s[1]) * min(q, 0.985)
                 f = next(frames(path, t, 1, w, h))
-                im = grade(shoot(f, window(move, q), size), look(g), g.get("sat", 1.04), g.get("sharp", 0.35))
+                im = grade(shoot(f, window(move, q), size), look(g), g)
                 if q == 0.5:
                     cv2.imwrite(f"{OUT}/{name}-{i + 1:02d}-{s[0]}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 90])
                 tw = 640 if name == "wide" else 300
@@ -169,6 +186,21 @@ def stills():
         hh = max(p.shape[0] for p in parts)
         parts = [cv2.copyMakeBorder(p, 0, hh - p.shape[0], 0, 0, cv2.BORDER_CONSTANT) for p in parts]
         cv2.imwrite(f"{OUT}/sheet-{name}.jpg", np.hstack(parts), [cv2.IMWRITE_JPEG_QUALITY, 85])
+
+
+def grabs():
+    """Single full-size frames of the clips, for the still pictures."""
+    os.makedirs("out/grabs", exist_ok=True)
+    for line in open("studio/grabs.txt"):
+        c, *times = line.split("#")[0].split()  or [""]
+        path = f"{CLIPS}/{c}.mp4"
+        if not c or not os.path.exists(path):
+            continue
+        w, h, _, _ = probe(path)
+        for t in times:
+            f = next(frames(path, float(t), 1, w, h), None)
+            if f is not None:
+                cv2.imwrite(f"out/grabs/{c}-{t}.jpg", grade(f, look({}), {}), [cv2.IMWRITE_JPEG_QUALITY, 91])
 
 
 def film(name):
@@ -239,4 +271,4 @@ def final():
 
 
 if __name__ == "__main__":
-    {"stills": stills, "final": final}[sys.argv[1] if len(sys.argv) > 1 else "stills"]()
+    {"stills": stills, "final": final, "grabs": grabs}[sys.argv[1] if len(sys.argv) > 1 else "stills"]()
