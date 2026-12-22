@@ -23,12 +23,12 @@ export default function PoliciesIndex() {
           <Link
             key={p.slug}
             href={`/policies/${p.slug}`}
-            className=" bg-white p-7 ring-1 ring-line transition hover:ring-ink/40"
+            className="border border-line bg-white p-7 transition-colors hover:border-ink sm:last:odd:col-span-2"
           >
             <p className="font-display text-2xl text-ink">{p.title}</p>
             <p className="mt-2 text-sm text-muted">{p.summary}</p>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-maroon">
-              Read →
+            <p className="mt-5">
+              <span className="link-cta">Read</span>
             </p>
           </Link>
         ))}

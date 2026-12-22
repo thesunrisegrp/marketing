@@ -5,7 +5,7 @@
  * then set POLICY_STATUS to "final".
  */
 export const POLICY_STATUS: "draft" | "final" = "draft";
-export const POLICY_UPDATED = "10 December 2026";
+export const POLICY_UPDATED = "22 December 2026";
 
 type Block = string | string[];
 export type Policy = {
@@ -96,12 +96,12 @@ export const policies: Policy[] = [
     slug: "shipping",
     title: "Shipping, Duties & Delivery",
     summary:
-      "Fully insured, signature-required delivery to the USA, UK, Australia, UAE and Italy, with duties confirmed before you pay.",
+      "Fully insured, signature-required delivery to the USA, Canada, UK, Australia, UAE and Italy, with duties confirmed before you pay.",
     sections: [
       {
         heading: "Where we ship",
         body: [
-          "We ship to the United States, United Kingdom, Australia, United Arab Emirates, and Italy. We can usually ship to other countries on request; please contact us first.",
+          "We ship to the United States, Canada, the United Kingdom, Australia, the United Arab Emirates and Italy. We can usually ship to other countries on request; please contact us first.",
         ],
       },
       {
@@ -139,10 +139,10 @@ export const policies: Policy[] = [
     slug: "warranty-and-care",
     title: "Warranty, Resizing & Care",
     summary:
-      "Lifetime manufacturing warranty, one free resize within 30 days, complimentary cleaning and inspections for life.",
+      "A lifetime warranty against manufacturing defects, one free resize within 30 days, and how to look after your piece.",
     sections: [
       {
-        heading: "Lifetime manufacturing warranty",
+        heading: "Lifetime warranty against manufacturing defects",
         body: [
           "Every piece we make is covered for life against defects in materials and workmanship. If a defect is confirmed, we repair or replace the piece free of charge and pay the insured shipping both ways.",
           "To make a claim, email us your order number, photos or a short video of the issue, and when you noticed it.",
@@ -165,17 +165,6 @@ export const policies: Policy[] = [
         body: [
           "Most rings include one complimentary resize within 30 days of delivery, within the ring’s recommended size range. Further resizing is available at a fair cost.",
           "Eternity bands and some designs with stones all around cannot be resized; we can remake them in a new size within 30 days, once. Rings set with stones on the shank can usually be resized by up to one or two sizes.",
-        ],
-      },
-      {
-        heading: "Complimentary lifetime care",
-        body: [
-          [
-            "Professional cleaning and polishing.",
-            "Inspection and tightening of prongs and settings.",
-            "Rhodium re-plating of white gold at a reduced cost.",
-          ],
-          "We recommend an inspection once a year for pieces worn every day.",
         ],
       },
       {
