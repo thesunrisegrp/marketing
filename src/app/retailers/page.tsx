@@ -8,6 +8,7 @@ import {
   portalPreview,
   portalReady,
   readSession,
+  retailerOf,
   TRADE_COOKIE,
 } from "@/lib/trade-auth";
 import { login } from "./actions";
@@ -54,7 +55,8 @@ async function SignIn() {
       </p>
     );
   const session = await readSession((await cookies()).get(TRADE_COOKIE)?.value);
-  if (!session) return <LoginForm action={login} />;
+  if (!session || (session.role === "retailer" && !(await retailerOf(session))))
+    return <LoginForm action={login} />;
   return (
     <Link
       href={

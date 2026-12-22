@@ -4,7 +4,7 @@
  *
  * - Typos: "solitare", "emrald", "bracelte" still match (edit distance).
  * - Sound-alikes: "safire", "marquis" (consonant skeleton match).
- * - Synonyms and Indian / regional terms: "jhumka", "kada", "mangalsutra",
+ * - Synonyms and regional terms: "jhumka", "kada", "mangalsutra",
  *   "CVD", "man made", "mined", "rose" (metal) vs "pink" (stone).
  * - Intent words: "under $2,000", "18k", "white gold", "vintage", "moon".
  */

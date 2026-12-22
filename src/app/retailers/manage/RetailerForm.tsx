@@ -312,8 +312,9 @@ function Picker({
   const list = useMemo(() => {
     const words = q.trim().toLowerCase().split(/\s+/);
     return designs.filter((d) => {
-      const text = `${d.name} ${d.sku} ${d.category}`.toLowerCase();
-      return words.every((w) => text.includes(w));
+      // By the start of a word, so that "ring" does not find every earring.
+      const text = ` ${d.name} ${d.sku} ${d.category}`.toLowerCase();
+      return words.every((w) => text.includes(` ${w}`));
     });
   }, [designs, q]);
   return (

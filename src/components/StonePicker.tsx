@@ -37,7 +37,7 @@ export function StonePicker({
             type="button"
             aria-pressed={open === g.id}
             onClick={() => setOpen(g.id)}
-            className={`-mb-px min-h-11 shrink-0 whitespace-nowrap border-b px-3 text-sm transition first:pl-0 sm:px-4 ${open === g.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+            className={`-mb-px min-h-11 shrink-0 whitespace-nowrap border-b px-2.5 text-sm transition first:pl-0 sm:px-4 ${open === g.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
           >
             {g.label}
           </button>

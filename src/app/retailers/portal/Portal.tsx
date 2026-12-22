@@ -24,7 +24,7 @@ export function Portal({
   company: string;
   /** Only the designs this retailer may see. */
   items: TradeItem[];
-  /** False when the owner keeps the prices to himself. */
+  /** False when this login shows no prices. */
   priced: boolean;
   /** The owner is looking at what this retailer sees. */
   asOwner?: boolean;

@@ -36,7 +36,14 @@ export function PreviewLogin() {
           <dt className="text-muted">You, the owner</dt>
           <dd>{PREVIEW_OWNER}</dd>
           <dt className="text-muted">A retailer</dt>
-          <dd>{examples.map((r) => r.id).join(" or ")}</dd>
+          <dd>
+            {examples.map((r, i) => (
+              <span key={r.id} className="whitespace-nowrap">
+                {i ? "or " : ""}
+                {r.id}{" "}
+              </span>
+            ))}
+          </dd>
           <dt className="text-muted">Password for all</dt>
           <dd>{PREVIEW_PASSWORD}</dd>
         </dl>

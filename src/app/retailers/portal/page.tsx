@@ -5,7 +5,12 @@ import { products } from "@/lib/catalog";
 import { retailerById } from "@/lib/retailer-store";
 import { canSee, isActive } from "@/lib/retailers";
 import { tradeItems } from "@/lib/trade";
-import { portalPreview, readSession, TRADE_COOKIE } from "@/lib/trade-auth";
+import {
+  portalPreview,
+  readSession,
+  retailerOf,
+  TRADE_COOKIE,
+} from "@/lib/trade-auth";
 import { logout } from "../actions";
 import { NothingHere } from "../PortalBar";
 import { PreviewPortal } from "../preview/PreviewPortal";
@@ -29,9 +34,10 @@ export default async function PortalPage({
   const session = await readSession((await cookies()).get(TRADE_COOKIE)?.value);
   if (!session) redirect("/retailers");
   const isOwner = session.role === "owner";
-  const retailer = await retailerById(
-    isOwner ? String((await searchParams).as ?? "") : session.id,
-  );
+  const retailer = isOwner
+    ? await retailerById(String((await searchParams).as ?? ""))
+    : await retailerOf(session);
+  if (!retailer && !isOwner) redirect("/retailers");
   if (!retailer || (!isOwner && !isActive(retailer)))
     return <NothingHere>This login is closed. Please contact us.</NothingHere>;
 

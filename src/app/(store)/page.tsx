@@ -50,7 +50,7 @@ const promises: PromiseItem[] = [
     id: "returns",
     title: "30-day returns",
     detail:
-      "If it is not quite right, return it within 30 days for a refund or an exchange. Bespoke pieces, and pieces changed at your request, are made just for you and cannot be returned.",
+      "If it is not quite right, return it within 30 days for a refund or an exchange. Any stone, metal and size you choose on the product page can come back. Bespoke and engraved pieces are made for you alone and cannot be returned.",
     href: "/policies/returns-and-refunds",
     cta: "Returns and refunds",
     media: { photo: photos.returns },

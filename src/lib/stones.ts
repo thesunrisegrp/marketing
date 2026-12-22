@@ -258,7 +258,7 @@ const semiPrecious: Row[] = [
     "sea blue, light blue, march birthstone",
     { ...SMALL, render: "aquamarine" },
   ],
-  ["black-onyx", "Black Onyx", "#121214", "onyx, black", { dome: true }],
+  ["black-onyx", "Black Onyx", "#121214", "onyx, black"],
   [
     "blue-topaz",
     "Blue Topaz",

@@ -25,8 +25,15 @@ export const SESSION_MAX_AGE = SESSION_DAYS * 86_400;
 export type TradeSession = {
   role: "owner" | "retailer";
   id: string;
+  /** Belongs to the password that was used, so a new password ends old visits. */
+  mark: string;
   exp: number;
 };
+
+type Who = Omit<TradeSession, "exp">;
+
+/** The start of the password's salt: it changes with every new password. */
+const passwordMark = (salt: string) => salt.slice(0, 8);
 
 const secret = () => {
   const s = process.env.TRADE_SESSION_SECRET;
@@ -50,21 +57,29 @@ const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 export async function verifyLogin(
   id: string,
   password: string,
-): Promise<Pick<TradeSession, "role" | "id"> | null> {
+): Promise<Who | null> {
   const chief = owner();
   if (chief && same(id, chief.id))
     return sameText(await hashPassword(password, chief.salt), chief.hash)
-      ? { role: "owner", id: chief.id }
+      ? { role: "owner", id: chief.id, mark: passwordMark(chief.salt) }
       : null;
   const account = await retailerById(id.toUpperCase());
   // An unknown ID takes as long to refuse as a wrong password.
   const hash = await hashPassword(password, account?.salt ?? "no such login");
   return account && sameText(hash, account.hash) && isActive(account)
-    ? { role: "retailer", id: account.id }
+    ? { role: "retailer", id: account.id, mark: passwordMark(account.salt) }
     : null;
 }
 
-export async function createSession(who: Pick<TradeSession, "role" | "id">) {
+/** The retailer behind a visit, while the password it began with still counts. */
+export async function retailerOf(session: TradeSession) {
+  const account = await retailerById(session.id);
+  return account && session.mark === passwordMark(account.salt)
+    ? account
+    : undefined;
+}
+
+export async function createSession(who: Who) {
   const key = secret();
   if (!key) return null;
   const session: TradeSession = {
@@ -85,7 +100,11 @@ export async function readSession(
   try {
     const text = new TextDecoder().decode(fromBase64Url(body));
     const session = JSON.parse(text) as TradeSession;
-    return session.exp > Date.now() ? session : null;
+    if (!(session.exp > Date.now())) return null;
+    const stale =
+      session.role === "owner" &&
+      session.mark !== passwordMark(owner()?.salt ?? "");
+    return stale ? null : session;
   } catch {
     return null;
   }

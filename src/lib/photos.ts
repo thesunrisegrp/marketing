@@ -49,8 +49,8 @@ const portrait = (file: string, name: string) =>
 export const photos = {
   // Homepage promises, our own studio pictures.
   certificate: photo(
-    "certificate",
-    "A diamond certificate with a loose round diamond resting on it",
+    "certificate-wide",
+    "A diamond ring in an open Aurevane box, with its certificate beside it",
   ),
   returns: photo(
     "returns",

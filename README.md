@@ -18,16 +18,18 @@ bun run lint     # Biome
 | What | File |
 | --- | --- |
 | Phone, email, address, directors | `src/lib/site.ts` |
-| Catalog: 59 priced designs, 150 "price on request" designs | `src/lib/designs.ts`, `src/lib/designs-new.ts` |
+| Catalog: 200 designs, 58 of them with prices | `src/lib/designs.ts`, `src/lib/designs-new.ts` |
 | Categories, collections, metals and how prices are worked out | `src/lib/catalog.ts` |
-| Stone shapes, gemstones and colors, lab-grown and natural | `src/lib/stones.ts`, `src/lib/origin-facts.ts`, `src/lib/gem-guide.ts` |
+| The forty stones in four families, shapes, lab-grown and natural | `src/lib/stones.ts`, `src/lib/origin-facts.ts`, `src/lib/gem-guide.ts` |
+| Which certificate comes with which stone | `src/lib/certification.ts` |
 | Films, each used in one place only | `src/lib/films.ts` |
+| The four pictures of a piece, and the stones painted into them | `src/lib/scenes.ts`, `src/lib/paint.ts`, `src/components/ProductImage.tsx`, `src/components/SceneImage.tsx` |
 | Photographs and who took them (credited at `/credits`) | `src/lib/photos.ts` |
 | Smart search (typos, synonyms, price, metal and stone) | `src/lib/search.ts` |
 | AI search (Claude) | `src/app/api/search/route.ts` |
 | Policies and questions | `src/lib/policies.ts`, `src/lib/faq.ts` |
-| Markets: currency, ring sizes, karats, duties | `src/lib/markets.ts`, `src/lib/currency.ts` |
-| For Retailers (B2B): login, catalog, order sheet | `src/app/retailers`, `src/lib/trade.ts`, `src/lib/trade-auth.ts`, `src/proxy.ts` |
+| Markets: ring sizes, karats, duties. Every price is in US dollars | `src/lib/markets.ts`, `src/lib/currency.ts` |
+| For Retailers (B2B): logins, catalogs, order sheets | `src/app/retailers`, `src/lib/retailers.ts`, `src/lib/retailer-store.ts`, `src/lib/trade.ts`, `src/lib/trade-auth.ts`, `src/proxy.ts` |
 | Studio that makes the product pictures | `scripts/render/studio` (see its README) |
 | Design direction and competitor study | `docs/` |
 
@@ -35,16 +37,24 @@ bun run lint     # Biome
 
 - A design without a price goes in `src/lib/designs-new.ts`: name, type, picture set, shapes, collection and one line on how it is made. It reads "Price on request".
 - To give it a price, move it to `src/lib/designs.ts` with its carat weights and their 10KT and 14KT prices. 18KT, platinum and silver are worked out from those in `src/lib/catalog.ts`.
-- Pictures live in `public/studio/1600` and `public/studio/720` as `<set>-<metal>-<shape>[-<color>].webp`.
+- Pictures live in `public/studio/1600` and `public/studio/720` as `<set>-<metal>-<shape>[-<color>].webp`. `public/studio/worn` and `public/studio/gift` hold the same piece on a model and in its box, and the `stones` folders hold the maps that let the page paint any of the forty stones into a picture.
+- Only lab-grown diamonds (and lab pink, yellow and blue where listed) carry prices. Every other stone shows its carat weights and reads "Price on request" until its prices are added.
+
+## The retailer section
+
+Nobody can sign up. The owner signs in at `/retailers`, issues a login for each store on `/retailers/manage`, and chooses the designs it sees (whole categories and collections, or single designs), its price level or no prices, and the last day it works. Every page checks the login again on the server, so a change, a new password or a closed login counts at once. Passwords are stored as salted hashes and shown once.
+
+To open it on the live site, add the three settings marked below. Until then it says that it opens shortly. Preview deployments show it with example logins that exist in the visitor's browser only.
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 
 | Name | Needed for |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | AI search. Without it the site uses smart search only. |
-| `TRADE_ACCOUNTS` | Retailer portal logins (JSON array). Create each entry with `bun scripts/trade-account.ts <email> "<company>" <password>`. Without it, preview deployments get a demo login and production has none. |
+| `TRADE_OWNER` | Retailer section. The owner's login, made with `bun scripts/owner-login.ts "<login ID>" "<password>"`. |
+| `TRADE_SESSION_SECRET` | Retailer section. A random text of 32 characters or more that signs the sessions. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Retailer section. The database for the logins: connect Upstash Redis (free plan) in Vercel → Storage, which sets both by itself. |
 | `NEXT_PUBLIC_BOOKING_URL` | Optional. A free booking page for video appointments (Google Calendar appointment schedule, Cal.com or Calendly free plan). Without it, clients request a time by form, WhatsApp or email. |
-| `TRADE_SESSION_SECRET` | A long random string that signs retailer portal sessions. Required in production. |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Canonical URL, defaults to `https://www.thesunrisegrp.com`. |
 
 ## SEO and AI-assistant visibility
@@ -55,17 +65,20 @@ bun run lint     # Biome
 
 ## Before launch
 
-- Confirm the prices, including the 18KT, platinum and silver estimates, and price the new designs.
-- Confirm which pieces are in stock. Four designs say "Ready to ship" (`READY` in `src/lib/catalog.ts`).
-- Confirm Mr. Harry's full name and role, and the full address (city and postal code), in `src/lib/site.ts`.
+- Confirm the prices, including the 18KT, platinum and silver estimates, and add the carat prices of the other stones.
+- Confirm Mr. Harry's full name and the address of the US headquarters, in `src/lib/site.ts`.
 - Confirm the terms on `/stockists`, and the partner and share for Aurevane Light.
 - Have the policies reviewed by a lawyer, then set `POLICY_STATUS = "final"` in `src/lib/policies.ts`.
 - Connect a payment provider and an email or form service. Orders and inquiries now open the visitor's email app or WhatsApp.
 
 ## Markets
 
-`src/proxy.ts` reads Vercel's free `x-vercel-ip-country` header on a visitor's first request and sets the `aur_market` cookie: United States, United Kingdom, Canada, Australia, United Arab Emirates, or Italy and Europe. Anyone else gets the United States. The market sets the currency, ring sizes, karats and delivery message, and visitors can change it in the header. Test locally with `?country=GB`.
+`src/proxy.ts` reads Vercel's free `x-vercel-ip-country` header on a visitor's first request and sets the `aur_market` cookie: United States, United Kingdom, Canada, Australia, United Arab Emirates, or Italy and Europe. Anyone else gets the United States. The market sets ring sizes, karats, hallmarks and the duty note; prices stay in US dollars everywhere. Visitors can change it in the header. Test locally with `?country=GB`.
+
+## Film and music
+
+The homepage film is cut from free clips on Pexels. Its music is Erik Satie's Gymnopédie No. 1 (1888, public domain) in our own setting for piano, harp and strings, played with the MIT-licensed MuseScore General sounds. Browsers only play sound after a tap, so the film starts silent with a "Play music" button.
 
 ## Static demo
 
-The same site can be exported without a server (`output: "export"`), for example for GitHub Pages. Set `NEXT_PUBLIC_BASE_PATH` to the folder it is served from and `NEXT_PUBLIC_DEMO=1` to keep it out of search engines. Country detection, AI search and the retailer login need the Vercel version.
+The same site can be exported without a server (`output: "export"`), for example for a private review copy. Set `NEXT_PUBLIC_BASE_PATH` to the folder it is served from and `NEXT_PUBLIC_DEMO=1` to keep it out of search engines. Country detection and AI search need the Vercel version, and the retailer section runs with its example logins.

@@ -187,7 +187,7 @@ export default function GuidePage() {
         className="mt-24 scroll-mt-20 bg-maroon-deep text-white lg:mt-32"
       >
         <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1fr_1.1fr]">
-          <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto">
+          <div className="relative aspect-[4/5] overflow-hidden lg:sticky lg:top-36 lg:my-28 lg:ml-10 lg:self-start">
             <Photo
               photo={photos.certificateBox}
               sizes="(min-width: 1024px) 48vw, 100vw"

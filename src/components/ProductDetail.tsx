@@ -269,7 +269,7 @@ export function ProductView({
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
       {/* Gallery: the small pictures stand beside the large one on a wide
           screen, so that all of them are in view at once. */}
       <div className="lg:sticky lg:top-24 lg:grid lg:grid-cols-[84px_1fr] lg:gap-x-3 lg:self-start">
