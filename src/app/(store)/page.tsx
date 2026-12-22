@@ -14,10 +14,12 @@ import {
   type CategoryId,
   categories,
   collectionList,
+  metalWith,
   type Product,
   productBySlug,
   products,
   type ShapeId,
+  type StoneColour,
   shapes,
   type Tone,
 } from "@/lib/catalog";
@@ -153,7 +155,12 @@ const looks: { film: Film; title: string; cta: string; href: string }[] = [
   },
 ];
 
-const edit: { title: string; href: string; slug: string }[] = [
+const edit: {
+  title: string;
+  href: string;
+  slug: string;
+  colour?: StoneColour;
+}[] = [
   {
     title: "Ready to ship",
     href: "/shop?ready=1",
@@ -178,6 +185,12 @@ const edit: { title: string; href: string; slug: string }[] = [
     title: "Wedding bands",
     href: "/shop/rings?type=band",
     slug: "round-eternity-band",
+  },
+  {
+    title: "In colour",
+    href: "/shop?tone=colour",
+    slug: "celeste-colour-bezel-pendant",
+    colour: "emerald",
   },
 ];
 
@@ -334,14 +347,16 @@ export default function Home() {
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">
           <h2 className={`text-center ${H2}`}>The Aurevane edit</h2>
-          <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
+          <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-5">
             {edit.map((e) => (
               <li key={e.title}>
                 <Link href={e.href} className="group block text-center">
                   <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
                     <ProductImage
                       product={piece(e.slug)}
-                      sizes="(min-width: 1440px) 270px, (min-width: 1024px) 19vw, (min-width: 640px) 33vw, 50vw"
+                      colour={e.colour}
+                      metal={metalWith(piece(e.slug), e.colour)}
+                      sizes="(min-width: 1440px) 230px, (min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
                       className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                     />
                   </span>
