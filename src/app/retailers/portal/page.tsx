@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
-import { metalById, products, stoneLabel } from "@/lib/catalog";
-import { leadTime, moq, TRADE_SHARE, volumeBreaks } from "@/lib/trade";
+import { metalById, products, renderSrc } from "@/lib/catalog";
+import {
+  isPriced,
+  leadTime,
+  moq,
+  TRADE_SHARE,
+  volumeBreaks,
+} from "@/lib/trade";
 import { TradeCatalogue, type TradeItem } from "./TradeCatalogue";
 
 export const metadata: Metadata = { title: "Retailer Catalogue" };
 
 export default function PortalPage() {
-  const items: TradeItem[] = products.map((p) => ({
+  const items: TradeItem[] = products.filter(isPriced).map((p) => ({
     slug: p.slug,
     name: p.name,
     sku: p.sku,
     category: p.category,
-    stone: stoneLabel(p.stoneType),
-    stoneType: p.stoneType,
+    tone: p.tone,
+    stone: p.colours
+      ? "Lab-grown fancy colour diamond"
+      : "Lab-grown white diamond",
     carat: p.carat,
-    image: p.image,
+    image: renderSrc(p.render, p.defaultMetal, undefined, p.defaultColour),
     alt: p.alt,
     moq: moq(p),
     lead: leadTime(p),
@@ -25,6 +33,7 @@ export default function PortalPage() {
     })),
     defaultMetal: p.defaultMetal,
   }));
+  const onRequest = products.length - items.length;
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-10 lg:px-10">
       <div className="flex flex-col justify-between gap-4 border-b border-line pb-8 lg:flex-row lg:items-end">
@@ -40,7 +49,8 @@ export default function PortalPage() {
             .map((b) => `${b.label} −${Math.round(b.off * 100)}%`)
             .join(", ")}{" "}
           per line. Indicative demo terms at {Math.round(TRADE_SHARE * 100)}% of
-          retail until the official price list is loaded.
+          retail until the official price list is loaded. A further {onRequest}{" "}
+          new designs, and natural stones in any design, are quoted on request.
         </p>
       </div>
       <TradeCatalogue items={items} />

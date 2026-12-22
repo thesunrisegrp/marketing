@@ -18,11 +18,6 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
-  images: {
-    // Photos are served and resized by the Pexels CDN (see src/lib/image-loader.ts).
-    loader: "custom",
-    loaderFile: "./src/lib/image-loader.ts",
-  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
@@ -33,6 +28,9 @@ const nextConfig: NextConfig = {
       // The ring designer is off the site for now (Dec 2026); it will return.
       { source: "/ring-builder", destination: "/bespoke", permanent: false },
       { source: "/customise", destination: "/bespoke", permanent: false },
+      // Rings are one category since December 2026.
+      { source: "/shop/engagement-rings", destination: "/shop/rings", permanent: true },
+      { source: "/shop/wedding-bands", destination: "/shop/rings?type=band", permanent: true },
       { source: "/trade", destination: "/retailers", permanent: true },
       { source: "/trade/:path*", destination: "/retailers/:path*", permanent: true },
     ];

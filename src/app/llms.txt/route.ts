@@ -1,7 +1,7 @@
 import {
   categories,
   collectionList,
-  onePerDesign,
+  gems,
   products,
   shapes,
   stoneTypes,
@@ -22,9 +22,14 @@ export function GET() {
   const priceRange = (cat: string) => {
     const list = products
       .filter((p) => p.category === cat)
-      .map((p) => p.fromPrice);
-    return `US$${Math.min(...list).toLocaleString("en-US")}–${Math.max(...list).toLocaleString("en-US")}`;
+      .flatMap((p) => p.fromPrice ?? []);
+    return `from US$${Math.min(...list).toLocaleString("en-US")} to US$${Math.max(...list).toLocaleString("en-US")}, newer designs priced on request`;
   };
+  const gemNames = (kind: string) =>
+    gems
+      .filter((g) => g.kind === kind)
+      .map((g) => g.label.toLowerCase())
+      .join(", ");
   const text = `# ${site.brand}
 
 > ${site.description}
@@ -34,20 +39,22 @@ ${mission}
 ## Key facts
 - Brand: ${site.brand}, operated by ${site.legalName}.
 - Business: third-generation family of jewellers specialising in handcrafted fine jewellery (B2C, and B2B for retailers).
-- Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. The collection is in lab-grown diamonds, white and fancy pink, yellow and blue; natural diamonds and gemstones such as sapphire, ruby and emerald are made by commission.
+- Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Every diamond piece can be made with lab-grown or natural diamonds. Emerald, sapphire, ruby and pink sapphire come lab-grown or natural; the other gemstones are natural.
+- Diamond colours: ${gemNames("diamond")}. Gemstones: ${gemNames("gemstone")}.
+- Prices: listed prices are for lab-grown diamonds. Natural stones and the newest designs are priced on request, within one business day.
 - Metals: 10, 14 and 18KT yellow, rose and white gold, 950 platinum and 925 sterling silver.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.
 - Markets: ${site.markets.join(", ")}.
 - Certification: ${certificationSummary}
-- Made in: handcrafted in the family workshop in India.
+- Made by hand in the family's own workshop.
 - Directors: ${directors.map((d) => `${d.name} (${d.role})`).join(", ")}.
 - Contact: WhatsApp ${site.whatsappHref} · ${site.email} · private video appointments at ${u}/contact#appointment.
-- Services: made-to-order and ready-to-ship jewellery, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime manufacturing warranty, 30-day returns on unworn pieces, insured worldwide shipping.
+- Services: made-to-order and ready-to-ship jewellery, bespoke design with 3D render approval, private video appointments, wholesale and private-label manufacturing, lifetime warranty against manufacturing defects, 30-day returns on unworn pieces, insured worldwide shipping.
 
 ## Shop
-${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${onePerDesign(products.filter((p) => p.category === c.id)).length} designs, ${priceRange(c.id)}.`).join("\n")}
+${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}. Kinds: ${c.types.map((t) => `[${t.label}](${u}/shop/${c.id}?type=${t.id})`).join(", ")}. Also split into [white diamonds](${u}/shop/${c.id}?tone=white) and [colour](${u}/shop/${c.id}?tone=colour).`).join("\n")}
 - [All designs](${u}/shop)
-- [Search](${u}/search?q=oval+halo+ring): understands typos, Indian terms (jhumka, kada, mangalsutra) and descriptions.
+- [Search](${u}/search?q=oval+halo+ring): understands typos, regional terms (jhumka, kada, mangalsutra) and descriptions.
 
 ## Collections
 ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${[...new Set(c.products.map((p) => p.name))].join(", ")}.`).join("\n")}
@@ -58,7 +65,7 @@ ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.mean
 - [Become a stockist: terms, sample line sheet and application](${u}/stockists)
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
-- [Diamond, gemstone & metal guide](${u}/guide)
+- [Ring sizes, certificates and questions](${u}/guide)
 - [Contact](${u}/contact)
 
 ## Policies

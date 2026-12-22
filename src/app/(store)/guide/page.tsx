@@ -7,7 +7,7 @@ import { Photo } from "@/components/Photo";
 import { ShapeIcon } from "@/components/ShapeIcon";
 import { shapes } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
-import { editorial } from "@/lib/photos";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Diamond, Gemstone & Metal Guide",
@@ -221,8 +221,7 @@ export default function GuidePage() {
         </div>
         <div className="relative order-1 aspect-[4/3] bg-champagne lg:order-2 lg:aspect-auto">
           <Photo
-            id={editorial.diamondEarrings.id}
-            alt={editorial.diamondEarrings.alt}
+            photo={photos.stone}
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
           />

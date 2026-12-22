@@ -95,7 +95,7 @@ export const markets: Market[] = [
     currency: "AED",
     ringSizes: "US",
     countries: ["AE", "SA", "QA", "KW", "BH", "OM"],
-    karats: [18, 21],
+    karats: [18],
     priceFactor: 1.05,
     priceNote: "Including VAT. Customs duty confirmed before payment.",
   },
@@ -132,6 +132,9 @@ export function metalAllowed(market: Market, metal: MetalId) {
   if (Number.isNaN(k)) return true;
   return market.karats.includes(k as Karat);
 }
+
+/** Inside diameter of a US ring size, in mm. */
+export const ringDiameter = (us: string) => 11.63 + 0.8128 * Number(us);
 
 /** US sizes 3 to 13 with their UK and Australian letters and EU (ISO) numbers. */
 export const ringSizeTable: { us: string; uk: string; eu: string }[] = [

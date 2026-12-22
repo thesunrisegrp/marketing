@@ -19,7 +19,7 @@ export function SearchBox() {
 
   return (
     <form
-      className="mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row"
+      className="mx-auto mt-9 flex max-w-3xl flex-col gap-3 sm:flex-row"
       onSubmit={(e) => {
         e.preventDefault();
         submit(false);
@@ -33,7 +33,7 @@ export function SearchBox() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="field h-14 rounded-full pl-12"
+          className="field h-14 pl-12"
           placeholder="Name, stone, shape, metal, or describe it"
           aria-label="Search designs"
           enterKeyHint="search"

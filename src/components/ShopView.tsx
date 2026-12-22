@@ -4,43 +4,32 @@ import { Loader2, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
+  byFeatured,
   type CategoryId,
   categories,
+  categoryById,
+  colourIn,
   gems,
   type Karat,
   type MetalFamily,
   metalFamilies,
-  onePerDesign,
+  type Product,
   products,
   type ShapeId,
+  type StoneColour,
   type StoneTypeId,
   shapes,
   stoneTypes,
+  type Tone,
+  type TypeId,
 } from "@/lib/catalog";
 import { type SearchFilters, search } from "@/lib/search";
 import { ProductCard } from "./ProductCard";
 import { GemIcon, ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
+import { ToneSwitch } from "./ToneSwitch";
 
-// Only offer filters that match something in the catalogue.
-const SHAPES = shapes.filter((s) =>
-  products.some((p) => p.shapes.includes(s.id)),
-);
-const STONES = stoneTypes.filter((s) =>
-  products.some((p) => p.stoneType === s.id),
-);
-const GEMS = gems.filter((g) =>
-  products.some(
-    (p) => p.gem === g.id || p.colours?.some((c) => `${c}-diamond` === g.id),
-  ),
-);
-const FAMILIES = metalFamilies.filter((m) =>
-  products.some((p) =>
-    p.metals.some((id) => id === m.id || id.endsWith(`-${m.id}`)),
-  ),
-);
-
-type Sort = "featured" | "price-asc" | "price-desc" | "new" | "carat";
+type Sort = "featured" | "price-asc" | "price-desc" | "new";
 
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
@@ -58,14 +47,28 @@ type AiState = {
   query?: string;
 };
 
-export function ShopView({
-  fixedCategory,
-  withQuery = false,
-}: {
+type ShelfProps = {
   fixedCategory?: CategoryId;
   withQuery?: boolean;
-}) {
-  const params = useSearchParams();
+};
+
+/** The shelf, with the filters and search words named in the address. */
+export function ShopView(props: ShelfProps) {
+  return <Shelf {...props} params={useSearchParams()} />;
+}
+
+/** The first paint: the same shelf without filters, so its pieces are in the HTML. */
+export function ShopShelf(props: ShelfProps) {
+  return <Shelf {...props} params={NO_PARAMS} />;
+}
+
+const NO_PARAMS = new URLSearchParams();
+
+function Shelf({
+  fixedCategory,
+  withQuery = false,
+  params,
+}: ShelfProps & { params: URLSearchParams }) {
   const router = useRouter();
   const pathname = usePathname();
   const { market } = useStore();
@@ -75,10 +78,13 @@ export function ShopView({
 
   const q = withQuery ? (params.get("q") ?? "") : "";
   const wantAi = withQuery && params.get("ai") === "1";
+  const tone = params.get("tone");
   const f = {
     category: fixedCategory
       ? [fixedCategory]
       : (list(params.get("category")) as CategoryId[]),
+    type: list(params.get("type")) as TypeId[],
+    tone: tone === "white" || tone === "colour" ? (tone as Tone) : undefined,
     shape: list(params.get("shape")) as ShapeId[],
     stone: list(params.get("stone")) as StoneTypeId[],
     gem: list(params.get("gem")),
@@ -124,6 +130,8 @@ export function ShopView({
   const result = useMemo(() => {
     const manual: SearchFilters = {
       categories: f.category,
+      types: f.type,
+      tone: f.tone,
       shapes: f.shape,
       stoneTypes: f.stone,
       gems: f.gem,
@@ -136,23 +144,19 @@ export function ShopView({
     const base = useAi
       ? search(ai.query ?? "", { ...ai.filters, ...stripEmpty(manual) })
       : search(q, manual);
-    const wantsNatural =
-      f.stone.length > 0 && f.stone.every((s) => s.startsWith("natural"));
-    let items =
-      f.stone.length === 2 || f.stone.length > 3
-        ? base.results
-        : onePerDesign(base.results, wantsNatural);
-    if (f.ready) items = items.filter((p) => p.readyToShip);
-    const sorted = [...items];
+    const sorted = f.ready
+      ? base.results.filter((p) => p.readyToShip)
+      : [...base.results];
+    // Designs that are priced on request come after the priced ones.
     if (f.sort === "price-asc")
-      sorted.sort((a, b) => a.fromPrice - b.fromPrice);
+      sorted.sort(
+        (a, b) => (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity),
+      );
     if (f.sort === "price-desc")
-      sorted.sort((a, b) => b.fromPrice - a.fromPrice);
+      sorted.sort((a, b) => (b.fromPrice ?? 0) - (a.fromPrice ?? 0));
     if (f.sort === "new")
       sorted.sort((a, b) => Number(b.isNew) - Number(a.isNew));
-    if (f.sort === "carat") sorted.sort((a, b) => b.carat - a.carat);
-    if (f.sort === "featured" && !q)
-      sorted.sort((a, b) => Number(b.bestseller) - Number(a.bestseller));
+    if (f.sort === "featured" && !q && !useAi) sorted.sort(byFeatured);
     return { ...base, results: sorted };
   }, [params.toString(), q, ai, fixedCategory]);
 
@@ -171,8 +175,42 @@ export function ShopView({
         : [...current, value],
     );
 
+  // A short list in colour shows every stone colour as a card of its own.
+  const spread =
+    f.tone === "colour" && f.gem.length === 0 && result.results.length < 10;
+  const cards: { p: Product; colour?: StoneColour }[] = spread
+    ? result.results.flatMap((p) =>
+        (p.colours ?? []).map((colour) => ({ p, colour })),
+      )
+    : result.results.map((p) => ({
+        p,
+        // Show the piece in the stone that was picked, or named in the search.
+        colour: colourIn(p, f.gem.length > 0 ? f.gem : result.stones),
+      }));
+
+  const found = result.results.length;
+  const count = `${found} ${found === 1 ? "design" : "designs"}${cards.length > found ? ", shown in every colour" : ""}`;
+
+  // Only offer what the pieces in view can actually be made in.
+  const range = fixedCategory
+    ? products.filter((p) => p.category === fixedCategory)
+    : products;
+  const shapeOptions = shapes.filter((x) =>
+    range.some((p) => p.shapes.includes(x.id) || p.also.includes(x.id)),
+  );
+  const stoneOptions = stoneTypes.filter((x) =>
+    range.some((p) => p.stoneTypes.includes(x.id)),
+  );
+  const gemOptions = gems.filter((g) =>
+    range.some((p) => p.gems.includes(g.id)),
+  );
+  // One category in view: offer its kinds of piece.
+  const single = f.category.length === 1 ? categoryById[f.category[0]] : null;
+
   const activeCount =
     (fixedCategory ? 0 : f.category.length) +
+    f.type.length +
+    (f.tone ? 1 : 0) +
     f.shape.length +
     f.stone.length +
     f.gem.length +
@@ -180,6 +218,14 @@ export function ShopView({
     f.karat.length +
     (f.min || f.max ? 1 : 0) +
     (f.ready ? 1 : 0);
+
+  const pickCategory = (id?: CategoryId) => {
+    const next = new URLSearchParams(params.toString());
+    next.delete("type");
+    if (id && !f.category.includes(id)) next.set("category", id);
+    else next.delete("category");
+    router.replace(`${pathname}?${next.toString()}`, { scroll: false });
+  };
 
   const clearAll = () => {
     const next = new URLSearchParams();
@@ -191,7 +237,7 @@ export function ShopView({
 
   const filters = (
     <div className="space-y-8">
-      {!fixedCategory && (
+      {withQuery && (
         <FilterGroup title="Category">
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
@@ -200,7 +246,7 @@ export function ShopView({
                 type="button"
                 className="chip"
                 aria-pressed={f.category.includes(c.id)}
-                onClick={() => toggle("category", f.category, c.id)}
+                onClick={() => pickCategory(c.id)}
               >
                 {c.label}
               </button>
@@ -210,7 +256,7 @@ export function ShopView({
       )}
       <FilterGroup title="Shape">
         <div className="grid grid-cols-5 gap-x-1 gap-y-2">
-          {SHAPES.map((s) => (
+          {shapeOptions.map((s) => (
             <button
               key={s.id}
               type="button"
@@ -225,10 +271,10 @@ export function ShopView({
           ))}
         </div>
       </FilterGroup>
-      {STONES.length > 1 && (
-        <FilterGroup title="Stone">
+      {stoneOptions.length > 1 && (
+        <FilterGroup title="Lab-grown or natural">
           <div className="flex flex-wrap gap-2">
-            {STONES.map((s) => (
+            {stoneOptions.map((s) => (
               <button
                 key={s.id}
                 type="button"
@@ -242,9 +288,9 @@ export function ShopView({
           </div>
         </FilterGroup>
       )}
-      <FilterGroup title="Diamond colour">
-        <div className="grid grid-cols-5 gap-x-1 gap-y-2">
-          {GEMS.map((g) => (
+      <FilterGroup title="Stone">
+        <div className="grid grid-cols-4 gap-x-1 gap-y-3">
+          {gemOptions.map((g) => (
             <button
               key={g.id}
               type="button"
@@ -254,18 +300,14 @@ export function ShopView({
               title={g.label}
             >
               <GemIcon gem={g.id} className="h-10 w-10" />
-              <span className="leading-tight">
-                {g.id === "diamond"
-                  ? "White"
-                  : g.label.replace(/ (Sapphire|Diamond)$/, "")}
-              </span>
+              <span className="leading-tight">{g.label}</span>
             </button>
           ))}
         </div>
       </FilterGroup>
       <FilterGroup title="Metal">
         <div className="flex flex-wrap gap-4">
-          {FAMILIES.map((m) => (
+          {metalFamilies.map((m) => (
             <button
               key={m.id}
               type="button"
@@ -375,6 +417,45 @@ export function ShopView({
         </div>
       )}
 
+      {!withQuery && (
+        <div className="mb-10 space-y-6">
+          <ToneSwitch
+            value={f.tone ?? "all"}
+            onChange={(v) => setParam("tone", v === "all" ? undefined : v)}
+            className="mx-auto"
+          />
+          {!fixedCategory && (
+            <ChipRow
+              label="Category"
+              all="All jewellery"
+              options={categories}
+              value={f.category}
+              onAll={() => pickCategory()}
+              onPick={(id) => pickCategory(id as CategoryId)}
+            />
+          )}
+          {single && (
+            <ChipRow
+              label="Kind of piece"
+              all={`All ${single.label.toLowerCase()}`}
+              options={single.types.filter((t) =>
+                products.some(
+                  (p) =>
+                    p.category === single.id &&
+                    p.type === t.id &&
+                    (!f.tone || p.tone === f.tone),
+                ),
+              )}
+              value={f.type}
+              onAll={() => setParam("type", undefined)}
+              onPick={(id) =>
+                setParam("type", f.type.includes(id as TypeId) ? undefined : id)
+              }
+            />
+          )}
+        </div>
+      )}
+
       <div className="sticky top-[72px] z-30 -mx-4 mb-6 flex items-center justify-between gap-3 border-y border-line bg-ivory/95 px-4 py-3 backdrop-blur lg:hidden">
         <button type="button" onClick={() => setDrawer(true)} className="chip">
           <SlidersHorizontal className="h-4 w-4" aria-hidden /> Filters{" "}
@@ -407,10 +488,7 @@ export function ShopView({
 
         <section aria-label="Products">
           <div className="mb-5 hidden items-center justify-between lg:flex">
-            <p className="text-sm text-muted">
-              {result.results.length}{" "}
-              {result.results.length === 1 ? "design" : "designs"}
-            </p>
+            <p className="text-sm text-muted">{count}</p>
             <SortSelect
               value={f.sort}
               onChange={(v) =>
@@ -418,9 +496,7 @@ export function ShopView({
               }
             />
           </div>
-          <p className="mb-4 text-sm text-muted lg:hidden">
-            {result.results.length} designs
-          </p>
+          <p className="mb-4 text-sm text-muted lg:hidden">{count}</p>
           {result.results.length === 0 ? (
             <div className=" bg-white p-10 text-center">
               <p className="font-display text-3xl">Nothing matches just yet</p>
@@ -443,21 +519,26 @@ export function ShopView({
             </div>
           ) : (
             <>
+              <h2 className="sr-only">Designs</h2>
               <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3">
-                {result.results.slice(0, shown).map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                {cards.slice(0, shown).map(({ p, colour }) => (
+                  <ProductCard
+                    key={`${p.id}-${colour ?? ""}`}
+                    product={p}
+                    colour={colour}
+                  />
                 ))}
               </div>
-              {shown < result.results.length && (
+              {shown < cards.length && (
                 <div className="mt-12 flex flex-col items-center gap-3">
                   <p className="text-xs text-muted">
-                    Showing {shown} of {result.results.length}
+                    Showing {shown} of {cards.length}
                   </p>
                   <div className="h-1 w-48 overflow-hidden rounded bg-line">
                     <div
                       className="h-full bg-maroon"
                       style={{
-                        width: `${(shown / result.results.length) * 100}%`,
+                        width: `${(shown / cards.length) * 100}%`,
                       }}
                     />
                   </div>
@@ -534,6 +615,50 @@ function stripEmpty(f: SearchFilters): SearchFilters {
   ) as SearchFilters;
 }
 
+/** One line of choices above the grid; it scrolls sideways on a phone. */
+function ChipRow({
+  label,
+  all,
+  options,
+  value,
+  onAll,
+  onPick,
+}: {
+  label: string;
+  all: string;
+  options: { id: string; label: string }[];
+  value: string[];
+  onAll: () => void;
+  onPick: (id: string) => void;
+}) {
+  return (
+    <fieldset className="scrollbar-none -mx-4 min-w-0 overflow-x-auto px-4">
+      <legend className="sr-only">{label}</legend>
+      <div className="mx-auto flex w-max gap-6 lg:gap-8">
+        <button
+          type="button"
+          className="chip whitespace-nowrap"
+          aria-pressed={value.length === 0}
+          onClick={onAll}
+        >
+          {all}
+        </button>
+        {options.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            className="chip whitespace-nowrap"
+            aria-pressed={value.includes(o.id)}
+            onClick={() => onPick(o.id)}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function FilterGroup({
   title,
   children,
@@ -562,13 +687,12 @@ function SortSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Sort)}
-        className="h-10 rounded-full border border-line bg-white px-3 text-sm"
+        className="h-10 border border-line bg-white px-3 text-sm"
       >
         <option value="featured">Featured</option>
-        <option value="new">New arrivals</option>
+        <option value="new">New designs</option>
         <option value="price-asc">Price: low to high</option>
         <option value="price-desc">Price: high to low</option>
-        <option value="carat">Carat: high to low</option>
       </select>
     </label>
   );

@@ -10,8 +10,8 @@ export type TradeItem = {
   name: string;
   sku: string;
   category: string;
+  tone: string;
   stone: string;
-  stoneType: string;
   carat: number;
   image: string;
   alt: string;
@@ -35,7 +35,7 @@ export function TradeCatalogue({ items }: { items: TradeItem[] }) {
     return items.filter(
       (i) =>
         (cat === "all" || i.category === cat) &&
-        (stone === "all" || i.stoneType.startsWith(stone)) &&
+        (stone === "all" || i.tone === stone) &&
         (!needle ||
           i.name.toLowerCase().includes(needle) ||
           i.sku.toLowerCase().includes(needle)),
@@ -71,9 +71,9 @@ export function TradeCatalogue({ items }: { items: TradeItem[] }) {
           aria-label="Stone"
           className="field w-auto"
         >
-          <option value="all">Lab-grown and natural</option>
-          <option value="lab">Lab-grown only</option>
-          <option value="natural">Natural only</option>
+          <option value="all">White and colour</option>
+          <option value="white">White diamonds</option>
+          <option value="colour">Colour</option>
         </select>
         <span className="ml-auto text-sm text-muted">
           {list.length} designs

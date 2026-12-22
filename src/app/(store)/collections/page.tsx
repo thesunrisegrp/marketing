@@ -7,7 +7,7 @@ import { collectionList } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Eight signature collections, from Aurora solitaires to Celeste gemstones, each handcrafted by Aurevane.",
+    "Ten signature collections, from Aurora solitaires to Celeste coloured stones, each handcrafted by Aurevane.",
   alternates: { canonical: "/collections" },
 };
 
@@ -16,28 +16,33 @@ export default function CollectionsPage() {
     <>
       <PageHero
         crumbs={[{ label: "Collections" }]}
-        eyebrow="50 collections"
+        eyebrow={`${collectionList.length} collections`}
         title="Stories told in gold"
         intro="Each collection is named for something we love: a flower, a piece of sky, a family memory. Every design inside it is an original from our workshop."
       />
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-12 md:grid-cols-3 lg:grid-cols-5 lg:px-8">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-10 px-4 py-14 md:grid-cols-5 lg:gap-x-5 lg:px-10">
         {collectionList.map((c) => {
-          const p = c.products[0];
           return (
             <Link
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className="group bg-white p-3 ring-1 ring-line transition hover:ring-ink/40"
+              className="group block"
             >
-              <div className="relative aspect-square overflow-hidden bg-champagne">
+              <div className="relative aspect-[4/5] overflow-hidden bg-champagne">
                 <ProductImage
-                  product={p}
+                  product={c.cover}
+                  sizes="(min-width: 1440px) 270px, (min-width: 768px) 19vw, 50vw"
                   className="transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <p className="mt-3 font-display text-2xl text-ink">{c.name}</p>
-              <p className="line-clamp-2 text-xs text-muted first-letter:uppercase">
+              <p className="mt-4 font-display text-2xl text-ink md:text-xl lg:text-2xl">
+                {c.name}
+              </p>
+              <p className="mt-1 text-sm leading-snug text-muted first-letter:uppercase md:text-[0.8rem] lg:text-sm">
                 {c.meaning}
+              </p>
+              <p className="mt-2 text-[0.66rem] uppercase tracking-[0.2em] text-muted">
+                {c.products.length} designs
               </p>
             </Link>
           );
