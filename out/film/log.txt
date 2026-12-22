@@ -1,0 +1,49 @@
+== stills
+31291157 original 200 25353257 https://videos.pexels.com/video-files/31291157/13361143_2160_3840_60fps.mp4
+31405445 original 200 17434384 https://videos.pexels.com/video-files/31405445/13399095_2160_3840_60fps.mp4
+20594247 original 200 10505766 https://videos.pexels.com/video-files/20594247/20594247-hd_1080_1920_60fps.mp4
+31291163 original 200 16759383 https://videos.pexels.com/video-files/31291163/13361127_2160_3840_60fps.mp4
+31291134 original 200 60910998 https://videos.pexels.com/video-files/31291134/13361161_2160_3840_60fps.mp4
+31405448 original 200 23750048 https://videos.pexels.com/video-files/31405448/13399105_2160_3840_60fps.mp4
+31291145 original 200 29033257 https://videos.pexels.com/video-files/31291145/13361149_2160_3840_60fps.mp4
+== grabs
+== scout
+== final
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v2.3.0
+Svt[info]: SVT [build]  :	GCC 15.2.0	 64 bit
+Svt[info]: -------------------------------------------
+Svt[info]: Level of Parallelism: 3
+Svt[info]: Number of PPCS 74
+Svt[info]: [asm level on system : up to avx512]
+Svt[info]: [asm level selected : up to avx512]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 1920 / 1080 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 10 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 4 / VQ / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 120 / 32 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: film grain synth / denoising / level 				: 1 / 0 / 6
+Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v2.3.0
+Svt[info]: SVT [build]  :	GCC 15.2.0	 64 bit
+Svt[info]: -------------------------------------------
+Svt[info]: Level of Parallelism: 3
+Svt[info]: Number of PPCS 74
+Svt[info]: [asm level on system : up to avx512]
+Svt[info]: [asm level selected : up to avx512]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 1080 / 1920 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 10 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 4 / VQ / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 120 / 32 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: film grain synth / denoising / level 				: 1 / 0 / 6
+Svt[info]: -------------------------------------------
+wide 1362 frames 45.4 seconds
+tall 1362 frames 45.4 seconds
