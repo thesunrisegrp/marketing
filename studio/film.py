@@ -266,12 +266,12 @@ def final(only=None):
         cv2.imwrite(f"{OUT}/check-{name}.jpg", np.vstack([np.hstack(sheet[k:k + cols]) for k in range(0, len(sheet), cols)]),
                     [cv2.IMWRITE_JPEG_QUALITY, 85])
         print(name, n, "frames", n / FPS, "seconds")
-        rate = {"wide": ("5200k", "10400k"), "tall": ("4600k", "9200k")}[name]
+        rate = {"wide": ("4200k", "8400k"), "tall": ("3800k", "7600k")}[name]
         subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libx264", "-preset", "veryslow",
-                               "-crf", "21", "-maxrate", rate[0], "-bufsize", rate[1], "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+                               "-crf", "23", "-maxrate", rate[0], "-bufsize", rate[1], "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
                                "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1", "-g", "60",
                                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.mp4"])
-        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", "31",
+        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", "36",
                                "-pix_fmt", "yuv420p10le", "-svtav1-params", "tune=0:film-grain=6:film-grain-denoise=0", "-g", "120",
                                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.av1.mp4"])
 
@@ -306,7 +306,7 @@ def looksheets():
 
 
 def loops():
-    """studio/loops.csv: name, id, start, end, width, height, windows (x y w; ...), gain, warmth, saturation, contrast."""
+    """studio/loops.csv: name, id, start, end, width, height, windows (x y w; ...), gain, warmth, saturation, contrast, speed."""
     os.makedirs("out/loops", exist_ok=True)
     for r in LOOPS:
         name, cid, t0, t1, size = r[0], r[1], float(r[2]), float(r[3]), (int(r[4]), int(r[5]))
@@ -315,7 +315,7 @@ def loops():
         g = {"gain": float(r[7] or 1), "wb": (1 + warm, 1.0, 1 - warm), "sat": float(r[9] or 1), "contrast": float(r[10] or 0.22), "sharp": 0.25}
         path = f"{CLIPS}/{cid}.mp4"
         w, h, src, _ = probe(path)
-        rate = src / 2 if src > 45 else src
+        rate = (src / 2 if src > 45 else src) * (float(r[11]) if len(r) > 11 else 1)
         n = int(round((t1 - t0) * src))
         fade = int(round(rate * 0.8))
         lut = look(g)
