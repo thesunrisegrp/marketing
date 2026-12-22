@@ -101,3 +101,13 @@ export const films = {
 } satisfies Record<string, ModelFilm>;
 
 export const heroFilms = [films.luxuryIndoors, films.closeUp, films.blackDress];
+
+/** The 30-second homepage reel: five clips of six seconds each. */
+export const heroReel = [
+  films.luxuryIndoors,
+  films.closeUp,
+  films.blackDress,
+  films.modelPose,
+  films.eveningPose,
+];
+export const HERO_SECONDS = 6;
