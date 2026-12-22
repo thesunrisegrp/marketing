@@ -86,10 +86,39 @@ ROOM = C.room(0.24, 13, 0.85, top=1.15)
 DISSOLVE, START = 22, 100
 
 
+def satin(im):
+    """Smooths the leather, whose grain is finer than a film picture can hold
+    and would crawl from one picture to the next, and deepens its red a little.
+    The ring, the gold line and the cream lining stay as they are."""
+    import cv2
+
+    f = im.astype(np.float32)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    red = ((r - g > 8) & (abs(g - b) < 16) & (r < 150)).astype(np.uint8)
+
+    def area(size, inset):
+        m = cv2.morphologyEx(red, cv2.MORPH_OPEN, np.ones((size, size), np.uint8))
+        m = cv2.erode(m, np.ones((inset, inset), np.uint8))
+        return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.3)[..., None]
+
+    # a guided filter: flat where the picture is nearly flat, untouched at edges
+    def box(a):
+        return cv2.boxFilter(a, -1, (27, 27))
+
+    mean = box(f)
+    var = (box(f * f) - mean * mean).max(2, keepdims=True)
+    keep = np.repeat(var / (var + 70.0), 3, 2)
+    f += (box(keep) * f + box((1 - keep) * mean) - f) * area(13, 3)
+    grey = (f @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+    deep = (grey + (f - grey) * 1.2) * np.array([1.0, 0.94, 0.98], np.float32)
+    f += (deep - f) * area(5, 1)
+    return np.clip(f + 0.5, 0, 255).astype(np.uint8)
+
+
 def loop(folder):
     """The pictures in the order they are seen."""
     def pic(i):
-        return np.asarray(Image.open(os.path.join(folder, "%04d.png" % i)).convert("RGB"))
+        return satin(np.asarray(Image.open(os.path.join(folder, "%04d.png" % i)).convert("RGB")))
 
     last = FRAMES - DISSOLVE
     for i in range(START, last):
