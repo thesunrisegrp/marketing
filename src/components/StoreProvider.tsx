@@ -8,8 +8,8 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { MetalId, Origin, ShapeId, StoneColour } from "@/lib/catalog";
-import { type CurrencyCode, currencies, formatPrice } from "@/lib/currency";
+import type { MetalId, ShapeId } from "@/lib/catalog";
+import { formatPrice } from "@/lib/currency";
 import {
   MARKET_COOKIE,
   type Market,
@@ -22,10 +22,10 @@ export type BagItem = {
   slug: string;
   metal: MetalId;
   shape?: ShapeId;
+  /** Carat weight, as listed or as asked for. */
   carat?: number;
-  colour?: StoneColour;
-  /** Lab-grown or natural, where the piece offers both. */
-  origin?: Origin;
+  /** Gem id in lib/stones.ts. */
+  stone: string;
   size?: string;
   engraving?: string;
   qty: number;
@@ -34,10 +34,8 @@ export type BagItem = {
 type StoreState = {
   bag: BagItem[];
   wishlist: string[];
-  currency: CurrencyCode;
   market: Market;
   ready: boolean;
-  setCurrency: (c: CurrencyCode) => void;
   setMarket: (m: MarketId) => void;
   addToBag: (item: Omit<BagItem, "key" | "qty">) => void;
   updateQty: (key: string, qty: number) => void;
@@ -51,7 +49,7 @@ type StoreState = {
 };
 
 const StoreContext = createContext<StoreState | null>(null);
-const KEY = "aurevane-store-v1";
+const KEY = "aurevane-store-v2";
 
 function cookieMarket(): MarketId | null {
   if (typeof document === "undefined") return null;
@@ -59,22 +57,9 @@ function cookieMarket(): MarketId | null {
   return m && m[1] in marketById ? (m[1] as MarketId) : null;
 }
 
-function guessCurrency(): CurrencyCode {
-  const fromIp = cookieMarket();
-  if (fromIp) return marketById[fromIp].currency;
-  if (typeof navigator === "undefined") return "USD";
-  const lang = navigator.language || "en-US";
-  if (lang.endsWith("GB")) return "GBP";
-  if (lang.endsWith("AU")) return "AUD";
-  if (lang.endsWith("AE") || lang.startsWith("ar")) return "AED";
-  if (lang.startsWith("it")) return "EUR";
-  return "USD";
-}
-
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [bag, setBag] = useState<BagItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
-  const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
   const [marketId, setMarketId] = useState<MarketId>("us");
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -88,11 +73,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (Array.isArray(data.wishlist)) setWishlist(data.wishlist);
         if (data.market && data.market in marketById) setMarketId(data.market);
         else setMarketId(cookieMarket() ?? "us");
-        if (data.currency && data.currency in currencies)
-          setCurrencyState(data.currency);
-        else setCurrencyState(guessCurrency());
       } else {
-        setCurrencyState(guessCurrency());
         setMarketId(cookieMarket() ?? "us");
       }
     } catch {
@@ -105,9 +86,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (!ready) return;
     localStorage.setItem(
       KEY,
-      JSON.stringify({ bag, wishlist, currency, market: marketId }),
+      JSON.stringify({ bag, wishlist, market: marketId }),
     );
-  }, [bag, wishlist, currency, marketId, ready]);
+  }, [bag, wishlist, marketId, ready]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -118,15 +99,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     () => ({
       bag,
       wishlist,
-      currency,
       market: marketById[marketId],
       ready,
       toast,
       showToast,
-      setCurrency: setCurrencyState,
       setMarket: (m: MarketId) => {
         setMarketId(m);
-        setCurrencyState(marketById[m].currency);
         // biome-ignore lint/suspicious/noDocumentCookie: remember the visitor's choice for the server too
         document.cookie = `${MARKET_COOKIE}=${m}; path=/; max-age=31536000; samesite=lax`;
       },
@@ -136,8 +114,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           item.metal,
           item.shape ?? "",
           item.carat ?? "",
-          item.colour ?? "",
-          item.origin ?? "",
+          item.stone,
           item.size ?? "",
           item.engraving ?? "",
         ].join("|");
@@ -168,10 +145,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         });
       },
       isWished: (slug) => wishlist.includes(slug),
-      price: (usd) =>
-        formatPrice(usd * marketById[marketId].priceFactor, currency),
+      price: (usd) => formatPrice(usd, marketId !== "us"),
     }),
-    [bag, wishlist, currency, marketId, ready, toast, showToast],
+    [bag, wishlist, marketId, ready, toast, showToast],
   );
 
   return (

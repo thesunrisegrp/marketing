@@ -29,7 +29,7 @@ function Inner() {
         showToast("Link copied");
       }
     } catch {
-      // Sharing cancelled.
+      // Sharing canceled.
     }
   };
 

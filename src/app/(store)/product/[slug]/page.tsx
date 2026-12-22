@@ -8,15 +8,16 @@ import { ProductDetail, ProductView } from "@/components/ProductDetail";
 import {
   byFeatured,
   categoryById,
+  DELIVERY_DAYS,
   gemById,
   metalById,
   type Product,
   productBySlug,
   products,
   shapeLabel,
-  stoneLabel,
   stoneLine,
 } from "@/lib/catalog";
+import { scenesFor } from "@/lib/scenes";
 import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -25,6 +26,8 @@ export function generateStaticParams() {
 
 /** Countries we deliver to, for shipping and returns structured data. */
 const SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "AE", "IT"];
+/** Days on the road at most, within our delivery guarantee. */
+const TRANSIT_DAYS = 5;
 /** Countries with a prepaid return label (see the returns policy). */
 const FREE_RETURN_COUNTRIES = ["US", "GB", "AU", "AE", "IT"];
 
@@ -80,9 +83,7 @@ function offerFor(p: Product, fromPrice: number) {
         ...p.variants.flatMap((v) => Object.values(v.prices) as number[]),
       ),
     },
-    availability: p.readyToShip
-      ? "https://schema.org/InStock"
-      : "https://schema.org/MadeToOrder",
+    availability: "https://schema.org/MadeToOrder",
     itemCondition: "https://schema.org/NewCondition",
     url,
     seller: { "@id": `${site.url}/#organization` },
@@ -101,14 +102,14 @@ function offerFor(p: Product, fromPrice: number) {
         "@type": "ShippingDeliveryTime",
         handlingTime: {
           "@type": "QuantitativeValue",
-          minValue: p.readyToShip ? 1 : p.leadDays,
-          maxValue: p.readyToShip ? 3 : p.leadDays + 5,
+          minValue: 5,
+          maxValue: DELIVERY_DAYS - TRANSIT_DAYS,
           unitCode: "DAY",
         },
         transitTime: {
           "@type": "QuantitativeValue",
-          minValue: 3,
-          maxValue: 7,
+          minValue: 2,
+          maxValue: TRANSIT_DAYS,
           unitCode: "DAY",
         },
       },
@@ -133,7 +134,7 @@ function relatedTo(p: Product) {
     (x.type === p.type ? 2 : 0) +
     (x.tone === p.tone ? 2 : 0) +
     (x.collection === p.collection ? 1 : 0) +
-    (x.gems[0] === p.gems[0] ? 1 : 0);
+    (x.stone === p.stone ? 1 : 0);
   return others.sort((a, b) => score(b) - score(a)).slice(0, 4);
 }
 
@@ -147,6 +148,7 @@ export default async function ProductPage({
   if (!p) notFound();
   const cat = categoryById[p.category];
   const related = relatedTo(p);
+  const scenes = scenesFor(p);
   const url = `${site.url}/product/${p.slug}`;
 
   return (
@@ -168,12 +170,7 @@ export default async function ProductPage({
               {
                 "@type": "PropertyValue",
                 name: "Stone",
-                value: p.stoneTypes.map(stoneLabel).join(", "),
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Gemstone",
-                value: p.gems.map((g) => gemById[g].label).join(", "),
+                value: p.stones.map((s) => gemById[s].label).join(", "),
               },
               {
                 "@type": "PropertyValue",
@@ -232,8 +229,10 @@ export default async function ProductPage({
           ]}
         />
         <div className="mt-6">
-          <Suspense fallback={<ProductView product={p} firstPaint />}>
-            <ProductDetail product={p} />
+          <Suspense
+            fallback={<ProductView product={p} scenes={scenes} firstPaint />}
+          >
+            <ProductDetail product={p} scenes={scenes} />
           </Suspense>
         </div>
       </div>
