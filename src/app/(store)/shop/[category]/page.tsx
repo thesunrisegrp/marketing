@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { ShopView } from "@/components/ShopView";
+import { ShopShelf, ShopView } from "@/components/ShopView";
 import {
   byFeatured,
   type CategoryId,
@@ -74,7 +74,7 @@ export default async function CategoryPage({
         photo={photos[cat.id]}
       />
       <div className="pt-8">
-        <Suspense>
+        <Suspense fallback={<ShopShelf fixedCategory={cat.id} />}>
           <ShopView fixedCategory={cat.id} />
         </Suspense>
       </div>

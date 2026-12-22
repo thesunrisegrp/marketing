@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
-import { ShopView } from "@/components/ShopView";
+import { ShopShelf, ShopView } from "@/components/ShopView";
 import { products } from "@/lib/catalog";
 import { photos } from "@/lib/photos";
 
@@ -23,7 +23,7 @@ export default function ShopPage() {
         intro={`${products.length} designs in white diamonds and in colour, with lab-grown or natural stones. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver.`}
       />
       <div className="pt-8">
-        <Suspense>
+        <Suspense fallback={<ShopShelf />}>
           <ShopView />
         </Suspense>
       </div>

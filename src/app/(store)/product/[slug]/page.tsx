@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductDetail } from "@/components/ProductDetail";
+import { ProductDetail, ProductView } from "@/components/ProductDetail";
 import {
   byFeatured,
   categoryById,
@@ -230,7 +230,7 @@ export default async function ProductPage({
           ]}
         />
         <div className="mt-6">
-          <Suspense>
+          <Suspense fallback={<ProductView product={p} firstPaint />}>
             <ProductDetail product={p} />
           </Suspense>
         </div>

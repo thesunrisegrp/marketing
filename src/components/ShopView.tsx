@@ -47,14 +47,28 @@ type AiState = {
   query?: string;
 };
 
-export function ShopView({
-  fixedCategory,
-  withQuery = false,
-}: {
+type ShelfProps = {
   fixedCategory?: CategoryId;
   withQuery?: boolean;
-}) {
-  const params = useSearchParams();
+};
+
+/** The shelf, with the filters and search words named in the address. */
+export function ShopView(props: ShelfProps) {
+  return <Shelf {...props} params={useSearchParams()} />;
+}
+
+/** The first paint: the same shelf without filters, so its pieces are in the HTML. */
+export function ShopShelf(props: ShelfProps) {
+  return <Shelf {...props} params={NO_PARAMS} />;
+}
+
+const NO_PARAMS = new URLSearchParams();
+
+function Shelf({
+  fixedCategory,
+  withQuery = false,
+  params,
+}: ShelfProps & { params: URLSearchParams }) {
   const router = useRouter();
   const pathname = usePathname();
   const { market } = useStore();

@@ -93,15 +93,40 @@ const zoom: Record<CategoryId, string> = {
   pendants: "origin-[50%_62%]",
 };
 
-export function ProductDetail({ product: p }: { product: Product }) {
+/** The piece, opened in the stone and metal named in the address. */
+export function ProductDetail({ product }: { product: Product }) {
   const params = useSearchParams();
-  const initial = (params.get("metal") as MetalId) || p.defaultMetal;
+  return (
+    <ProductView
+      product={product}
+      askedMetal={params.get("metal")}
+      askedStone={params.get("stone")}
+    />
+  );
+}
+
+/**
+ * The product page itself. It is also the first paint: rendered without the
+ * address, it puts the words, price and picture of the piece in the HTML.
+ */
+export function ProductView({
+  product: p,
+  askedMetal,
+  askedStone,
+  firstPaint = false,
+}: {
+  product: Product;
+  askedMetal?: string | null;
+  askedStone?: string | null;
+  firstPaint?: boolean;
+}) {
+  const initial = (askedMetal as MetalId) || p.defaultMetal;
   const [metal, setMetal] = useState<MetalId>(
     p.metals.includes(initial) ? initial : p.defaultMetal,
   );
   const [view, setView] = useState<0 | 1 | 2>(0);
   const [shape, setShape] = useState<ShapeId>(p.shape);
-  const asked = params.get("stone") as StoneColour | null;
+  const asked = askedStone as StoneColour | null | undefined;
   const [colour, setColour] = useState<StoneColour | undefined>(
     asked && p.colours?.includes(asked) ? asked : p.defaultColour,
   );
@@ -570,9 +595,13 @@ export function ProductDetail({ product: p }: { product: Product }) {
                 {p.readyToShip
                   ? "Ready to ship."
                   : `Handcrafted to order in about ${p.leadDays} working days.`}{" "}
-                Estimated dispatch{" "}
-                <strong suppressHydrationWarning>{ships}</strong>, fully
-                insured.
+                {firstPaint ? (
+                  "Fully insured delivery."
+                ) : (
+                  <>
+                    Estimated dispatch <strong>{ships}</strong>, fully insured.
+                  </>
+                )}
               </span>
             </li>
             <li className="flex gap-3">
