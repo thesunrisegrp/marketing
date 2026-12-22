@@ -44,13 +44,13 @@ COLOURS = {
     "topaz": ((0.95, 0.21, 0.06), L.gem_ior(1.62)),
     "morganite": ((0.01, 0.24, 0.20), L.gem_ior(1.62)),
     "garnet": ((0.36, 2.40, 2.20), L.gem_ior(1.75)),
-    "citrine": ((0.03, 0.34, 1.50), L.gem_ior(1.62)),
+    "citrine": ((0.06, 0.62, 2.20), L.gem_ior(1.62)),
     "peridot": ((0.45, 0.06, 1.3), L.gem_ior(1.67)),
     "pink-sapphire": ((0.05, 0.85, 0.36), L.gem_ior(1.765)),
     "tourmaline": ((0.09, 1.12, 0.50), L.gem_ior(1.65)),
 }
 # Rich colours are lit with more contrast; pale stones would only turn grey.
-RICH = {"ruby", "sapphire", "emerald", "amethyst", "tanzanite", "garnet", "citrine", "topaz", "pink-sapphire", "tourmaline"}
+RICH = {"ruby", "sapphire", "emerald", "amethyst", "tanzanite", "garnet", "topaz", "pink-sapphire", "tourmaline"}
 
 
 # Leather, cloth and paper: colour (linear light), softness of the shine, and

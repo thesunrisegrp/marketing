@@ -60,6 +60,9 @@ def what(name):
 DEEP, CLEAR, PALE = (0.07, 1.5, 1.35), (0.18, 1.3, 1.20), (0.38, 1.1, 1.12)
 MOOD = {"blue": CLEAR, "orange": CLEAR, "topaz": CLEAR, "aquamarine": PALE, "morganite": PALE, "pink": PALE, "yellow": PALE}
 
+# A loose citrine is seen straight through, so it needs less colour than in a ring.
+S.COLOURS["citrine"] = ((0.03, 0.34, 1.50), S.COLOURS["citrine"][1])
+
 # The face of a gemstone mirrors only its own two lamps, below.
 L.VEIL = L.LAMP = 1.0
 
