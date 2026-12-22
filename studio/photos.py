@@ -110,4 +110,24 @@ def final():
         cv2.imwrite(f"{OUT}/check-{k // 12}.jpg", np.vstack([np.hstack(small[j:j + 4]) for j in range(k, min(k + 12, len(small)), 4)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
-{"photosheets": sheets, "photofinal": final}[sys.argv[1]]()
+def raw():
+    """studio/raw.txt: id, width (0 = the original), and an optional crop in fractions."""
+    os.makedirs("out/raw", exist_ok=True)
+    for l in open("studio/raw.txt"):
+        if not l.strip() or l.startswith("#"):
+            continue
+        pid, w, *box = l.split()
+        im = get(pid, None)
+        if im is None:
+            continue
+        h0, w0 = im.shape[:2]
+        if box:
+            x0, y0, x1, y1 = map(float, box)
+            im = im[int(y0 * h0):int(y1 * h0), int(x0 * w0):int(x1 * w0)]
+        if int(w) and im.shape[1] > int(w):
+            im = cv2.resize(im, (int(w), round(im.shape[0] * int(w) / im.shape[1])), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(f"out/raw/{pid}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 93])
+        print(pid, f"{w0}x{h0} ->", im.shape[1], "x", im.shape[0])
+
+
+{"photosheets": sheets, "photofinal": final, "photoraw": raw}[sys.argv[1]]()
