@@ -1,21 +1,10 @@
-import {
-  byFeatured,
-  categoryById,
-  metalById,
-  products,
-  stoneLine,
-} from "./catalog";
-import {
-  isPriced,
-  leadTime,
-  moq,
-  type PricedProduct,
-  tradePrice,
-} from "./trade";
+import { byFeatured, categoryById, metalById, products } from "./catalog";
+import { isPriced, leadTime, moq, type PricedProduct } from "./trade";
 
 /**
- * Public stockist program: what a store sees before it has a login.
- * Every figure here is indicative and still to be confirmed by Aurevane.
+ * Public stockist program: what a store sees before it has a login. Trade
+ * prices are never shown here, only in the catalog of a signed-in retailer.
+ * Every figure is indicative and still to be confirmed by Aurevane.
  */
 
 export const whyStock = [
@@ -48,7 +37,7 @@ export const whyStock = [
 export const termsAtAGlance = [
   ["First order", "From US$3,000, mixed designs allowed"],
   ["Re-orders", "From US$1,000, or a single piece for special orders"],
-  ["Minimum per design", "1 to 6 pieces, shown on the line sheet"],
+  ["Minimum per design", "1 to 6 pieces, shown beside each design"],
   ["Volume breaks", "5% off at 10 pieces, 10% off at 25 pieces"],
   ["Payment", "50% with order, 50% before shipment. Net 30 after three orders"],
   ["Shipping", "Insured door to door. DAP by default, DDP on request"],
@@ -66,39 +55,33 @@ export const dutyNote =
 export const termsNote =
   "Indicative terms for this preview. Final terms are confirmed in writing with each approved partner.";
 
-/** The twenty priced designs shown on the sample line sheet and in the lookbook. */
-export function lineSheet(): PricedProduct[] {
+/** Twenty priced designs for a first look, also in the printable lookbook. */
+export function starters(): PricedProduct[] {
   const ranked = products.filter(isPriced).sort(byFeatured);
-  // Keep the sheet balanced: at most four designs from one category.
+  // Keep the list balanced: four designs from each category first, then the
+  // next best where a category has fewer.
   const per = new Map<string, number>();
-  const out: PricedProduct[] = [];
-  for (const p of ranked) {
-    const n = per.get(p.category) ?? 0;
-    if (n >= 4) continue;
-    per.set(p.category, n + 1);
-    out.push(p);
-    if (out.length === 20) break;
-  }
-  return out.sort(
-    (a, b) =>
-      a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
-  );
+  const first = ranked.filter((p) => {
+    const n = (per.get(p.category) ?? 0) + 1;
+    per.set(p.category, n);
+    return n <= 4;
+  });
+  const rest = ranked.filter((p) => !first.includes(p));
+  return [...first, ...rest]
+    .slice(0, 20)
+    .sort(
+      (a, b) =>
+        a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
+    );
 }
 
-export function lineSheetRow(p: PricedProduct) {
+export function starterRow(p: PricedProduct) {
   return {
     sku: p.sku,
     name: p.name,
     category: categoryById[p.category].label,
-    collection: p.collection,
     metal: metalById[p.defaultMetal].label,
-    // The listed prices are for lab-grown diamonds.
-    stone: stoneLine(p, p.stone),
-    carat: p.carat,
     retail: p.prices[p.defaultMetal] ?? p.fromPrice,
-    trade: tradePrice(p),
-    trade10: tradePrice(p, p.defaultMetal, 10),
-    trade25: tradePrice(p, p.defaultMetal, 25),
     moq: moq(p),
     lead: leadTime,
     slug: p.slug,

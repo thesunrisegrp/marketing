@@ -49,6 +49,6 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you work with retailers and wholesale buyers?",
-    a: "Yes. We supply jewelry stores, designers and brands with ready designs, private-label production and loose stones. Visit our For Retailers page or email us to receive the wholesale catalog and pricing.",
+    a: "Yes. We supply jewelry stores, designers and brands with ready designs, private-label production and loose stones. Apply on our Become a stockist page: approved partners receive a personal login, with their own catalog and prices.",
   },
 ];

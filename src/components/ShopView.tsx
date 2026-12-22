@@ -267,7 +267,12 @@ function Shelf({
         </div>
       </FilterGroup>
       <FilterGroup title="Stone">
-        <StoneFilter picked={f.gem} onPick={(id) => toggle("gem", f.gem, id)} />
+        <StoneFilter
+          key={f.tone ?? "all"}
+          picked={f.gem}
+          first={f.tone === "color" ? "precious" : "diamonds"}
+          onPick={(id) => toggle("gem", f.gem, id)}
+        />
       </FilterGroup>
       <FilterGroup title="Metal">
         <div className="flex flex-wrap gap-4">
@@ -610,24 +615,27 @@ function ChipRow({
 /** The stones to filter by, one family open at a time. */
 function StoneFilter({
   picked,
+  first,
   onPick,
 }: {
   picked: string[];
+  /** The family that is open while no stone is picked. */
+  first: StoneGroupId;
   onPick: (id: string) => void;
 }) {
   const [open, setOpen] = useState<StoneGroupId>(
-    picked.length ? gemById[picked[0]].group : "diamonds",
+    picked.length ? gemById[picked[0]].group : first,
   );
   return (
     <>
-      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
+      <div className="mb-3 grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-1">
         {stoneGroups.map((g) => (
           <button
             key={g.id}
             type="button"
             aria-pressed={open === g.id}
             onClick={() => setOpen(g.id)}
-            className={`min-h-8 border-b text-[0.8rem] transition ${open === g.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+            className={`min-h-8 justify-self-start border-b text-[0.8rem] transition ${open === g.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
           >
             {g.label}
           </button>

@@ -254,7 +254,7 @@ function Radio({
   );
 }
 
-/** A row of names to tick, with one button for all of them. */
+/** A row of names to choose from, with one button for all of them. */
 function Boxes({
   title,
   all,
@@ -276,7 +276,7 @@ function Boxes({
           onClick={() => change(full ? [] : all.map(([id]) => id))}
           className="text-sm text-muted underline underline-offset-4 hover:text-ink"
         >
-          {full ? "Untick all" : "Tick all"}
+          {full ? "Clear all" : "Select all"}
         </button>
       </legend>
       <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
@@ -298,7 +298,7 @@ function Boxes({
   );
 }
 
-/** Tick single designs, found by name, number or category. */
+/** Choose single designs, found by name, number or category. */
 function Picker({
   designs,
   on,

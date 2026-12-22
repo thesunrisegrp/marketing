@@ -26,11 +26,11 @@ export const metadata: Metadata = {
 
 /** The colors scattered on the gemstone panel: name, left, top, width in %. */
 const scatter: [string, number, number, number][] = [
-  ["color-oval", 8, 12, 40],
-  ["color-emerald", 54, 6, 34],
-  ["color-round", 50, 37, 42],
-  ["color-pear", 14, 46, 30],
-  ["color-radiant", 40, 68, 26],
+  ["color-oval", 5, 5, 40],
+  ["color-emerald", 57, 5, 33],
+  ["color-round", 57, 35, 38],
+  ["color-pear", 5, 40, 30],
+  ["color-radiant", 32, 38, 25],
 ];
 
 export default function GuidePage() {

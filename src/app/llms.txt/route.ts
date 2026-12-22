@@ -65,7 +65,7 @@ ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.mean
 ## Services and company
 - [Aurevane Light](${u}/responsibility): our giving program for children's education and health, launching in 2027.
 - [Bespoke & custom design](${u}/bespoke)
-- [Become a stockist: terms, sample line sheet and application](${u}/stockists)
+- [Become a stockist: terms and application](${u}/stockists)
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
 - [Diamond guide](${u}/guide/diamonds): lab-grown and natural diamonds, the four Cs, shapes and fancy colors.

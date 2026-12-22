@@ -7,7 +7,7 @@ import {
   renderSrc,
 } from "./catalog";
 
-/** A design with prices: the only kind on the public line sheet. */
+/** A design with prices. */
 export type PricedProduct = Product & { fromPrice: number; carat: number };
 
 export const isPriced = (p: Product): p is PricedProduct => p.priced;
@@ -40,11 +40,6 @@ export function moq(p: Product) {
   if (retail >= 2000) return 2;
   if (p.category === "earrings" || p.type === "band") return 6;
   return 3;
-}
-
-export function tradePrice(p: PricedProduct, metal = p.defaultMetal, qty = 1) {
-  const retail = p.prices[metal] ?? p.fromPrice;
-  return withBreak(retail * TRADE_SHARE, qty);
 }
 
 export const leadTime = `Crafted to order · ${DELIVERY_DAYS} days`;

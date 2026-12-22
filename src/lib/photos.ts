@@ -216,11 +216,11 @@ export const models: { label: string; credit: PhotoCredit }[] = [
     ),
   },
   {
-    label: "The office behind our directors",
+    label: "An office interior in soft focus",
     credit: pexels("Karl Solano", "photo-of-a-wooden-bookshelf-2883049"),
   },
   {
-    label: "Business clothing in our directors’ portraits",
+    label: "A dark blazer and gray turtleneck",
     credit: pexels(
       "Augusto Carneiro Junior",
       "professional-woman-in-black-blazer-portrait-30479371",

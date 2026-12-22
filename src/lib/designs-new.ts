@@ -377,7 +377,7 @@ const rings: Row[] = [
     "eternity-bezel",
     "emerald heart marquise oval pear round",
     "Eternity",
-    "Matched stones in polished bezels, all the way round the finger.",
+    "Matched stones in polished bezels, all the way around the finger.",
   ],
   [
     "Channel Eternity Band",
@@ -385,7 +385,7 @@ const rings: Row[] = [
     "eternity-channel",
     "round princess baguette",
     "Eternity",
-    "Stones set edge to edge between two smooth rails, all the way round.",
+    "Stones set edge to edge between two smooth rails, all the way around.",
   ],
   [
     "Prong-Set Eternity Band",
@@ -393,7 +393,7 @@ const rings: Row[] = [
     "eternity-claw",
     "heart pear cushion",
     "Eternity",
-    "Matched stones in fine prongs, all the way round the finger.",
+    "Matched stones in fine prongs, all the way around the finger.",
   ],
   [
     "Pavé Eternity Band",
@@ -426,7 +426,7 @@ const rings: Row[] = [
     "serpent",
     "pear",
     "Heirloom",
-    "A pavé band winds round the finger like a serpent and ends in a pear-cut stone with its own halo.",
+    "A pavé band winds around the finger like a serpent and ends in a pear-cut stone with its own halo.",
   ],
   // Drawn in color
   [
@@ -673,7 +673,7 @@ const earrings: Row[] = [
     "bezel-huggies",
     "oval",
     "Linea",
-    "Three bezel-set ovals curve round the front of each huggie hoop.",
+    "Three bezel-set ovals curve around the front of each huggie hoop.",
   ],
   [
     "Pear Bezel Huggies",
@@ -867,7 +867,7 @@ const necklaces: Row[] = [
     "star-beads",
     "round",
     "Stella",
-    "Round stones swell and fade in size between small polished beads, all the way round.",
+    "Round stones swell and fade in size between small polished beads, all the way around.",
   ],
   [
     "Mixed-Shape Half Necklace",
@@ -1046,7 +1046,7 @@ const bracelets: Row[] = [
     "bar-link",
     "baguette",
     "Linea",
-    "Baguettes in polished bezels, end to end round the wrist.",
+    "Baguettes in polished bezels, end to end around the wrist.",
   ],
   [
     "Cup Link Bracelet",
@@ -1086,7 +1086,7 @@ const bracelets: Row[] = [
     "bezel-line",
     "mixed+heart+oval+emerald+pear+marquise+round+cushion",
     "Linea",
-    "Bezel-set stones in seven shapes follow one another round the wrist.",
+    "Bezel-set stones in seven shapes follow one another around the wrist.",
   ],
   [
     "Bezel Tennis Bracelet",
@@ -1126,7 +1126,7 @@ const bracelets: Row[] = [
     "chain-station",
     "oval round marquise emerald",
     "Stella",
-    "Bezel-set stones spaced evenly round a fine chain.",
+    "Bezel-set stones spaced evenly around a fine chain.",
   ],
   [
     "Beaded Cuff",
@@ -1192,7 +1192,7 @@ const bracelets: Row[] = [
     "gem-alternate",
     "round",
     "Celeste",
-    "Colored stones and diamonds, one after the other, all the way round.",
+    "Colored stones and diamonds, one after the other, all the way around.",
     "ruby",
   ],
   [

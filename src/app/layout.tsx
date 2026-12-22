@@ -149,7 +149,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${caslon.variable} ${instrument.variable}`}>
+    <html lang="en-US" className={`${caslon.variable} ${instrument.variable}`}>
       <body className="min-h-screen overflow-x-clip bg-white antialiased">
         <JsonLd data={[orgLd, websiteLd]} />
         <StoreProvider>{children}</StoreProvider>

@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ProductImage } from "@/components/ProductImage";
 import { formatPrice } from "@/lib/currency";
 import { site } from "@/lib/site";
-import { lineSheet, lineSheetRow, termsNote } from "@/lib/stockists";
+import { starterRow, starters, termsNote } from "@/lib/stockists";
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
   title: "Stockist Lookbook",
   description:
-    "The Aurevane stockist lookbook: twenty designs with sample trade prices, minimums and lead times, ready to print or save as a PDF.",
+    "The Aurevane stockist lookbook: twenty designs with their retail prices, minimums and lead times, ready to print or save as a PDF.",
   alternates: { canonical: "/stockists/lookbook" },
 };
 
@@ -21,7 +21,7 @@ const printCss = `@media print {
 }`;
 
 export default function Lookbook() {
-  const items = lineSheet();
+  const items = starters();
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-12 lg:px-10">
       <style>{printCss}</style>
@@ -37,12 +37,12 @@ export default function Lookbook() {
       <div className="text-center">
         <p className="font-display text-4xl tracking-[0.3em]">AUREVANE</p>
         <p className="label-caps mt-3 text-muted">
-          Stockist lookbook · Sample line sheet · {new Date().getFullYear()}
+          Stockist lookbook · {new Date().getFullYear()}
         </p>
       </div>
       <ul className="lb-grid mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
         {items.map((p) => {
-          const r = lineSheetRow(p);
+          const r = starterRow(p);
           return (
             <li key={p.sku} className="lb-item">
               <div className="relative aspect-[4/5] overflow-hidden bg-champagne">
@@ -54,12 +54,7 @@ export default function Lookbook() {
               <p className="text-xs text-muted">
                 {r.sku} · {r.metal}
               </p>
-              <p className="mt-1 text-sm">
-                Trade {formatPrice(r.trade)}{" "}
-                <span className="text-muted">
-                  · Retail {formatPrice(r.retail)}
-                </span>
-              </p>
+              <p className="mt-1 text-sm">Retail {formatPrice(r.retail)}</p>
               <p className="text-xs text-muted">
                 Min. {r.moq} · {r.lead}
               </p>
@@ -68,8 +63,8 @@ export default function Lookbook() {
         })}
       </ul>
       <p className="mt-12 border-t border-line pt-6 text-center text-xs leading-relaxed text-muted">
-        Sample trade prices in US dollars, ex works, before duties and taxes.{" "}
-        {termsNote} {site.legalName} · {site.email} · WhatsApp {site.phone}
+        Retail prices in US dollars, before duties and taxes. {termsNote}{" "}
+        {site.legalName} · {site.email} · WhatsApp {site.phone}
       </p>
     </div>
   );

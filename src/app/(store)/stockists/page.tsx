@@ -1,14 +1,13 @@
-import { Download, FileText, LogIn } from "lucide-react";
+import { FileText, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
-import { asset } from "@/lib/asset";
 import { formatPrice } from "@/lib/currency";
 import {
   dutyNote,
-  lineSheet,
-  lineSheetRow,
+  starterRow,
+  starters,
   termsAtAGlance,
   termsNote,
   whyStock,
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function StockistsPage() {
-  const rows = lineSheet().map(lineSheetRow);
+  const rows = starters().map(starterRow);
   return (
     <>
       <section className="border-b border-line bg-sand">
@@ -98,38 +97,26 @@ export default function StockistsPage() {
       <section className="mx-auto max-w-[1440px] px-6 py-20 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Sample line sheet</p>
+            <p className="eyebrow">A first look</p>
             <h2 className="mt-5 font-display text-4xl">Twenty to start with</h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              Sample trade prices in US dollars, ex works, before duties and
-              taxes, in the default metal. Approved partners see the full
-              catalog, every metal and live prices in the portal.
+              Twenty designs from across the house, with their retail prices in
+              US dollars. Trade prices are private: you see yours in your own
+              catalog, after you sign in with the login we issue to your store.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={asset("/stockists/line-sheet.csv")}
-              download
-              className="btn btn-outline"
-            >
-              <Download className="h-4 w-4" aria-hidden /> Line sheet (CSV)
-            </a>
-            <Link href="/stockists/lookbook" className="btn btn-outline">
-              <FileText className="h-4 w-4" aria-hidden /> Lookbook (print or
-              PDF)
-            </Link>
-          </div>
+          <Link href="/stockists/lookbook" className="btn btn-outline">
+            <FileText className="h-4 w-4" aria-hidden /> Lookbook (print or PDF)
+          </Link>
         </div>
         <div className="mt-10 overflow-x-auto">
-          <table className="w-full min-w-[760px] text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="label-caps border-b border-ink text-muted">
                 <th className="py-3 pr-4 font-normal">Design</th>
                 <th className="py-3 pr-4 font-normal">Metal</th>
                 <th className="py-3 pr-4 text-right font-normal">Retail</th>
-                <th className="py-3 pr-4 text-right font-normal">Trade</th>
-                <th className="py-3 pr-4 text-right font-normal">25+ pcs</th>
-                <th className="py-3 pr-4 text-right font-normal">Min.</th>
+                <th className="py-3 pr-10 text-right font-normal">Min.</th>
                 <th className="py-3 font-normal">Lead time</th>
               </tr>
             </thead>
@@ -148,16 +135,10 @@ export default function StockistsPage() {
                     </span>
                   </td>
                   <td className="py-3 pr-4">{r.metal}</td>
-                  <td className="py-3 pr-4 text-right text-muted">
+                  <td className="py-3 pr-4 text-right">
                     {formatPrice(r.retail)}
                   </td>
-                  <td className="py-3 pr-4 text-right">
-                    {formatPrice(r.trade)}
-                  </td>
-                  <td className="py-3 pr-4 text-right">
-                    {formatPrice(r.trade25)}
-                  </td>
-                  <td className="py-3 pr-4 text-right">{r.moq}</td>
+                  <td className="py-3 pr-10 text-right">{r.moq}</td>
                   <td className="py-3 text-muted">{r.lead}</td>
                 </tr>
               ))}
@@ -173,8 +154,8 @@ export default function StockistsPage() {
             <h2 className="mt-5 font-display text-4xl">Apply to stock</h2>
             <p className="mt-5 max-w-md leading-relaxed text-muted">
               Tell us about your store. We answer every application within two
-              business days, and approved partners receive a personal login to
-              the retailer portal with trade prices and order sheets.
+              business days. Approved partners receive a personal login, with a
+              catalog, prices and order sheet of their own.
             </p>
             <p className="mt-6 text-sm text-muted">
               Already a partner?{" "}

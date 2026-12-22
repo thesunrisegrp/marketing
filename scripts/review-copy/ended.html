@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>This preview has ended</title>
+<script>
+// A page inside a locked review copy (its folder starts with "p-"): go to the
+// gate of that copy, which opens the page once it has the password.
+const inside = /^(.*\/p-[a-z0-9]+\/)(.+)$/.exec(location.pathname);
+if (inside) location.replace(`${inside[1]}#/${inside[2]}${location.search}`);
+</script>
+<style>
+html, body { height: 100%; margin: 0; }
+body { display: grid; place-items: center; box-sizing: border-box; padding: 24px; background: #faf8f5; color: #1b1816; font: 16px/1.6 Georgia, "Times New Roman", serif; text-align: center; }
+h1 { margin: 0 0 8px; font-size: 28px; font-weight: 400; }
+p { margin: 0; color: #5d554e; }
+</style>
+</head>
+<body><main><h1>This preview has ended</h1><p>The page you are looking for is no longer available.</p></main></body>
+</html>

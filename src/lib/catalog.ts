@@ -505,12 +505,12 @@ const CRAFT: Record<string, string> = {
   solitaire:
     "A single stone is raised in fine prongs above a slim band, so the light reaches it from every side.",
   "pave-eng":
-    "The center stone sits above a band set halfway round with pavé diamonds.",
+    "The center stone sits above a band set halfway around with pavé diamonds.",
   "three-stone":
     "A center stone between two matched side stones: past, present and future.",
   "trillion-side":
     "The center stone is flanked by two triangular trillion diamonds that lengthen the hand.",
-  eternity: "Matched stones are set all the way round the band, each by hand.",
+  eternity: "Matched stones are set all the way around the band, each by hand.",
   "five-stone":
     "Five matched stones in a shared-prong row across the top of the band.",
   "seven-stone":
@@ -697,12 +697,13 @@ function buildCatalog(): Product[] {
     const defaultMetal = firstMetal(col.name, stone);
     const shapeNames = known.map((s) => shapeLabel(s).toLowerCase());
     const craft = d.craft ?? CRAFT[d.kind] ?? "";
+    const pair = d.category === "earrings";
 
     const description = [
-      `${name} belongs to our ${col.name} collection (${col.meaning}).`,
+      `${name} ${pair ? "belong" : "belongs"} to our ${col.name} collection (${col.meaning}).`,
       craft,
-      `Choose it in a natural or lab-grown diamond, or in any of ${stones.filter((s) => !isPlainDiamond(s)).length} other stones that suit the design${known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""}.`,
-      "Each stone is set by hand in our workshop, then the piece is polished and inspected by hand.",
+      `Choose ${pair ? "them" : "it"} in a natural or lab-grown diamond, or in any of ${stones.filter((s) => !isPlainDiamond(s)).length} other stones that suit the design${known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""}.`,
+      `Each stone is set by hand in our workshop, then the ${pair ? "pair" : "piece"} is polished and inspected by hand.`,
       `Crafted to order in 10KT, 14KT or 18KT yellow, rose or white gold, 950 platinum or 925 sterling silver, and delivered within ${DELIVERY_DAYS} days, with a complimentary certificate.`,
     ].join(" ");
 

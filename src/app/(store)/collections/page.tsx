@@ -18,7 +18,7 @@ export default function CollectionsPage() {
         crumbs={[{ label: "Collections" }]}
         eyebrow={`${collectionList.length} collections`}
         title="Stories told in gold"
-        intro="Each collection is named for something we love: a flower, a piece of sky, a family memory. Every design inside it is an original from our workshop."
+        intro="Each collection is named for something we love: a flower, a piece of sky, a family memory. Every design inside it is handcrafted to order, in the stone and metal you choose."
       />
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-10 px-4 py-14 md:grid-cols-5 lg:gap-x-5 lg:px-10">
         {collectionList.map((c) => {

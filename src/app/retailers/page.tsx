@@ -108,16 +108,16 @@ export default function RetailersHome() {
         <div>
           <h2 className="font-display text-4xl">Not a partner yet?</h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
-            See why stores stock Aurevane, our terms at a glance and a sample
-            line sheet, then apply in two minutes. We answer within two business
-            days.
+            See why stores stock Aurevane, our terms at a glance and a first
+            look at the designs, then apply in two minutes. We answer within two
+            business days.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/stockists#apply" className="btn btn-primary">
               Apply to stock
             </Link>
             <Link href="/stockists" className="btn btn-outline">
-              Terms and line sheet
+              Terms and designs
             </Link>
           </div>
         </div>
