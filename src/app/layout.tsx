@@ -21,26 +21,26 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Fine Jewellery, Lab-Grown & Natural Diamonds`,
+    default: `${site.name} | Fine Jewelry, Lab-Grown & Natural Diamonds`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.brand,
   keywords: [
-    "handcrafted fine jewellery",
+    "handcrafted fine jewelry",
     "lab grown diamond engagement rings",
-    "natural diamond jewellery",
+    "natural diamond jewelry",
     "pink diamond ring",
-    "yellow diamond jewellery",
+    "yellow diamond jewelry",
     "14k gold jewelry",
-    "18kt gold jewellery",
+    "18kt gold jewelry",
     "platinum engagement ring",
     "lab grown diamond tennis bracelet",
     "lab grown diamond necklace",
-    "gemstone jewellery",
-    "wholesale fine jewellery",
-    "private label jewellery manufacturer",
-    "third generation jewellers",
+    "gemstone jewelry",
+    "wholesale fine jewelry",
+    "private label jewelry manufacturer",
+    "third generation jewelers",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -96,10 +96,12 @@ const orgLd = {
   email: site.email,
   telephone: site.phone,
   address: { "@type": "PostalAddress", streetAddress: site.address.line1 },
-  areaServed: site.markets,
+  areaServed: [...site.markets, "Worldwide"],
+  currenciesAccepted: "USD",
   priceRange: "$$-$$$$",
+  // The first three founded the house together.
   founder: directors
-    .filter((d) => d.role.startsWith("Founder"))
+    .slice(0, 3)
     .map((d) => ({ "@type": "Person", name: d.name })),
   employee: directors.map((d) => ({
     "@type": "Person",
@@ -111,8 +113,8 @@ const orgLd = {
     "Natural diamonds",
     "Lab-grown gemstones",
     "Natural gemstones",
-    "Handcrafted gold jewellery",
-    "Platinum jewellery",
+    "Handcrafted gold jewelry",
+    "Platinum jewelry",
     "Bespoke engagement rings",
   ],
   contactPoint: [
@@ -147,7 +149,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${caslon.variable} ${instrument.variable}`}>
+    <html lang="en-US" className={`${caslon.variable} ${instrument.variable}`}>
       <body className="min-h-screen overflow-x-clip bg-white antialiased">
         <JsonLd data={[orgLd, websiteLd]} />
         <StoreProvider>{children}</StoreProvider>

@@ -20,7 +20,7 @@ const topics: Record<Kind, string[]> = {
     "Something else",
   ],
   Trade: [
-    "Wholesale catalogue",
+    "Wholesale catalog",
     "Private label / OEM",
     "Loose diamonds & gemstones",
     "Custom production run",
@@ -49,7 +49,7 @@ const empty = {
 };
 type FieldName = keyof typeof empty;
 
-/** One labelled field. Required ones carry a star and say so when left empty. */
+/** One labeled field. Required ones carry a star and say so when left empty. */
 function Field({
   label,
   required,
@@ -93,11 +93,11 @@ function Field({
 }
 
 /**
- * Sends the enquiry through the visitor's email app or WhatsApp. An email
+ * Sends the inquiry through the visitor's email app or WhatsApp. An email
  * address is required either way, so that we can always reply. No data is
  * stored on our servers. Swap for a form API (e.g. Resend) when ready.
  */
-export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
+export function InquiryForm({ kind = "General" }: { kind?: Kind }) {
   const [form, setForm] = useState(empty);
   const [topic, setTopic] = useState(topics[kind][0]);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
@@ -131,7 +131,7 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
 
   const body = () =>
     [
-      `${kind} enquiry: ${topic}`,
+      `${kind} inquiry: ${topic}`,
       "",
       form.message,
       "",
@@ -154,7 +154,7 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
         Thank you. Your message is ready in{" "}
         {sent === "email" ? "your email app" : "WhatsApp"}; press send there and
         we will reply to {form.email} within{" "}
-        {kind === "Trade" ? "two working days" : "one business day"}. You can
+        {kind === "Trade" ? "two business days" : "one business day"}. You can
         also call us on {site.phone}.
       </div>
     );
@@ -177,7 +177,7 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
             "noopener,noreferrer",
           );
         } else {
-          window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${kind} enquiry from ${form.name}`)}&body=${encodeURIComponent(body())}`;
+          window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${kind} inquiry from ${form.name}`)}&body=${encodeURIComponent(body())}`;
         }
         setSent(via);
       }}

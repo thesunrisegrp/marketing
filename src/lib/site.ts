@@ -5,20 +5,21 @@ export const site = {
   brand: "Aurevane",
   shortName: "Aurevane",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
-  tagline: "Third-generation jewellers. Handcrafted fine jewellery.",
+  tagline: "Third-generation jewelers. Handcrafted fine jewelry.",
   description:
-    "Fine jewellery handcrafted by third-generation jewellers: lab-grown and natural diamonds and gemstones, each with a complimentary certificate, delivered worldwide.",
+    "Fine jewelry handcrafted to order by third-generation jewelers: natural and lab-grown diamonds and gemstones, with a complimentary certificate, delivered worldwide in 15 days.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
   email: "info@thesunrisegrp.com",
   address: {
     line1: "Shop No. 2, Chapel Road",
-    // TODO: add city, state and postcode once confirmed.
+    // TODO: add city, state and postal code once confirmed.
     full: "Shop No. 2, Chapel Road",
   },
   // TODO: add opening hours once confirmed.
   hours: "We reply to every message within one business day",
+  headquarters: "United States",
   /**
    * Optional free booking page for video appointments (for example a Google
    * Calendar appointment schedule, Cal.com or Calendly free plan). Without
@@ -42,43 +43,27 @@ export function metaClip(text: string, max = 155) {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
 }
 
-// Bios are placeholders: replace with each director's own words.
 export type Director = {
   name: string;
   role: string;
-  initials: string;
-  bio: string;
+  /** The portrait, in lib/photos.ts. */
+  photo: "abhishek" | "krish" | "mike" | "harry";
 };
 
 export const directors: Director[] = [
   {
     name: "Abhishek Waghela",
-    role: "Founder & Director",
-    initials: "AW",
-    bio: "Founder and director of Aurevane, carrying forward three generations of family craft.",
+    role: "Chairman & Managing Director",
+    photo: "abhishek",
   },
-  {
-    name: "Krish Parekh",
-    role: "Founder & Director",
-    initials: "KP",
-    bio: "Founder and director of Aurevane, carrying forward three generations of family craft.",
-  },
-  {
-    name: "Mike Patel",
-    role: "Founder & Director",
-    initials: "MP",
-    bio: "Founder and director of Aurevane, carrying forward three generations of family craft.",
-  },
-  {
-    name: "Mr. Harry",
-    role: "Director",
-    initials: "H",
-    bio: "Director of Aurevane.",
-  },
+  { name: "Krish Parekh", role: "Director", photo: "krish" },
+  { name: "Mike Patel", role: "Director", photo: "mike" },
+  // TODO: add the surname once confirmed.
+  { name: "Mr. Harry", role: "Director", photo: "harry" },
 ];
 
 export const mission =
-  "Our aim is to provide exquisite, honestly priced jewellery to the world, handcrafted with the care of three generations and made to be worn for a lifetime.";
+  "Our aim is to provide exquisite, honestly priced jewelry to the world, handcrafted with the care of three generations and made to be worn for a lifetime.";
 
 /** Pages under "Guides" in the menu. */
 export const guideLinks: [href: string, label: string][] = [

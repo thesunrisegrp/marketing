@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { FaqList } from "@/components/FaqList";
+import { InquiryForm } from "@/components/InquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Bespoke & Custom Jewellery",
+  title: "Bespoke & Custom Jewelry",
   description:
-    "Commission a one-of-a-kind ring or jewel from third-generation jewellers: a video consultation, a hand-picked stone, a drawing made for you, finished by hand.",
+    "Commission a one-of-a-kind ring or jewel from third-generation jewelers: a video consultation, a hand-picked stone, a drawing made for you, finished by hand.",
   alternates: { canonical: "/bespoke" },
 };
 
 const bespokeFaqs = [
   {
     q: "How long does a bespoke piece take?",
-    a: "Usually three to five weeks from approving your render, depending on the stone and complexity. Tell us your date and we will plan backwards from it.",
+    a: "Fifteen days at most, from the day you approve the final design and the stone to the day it reaches you, anywhere in the world. Tell us your date and we will plan backward from it.",
   },
   {
     q: "Is there a minimum budget?",
-    a: "Bespoke engagement rings typically start from around US$1,200 with a lab-grown centre stone. We will always be honest about what your budget can achieve.",
+    a: "Bespoke engagement rings typically start from around US$1,200 with a lab-grown center stone. We will always be honest about what your budget can achieve.",
   },
   {
     q: "Can you reuse stones or gold from an heirloom?",
@@ -36,19 +36,19 @@ const chapters = [
     photo: photos.conversation,
     eyebrow: "Chapter one",
     title: "The conversation",
-    text: "Every commission begins with a conversation, never a form. Over a private video call, your jeweller listens: to the person it is for, the moment it will mark, the way they dress and move and laugh. There is no charge and no obligation, only time and attention.",
+    text: "Every commission begins with a conversation, never a form. Over a private video call, your jeweler listens: to the person it is for, the moment it will mark, the way they dress and move and laugh. There is no charge and no obligation, only time and attention.",
   },
   {
     photo: photos.stone,
     eyebrow: "Chapter two",
     title: "The stone",
-    text: "Then we search for the stone. Not the largest, but the one with life: a diamond, lab-grown or natural, or a coloured gem of rare depth. We film each candidate turning in daylight so you can choose the one that speaks to you.",
+    text: "Then we search for the stone. Not the largest, but the one with life: a diamond, lab-grown or natural, or a colored gem of rare depth. We film each candidate turning in daylight so you can choose the one that speaks to you.",
   },
   {
     photo: photos.drawing,
     eyebrow: "Chapter three",
     title: "The design",
-    text: "Your piece is drawn by hand around that stone, then refined in a precise render down to the width of a claw. It will exist only once. Nothing is made until it is exactly as you imagined it, and often a little more.",
+    text: "Your piece is drawn by hand around that stone, then refined in a precise render down to the width of a prong. It will exist only once. Nothing is made until it is exactly as you imagined it, and often a little more.",
   },
   {
     photo: photos.bench,
@@ -75,8 +75,8 @@ export default function BespokePage() {
           </h1>
           <p className="mx-auto mt-7 max-w-md leading-relaxed text-muted">
             A bespoke Aurevane piece is the rarest thing we make: a jewel with a
-            single owner and a single story. One jeweller stays with you from
-            the first conversation to the final polish.
+            single owner and a single story. One jeweler stays with you from the
+            first conversation to the final polish.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
             <a href="#begin" className="btn btn-primary">
@@ -136,12 +136,12 @@ export default function BespokePage() {
             </h2>
             <p className="mt-6 max-w-md leading-relaxed text-muted">
               Share as much or as little as you wish: a sketch, a photograph, a
-              family stone, or simply a feeling. A jeweller will write to you
+              family stone, or simply a feeling. A jeweler will write to you
               personally within one business day to arrange a video call.
             </p>
           </div>
           <div>
-            <EnquiryForm kind="Bespoke" />
+            <InquiryForm kind="Bespoke" />
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { InquiryForm } from "@/components/InquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us · Client Services & Appointments",
-  description: `Contact Aurevane client services: call ${site.phone}, message a jeweller on WhatsApp, email ${site.email}, or book a private video appointment.`,
+  description: `Contact Aurevane client services: call ${site.phone}, message a jeweler on WhatsApp, email ${site.email}, or book a private video appointment.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -16,7 +16,7 @@ const ways = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "Message a jeweller",
+    value: "Message a jeweler",
     href: site.whatsappHref,
   },
   {
@@ -31,7 +31,7 @@ const ways = [
 const steps = [
   "Tell us what you have in mind and a time that suits you.",
   "We confirm by email with a private link for Google Meet, Zoom or WhatsApp video.",
-  "Your jeweller prepares a selection and shows it to you live, under the loupe.",
+  "Your jeweler prepares a selection and shows it to you live, under the loupe.",
 ];
 
 export default function ContactPage() {
@@ -44,7 +44,7 @@ export default function ContactPage() {
             Contact us
           </h1>
           <p className="mt-6 max-w-md text-[1rem] leading-[1.8] text-muted">
-            A jeweller answers every message personally: to help you choose, to
+            A jeweler answers every message personally: to help you choose, to
             find a particular stone, or to follow a piece from our workshop to
             your door.
           </p>
@@ -83,7 +83,7 @@ export default function ContactPage() {
           className="scroll-mt-24 bg-champagne px-5 py-14 lg:px-16 lg:py-20 xl:px-24"
         >
           <h2 className="font-display text-4xl">Write to us</h2>
-          <EnquiryForm kind="General" />
+          <InquiryForm kind="General" />
         </div>
       </section>
 
@@ -99,7 +99,7 @@ export default function ContactPage() {
         </div>
         <div className="flex flex-col items-start justify-center px-6 py-16 lg:px-10 lg:py-24 min-[1440px]:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
           <h2 className="max-w-lg font-display text-4xl leading-tight lg:text-[3.2rem]">
-            Meet a jeweller by video
+            Meet a jeweler by video
           </h2>
           <p className="mt-6 max-w-md leading-[1.8] text-white/75">
             A private, unhurried conversation, wherever you are. See stones and

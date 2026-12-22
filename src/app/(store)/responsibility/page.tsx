@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/responsibility" },
 };
 
-// The programme details below are a draft for the directors to confirm
+// The program details below are a draft for the directors to confirm
 // (share of proceeds, partner charities and reporting) before launch.
 const pillars = [
   {
@@ -28,7 +28,7 @@ const pillars = [
   {
     n: "III",
     title: "A craft for the future",
-    text: "Training for young people in the jewellery and gem-cutting crafts our family has practised for three generations, giving them a skill, a trade and a livelihood of dignity.",
+    text: "Training for young people in the jewelry and gem-cutting crafts our family has practiced for three generations, giving them a skill, a trade and a livelihood of dignity.",
   },
 ];
 
@@ -48,7 +48,7 @@ const principles = [
 ];
 
 const timeline: [string, string, boolean][] = [
-  ["2026", "Programme designed with our three pillars.", true],
+  ["2026", "Program designed with our three pillars.", true],
   [
     "Early 2027",
     "First partner charity named here, with the share of every sale.",

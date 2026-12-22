@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ProductImage } from "@/components/ProductImage";
 import { byFeatured, categories, products } from "@/lib/catalog";
 
-/** Shown when an address leads nowhere: the way back to the jewellery. */
+/** Shown when an address leads nowhere: the way back to the jewelry. */
 export function NotFoundPage() {
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-16 text-center lg:px-10 lg:py-24">
@@ -41,7 +41,7 @@ export function NotFoundPage() {
             className="flex aspect-[4/5] flex-col items-center justify-center bg-champagne px-4"
           >
             <span className="font-display text-2xl leading-tight">
-              All jewellery
+              All jewelry
             </span>
             <span className="link-cta mt-5">Shop all</span>
           </Link>

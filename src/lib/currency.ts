@@ -1,65 +1,8 @@
-export type CurrencyCode = "USD" | "GBP" | "EUR" | "AUD" | "AED" | "CAD";
-
 /**
- * Indicative display rates from USD. Final prices are confirmed on the
- * invoice. Replace with a live FX feed before taking payments.
+ * US dollars are the currency of the house: every price is set and shown in
+ * them, wherever a piece is going. Away from home the sign says which dollar.
  */
-export const currencies: Record<
-  CurrencyCode,
-  { label: string; market: string; rate: number; locale: string; flag: string }
-> = {
-  USD: {
-    label: "US Dollar",
-    market: "United States",
-    rate: 1,
-    locale: "en-US",
-    flag: "🇺🇸",
-  },
-  GBP: {
-    label: "British Pound",
-    market: "United Kingdom",
-    rate: 0.79,
-    locale: "en-GB",
-    flag: "🇬🇧",
-  },
-  EUR: {
-    label: "Euro",
-    market: "Italy",
-    rate: 0.92,
-    locale: "it-IT",
-    flag: "🇮🇹",
-  },
-  AUD: {
-    label: "Australian Dollar",
-    market: "Australia",
-    rate: 1.52,
-    locale: "en-AU",
-    flag: "🇦🇺",
-  },
-  AED: {
-    label: "UAE Dirham",
-    market: "United Arab Emirates",
-    rate: 3.67,
-    locale: "en-AE",
-    flag: "🇦🇪",
-  },
-  CAD: {
-    label: "Canadian Dollar",
-    market: "Canada",
-    rate: 1.37,
-    locale: "en-CA",
-    flag: "🇨🇦",
-  },
-};
-
-export function formatPrice(usd: number, code: CurrencyCode = "USD") {
-  const c = currencies[code];
-  const value = usd * c.rate;
-  const rounded =
-    value >= 1000 ? Math.round(value / 10) * 10 : Math.round(value);
-  return new Intl.NumberFormat(c.locale, {
-    style: "currency",
-    currency: code,
-    maximumFractionDigits: 0,
-  }).format(rounded);
+export function formatPrice(usd: number, abroad = false) {
+  const rounded = usd >= 1000 ? Math.round(usd / 10) * 10 : Math.round(usd);
+  return `${abroad ? "US$" : "$"}${rounded.toLocaleString("en-US")}`;
 }
