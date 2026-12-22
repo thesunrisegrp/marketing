@@ -8,7 +8,7 @@ import {
   type CategoryId,
   categories,
   categoryById,
-  colourGem,
+  colourIn,
   gems,
   type Karat,
   type MetalFamily,
@@ -170,11 +170,8 @@ export function ShopView({
       )
     : result.results.map((p) => ({
         p,
-        // Filtered by gem: show the piece in the stone that was asked for.
-        colour:
-          f.gem.length > 0
-            ? p.colours?.find((c) => f.gem.includes(colourGem(c).id))
-            : undefined,
+        // Show the piece in the stone that was picked, or named in the search.
+        colour: colourIn(p, f.gem.length > 0 ? f.gem : result.stones),
       }));
 
   // Only offer what the pieces in view can actually be made in.
@@ -677,7 +674,7 @@ function SortSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Sort)}
-        className="h-10 rounded-full border border-line bg-white px-3 text-sm"
+        className="h-10 border border-line bg-white px-3 text-sm"
       >
         <option value="featured">Featured</option>
         <option value="new">New designs</option>

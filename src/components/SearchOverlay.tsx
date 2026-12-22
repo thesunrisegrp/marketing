@@ -4,6 +4,7 @@ import { ArrowRight, Search, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { colourIn, metalWith, productHref } from "@/lib/catalog";
 import { quickSuggestions, search } from "@/lib/search";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
@@ -157,31 +158,37 @@ export function SearchOverlay({
               )}
               {res.results.length > 0 ? (
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {res.results.map((p) => (
-                    <li key={p.id}>
-                      <Link
-                        href={`/product/${p.slug}`}
-                        onClick={onClose}
-                        className="group block"
-                      >
-                        <div className="relative aspect-square overflow-hidden bg-champagne">
-                          <ProductImage
-                            product={p}
-                            sizes="180px"
-                            className="transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                        <p className="mt-2 line-clamp-1 text-sm font-medium">
-                          {p.name}
-                        </p>
-                        <p className="text-xs text-muted">
-                          {p.fromPrice === null
-                            ? "Price on request"
-                            : `from ${price(p.fromPrice)}`}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
+                  {res.results.map((p) => {
+                    const colour = colourIn(p, res.stones);
+                    const metal = metalWith(p, colour);
+                    return (
+                      <li key={p.id}>
+                        <Link
+                          href={productHref(p, colour, metal)}
+                          onClick={onClose}
+                          className="group block"
+                        >
+                          <div className="relative aspect-square overflow-hidden bg-champagne">
+                            <ProductImage
+                              product={p}
+                              colour={colour}
+                              metal={metal}
+                              sizes="180px"
+                              className="transition-transform duration-500 group-hover:scale-105"
+                            />
+                          </div>
+                          <p className="mt-2 line-clamp-1 text-sm font-medium">
+                            {p.name}
+                          </p>
+                          <p className="text-xs text-muted">
+                            {p.fromPrice === null
+                              ? "Price on request"
+                              : `from ${price(p.fromPrice)}`}
+                          </p>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : (
                 <p className="text-sm text-muted">

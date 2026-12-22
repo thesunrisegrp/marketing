@@ -35,20 +35,22 @@ COLOURS = {
     "yellow": ((0.0, 0.09, 1.05), L.DIAMOND),
     "orange": ((0.0, 0.30, 1.9), L.DIAMOND),
     "blue": ((0.80, 0.30, 0.03), L.DIAMOND),
-    "ruby": ((0.07, 2.9, 1.75), L.gem_ior(1.765)),
-    "sapphire": ((2.5, 1.25, 0.08), L.gem_ior(1.765)),
-    "emerald": ((2.20, 0.34, 0.98), L.gem_ior(1.62)),
-    "amethyst": ((0.36, 1.05, 0.06), L.gem_ior(1.62)),
-    "tanzanite": ((0.80, 0.80, 0.04), L.gem_ior(1.69)),
-    "aquamarine": ((0.50, 0.08, 0.02), L.gem_ior(1.62)),
-    "topaz": ((0.95, 0.16, 0.03), L.gem_ior(1.62)),
-    "morganite": ((0.01, 0.24, 0.18), L.gem_ior(1.62)),
-    "garnet": ((0.20, 2.4, 2.6), L.gem_ior(1.75)),
-    "citrine": ((0.01, 0.20, 1.35), L.gem_ior(1.62)),
+    "ruby": ((0.16, 2.70, 1.55), L.gem_ior(1.765)),
+    "sapphire": ((2.00, 1.08, 0.16), L.gem_ior(1.765)),
+    "emerald": ((1.95, 0.42, 0.97), L.gem_ior(1.62)),
+    "amethyst": ((0.48, 1.15, 0.18), L.gem_ior(1.62)),
+    "tanzanite": ((0.82, 0.88, 0.14), L.gem_ior(1.69)),
+    "aquamarine": ((0.46, 0.10, 0.045), L.gem_ior(1.62)),
+    "topaz": ((0.95, 0.21, 0.06), L.gem_ior(1.62)),
+    "morganite": ((0.01, 0.24, 0.20), L.gem_ior(1.62)),
+    "garnet": ((0.36, 2.40, 2.20), L.gem_ior(1.75)),
+    "citrine": ((0.03, 0.34, 1.50), L.gem_ior(1.62)),
     "peridot": ((0.45, 0.06, 1.3), L.gem_ior(1.67)),
-    "pink-sapphire": ((0.02, 0.85, 0.30), L.gem_ior(1.765)),
-    "tourmaline": ((0.04, 1.05, 0.38), L.gem_ior(1.65)),
+    "pink-sapphire": ((0.05, 0.85, 0.36), L.gem_ior(1.765)),
+    "tourmaline": ((0.09, 1.12, 0.50), L.gem_ior(1.65)),
 }
+# Rich colours are lit with more contrast; pale stones would only turn grey.
+RICH = {"ruby", "sapphire", "emerald", "amethyst", "tanzanite", "garnet", "citrine", "topaz", "pink-sapphire", "tourmaline"}
 
 
 # Leather, cloth and paper: colour (linear light), softness of the shine, and
@@ -84,11 +86,13 @@ def to_mesh(name, V, F, N, bsdf):
 
 
 class Studio:
-    def __init__(self, piece, origin, target, fov, size, up=(0, 0, 1), spp=128, sizes=None, gain=1.0, env_g=None, env_m=None, depth=20, lens=None, page=None):
+    def __init__(self, piece, origin, target, fov, size, up=(0, 0, 1), spp=128, sizes=None, gain=1.0, env_g=None, env_m=None, depth=20, lens=None, page=None, deep=None):
         self.W, self.H = size
         self.o, self.t = np.array(origin, float), np.array(target, float)
         self.fov, self.up, self.spp, self.lens = fov, up, spp, lens
         mats = L.Materials()
+        if deep is None:
+            deep = any(mat.partition("@")[0] in RICH for mat, _ in piece.parts)
         d = {"type": "scene"}
         for i, (mat, V, F, N) in enumerate(piece.merged()):
             d["s%d" % i] = to_mesh("s%d" % i, V, F, N, self._material(mats, mat))
@@ -98,7 +102,7 @@ class Studio:
         self.integ = self.scene.integrator()
         cd = self.o - self.t
         cd /= np.linalg.norm(cd)
-        self.integ.setup(mats, list(map(float, cd)), L._tex(L.metal_light() if env_m is None else env_m), L._tex(L.gem_light() if env_g is None else env_g), gain, page and (L._tex(page[0]), *page[1:]))
+        self.integ.setup(mats, list(map(float, cd)), L._tex(L.metal_light() if env_m is None else env_m), L._tex(L.gem_light() if env_g is None else env_g), gain, page and (L._tex(page[0]), *page[1:]), deep)
 
     @staticmethod
     def _material(mats, name):

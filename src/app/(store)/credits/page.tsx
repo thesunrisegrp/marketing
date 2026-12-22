@@ -17,20 +17,67 @@ const out = {
   className: "underline underline-offset-4 hover:text-maroon",
 };
 
-/** Each credited clip or photo once, even where two crops of it are used. */
-const once = <T extends { url: string }>(list: T[]) => [
-  ...new Map(list.map((x) => [x.url, x])).values(),
-];
+type Credit = { label: string; name: string; urls: string[] };
+
+/** One line for each picture and maker, with a link to every clip it uses. */
+function byLabel(list: { label: string; name: string; url: string }[]) {
+  const lines = new Map<string, Credit>();
+  for (const { label, name, url } of list) {
+    const line = lines.get(label + name) ?? { label, name, urls: [] };
+    if (!line.urls.includes(url)) line.urls.push(url);
+    lines.set(label + name, line);
+  }
+  return [...lines.values()];
+}
+
+function CreditList({ lines }: { lines: Credit[] }) {
+  return (
+    <ul className="mt-6 divide-y divide-line border-y border-line text-sm">
+      {lines.map(({ label, name, urls: [first, ...more] }) => (
+        <li
+          key={first}
+          className="grid grid-cols-[1fr_auto] items-baseline gap-6 py-3"
+        >
+          <span className="text-muted">{label}</span>
+          <span className="max-w-[11rem] text-right">
+            <a href={first} {...out}>
+              {name}
+            </a>
+            {more.map((url, i) => (
+              <a
+                key={url}
+                href={url}
+                aria-label={`${name}, clip ${i + 2}`}
+                {...out}
+                className={`ml-2 ${out.className}`}
+              >
+                {i + 2}
+              </a>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function CreditsPage() {
-  const clips = once(
+  const clips = byLabel(
     (Object.values(films) as Film[]).flatMap((f) =>
       f.credits.map((c) => ({ ...c, label: f.label })),
     ),
   );
-  const pictures = once(
+  const pictures = byLabel(
     (Object.values(photos) as SitePhoto[]).flatMap((p) =>
-      p.credit ? [{ ...p.credit, label: p.alt }] : [],
+      p.credit
+        ? [
+            {
+              label: p.alt,
+              name: `${p.credit.name} / ${p.credit.source}`,
+              url: p.credit.url,
+            },
+          ]
+        : [],
     ),
   );
   return (
@@ -50,16 +97,7 @@ export default function CreditsPage() {
             </a>
             .
           </p>
-          <ul className="mt-6 divide-y divide-line border-y border-line text-sm">
-            {clips.map((c) => (
-              <li key={c.url} className="flex justify-between gap-6 py-3">
-                <span className="text-muted">{c.label}</span>
-                <a href={c.url} {...out}>
-                  {c.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <CreditList lines={clips} />
         </section>
         <section>
           <h2 className="font-display text-3xl">Photographs</h2>
@@ -74,16 +112,7 @@ export default function CreditsPage() {
             </a>{" "}
             licences.
           </p>
-          <ul className="mt-6 divide-y divide-line border-y border-line text-sm">
-            {pictures.map((c) => (
-              <li key={c.url} className="flex justify-between gap-6 py-3">
-                <span className="text-muted">{c.label}</span>
-                <a href={c.url} {...out}>
-                  {c.name} / {c.source}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <CreditList lines={pictures} />
         </section>
       </div>
     </>

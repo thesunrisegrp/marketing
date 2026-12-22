@@ -19,7 +19,9 @@ Fonts, Libre Caslon Display and Instrument Sans, in a folder named `fonts`.
   therefore gives all five metals: `shoot.develop` mixes the bounces with the
   colour of yellow, rose or white gold, platinum or silver.
 - **Lamps** are drawn in `metal_light` and `gem_light`: a white room with a few
-  dark cards for the metal, and small hard lamps for the stones.
+  dark cards for the metal, and small hard lamps for the stones. Emeralds,
+  sapphires, rubies and other deep colours get darker darks and a crisp white
+  glint, as in a photograph (`RICH` in `shoot.py`).
 
 `shoot.py` holds the camera, the materials, the soft shadow, the denoiser (Open
 Image Denoise) and the development of the picture.
@@ -44,7 +46,7 @@ Image Denoise) and the development of the picture.
     python3 batch.py                     # all of them; ONLY=halo for some
     python3 stones.py                    # FORCE=1 to replace
     python3 finals.py finals
-    python3 boxfilm.py frames 1080 36 && python3 boxfilm.py join frames delivery
+    python3 boxfilm.py frames 1200 30 && python3 boxfilm.py join frames delivery
 
 Copy the results to `public/studio`, `public/stones`, `public/photos` and
 `public/film`. Set `OUT` to choose the folder and `SPP` for the samples per

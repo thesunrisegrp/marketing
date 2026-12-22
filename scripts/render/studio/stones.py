@@ -55,36 +55,59 @@ def what(name):
     return CUTS.get(name, name), "diamond"
 
 
-# Nothing shines on the face of a loose gemstone, so only its colour shows.
-L.VEIL = L.LAMP = 0.14
+# How dark the dark facets go, how hard the light is, and the exposure. A deep
+# colour needs dark facets to glow against; a pale one would only turn grey.
+DEEP, CLEAR, PALE = (0.07, 1.5, 1.35), (0.18, 1.3, 1.20), (0.38, 1.1, 1.12)
+MOOD = {"blue": CLEAR, "orange": CLEAR, "topaz": CLEAR, "aquamarine": PALE, "morganite": PALE, "pink": PALE, "yellow": PALE}
+
+# The face of a gemstone mirrors only its own two lamps, below.
+L.VEIL = L.LAMP = 1.0
 
 
-def lights(name, mat):
+def glints():
+    """Two softboxes mirrored in the crown: the crisp white flashes of a polished stone."""
+    img = L._canvas(base=0.03)
+    L._box(img, -140, 31, 15, 9, 9.0, 2)
+    L._box(img, 58, 24, 7, 12, 4.5, 2)
+    return img
+
+
+def lights(name, mat, floor=0.0, power=1.0):
     """The lamps for one stone, by the angle from the camera."""
     img = L.gem_light()
-    th = (np.arange(img.shape[0]) + 0.5) / img.shape[0] * 180
+    h, w = img.shape[:2]
+    v, u = np.mgrid[0:h, 0:w]
+    th, ph = (v + 0.5) / h * 180, (u + 0.5) / w * 360
     if name in CUTS:
         # Light from the front only, and the shadow of the head that looks on:
         # where a badly cut stone loses the light, it goes dark.
-        return img * np.interp(th, [9, 13, 66, 84], [0.35, 1, 1, 0.04])[:, None, None].astype(np.float32)
-    # Black cards sharpen a diamond, but turn a pale gemstone grey.
-    return img if mat == "diamond" else np.maximum(img, 0.40)
+        return (img * np.interp(th, [9, 13, 66, 84], [0.35, 1, 1, 0.04])[..., None]).astype(np.float32)
+    if mat == "diamond":
+        return img
+    img = np.maximum(img, floor)
+    img = np.where(img < 3, 1.5 * (img / 1.5) ** power, img)
+    rng = np.random.default_rng(9)
+    for _ in range(36):                     # small lamps: bright flashes of the stone's own colour
+        c, t, r = rng.uniform(0, 360), rng.uniform(18, 75), rng.uniform(1.6, 3.6)
+        img[np.hypot(((ph - c + 180) % 360 - 180) * np.sin(np.radians(th)), th - t) < r] = rng.uniform(6, 14)
+    return img.astype(np.float32)
 
 
 def shoot(name, W=760):
     shape, mat = what(name)
+    white = mat == "diamond"
+    floor, power, expo = (0.0, 1.0, 1.0) if white else MOOD.get(mat, DEEP)
     g = B.Piece()
     g.stone(shape, (0, 0, 0), 1.0, (0, 0, 1), 0, mat)
     a = np.radians(0.0 if name in CUTS else TILT.get(mat, 5.0))
     o = np.array([0, -np.sin(a) * 14, np.cos(a) * 14])
     # the longest shapes fill the frame; the round and square ones sit inside it
-    st = S.Studio(g, o, (0, 0, -0.05), 9.0, (W, W), up=(0, 1, 0), spp=SPP, env_g=lights(name, mat))
+    st = S.Studio(g, o, (0, 0, -0.05), 9.0, (W, W), up=(0, 1, 0), spp=SPP,
+                  env_g=lights(name, mat, floor, power), env_m=None if white else glints(), deep=False)
     lay, al = st.layers()
-    im = sum(lay)
-    rgb = S.tone(im / np.maximum(al[..., None], 1e-3), 1.0, keep=0.8)
     # carry the colour a little past the edge, so no dark rim shows on the page
-    out = np.dstack([rgb, al])
-    return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+    rgb = S.tone(sum(lay) / np.maximum(al[..., None], 1e-3), expo, keep=0.8 if white else 0.55)
+    return Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
 def fit(im, size):

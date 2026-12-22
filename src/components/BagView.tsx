@@ -165,7 +165,7 @@ export function BagView() {
               </div>
               <p className="mt-1 text-sm text-muted">{l.choice.join(" · ")}</p>
               <div className="mt-auto flex items-center justify-between pt-3">
-                <div className="flex items-center rounded-full border border-line">
+                <div className="flex items-center border border-line">
                   <button
                     type="button"
                     className="flex h-10 w-10 items-center justify-center"

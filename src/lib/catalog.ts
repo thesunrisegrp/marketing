@@ -784,6 +784,26 @@ export const productBySlug = new Map(products.map((p) => [p.slug, p]));
 export const byFeatured = (a: Product, b: Product) =>
   Number(b.bestseller) - Number(a.bestseller) || a.rank - b.rank;
 
+/** The metal that suits a stone colour best, for a first look. */
+export const metalWith = (p: Product, colour?: StoneColour) =>
+  colour && colour !== p.defaultColour
+    ? firstMetal(p.collection, colour)
+    : p.defaultMetal;
+
+/** The page of a piece, opened in this stone and metal. */
+export function productHref(p: Product, colour?: StoneColour, metal?: MetalId) {
+  const query = new URLSearchParams();
+  if (colour && colour !== p.defaultColour) query.set("stone", colour);
+  if (metal && metal !== p.defaultMetal) query.set("metal", metal);
+  return `/product/${p.slug}${query.size ? `?${query}` : ""}`;
+}
+
+/** The first of these gems that the piece comes in, as its stone colour. */
+export const colourIn = (p: Product, gemIds: string[]) =>
+  gemIds
+    .map((id) => p.colours?.find((c) => colourGem(c).id === id))
+    .find((c) => c !== undefined);
+
 /** The variant of a product with this carat weight and stone colour (or the nearest). */
 export function variantFor(p: Product, carat?: number, colour?: StoneColour) {
   return (

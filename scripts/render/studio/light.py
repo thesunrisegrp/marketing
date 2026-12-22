@@ -160,7 +160,8 @@ class Jewel(mi.SamplingIntegrator):
         super().__init__(props)
         self.max_depth = props.get("max_depth", 20)
 
-    def setup(self, materials, cam_dir, env_m, env_g, gem_gain=1.0, page=None):
+    def setup(self, materials, cam_dir, env_m, env_g, gem_gain=1.0, page=None, deep=False):
+        self.deep = deep
         self.kind, self.col, self.ior, self.rough = materials.tables()
         self.grain = materials.grain
         self.env_m, self.env_g = env_m, env_g
@@ -210,11 +211,18 @@ class Jewel(mi.SamplingIntegrator):
                 # Light that leaks out of the back of a coloured stone meets more
                 # of its colour, so no grey window opens in the middle.
                 back = dr.clip(0.45 - dr.dot(ray.d, mi.Vector3f(self.cam.n)), 0, 1)
-                gem_l = self._light_gem(ray.d) * dr.exp(-body * FOIL * back)
+                gem_l = self._light_gem(ray.d)
+                if self.deep:
+                    # Darker darks behind a rich gemstone, so its colour glows
+                    # against them. The lamps, and white diamonds, stay as they are.
+                    dark = 1.5 * dr.power(dr.maximum(gem_l, 0.06) / 1.5, 1.35)
+                    gem_l = dr.select((dr.max(body) > 0) & (dr.max(gem_l) < 3), dark, gem_l)
+                gem_l *= dr.exp(-body * FOIL * back)
                 # A polariser takes the pale veil off its face; the lamps stay.
                 met_l = self._light_metal(ray.d)
                 lamp = dr.clip((dr.max(met_l) - 2.5) / 0.7, 0, 1)
-                met_l *= dr.select(skin, dr.lerp(VEIL, LAMP, lamp), 1.0)
+                veil, shine = (0.12, 1.0) if self.deep else (VEIL, LAMP)
+                met_l *= dr.select(skin, dr.lerp(veil, shine, lamp), 1.0)
                 light = dr.select(through, gem_l, met_l)
                 seen = hit
                 for k in range(LAYERS):

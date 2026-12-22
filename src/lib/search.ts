@@ -42,6 +42,8 @@ export type SearchResult = {
   results: Product[];
   interpreted: SearchFilters;
   terms: string[];
+  /** Coloured stones named in the query (gem ids), so results can be shown in them. */
+  stones: string[];
   suggestion?: string;
 };
 
@@ -432,10 +434,26 @@ function expand(term: string): string[] {
   return SYNONYMS[term] ?? [term];
 }
 
+/** The coloured stones a search names, best match first: "emerald ring", "blue earrings". */
+function stonesNamed(terms: string[], shapeIds: ShapeId[] = []): string[] {
+  const said = new Set(terms.flatMap((t) => [t, ...expand(t)]));
+  if (said.has("panna") && !shapeIds.includes("emerald")) said.add("emerald");
+  else said.delete("emerald");
+  const score = (id: string) => {
+    const words = id.split("-").filter((w) => said.has(w));
+    // "Diamond" alone does not name a colour.
+    return words.every((w) => w === "diamond") ? 0 : words.length;
+  };
+  return gems
+    .map((g) => g.id)
+    .filter(score)
+    .sort((a, b) => score(b) - score(a));
+}
+
 export function search(
   query: string,
   extra: SearchFilters = {},
-  limit = 200,
+  limit = Infinity,
 ): SearchResult {
   const idx = index();
   const { filters, rest } = interpret(query);
@@ -491,7 +509,12 @@ export function search(
   const poolSet = new Set(pool.map((p) => p.id));
 
   if (!terms.length) {
-    return { results: pool.slice(0, limit), interpreted: merged, terms };
+    return {
+      results: pool.slice(0, limit),
+      interpreted: merged,
+      terms,
+      stones: [],
+    };
   }
 
   const scored: { p: Product; score: number; hits: number }[] = [];
@@ -529,6 +552,7 @@ export function search(
     results: ranked.slice(0, limit).map((s) => s.p),
     interpreted: merged,
     terms,
+    stones: stonesNamed(terms, merged.shapes),
     suggestion,
   };
 }

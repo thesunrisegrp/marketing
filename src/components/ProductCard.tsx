@@ -6,14 +6,15 @@ import { useState } from "react";
 import {
   colourGem,
   colourLabel,
-  firstMetal,
   type MetalFamily,
   type MetalId,
   metalById,
   metalFamilies,
+  metalWith,
   originText,
   type Product,
   priceFor,
+  productHref,
   type StoneColour,
   stoneLine,
 } from "@/lib/catalog";
@@ -33,12 +34,6 @@ function familyOptions(p: Product, market: Market) {
     .map((f) => ({ ...f, metal: map.get(f.id) as MetalId }));
 }
 
-/** The metal that suits a stone colour best, for a first look. */
-const metalWith = (p: Product, colour?: StoneColour) =>
-  colour && colour !== p.defaultColour
-    ? firstMetal(p.collection, colour)
-    : p.defaultMetal;
-
 export function ProductCard({
   product: p,
   colour: fixed,
@@ -56,10 +51,7 @@ export function ProductCard({
   const [picked, setMetal] = useState<MetalId>(metalWith(p, colour));
   const metal = pickMetal(market, p.metals, picked);
   const amount = priceFor(p, metal, undefined, colour);
-  const query = new URLSearchParams();
-  if (colour && colour !== p.defaultColour) query.set("stone", colour);
-  if (metal !== p.defaultMetal) query.set("metal", metal);
-  const href = `/product/${p.slug}${query.size ? `?${query}` : ""}`;
+  const href = productHref(p, colour, metal);
   const stones = fixed ? [] : (p.colours ?? []);
 
   return (

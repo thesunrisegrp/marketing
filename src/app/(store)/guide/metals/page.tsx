@@ -158,7 +158,10 @@ export default function MetalGuide() {
                 size,
               );
             return (
-              <li key={m.id}>
+              <li
+                key={m.id}
+                className="max-sm:last:col-span-2 max-sm:last:grid max-sm:last:grid-cols-2 max-sm:last:items-center max-sm:last:gap-x-3"
+              >
                 <span className="block aspect-[4/5] overflow-hidden bg-champagne">
                   {/* biome-ignore lint/performance/noImgElement: static studio picture */}
                   <img
@@ -171,13 +174,15 @@ export default function MetalGuide() {
                     className="h-full w-full object-cover"
                   />
                 </span>
-                <h3 className="mt-5 font-display text-2xl">{m.name}</h3>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
-                  {m.line}
-                </p>
-                <p className="mt-3 border-t border-line pt-3 text-[0.92rem] leading-relaxed">
-                  {m.care}
-                </p>
+                <div>
+                  <h3 className="mt-5 font-display text-2xl">{m.name}</h3>
+                  <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
+                    {m.line}
+                  </p>
+                  <p className="mt-3 border-t border-line pt-3 text-[0.92rem] leading-relaxed">
+                    {m.care}
+                  </p>
+                </div>
               </li>
             );
           })}
@@ -245,7 +250,7 @@ export default function MetalGuide() {
           {stamps.map(([stamp, meaning], i) => (
             <li
               key={stamp}
-              className={`flex aspect-[5/4] flex-col items-center justify-center ${
+              className={`flex aspect-[5/4] flex-col items-center justify-center max-sm:last:col-span-2 max-sm:last:aspect-[5/2] ${
                 i < 3
                   ? "bg-[linear-gradient(120deg,#c99a3c,#f3da94_38%,#dcb35a_62%,#b98727)]"
                   : "bg-[linear-gradient(120deg,#b4b8bd,#f1f2f3_38%,#cfd2d6_62%,#9da2a8)]"
