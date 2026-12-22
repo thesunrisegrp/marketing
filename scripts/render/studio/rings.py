@@ -458,44 +458,67 @@ def duo_pave_pears(shape="pear", colour=None):
 
 
 # -------------------------------------------------------------- three stones
-def three(centre, side, sc, ss, da, colour=None, side_stone="diamond", spin=0.0, sspin=(0, 0), band=None, whitehead=False, claw=0.075, pave=False, halo=False):
+def snug(g, loc, outline, side, ss, sg, spin, mat="metal", stone="diamond", claw=0.10, tilt=21.0, drop=0.10, gap=0.022):
+    """A side stone tucked against the centre one: its inner edge just clears
+    the outline, it leans outwards a little and its claws reach the band."""
+    from shapely.affinity import translate
+    from shapely.geometry import Polygon
+
+    a = math.radians(tilt)
+    n = np.array([sg * math.sin(a), 0, math.cos(a)])
+    out = np.array([sg * math.cos(a), 0, -math.sin(a)])
+    mid = loc.w(np.c_[outline, np.zeros(len(outline))])
+    P = B.outline(side, ss)[0]
+    Q = B.Local(g, (0, 0, 0), n, spin).w(np.c_[P, np.zeros(len(P))])
+    centre, mate = (Polygon(np.c_[v[:, 0] * sg, v[:, 1]]) for v in (mid, Q))
+    lo, hi = 0.0, 2.0
+    for _ in range(24):
+        d = (lo + hi) / 2
+        lo, hi = (lo, d) if translate(mate, d).distance(centre) >= gap else (d, hi)
+    inner = -(Q @ out).min()
+    p = np.array([sg * hi, 0, loc.o[2] - drop - inner * math.sin(a)])
+    reach = 0.0
+    while math.hypot(*(p - n * reach)[[0, 2]]) > TOP - 0.03 and reach < 1:
+        reach += 0.01
+    foot = max(1.0, reach / (B.DEPTH[side] * ss))
+    where = {"marquise": "marquise4"}.get(side)
+    B.Local(g, p, n, spin).claws(side, ss, mat, stone, where, claw, rails=(0.34, 0.80), foot=foot)
+
+
+def three(centre, side, sc, ss, colour=None, side_stone="diamond", spin=0.0, sspin=(0, 0), band=None, whitehead=False, claw=0.075, pave=False):
     g = B.Piece()
     if pave:
         pave_band(g, span=78, r=0.058)
     else:
         plain(g, **(band or {}))
     hm = "whitemetal" if whitehead else "metal"
-    z = seat(centre, sc, 0.98)
-    loc = B.Local(g, (0, 0, z), spin=spin)
-    loc.claws(centre, sc, hm, colour or "diamond", CLAW.get(centre), claw)
-    if halo:
-        loc.row(centre, sc, 0.09, 0.058, z=-0.03)
+    loc = B.Local(g, (0, 0, seat(centre, sc, 0.98)), spin=spin)
+    loc.claws(centre, sc, hm, colour or "diamond", None if centre == "round" else CLAW.get(centre), claw)
     for i, sg in enumerate((-1, 1)):
-        p, n = at(sg * da, TOP + B.DEPTH[side] * ss * 0.95 + 0.02)
-        B.Local(g, p, n, sspin[i]).claws(side, ss, hm, side_stone, {"pear": "pear", "marquise": "marquise2"}.get(side), claw * 1.25)
+        snug(g, loc, B.outline(centre, sc)[0], side, ss, sg, sspin[i], hm, side_stone, claw * 1.25)
     return g
 
 
 def three_pear(shape="pear", colour=None):
-    return three("pear", "pear", 0.58, 0.27, 30, colour, sspin=(90, -90))
+    return three("pear", "pear", 0.58, 0.27, colour, sspin=(90, -90))
 
 
 def three_pear_marquise(shape="pear", colour=None):
-    return three("pear", "marquise", 0.58, 0.29, 29, colour, spin=180, sspin=(64, -64), whitehead=True, band=dict(w=0.17))
+    return three("pear", "marquise", 0.58, 0.29, colour, spin=180, sspin=(64, -64), whitehead=True, band=dict(w=0.17))
 
 
 def three_emerald(shape="emerald", colour=None):
-    return three("emerald", "emerald", 0.52, 0.31, 28, colour, whitehead=True, band=dict(w=0.17))
+    return three("emerald", "emerald", 0.52, 0.31, colour, whitehead=True, band=dict(w=0.17))
 
 
 def three_round(shape="round", colour=None):
     s = {"round": 0.40, "radiant": 0.47, "oval": 0.48}[shape]
     ss = {"round": 0.24, "radiant": 0.29, "oval": 0.29}[shape]
-    return three(shape, shape, s, ss, {"round": 31, "radiant": 32, "oval": 31}[shape], colour)
+    return three(shape, shape, s, ss, colour)
 
 
 def trillion_side(shape, colour=None, pave=True):
-    return three(shape, "trillion", SIZE[shape], 0.25, 28, colour, sspin=(90, -90), pave=pave)
+    return three(shape, "trillion", SIZE[shape], 0.25, colour, sspin=(90, -90), pave=pave)
 
 
 def bezel_trilogy(shape, colour=None):
@@ -518,7 +541,7 @@ def trio_bezel(shape="round", colour=None):
 
 
 def cushion_trapezoid(shape="cushion", colour=None):
-    return three("cushion", "trapezoid", 0.46, 0.24, 30, None, side_stone=colour or "sapphire", sspin=(90, -90))
+    return three("cushion", "trapezoid", 0.46, 0.24, None, side_stone=colour or "sapphire", sspin=(90, -90))
 
 
 def bezel_trio(shape="cushion", colour=None):
@@ -670,12 +693,9 @@ def halo_ring(shape, colour=None, s=None, rows=1, band="pave", sides=None, bezel
         g.sweep(loc.w(B.bezier([(math.cos(a) * s * 0.35, math.sin(a) * s * 0.35, -0.32), (math.cos(a) * s * 0.62, math.sin(a) * s * 0.66, -0.2), (math.cos(a) * s * 0.80, math.sin(a) * s * 0.86, -0.06)], 8)), 0.03, m=8)
     if sides:
         ss = {"pear": 0.25, "trillion": 0.22, "trapezoid": 0.22}[sides]
-        ext = off + r + 0.03
-        w0 = np.abs(B.outline(shape, s)[0][:, 0]).max() if spin % 180 == 0 else s
-        d = math.degrees(math.asin(min(0.9, (w0 + ext + ss * (0.62 if sides != "pear" else 0.9)) / (TOP + 0.2))))
-        for i, sg in enumerate((-1, 1)):
-            p, n = at(sg * d, TOP + B.DEPTH[sides] * ss * 0.9 + 0.02)
-            B.Local(g, p, n, 90 * -sg if sides != "trapezoid" else 90 * -sg).claws(sides, ss, stone=side_stone, where={"pear": "pear"}.get(sides), claw=0.10)
+        rim = B.offset_outline(shape, s, off + (rows - 1) * r * 2.15 + r, 360)[0]
+        for sg in (-1, 1):
+            snug(g, loc, rim, sides, ss, sg, 90 * -sg, stone=side_stone, drop=0.09)
     return g
 
 
@@ -826,11 +846,11 @@ def bridal(kind, colour):
         B.pave(g, *P, -80, 80, 0.054)
         return g
     if kind == "bridal-radiant-trapezoid":
-        return three("radiant", "trapezoid", 0.48, 0.24, 28, colour, sspin=(90, -90), pave=True)
+        return three("radiant", "trapezoid", 0.48, 0.24, colour, sspin=(90, -90), pave=True)
     if kind == "bridal-oval-trillion":
-        return three("oval", "trillion", 0.50, 0.25, 28, colour, sspin=(90, -90), pave=True)
+        return three("oval", "trillion", 0.50, 0.25, colour, sspin=(90, -90), pave=True)
     if kind == "bridal-oval-trapezoid":
-        return three("oval", "trapezoid", 0.50, 0.24, 28, colour, sspin=(90, -90), pave=True)
+        return three("oval", "trapezoid", 0.50, 0.24, colour, sspin=(90, -90), pave=True)
     raise KeyError(kind)
 
 
