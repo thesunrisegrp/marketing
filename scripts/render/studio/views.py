@@ -49,6 +49,11 @@ def sph(az, el):
 RING_DIR = sph(-66, 41)
 
 
+# Rows of small fancy cuts are seen from far away, where bright and dark facets
+# blend into grey. They get more light, to look as white as the round ones.
+BRIGHTER = {"laurel": 1.9, "half-marquise": 1.6, "tennis-mixed": 1.6}
+
+
 def picture(kind, shape, colour, size, spp, metals, seed=0):
     piece, view = build(kind, shape, colour)
     asp = size[0] / size[1]
@@ -65,7 +70,7 @@ def picture(kind, shape, colour, size, spp, metals, seed=0):
         # Necklaces share one camera: the neckline never moves, the stones do.
         fov, t = 18.0, np.array([0.0, 0.0, 0.62])
         o = t + sph(-90, 3) * (6.35 / 2 / math.tan(math.radians(fov / 2)))
-        st = S.Studio(piece, o, t, fov, size, spp=spp)
+        st = S.Studio(piece, o, t, fov, size, spp=spp, gain=BRIGHTER.get(kind, 1.0))
         lay, al = st.layers(seed)
         sh = st.shadow((0, 0.52, 0), (0, -1, 0.0))
         k = 0.40
