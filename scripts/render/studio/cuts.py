@@ -378,12 +378,16 @@ def _chevron(P, profile, crown_steps, corner_pts, culet_z):
 
 
 # --------------------------------------------------------------- catalogue
+# A well-cut round, and the two mistakes the diamond guide shows beside it.
+ROUND_DEPTH = {"round": 0.865, "round-shallow": 0.62, "round-deep": 1.02}
+
+
 @lru_cache(None)
 def _polys(shape):
-    P = OUTLINES[shape]
+    P = OUTLINES[shape.partition("-")[0]]
     n = len(P)
-    if shape == "round":
-        return tuple(_brilliant(P, [n * k // 8 for k in range(8)], 0.56, 0.30, 0.865, 0.52, 0.78, girdle_n=160).solid())
+    if shape in ROUND_DEPTH:
+        return tuple(_brilliant(P, [n * k // 8 for k in range(8)], 0.56, 0.30, ROUND_DEPTH[shape], 0.52, 0.78, girdle_n=160).solid())
     if shape == "oval":
         return tuple(_brilliant(P, [n * k // 8 for k in range(8)], 0.58, 0.27, 0.70, 0.52, 0.76, girdle_n=160).solid())
     if shape == "cushion":

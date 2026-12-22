@@ -102,7 +102,7 @@ def base(leather="leather", inside="suede", slot=0.0):
     return g
 
 
-def lid(leather="leather", inside="satin"):
+def lid(leather="leather", inside="satin", panel=None):
     """The lid as if closed: its open side faces down, its rim on z = 0."""
     t = B.Piece()
     shell(t, LID, leather, inside, WALL)
@@ -111,21 +111,21 @@ def lid(leather="leather", inside="satin"):
     pad = B.Piece()
     prof = [(0.0, WALL)] + arc(0.34, WALL + 0.10, 0.34, 0, 90, 10)
     prof = [(i, min(z, WALL + 0.30)) for i, z in prof]
-    loft(pad, inside, 2 * x, 2 * y, CORNER - WALL, prof, "end", toward=(0, 0, 50))
+    loft(pad, panel or inside, 2 * x, 2 * y, CORNER - WALL, prof, "end", toward=(0, 0, 50))
     t.place(pad)
     g = B.Piece()
     g.place(t, B.rot((1, 0, 0), 180), (0, 0, LID))
     return g
 
 
-def box(open_deg=105.0, ring=None, sink=0.62, slot=0.0, lift=0.0):
+def box(open_deg=105.0, ring=None, sink=0.62, slot=0.0, lift=0.0, panel=None):
     """The whole box with the lid open by so many degrees."""
     g = B.Piece()
     g.place(base(slot=slot))
     R = B.rot((1, 0, 0), -open_deg)
     hinge = np.array([0, D / 2 - 0.04, BASE])
     # turn about the hinge: closed lid sits on the rim
-    g.place(lid(), R, hinge - R @ np.array([0, D / 2 - 0.04, 0]))
+    g.place(lid(panel=panel), R, hinge - R @ np.array([0, D / 2 - 0.04, 0]))
     if ring is not None:
         z = BASE - 0.02 + 1.16 - sink * 2 + lift
         g.place(ring, None, (0, slot, z))

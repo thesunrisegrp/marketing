@@ -37,13 +37,13 @@ COLOURS = {
     "blue": ((0.80, 0.30, 0.03), L.DIAMOND),
     "ruby": ((0.07, 2.9, 1.75), L.gem_ior(1.765)),
     "sapphire": ((2.5, 1.25, 0.08), L.gem_ior(1.765)),
-    "emerald": ((1.50, 0.10, 0.72), L.gem_ior(1.62)),
+    "emerald": ((2.20, 0.34, 0.98), L.gem_ior(1.62)),
     "amethyst": ((0.36, 1.05, 0.06), L.gem_ior(1.62)),
     "tanzanite": ((0.80, 0.80, 0.04), L.gem_ior(1.69)),
     "aquamarine": ((0.50, 0.08, 0.02), L.gem_ior(1.62)),
     "topaz": ((0.95, 0.16, 0.03), L.gem_ior(1.62)),
     "morganite": ((0.01, 0.24, 0.18), L.gem_ior(1.62)),
-    "garnet": ((0.12, 1.9, 2.1), L.gem_ior(1.75)),
+    "garnet": ((0.20, 2.4, 2.6), L.gem_ior(1.75)),
     "citrine": ((0.01, 0.20, 1.35), L.gem_ior(1.62)),
     "peridot": ((0.45, 0.06, 1.3), L.gem_ior(1.67)),
     "pink-sapphire": ((0.02, 0.85, 0.30), L.gem_ior(1.765)),
@@ -60,7 +60,11 @@ STUFF = {
     "ribbon": ((0.70, 0.60, 0.46), 0.26, (0.0, 1.0)),
     "paper": ((0.86, 0.845, 0.81), 0.9, (0.0, 1.0)),
     "page": ((0.86, 0.845, 0.81), 0.9, (-1.0, 1.0)),       # its picture is given to Studio
+    "print": ((0.80, 0.73, 0.62), 0.42, (-1.0, 1.0)),      # the same, on satin
     "stonetop": ((0.60, 0.535, 0.455), 0.55, (0.0, 1.0)),
+    "cream": ((0.855, 0.790, 0.700), 0.60, (0.0, 1.0)),
+    "blush": ((0.800, 0.640, 0.565), 0.60, (0.0, 1.0)),
+    "goldtop": ((0.660, 0.470, 0.235), 0.42, (0.0, 1.0)),
     "linen": ((0.72, 0.66, 0.58), 0.95, (0.05, 60.0)),
     "warmtop": ((0.80, 0.56, 0.25), 0.22, (0.0, 1.0)),
 }
@@ -110,6 +114,10 @@ class Studio:
             return mats.get(name, L.ENAMEL, (0.72, 0.07, 0.30), rough=0.02)
         if name.startswith("as-"):      # a fixed metal, whatever the piece is made of
             return mats.get(name, L.WHITE, METALS[name[3:]], rough=ROUGH)
+        if name.startswith("satin-"):   # the same with a soft, brushed finish
+            return mats.get(name, L.WHITE, METALS[name[6:]], rough=0.20)
+        if name.startswith("raw-"):     # straight from the casting, before polishing
+            return mats.get(name, L.WHITE, tuple(0.93 * c for c in METALS[name[4:]]), rough=0.33, grain=(0.05, 70.0))
         if name in STUFF:
             colour, rough, grain = STUFF[name]
             return mats.get(name, L.ENAMEL, colour, rough=rough, grain=grain)
@@ -117,7 +125,7 @@ class Studio:
         base, _, r = name.partition("@")
         ab, ior = COLOURS[base]
         k = 1.0 / float(r) if r else 1.0
-        return mats.get(name, L.GEM, tuple(a * k for a in ab), ior)
+        return mats.get(name, L.GEM, tuple(a * k for a in ab), ior, rough=1.0 / k)
 
     # The box filter matters: the denoiser cannot read noise that has been
     # spread over neighbouring pixels, and would leave the facets grainy.
@@ -166,9 +174,22 @@ class Studio:
         from scipy.ndimage import gaussian_filter
         return gaussian_filter(s, 2.2 * max(1.0, w / 150.0))
 
+    def gather(self, seed=0, spp=None, most=22e6):
+        """The same as render, in several passes so that large pictures fit in memory."""
+        n = spp or self.spp
+        per = max(1, min(n, int(most / (self.W * self.H))))
+        k = math.ceil(n / per)
+        acc = None
+        for i in range(k):
+            lay, *rest = self.render(seed * 1000 + i, per)
+            got = [*lay, *rest]
+            acc = got if acc is None else [a + b for a, b in zip(acc, got)]
+        acc = [a / k for a in acc]
+        return acc[:L.LAYERS], *acc[L.LAYERS:]
+
     def layers(self, seed=0, spp=None):
         """Clean picture layers plus coverage."""
-        lay, alpha, alb, nrm, matte = self.render(seed, spp)
+        lay, alpha, alb, nrm, matte = self.gather(seed, spp)
         return [denoise(x, alb, nrm) for x in lay], alpha
 
 

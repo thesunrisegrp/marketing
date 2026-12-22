@@ -95,7 +95,7 @@ export function ProductCard({
           />
         </button>
         {p.isNew && (
-          <span className="pointer-events-none absolute left-3 top-3.5 text-[0.62rem] uppercase tracking-[0.2em] text-ink/70">
+          <span className="pointer-events-none absolute left-2 top-2.5 bg-[#f7f4ef]/90 px-1.5 py-1 text-[0.62rem] uppercase leading-none tracking-[0.2em] text-ink/75">
             New
           </span>
         )}

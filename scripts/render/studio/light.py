@@ -19,6 +19,9 @@ if mi.variant() is None:
     mi.set_variant(os.environ.get("VARIANT", "llvm_ad_rgb"))
 
 GEM, TINT, WHITE, ENAMEL = 0, 1, 2, 3
+VEIL = float(os.environ.get("VEIL", "0.22"))
+FOIL = float(os.environ.get("FOIL", "1.1"))
+LAMP = float(os.environ.get("LAMP", "0.4"))
 LAYERS = 4
 
 # Refractive index of red, green and blue light.
@@ -191,6 +194,8 @@ class Jewel(mi.SamplingIntegrator):
         split = mi.Bool(False)         # carries one colour channel only
         hit = mi.Bool(False)
         inside = mi.Bool(False)        # travelling within a stone
+        skin = mi.Bool(False)          # mirrored off the face of a coloured stone
+        body = mi.Color3f(0.0)         # the colour of the stone the light last left
         ch = mi.UInt32(dr.minimum(sampler.next_1d() * 3, 2))
         out = [mi.Color3f(0.0) for _ in range(LAYERS)]
         alb = mi.Color3f(0.0)
@@ -202,8 +207,14 @@ class Jewel(mi.SamplingIntegrator):
             si = scene.ray_intersect(ray, active)
             miss = active & ~si.is_valid()
             if miss:
-                gem_l = self._light_gem(ray.d)
+                # Light that leaks out of the back of a coloured stone meets more
+                # of its colour, so no grey window opens in the middle.
+                back = dr.clip(0.45 - dr.dot(ray.d, mi.Vector3f(self.cam.n)), 0, 1)
+                gem_l = self._light_gem(ray.d) * dr.exp(-body * FOIL * back)
+                # A polariser takes the pale veil off its face; the lamps stay.
                 met_l = self._light_metal(ray.d)
+                lamp = dr.clip((dr.max(met_l) - 2.5) / 0.7, 0, 1)
+                met_l *= dr.select(skin, dr.lerp(VEIL, LAMP, lamp), 1.0)
                 light = dr.select(through, gem_l, met_l)
                 seen = hit
                 for k in range(LAYERS):
@@ -256,6 +267,9 @@ class Jewel(mi.SamplingIntegrator):
             absorb = dr.select(gem & ~entering, dr.exp(-col * si.t), 1)
             thr = dr.select(gem, thr * absorb, thr)
             into = gem & entering & ~refl
+            # (rough holds the radius of a stone: colour per radius, not per unit)
+            skin |= first & gem & refl & (dr.max(col) * rough > 0.3)
+            body = dr.select(gem & ~entering & ~refl, col * rough, body)
             newsplit = into & ~split
             sel = mi.Color3f(dr.select(ch == 0, 3.0, 0.0), dr.select(ch == 1, 3.0, 0.0), dr.select(ch == 2, 3.0, 0.0))
             thr = dr.select(newsplit, thr * sel, thr)

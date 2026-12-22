@@ -49,11 +49,7 @@ export function Photo({
   if (!small) return img;
   return (
     <picture>
-      <source
-        media="(max-width: 639px)"
-        srcSet={srcSet(small)}
-        sizes={sizes}
-      />
+      <source media="(max-width: 639px)" srcSet={srcSet(small)} sizes={sizes} />
       {img}
     </picture>
   );
