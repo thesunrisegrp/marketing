@@ -65,6 +65,7 @@ def sheets(cols=5, rows=3, tw=380, th=480):
 def final():
     """studio/photos.csv: name,id,x0,y0,x1,y1 (fractions), width, brightness, contrast, warmth."""
     os.makedirs(f"{OUT}/final", exist_ok=True)
+    small = []
     for row in csv.reader(open("studio/photos.csv")):
         if not row or row[0].startswith("#"):
             continue
@@ -99,6 +100,14 @@ def final():
             t = out if ww == width else cv2.resize(out, (ww, round(out.shape[0] * ww / width)), interpolation=cv2.INTER_AREA)
             cv2.imwrite(f"{OUT}/final/{name}-{ww}.webp", t, [cv2.IMWRITE_WEBP_QUALITY, 84])
         print(name, pid, f"{w}x{h}", "->", out.shape[1], "x", out.shape[0])
+        t = cv2.resize(out, (460, round(out.shape[0] * 460 / width)), interpolation=cv2.INTER_AREA)[:600]
+        t = cv2.copyMakeBorder(t, 0, 630 - t.shape[0], 0, 10, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+        cv2.putText(t, f"{name} {out.shape[1]}x{out.shape[0]}", (4, 622), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 0), 1, cv2.LINE_AA)
+        small.append(t)
+    while len(small) % 4:
+        small.append(np.full_like(small[0], 255))
+    for k in range(0, len(small), 12):
+        cv2.imwrite(f"{OUT}/check-{k // 12}.jpg", np.vstack([np.hstack(small[j:j + 4]) for j in range(k, min(k + 12, len(small)), 4)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
 {"photosheets": sheets, "photofinal": final}[sys.argv[1]]()
