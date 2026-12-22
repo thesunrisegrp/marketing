@@ -772,7 +772,7 @@ function buildCatalog(): Product[] {
       isNew: !priced,
       rank: (n + 0.5) / (priced ? count.launch : count.new),
       readyToShip: priced && READY.has(d.name),
-      leadDays: 10 + ((i * 7) % 9),
+      leadDays: 12 + ((i * 7) % 9),
     } satisfies Product;
   });
 }
