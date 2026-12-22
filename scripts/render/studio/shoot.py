@@ -49,6 +49,11 @@ COLOURS = {
     "pink-sapphire": ((0.05, 0.85, 0.36), L.gem_ior(1.765)),
     "tourmaline": ((0.09, 1.12, 0.50), L.gem_ior(1.65)),
 }
+# A stone to be coloured later: red, green and blue hold three depths of colour.
+PROBE = (0.0, 0.8, 2.6)
+COLOURS["probe"] = (PROBE, (1.765, 1.765, 1.765))
+# A design drawn for a coloured stone, set with a diamond instead.
+COLOURS["clear"] = COLOURS["diamond"]
 # Rich colours are lit with more contrast; pale stones would only turn grey.
 RICH = {"ruby", "sapphire", "emerald", "amethyst", "tanzanite", "garnet", "topaz", "pink-sapphire", "tourmaline"}
 
@@ -67,9 +72,14 @@ STUFF = {
     "cream": ((0.855, 0.790, 0.700), 0.60, (0.0, 1.0)),
     "blush": ((0.800, 0.640, 0.565), 0.60, (0.0, 1.0)),
     "goldtop": ((0.660, 0.470, 0.235), 0.42, (0.0, 1.0)),
+    "sand": ((0.700, 0.612, 0.510), 0.60, (0.0, 1.0)),
+    "gilt": ((0.265, 0.140, 0.040), 0.35, (0.0, 1.0)),      # printed gold, for pale satin
     "linen": ((0.72, 0.66, 0.58), 0.95, (0.05, 60.0)),
     "warmtop": ((0.80, 0.56, 0.25), 0.22, (0.0, 1.0)),
 }
+
+
+SKIN = (0.52, 0.33, 0.235)
 
 
 def to_mesh(name, V, F, N, bsdf):
@@ -86,8 +96,11 @@ def to_mesh(name, V, F, N, bsdf):
 
 
 class Studio:
-    def __init__(self, piece, origin, target, fov, size, up=(0, 0, 1), spp=128, sizes=None, gain=1.0, env_g=None, env_m=None, depth=20, lens=None, page=None, deep=None):
+    def __init__(self, piece, origin, target, fov, size, up=(0, 0, 1), spp=128, sizes=None, gain=1.0, env_g=None, env_m=None, depth=20, lens=None, page=None, deep=None, crop=None, marks=False):
         self.W, self.H = size
+        # part of the picture only: left, top, width and height in pixels
+        self.crop = crop or (0, 0, self.W, self.H)
+        self.marks = marks
         self.o, self.t = np.array(origin, float), np.array(target, float)
         self.fov, self.up, self.spp, self.lens = fov, up, spp, lens
         mats = L.Materials()
@@ -96,7 +109,7 @@ class Studio:
         d = {"type": "scene"}
         for i, (mat, V, F, N) in enumerate(piece.merged()):
             d["s%d" % i] = to_mesh("s%d" % i, V, F, N, self._material(mats, mat))
-        d["integrator"] = {"type": "jewel", "max_depth": depth}
+        d["integrator"] = {"type": "jewel", "max_depth": depth, "marks": marks}
         d["sensor"] = self._sensor(self.W, self.H, spp)
         self.scene = mi.load_dict(d)
         self.integ = self.scene.integrator()
@@ -122,6 +135,11 @@ class Studio:
             return mats.get(name, L.WHITE, METALS[name[6:]], rough=0.20)
         if name.startswith("raw-"):     # straight from the casting, before polishing
             return mats.get(name, L.WHITE, tuple(0.93 * c for c in METALS[name[4:]]), rough=0.33, grain=(0.05, 70.0))
+        if name.startswith("skin"):     # the body in a photograph: it hides, and it is mirrored
+            return mats.get(name, L.HOLD, SKIN, rough=0.9)
+        if name.startswith("hold-"):    # the same for a box that is already in the picture
+            colour, rough, _ = STUFF[name[5:]]
+            return mats.get(name, L.HOLD, colour, rough=rough)
         if name in STUFF:
             colour, rough, grain = STUFF[name]
             return mats.get(name, L.ENAMEL, colour, rough=rough, grain=grain)
@@ -135,20 +153,23 @@ class Studio:
     # spread over neighbouring pixels, and would leave the facets grainy.
     def _sensor(self, w, h, spp):
         lens = {"type": "perspective"} if not self.lens else {"type": "thinlens", "aperture_radius": self.lens[0], "focus_distance": self.lens[1]}
+        x, y, cw, ch = self.crop
+        part = {} if self.crop == (0, 0, self.W, self.H) else {"crop_offset_x": x, "crop_offset_y": y, "crop_width": cw, "crop_height": ch}
         return {
             **lens, "fov": self.fov, "fov_axis": "x",
             "to_world": T().look_at(origin=self.o.tolist(), target=self.t.tolist(), up=list(self.up)),
-            "film": {"type": "hdrfilm", "width": w, "height": h, "pixel_format": "rgba", "component_format": "float32", "rfilter": {"type": "box"}},
+            "film": {"type": "hdrfilm", "width": w, "height": h, "pixel_format": "rgba", "component_format": "float32", "rfilter": {"type": "box"}, **part},
             "sampler": {"type": "independent", "sample_count": spp},
         }
 
     def render(self, seed=0, spp=None):
         a = np.array(mi.render(self.scene, spp=spp or self.spp, seed=seed))
         alpha = np.clip(a[..., 3], 0, 1)
-        k = a.shape[-1] - (3 * L.LAYERS + 7)
+        k = a.shape[-1] - (3 * L.LAYERS + 7 + (5 if self.marks else 0))
         layers = [a[..., k + 3 * i:k + 3 * i + 3] for i in range(L.LAYERS)]
         q = k + 3 * L.LAYERS
-        return layers, alpha, a[..., q:q + 3], a[..., q + 3:q + 6], a[..., q + 6]
+        more = (a[..., q + 7:q + 10], a[..., q + 10], a[..., q + 11]) if self.marks else ()
+        return layers, alpha, a[..., q:q + 3], a[..., q + 3:q + 6], a[..., q + 6], *more
 
     # A soft shadow on the ground (or on the wall behind a hanging piece).
     def shadow(self, plane_p, plane_n, scale=None, rays=int(os.environ.get('RAYS', '96')), spread=0.75, reach=1e9, seed=1):
@@ -181,7 +202,7 @@ class Studio:
     def gather(self, seed=0, spp=None, most=22e6):
         """The same as render, in several passes so that large pictures fit in memory."""
         n = spp or self.spp
-        per = max(1, min(n, int(most / (self.W * self.H))))
+        per = max(1, min(n, int(most / (self.crop[2] * self.crop[3]))))
         k = math.ceil(n / per)
         acc = None
         for i in range(k):
@@ -193,8 +214,18 @@ class Studio:
 
     def layers(self, seed=0, spp=None):
         """Clean picture layers plus coverage."""
-        lay, alpha, alb, nrm, matte = self.gather(seed, spp)
+        lay, alpha, alb, nrm, *_ = self.gather(seed, spp)
         return [denoise(x, alb, nrm) for x in lay], alpha
+
+    def stones(self, seed=0, spp=None):
+        """How bright each stone that can change is, at the three depths of
+        colour of PROBE; the light mirrored off its face, its cover and its slope."""
+        lay, alpha, alb, nrm, _, lev, face, cover = self.gather(seed, spp)
+        alb = alb * cover[..., None]
+        nrm = nrm * (cover > 0.5)[..., None]
+        lev = denoise(lev, alb, nrm)
+        face = denoise(np.repeat(face[..., None], 3, 2), alb, nrm)[..., 0]
+        return lev, face, cover, nrm
 
 
 def _grain(h, w, amp=0.45):

@@ -148,7 +148,7 @@ def fill(g, st, make, gap=0.02, reach=1e9, centre=None, wire=0.0, back=0.10):
                 break
             lo, hi = -v.box[0] * j, v.box[1] * j
             d = e + sg * (gap + lo)
-            if abs(d - c) + hi > reach:
+            if abs(d - c) + hi > reach or not 0 < d + sg * hi < st.L:
                 break
             st.put(g, v if sg > 0 else v.mirrored(), d, j)
             e = d + sg * hi
