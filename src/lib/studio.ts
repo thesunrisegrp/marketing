@@ -3,7 +3,7 @@ import data from "./studio.json";
 
 /**
  * What the studio knows about each picture set (scripts/render/studio,
- * written by site.py): where the stones that can change lie, how many there
+ * written by site_import.py): where the stones that can change lie, how many there
  * are and how large, and which stones have a render of their own.
  */
 export type StudioView = {

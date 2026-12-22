@@ -188,8 +188,9 @@ export const photos = {
 } satisfies Record<string, SitePhoto>;
 
 /**
- * The model photographs that our own pieces are rendered into, for the "worn"
- * picture on product pages (scripts/render/studio/worn.py).
+ * Photographs we work into our own pictures: the models who wear our rendered
+ * pieces on product pages (scripts/render/studio/worn.py), and the office and
+ * business clothing in the directors' portraits.
  */
 export const models: { label: string; credit: PhotoCredit }[] = [
   {
@@ -212,6 +213,17 @@ export const models: { label: string; credit: PhotoCredit }[] = [
     credit: pexels(
       "Vera Emilie",
       "close-up-of-a-hand-of-a-woman-against-a-white-background-20805378",
+    ),
+  },
+  {
+    label: "The office behind our directors",
+    credit: pexels("Karl Solano", "photo-of-a-wooden-bookshelf-2883049"),
+  },
+  {
+    label: "Business clothing in our directors’ portraits",
+    credit: pexels(
+      "Augusto Carneiro Junior",
+      "professional-woman-in-black-blazer-portrait-30479371",
     ),
   },
 ];

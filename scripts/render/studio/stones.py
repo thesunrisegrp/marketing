@@ -136,6 +136,10 @@ def dome(shape, mat, W):
     rgb = np.asarray(colour) * shade ** 1.25 * 1.2 + shine * 0.95
     if inner:
         rgb = rgb + np.asarray(inner) * np.maximum(shade * 1.2 - 0.45, 0) ** 2
+    if mat == "moonstone":          # the blue glow that floats across it, and the clear rim
+        v, u = np.mgrid[0:W, 0:W] / W - 0.5
+        glow = np.exp(-(((u * 0.8 + v * 0.6) + 0.06) / 0.13) ** 2 - ((v * 0.8 - u * 0.6) / 0.30) ** 2)[..., None]
+        rgb = rgb * (0.62 + 0.30 * shade) + np.asarray([0.10, 0.27, 0.62]) * glow * 0.85 * (1 - shine)
     rgb = np.where(rgb <= 0.0031308, 12.92 * rgb, 1.055 * np.maximum(rgb, 1e-6) ** (1 / 2.4) - 0.055)
     return Image.fromarray((np.clip(np.dstack([rgb, cover]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
@@ -156,10 +160,10 @@ def shoot(name, W=760, mat=None):
     shape, own = what(name)
     mat = mat or own
     if mat == "alexandrite":        # green by day, and purple by candlelight
-        day, night = (shoot(name, W, "alexandrite-" + t) for t in ("day", "evening"))
+        day, evening = (shoot(name, W, "alexandrite-" + t) for t in ("day", "evening"))
         v, u = np.mgrid[0:W, 0:W] / W
         t = np.clip((u + (v - 0.5) * 0.35 - 0.36) / 0.28, 0, 1)
-        return Image.composite(night, day, Image.fromarray((t * t * (3 - 2 * t) * 255).astype(np.uint8)))
+        return Image.composite(evening, day, Image.fromarray((t * t * (3 - 2 * t) * 255).astype(np.uint8)))
     if shape.startswith("dome-"):
         return dome(shape[5:], mat, W)
     white = mat in WHITE
@@ -178,6 +182,8 @@ def shoot(name, W=760, mat=None):
     lay, al = st.layers()
     # carry the colour a little past the edge, so no dark rim shows on the page
     rgb = S.tone(sum(lay) / np.maximum(al[..., None], 1e-3), expo, keep=0.8 if white or jet else 0.55)
+    if jet:                         # black to the eye, with a flash on a few facets
+        rgb = np.clip((rgb - 0.19) * 1.55, 0.035, 1) ** 1.12
     return Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
