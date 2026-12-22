@@ -366,8 +366,8 @@ export function ProductView({
                 <Link
                   href={
                     colour && colourGem(colour).kind === "gemstone"
-                      ? "/guide#lab-vs-natural"
-                      : "/guide#lab-vs-natural"
+                      ? "/guide/gemstones#lab-or-natural"
+                      : "/guide/diamonds#lab-or-natural"
                   }
                   className="text-maroon underline-offset-4 hover:underline"
                 >

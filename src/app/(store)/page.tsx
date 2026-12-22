@@ -421,14 +421,14 @@ export default function Home() {
             guide={originGuides[0]}
             links={[
               ["/shop?tone=white", "Shop diamonds"],
-              ["/guide#4cs", "Diamond guide"],
+              ["/guide/diamonds", "Diamond guide"],
             ]}
           />
           <OriginCompare
             guide={originGuides[1]}
             links={[
               ["/shop?tone=colour", "Shop gemstones and colour"],
-              ["/guide#lab-vs-natural", "Gemstone guide"],
+              ["/guide/gemstones", "Gemstone guide"],
             ]}
           />
         </div>

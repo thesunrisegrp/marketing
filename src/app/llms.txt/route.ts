@@ -65,6 +65,9 @@ ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.mean
 - [Become a stockist: terms, sample line sheet and application](${u}/stockists)
 - [For Retailers: wholesale portal (by invitation)](${u}/retailers)
 - [Our story and directors](${u}/about)
+- [Diamond guide](${u}/guide/diamonds): lab-grown and natural diamonds, the four Cs, shapes and fancy colours.
+- [Gemstone guide](${u}/guide/gemstones): lab-grown and natural gemstones, hardness, colour and birthstones.
+- [Metal guide](${u}/guide/metals): 10, 14 and 18KT gold, platinum and silver compared.
 - [Ring sizes, certificates and questions](${u}/guide)
 - [Contact](${u}/contact)
 
