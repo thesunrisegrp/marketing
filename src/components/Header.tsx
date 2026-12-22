@@ -58,6 +58,18 @@ export function Header() {
     setPanel(null);
   }, [pathname]);
 
+  // Following a link closes the menus too, also when it leads to the same page.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.target instanceof Element && e.target.closest("a")) {
+        setOpen(false);
+        setPanel(null);
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -204,10 +216,7 @@ export function Header() {
           </div>
         </div>
 
-        <nav
-          className={`hidden border-b border-line lg:block ${scrolled ? "" : ""}`}
-          aria-label="Main"
-        >
+        <nav className="hidden border-b border-line lg:block" aria-label="Main">
           <ul className="mx-auto flex h-12 max-w-[1440px] items-center justify-center gap-6 px-6 text-[0.68rem] uppercase tracking-[0.15em] xl:gap-9 xl:px-10 xl:text-[0.72rem] xl:tracking-[0.2em]">
             {nav.map((n) => (
               <li

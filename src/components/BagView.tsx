@@ -11,6 +11,7 @@ import {
   originsFor,
   priceFor,
   productBySlug,
+  productHref,
 } from "@/lib/catalog";
 import { currencies } from "@/lib/currency";
 import { site } from "@/lib/site";
@@ -39,19 +40,24 @@ export function BagView() {
   });
 
   const lines = bag.flatMap((b) => {
+    // A saved bag can hold a piece, metal or stone that we no longer offer.
     const product = productBySlug.get(b.slug);
-    if (!product) return [];
-    const origin = b.origin ?? originsFor(product, b.colour)[0];
-    const each = priceFor(product, b.metal, b.carat, b.colour, origin);
+    if (!product || !metalById[b.metal]) return [];
+    const colour =
+      product.colours?.find((c) => c === b.colour) ?? product.defaultColour;
+    const origin = b.origin ?? originsFor(product, colour)[0];
+    const each = priceFor(product, b.metal, b.carat, colour, origin);
     return [
       {
         ...b,
         product,
+        colour,
+        href: productHref(product, colour, b.metal),
         // Null: price on request.
         amount: each === null ? null : each * b.qty,
         choice: choiceText(
           b,
-          `${originLabel[origin]} ${b.colour ? colourGem(b.colour).label.toLowerCase() : "diamonds"}`,
+          `${originLabel[origin]} ${colour ? colourGem(colour).label.toLowerCase() : "diamonds"}`,
         ),
       },
     ];
@@ -142,7 +148,7 @@ export function BagView() {
         {lines.map((l) => (
           <li key={l.key} className="flex gap-4 py-5">
             <Link
-              href={`/product/${l.product.slug}?metal=${l.metal}`}
+              href={l.href}
               className="relative aspect-square w-24 shrink-0 overflow-hidden bg-champagne sm:w-32"
             >
               <ProductImage
@@ -156,7 +162,7 @@ export function BagView() {
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex justify-between gap-3">
                 <Link
-                  href={`/product/${l.product.slug}`}
+                  href={l.href}
                   className="font-display text-xl hover:text-maroon"
                 >
                   {l.product.name}

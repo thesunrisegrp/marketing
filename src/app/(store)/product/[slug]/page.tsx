@@ -25,6 +25,8 @@ export function generateStaticParams() {
 
 /** Countries we deliver to, for shipping and returns structured data. */
 const SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "AE", "IT"];
+/** Countries with a prepaid return label (see the returns policy). */
+const FREE_RETURN_COUNTRIES = ["US", "GB", "AU", "AE", "IT"];
 
 export async function generateMetadata({
   params,
@@ -113,7 +115,7 @@ function offerFor(p: Product, fromPrice: number) {
     })),
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy",
-      applicableCountry: SHIP_COUNTRIES,
+      applicableCountry: FREE_RETURN_COUNTRIES,
       returnPolicyCategory:
         "https://schema.org/MerchantReturnFiniteReturnWindow",
       merchantReturnDays: 30,

@@ -105,11 +105,15 @@ const zoom: Record<CategoryId, string> = {
 /** The piece, opened in the stone and metal named in the address. */
 export function ProductDetail({ product }: { product: Product }) {
   const params = useSearchParams();
+  const metal = params.get("metal");
+  const stone = params.get("stone");
   return (
+    // The key starts afresh when a link leads to this piece in another stone.
     <ProductView
+      key={`${metal}|${stone}`}
       product={product}
-      askedMetal={params.get("metal")}
-      askedStone={params.get("stone")}
+      askedMetal={metal}
+      askedStone={stone}
     />
   );
 }

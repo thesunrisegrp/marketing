@@ -42,8 +42,9 @@ export function LoopFilm({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
+      (entries) => {
+        // Several can arrive at once after a quick scroll; the last one counts.
+        if (entries[entries.length - 1].isIntersecting) {
           setLoad(true);
           video.current?.play().catch(() => {});
         } else video.current?.pause();

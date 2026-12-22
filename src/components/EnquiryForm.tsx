@@ -122,8 +122,9 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
     onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
-      setForm({ ...form, [name]: e.target.value });
-      if (errors[name]) setErrors({ ...errors, [name]: undefined });
+      const { value } = e.target;
+      setForm((x) => ({ ...x, [name]: value }));
+      if (errors[name]) setErrors((x) => ({ ...x, [name]: undefined }));
     },
     onInvalid: () => setErrors((x) => ({ ...x, [name]: message })),
   });
