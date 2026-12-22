@@ -20,7 +20,8 @@ METALS = ["yellow", "rose", "white", "platinum", "silver"]
 
 
 def wanted():
-    """(design, shape, colour) for each picture; colour is None for white diamonds."""
+    """(design, shape, colour) for each picture; colour is None for diamonds, and
+    "clear" where a design was drawn for a coloured stone and also needs one."""
     out = []
     for line in open(os.path.join(HERE, "designs2.txt")):
         if line.startswith("#") or not line.strip():
@@ -32,7 +33,9 @@ def wanted():
     for line in open(os.path.join(HERE, "designs1.txt")):
         kind, shape, colour = line.strip().split("|")
         out.append((kind, shape, colour or None))
-    return list(dict.fromkeys(out))
+    out = list(dict.fromkeys(out))
+    seen = {(k, s) for k, s, c in out if c is None}
+    return out + [(k, s, "clear") for k, s in dict.fromkeys((k, s) for k, s, _ in out) if (k, s) not in seen]
 
 
 if __name__ == "__main__":
@@ -47,7 +50,7 @@ if __name__ == "__main__":
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
     t0, done = time.time(), 0
     for i, (kind, shape, colour) in enumerate(todo):
-        tail = "-" + colour if colour else ""
+        tail = "-" + colour if colour and colour != "clear" else ""
         names = {m: "%s-%s-%s%s.webp" % (kind, m, shape, tail) for m in METALS}
         have = all(os.path.exists(os.path.join(OUT, "720", n)) for n in names.values())
         if have and not os.environ.get("FORCE"):

@@ -1,19 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import {
-  categories,
-  collections,
-  gems,
-  shapes,
-  stoneTypes,
-} from "@/lib/catalog";
+import { categories, collections, gems, shapes } from "@/lib/catalog";
 import type { SearchFilters } from "@/lib/search";
 
 /**
- * AI stylist: turns a free-text wish ("something delicate for my mum, she
- * loves green") into catalogue filters plus keywords. The browser then runs
+ * AI stylist: turns a free-text wish ("something delicate for my mom, she
+ * loves green") into catalog filters plus keywords. The browser then runs
  * the normal smart search with them, so results always come from our real
- * catalogue. Needs ANTHROPIC_API_KEY in the Vercel project settings; without
+ * catalog. Needs ANTHROPIC_API_KEY in the Vercel project settings; without
  * it the route returns 503 and the site falls back to smart search alone.
  */
 
@@ -29,7 +23,6 @@ const schema = {
     "note",
     "categories",
     "shapes",
-    "stoneTypes",
     "gems",
     "metalFamilies",
     "karats",
@@ -55,10 +48,6 @@ const schema = {
       type: "array",
       items: { type: "string", enum: shapes.map((s) => s.id) },
     },
-    stoneTypes: {
-      type: "array",
-      items: { type: "string", enum: stoneTypes.map((s) => s.id) },
-    },
     gems: {
       type: "array",
       items: { type: "string", enum: gems.map((g) => g.id) },
@@ -76,18 +65,17 @@ const schema = {
   },
 } as const;
 
-const SYSTEM = `You are the search assistant for Aurevane, a third-generation family of jewellers selling handcrafted fine jewellery.
-Turn the shopper's message into catalogue filters for our search engine. Only set a filter when the shopper clearly implies it; leave arrays empty otherwise, because every filter narrows the results.
-Catalogue facts:
+const SYSTEM = `You are the search assistant for Aurevane, a third-generation family of jewelers selling handcrafted fine jewelry.
+Turn the shopper's message into catalog filters for our search engine. Only set a filter when the shopper clearly implies it; leave arrays empty otherwise, because every filter narrows the results.
+Catalog facts:
 - Categories: ${categories.map((c) => `${c.id} (${c.label})`).join(", ")}.
-- Stone types: lab-diamond, natural-diamond, lab-gemstone, natural-gemstone. "Real" or "mined" means natural; "CVD", "HPHT", "man-made" means lab. Most pieces can be made either way, so only set this when the shopper asks for one.
-- Gems: ${gems.map((g) => `${g.id} (${g.label}; ${g.aliases.join(", ")})`).join("; ")}.
+- Stones (nearly every piece can be set with any of them, so only name one when the shopper does): ${gems.map((g) => `${g.id} (${g.name}; ${g.aliases.join(", ")})`).join("; ")}. "Real" or "mined" means the natural stone; "CVD", "HPHT" and "man-made" mean the lab one.
 - Shapes: ${shapes.map((s) => s.id).join(", ")}.
 - Metals: 10/14/18KT yellow, rose or white gold; 925 silver; 950 platinum.
 - Collections and their motifs (use motif or collection words as keywords when the shopper describes a theme): ${collections.map((c) => `${c.name}: ${c.motifs.slice(0, 3).join("/")}`).join("; ")}.
 - Mood words that rank well as keywords: minimal, everyday, vintage, art deco, floral, celestial, royal, bold, romantic, bridal, glamour, nature, heritage, playful.
-Convert budgets in other currencies to USD roughly (GBP x1.27, EUR x1.09, AUD x0.66, AED x0.27, INR /84). Map Indian terms: jhumka = earrings (drops), kada = bracelets (bangle/cuff), mangalsutra = pendants. Engagement and wedding rings are in the rings category: keywords "engagement" or "wedding band".
-If the message is not about jewellery, return empty filters, empty keywords, and a note inviting them to describe a piece.`;
+Convert budgets in other currencies to USD roughly (GBP x1.27, EUR x1.09, AUD x0.66, CAD x0.72, AED x0.27). Engagement and wedding rings are in the rings category: keywords "engagement" or "wedding band".
+If the message is not about jewelry, return empty filters, empty keywords, and a note inviting them to describe a piece.`;
 
 const hits = new Map<string, { n: number; t: number }>();
 function limited(ip: string) {
@@ -162,7 +150,6 @@ export async function POST(req: Request) {
     const filters: SearchFilters = {
       categories: data.categories,
       shapes: data.shapes,
-      stoneTypes: data.stoneTypes,
       gems: data.gems,
       metalFamilies: data.metalFamilies,
       karats: data.karats,

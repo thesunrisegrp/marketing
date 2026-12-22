@@ -94,7 +94,7 @@ Bezel Leverbacks|earrings|drops|leverback-bezel|round|white|Linea
 Emerald-Cut Pavé Drops|earrings|drops|pave-hook-drops|emerald|white|Heirloom
 Round and Heart Studs|earrings|studs|duo-studs|round|white|Duetto
 Trio Studs|earrings|studs|trio-studs|round|white|Stella
-Heart Double-Halo Studs|earrings|studs|heart-halo-studs|heart|pink|Celeste
+Heart Double-Halo Studs|earrings|studs|heart-double-halo|heart|pink|Celeste
 Pear and Emerald-Cut Studs|earrings|studs|duo-studs-colour|pear|yellow|Celeste
 Oval Bar Drops|earrings|drops|bar-drops|oval|amethyst|Celeste
 # --- pendants

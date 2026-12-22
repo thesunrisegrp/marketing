@@ -18,7 +18,7 @@ import numpy as np
 if mi.variant() is None:
     mi.set_variant(os.environ.get("VARIANT", "llvm_ad_rgb"))
 
-GEM, TINT, WHITE, ENAMEL = 0, 1, 2, 3
+GEM, TINT, WHITE, ENAMEL, HOLD = 0, 1, 2, 3, 4
 VEIL = float(os.environ.get("VEIL", "0.22"))
 FOIL = float(os.environ.get("FOIL", "1.1"))
 LAMP = float(os.environ.get("LAMP", "0.4"))
@@ -36,13 +36,14 @@ class Materials:
     """Dummy surfaces in the scene; their real behaviour lives in these tables."""
 
     def __init__(self):
-        self.obj, self.rows, self.index = [], [], {}
+        self.obj, self.rows, self.index, self.marked = [], [], {}, []
 
     def get(self, name, kind, colour=(1, 1, 1), ior=DIAMOND, rough=0.05, grain=(0.0, 1.0)):
         if name not in self.index:
             self.index[name] = len(self.obj)
             self.obj.append(mi.load_dict({"type": "diffuse", "id": "m%d" % len(self.obj)}))
             self.rows.append((kind, colour, ior, rough, grain))
+            self.marked.append(name.startswith("probe"))
         return self.obj[self.index[name]]
 
     def tables(self):
@@ -56,6 +57,9 @@ class Materials:
         for i, (k, c, r, a, b) in zip(ids, self.rows):
             kind[i], col[i], ior[i], rough[i], grain[i] = k, c, r, a, b
         self.grain = [mi.Float(grain[:, j]) for j in range(2)]
+        probe = np.zeros(n, np.uint32)
+        probe[ids] = self.marked
+        self.probe = mi.UInt32(probe)
         return (mi.UInt32(kind), [mi.Float(col[:, j]) for j in range(3)],
                 [mi.Float(ior[:, j]) for j in range(3)], mi.Float(rough))
 
@@ -159,11 +163,12 @@ class Jewel(mi.SamplingIntegrator):
     def __init__(self, props):
         super().__init__(props)
         self.max_depth = props.get("max_depth", 20)
+        self.marks = props.get("marks", False)      # also gives the stones whose colour can change
 
     def setup(self, materials, cam_dir, env_m, env_g, gem_gain=1.0, page=None, deep=False):
         self.deep = deep
         self.kind, self.col, self.ior, self.rough = materials.tables()
-        self.grain = materials.grain
+        self.grain, self.probe = materials.grain, materials.probe
         self.env_m, self.env_g = env_m, env_g
         self.gain = gem_gain
         # a printed page: its picture, a corner and its two edges
@@ -196,6 +201,8 @@ class Jewel(mi.SamplingIntegrator):
         hit = mi.Bool(False)
         inside = mi.Bool(False)        # travelling within a stone
         skin = mi.Bool(False)          # mirrored off the face of a coloured stone
+        chosen = mi.Bool(False)        # seen first: a stone whose colour can be changed
+        mirror = mi.Bool(False)        # and mirrored off its face
         body = mi.Color3f(0.0)         # the colour of the stone the light last left
         ch = mi.UInt32(dr.minimum(sampler.next_1d() * 3, 2))
         out = [mi.Color3f(0.0) for _ in range(LAYERS)]
@@ -237,7 +244,10 @@ class Jewel(mi.SamplingIntegrator):
             gem = active & (kind == GEM)
             # A stone sits in a hollow seat: metal inside a stone, or seen from
             # within, is not there. Light passes and is only dimmed a little.
-            ghost = active & (kind != GEM) & (inside | (dr.dot(ray.d, si.n) > 0))
+            # So is the skin behind it: a stone shows its lights, not the finger.
+            ghost = active & (kind != GEM) & (inside | (dr.dot(ray.d, si.n) > 0) | ((kind == HOLD) & through))
+            # Skin seen directly belongs to the photograph.
+            active &= ~((kind == HOLD) & ~hit & ~ghost)
             metal = active & (kind != GEM) & ~ghost
 
             # leather and cloth have a fine grain; a printed page has its picture
@@ -277,6 +287,9 @@ class Jewel(mi.SamplingIntegrator):
             into = gem & entering & ~refl
             # (rough holds the radius of a stone: colour per radius, not per unit)
             skin |= first & gem & refl & (dr.max(col) * rough > 0.3)
+            pick = first & gem & (dr.gather(mi.UInt32, self.probe, mid, active) > 0)
+            chosen |= pick
+            mirror |= pick & refl
             body = dr.select(gem & ~entering & ~refl, col * rough, body)
             newsplit = into & ~split
             sel = mi.Color3f(dr.select(ch == 0, 3.0, 0.0), dr.select(ch == 1, 3.0, 0.0), dr.select(ch == 2, 3.0, 0.0))
@@ -305,7 +318,7 @@ class Jewel(mi.SamplingIntegrator):
             wo.z = dr.select(flip, -wo.z, wo.z)
             # enamel: a coloured glass skin with a clear shine
             shine = u1 < (0.05 + 0.95 * s)
-            enam = metal & (kind == ENAMEL) & ~shine
+            enam = metal & (((kind == ENAMEL) & ~shine) | (kind == HOLD))
             wd = mi.warp.square_to_cosine_hemisphere(u2)
             wd.z = dr.select(flip, -wd.z, wd.z)
             d_met = dr.select(enam, fr.to_world(wd), fr.to_world(wo))
@@ -313,6 +326,7 @@ class Jewel(mi.SamplingIntegrator):
             ok = ok | enam
             f0 = dr.select(white, mi.Color3f(1.0), dr.select(kind == TINT, mi.Color3f(1.0), col))
             f0 = dr.select(kind == ENAMEL, dr.select(shine, mi.Color3f(1.0), col), f0)
+            f0 = dr.select(kind == HOLD, col, f0)
             thr = dr.select(metal, thr * f0 * dr.select(ok, g1, 0), thr)
             thr = dr.select(ghost & ~inside, thr * 0.88, thr)
             bounces = dr.select(metal & ~white & (kind == TINT), bounces + 1, bounces)
@@ -335,13 +349,20 @@ class Jewel(mi.SamplingIntegrator):
             c = dr.minimum(out[k], 40.0)
             aov += [c.x, c.y, c.z]
         aov += [alb.x, alb.y, alb.z, nrm.x, nrm.y, nrm.z, matte]
+        if self.marks:
+            c = mi.Color3f(0.0)
+            for k in range(LAYERS):
+                c += dr.minimum(out[k], 40.0) * 0.9 ** k
+            c = dr.select(chosen, c, 0)
+            aov += [c.x, c.y, c.z, dr.select(mirror, dr.mean(c), 0), dr.select(chosen, 1.0, 0.0)]
         return mi.Color3f(out[0]), hit, aov
 
     def aov_names(self):
         names = []
         for k in range(LAYERS):
             names += ["L%d.R" % k, "L%d.G" % k, "L%d.B" % k]
-        return names + ["alb.R", "alb.G", "alb.B", "nrm.X", "nrm.Y", "nrm.Z", "matte.Y"]
+        names += ["alb.R", "alb.G", "alb.B", "nrm.X", "nrm.Y", "nrm.Z", "matte.Y"]
+        return names + (["mark.R", "mark.G", "mark.B", "face.Y", "stone.Y"] if self.marks else [])
 
 
 mi.register_integrator("jewel", lambda props: Jewel(props))

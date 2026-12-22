@@ -1,6 +1,6 @@
 /**
- * The stones of the house: shapes, diamonds and gemstones, their colours, and
- * whether each one is offered lab-grown, natural or both.
+ * The stones of the house: the shapes, and the forty diamonds and gemstones
+ * that pieces are set with, in the four families the directors list them in.
  */
 
 export type ShapeId =
@@ -69,7 +69,7 @@ export const shapes: {
   {
     id: "marquise",
     label: "Marquise",
-    note: "A regal, boat-shaped silhouette that maximises size.",
+    note: "A regal, boat-shaped silhouette that makes the most of its size.",
     mm: [9.6, 4.9],
   },
   {
@@ -87,7 +87,7 @@ export const shapes: {
   {
     id: "trillion",
     label: "Trillion",
-    note: "A bold triangle, alone or beside a centre stone.",
+    note: "A bold triangle, alone or beside a center stone.",
     mm: [7.7, 7.4],
   },
   {
@@ -122,177 +122,302 @@ export const originLabel: Record<Origin, string> = {
   natural: "Natural",
 };
 
-export type StoneTypeId =
-  | "lab-diamond"
-  | "natural-diamond"
-  | "lab-gemstone"
-  | "natural-gemstone";
+/** The four families the stones are listed in. */
+export type StoneGroupId = "diamonds" | "precious" | "semi-precious" | "lab";
 
-export const stoneTypes: { id: StoneTypeId; label: string; short: string }[] = [
-  { id: "lab-diamond", label: "Lab-grown diamond", short: "Lab diamond" },
-  { id: "natural-diamond", label: "Natural diamond", short: "Natural diamond" },
-  { id: "lab-gemstone", label: "Lab-grown gemstone", short: "Lab gemstone" },
-  {
-    id: "natural-gemstone",
-    label: "Natural gemstone",
-    short: "Natural gemstone",
-  },
+export const stoneGroups: { id: StoneGroupId; label: string }[] = [
+  { id: "diamonds", label: "Diamonds" },
+  { id: "precious", label: "Precious" },
+  { id: "semi-precious", label: "Semi-precious" },
+  { id: "lab", label: "Lab-created" },
 ];
-
-export function stoneLabel(id: StoneTypeId) {
-  return stoneTypes.find((s) => s.id === id)?.label ?? id;
-}
 
 export type Gem = {
   id: string;
+  /** As it stands on its own: "Ceylon Sapphire". */
   label: string;
-  /** Swatch colour. */
-  color: string;
+  /** As it reads in a sentence, with its origin: "natural ruby". */
+  name: string;
+  group: StoneGroupId;
   kind: "diamond" | "gemstone";
-  origins: Origin[];
+  origin: Origin;
+  /** Swatch color. */
+  color: string;
   aliases: string[];
+  /** Also cut small, for pavé, halos and channel settings. */
+  small?: boolean;
+  /** Cut as a smooth dome, so only in shapes without straight sides. */
+  dome?: boolean;
+  /** A run of several shades, so only for pieces with a row of stones. */
+  row?: boolean;
+  /** The stone color of the studio render that shows it, where one was taken. */
+  render?: string;
 };
 
-const BOTH: Origin[] = ["lab", "natural"];
-const NATURAL: Origin[] = ["natural"];
+type Row = [
+  id: string,
+  label: string,
+  color: string,
+  aliases: string,
+  extra?: Partial<Gem>,
+];
 
+const SMALL = { small: true };
+
+const diamonds: Row[] = [
+  [
+    "diamond",
+    "Diamond",
+    "#f4f7fb",
+    "clear, colorless, sparkle, natural diamond, april birthstone",
+    SMALL,
+  ],
+  [
+    "lab-diamond",
+    "Lab Diamond",
+    "#f4f7fb",
+    "clear, colorless, lab-grown diamond, cvd, hpht",
+    { ...SMALL, origin: "lab", name: "lab-grown diamond" },
+  ],
+  ["black-diamond", "Black Diamond", "#1d1d20", "black, noir", SMALL],
+  [
+    "blue-diamond",
+    "Blue Diamond",
+    "#3a86f0",
+    "blue, fancy blue",
+    { ...SMALL, render: "blue" },
+  ],
+  [
+    "brown-diamond",
+    "Brown Diamond",
+    "#a9713c",
+    "brown, champagne, cognac, chocolate",
+    SMALL,
+  ],
+];
+
+const precious: Row[] = [
+  [
+    "ruby",
+    "Ruby",
+    "#c01640",
+    "red, july birthstone",
+    { ...SMALL, render: "ruby" },
+  ],
+  [
+    "sapphire",
+    "Sapphire",
+    "#1d4fa0",
+    "blue, blue sapphire, royal blue, september birthstone",
+    { ...SMALL, render: "sapphire" },
+  ],
+  [
+    "emerald",
+    "Emerald",
+    "#1f8a5b",
+    "green, may birthstone",
+    { ...SMALL, render: "emerald" },
+  ],
+  [
+    "ceylon-sapphire",
+    "Ceylon Sapphire",
+    "#3f78d6",
+    "cornflower, light blue, sri lanka, blue sapphire",
+    { ...SMALL, name: "natural Ceylon sapphire" },
+  ],
+  [
+    "rainbow-sapphire",
+    "Rainbow Sapphire",
+    "conic-gradient(#e0609a,#e23d3d,#f08a2c,#f2c832,#4fae5a,#3f78d6,#7a52c7,#e0609a)",
+    "rainbow, multicolor, multi sapphire",
+    { ...SMALL, row: true },
+  ],
+  [
+    "pink-sapphire",
+    "Pink Sapphire",
+    "#e0609a",
+    "pink, magenta",
+    { ...SMALL, render: "pink-sapphire" },
+  ],
+  ["white-sapphire", "White Sapphire", "#eef1f4", "clear, colorless", SMALL],
+  ["yellow-sapphire", "Yellow Sapphire", "#eebc2f", "yellow, golden", SMALL],
+];
+
+const semiPrecious: Row[] = [
+  [
+    "amethyst",
+    "Amethyst",
+    "#8d4fb8",
+    "purple, february birthstone",
+    { ...SMALL, render: "amethyst" },
+  ],
+  [
+    "aquamarine",
+    "Aquamarine",
+    "#7cc4d8",
+    "sea blue, light blue, march birthstone",
+    { ...SMALL, render: "aquamarine" },
+  ],
+  ["black-onyx", "Black Onyx", "#121214", "onyx, black"],
+  [
+    "blue-topaz",
+    "Blue Topaz",
+    "#5fb6e0",
+    "topaz, sky blue, light blue, november birthstone",
+    { ...SMALL, render: "topaz" },
+  ],
+  [
+    "citrine",
+    "Citrine",
+    "#e9a23b",
+    "golden, honey, orange, november birthstone",
+    { ...SMALL, render: "citrine" },
+  ],
+  [
+    "garnet",
+    "Garnet",
+    "#8c1f2f",
+    "deep red, january birthstone",
+    { ...SMALL, render: "garnet" },
+  ],
+  ["iolite", "Iolite", "#4a4a9c", "violet blue, water sapphire"],
+  [
+    "london-blue-topaz",
+    "London Blue Topaz",
+    "#1f6f8f",
+    "topaz, teal, deep blue, dark blue",
+    { name: "natural London blue topaz" },
+  ],
+  [
+    "morganite",
+    "Morganite",
+    "#f2b8a8",
+    "peach, pink, blush",
+    { render: "morganite" },
+  ],
+  ["peridot", "Peridot", "#9dc23c", "green, lime, august birthstone", SMALL],
+  [
+    "pink-tourmaline",
+    "Pink Tourmaline",
+    "#d8437f",
+    "tourmaline, pink, rubellite, october birthstone",
+    { render: "tourmaline" },
+  ],
+  ["rose-quartz", "Rose Quartz", "#eec3cb", "pink, soft pink, blush"],
+  ["smoky-quartz", "Smoky Quartz", "#7d6250", "brown, smoke"],
+  [
+    "tanzanite",
+    "Tanzanite",
+    "#4b3fa6",
+    "violet, purple blue, december birthstone",
+    { ...SMALL, render: "tanzanite" },
+  ],
+  ["tsavorite", "Tsavorite", "#2f9e4f", "green, green garnet", SMALL],
+  [
+    "turquoise",
+    "Turquoise",
+    "#46b8bd",
+    "blue green, december birthstone",
+    { dome: true },
+  ],
+  [
+    "moonstone",
+    "Moonstone",
+    "#dfe4ee",
+    "milky, blue sheen, june birthstone",
+    { dome: true },
+  ],
+  ["white-topaz", "White Topaz", "#f0f3f5", "clear, colorless", SMALL],
+];
+
+const labCreated: Row[] = [
+  [
+    "alexandrite",
+    "Alexandrite",
+    "linear-gradient(135deg,#2f8f7d 45%,#7d3c8c 55%)",
+    "color change, green, purple, june birthstone",
+    { ...SMALL, name: "lab-created alexandrite" },
+  ],
+  [
+    "moissanite",
+    "Moissanite",
+    "#f6f8f4",
+    "clear, colorless, fire, sparkle",
+    { ...SMALL, name: "lab-created moissanite" },
+  ],
+  [
+    "lab-emerald",
+    "Lab Emerald",
+    "#1f8a5b",
+    "green, created emerald",
+    { ...SMALL, render: "emerald" },
+  ],
+  [
+    "lab-ruby",
+    "Lab Ruby",
+    "#c01640",
+    "red, created ruby",
+    { ...SMALL, render: "ruby" },
+  ],
+  [
+    "lab-sapphire",
+    "Lab Sapphire",
+    "#1d4fa0",
+    "blue, created sapphire, blue sapphire",
+    { ...SMALL, render: "sapphire" },
+  ],
+  [
+    "lab-yellow-sapphire",
+    "Lab Yellow Sapphire",
+    "#eebc2f",
+    "yellow, created sapphire",
+    SMALL,
+  ],
+  [
+    "lab-yellow-diamond",
+    "Lab Yellow Diamond",
+    "#f5c832",
+    "yellow, canary, fancy yellow",
+    { ...SMALL, render: "yellow", name: "lab-grown yellow diamond" },
+  ],
+  [
+    "lab-blue-diamond",
+    "Lab Blue Diamond",
+    "#3a86f0",
+    "blue, fancy blue",
+    { ...SMALL, render: "blue", name: "lab-grown blue diamond" },
+  ],
+  [
+    "lab-pink-diamond",
+    "Lab Pink Diamond",
+    "#f07aa6",
+    "pink, fancy pink, blush",
+    { ...SMALL, render: "pink", name: "lab-grown pink diamond" },
+  ],
+];
+
+const family = (group: StoneGroupId, rows: Row[]) =>
+  rows.map(([id, label, color, aliases, extra]): Gem => {
+    const words = label.toLowerCase().replace(/^lab /, "");
+    return {
+      id,
+      label,
+      name: `${group === "lab" ? "lab-created" : "natural"} ${words}`,
+      group,
+      kind: id.endsWith("diamond") ? "diamond" : "gemstone",
+      origin: group === "lab" ? "lab" : "natural",
+      color,
+      aliases: aliases.split(", "),
+      ...extra,
+    };
+  });
+
+/** Every stone we set, in the order of the four families. */
 export const gems: Gem[] = [
-  {
-    id: "diamond",
-    label: "White Diamond",
-    color: "#f4f7fb",
-    kind: "diamond",
-    origins: BOTH,
-    aliases: ["white", "clear", "colourless", "sparkle"],
-  },
-  {
-    id: "pink-diamond",
-    label: "Pink Diamond",
-    color: "#f07aa6",
-    kind: "diamond",
-    origins: BOTH,
-    aliases: ["pink", "fancy pink", "blush", "coloured diamond"],
-  },
-  {
-    id: "yellow-diamond",
-    label: "Yellow Diamond",
-    color: "#f5c832",
-    kind: "diamond",
-    origins: BOTH,
-    aliases: ["yellow", "canary", "fancy yellow", "coloured diamond"],
-  },
-  {
-    id: "blue-diamond",
-    label: "Blue Diamond",
-    color: "#3a86f0",
-    kind: "diamond",
-    origins: BOTH,
-    aliases: ["blue", "fancy blue", "coloured diamond"],
-  },
-  {
-    id: "orange-diamond",
-    label: "Orange Diamond",
-    color: "#f08a2c",
-    kind: "diamond",
-    origins: BOTH,
-    aliases: ["orange", "fancy orange", "coloured diamond"],
-  },
-  {
-    id: "emerald",
-    label: "Emerald",
-    color: "#1f8a5b",
-    kind: "gemstone",
-    origins: BOTH,
-    aliases: ["green", "panna", "may birthstone"],
-  },
-  {
-    id: "blue-sapphire",
-    label: "Blue Sapphire",
-    color: "#1d4fa0",
-    kind: "gemstone",
-    origins: BOTH,
-    aliases: ["blue", "neelam", "september birthstone"],
-  },
-  {
-    id: "ruby",
-    label: "Ruby",
-    color: "#c01640",
-    kind: "gemstone",
-    origins: BOTH,
-    aliases: ["red", "manik", "july birthstone"],
-  },
-  {
-    id: "pink-sapphire",
-    label: "Pink Sapphire",
-    color: "#e0609a",
-    kind: "gemstone",
-    origins: BOTH,
-    aliases: ["pink", "magenta"],
-  },
-  {
-    id: "morganite",
-    label: "Morganite",
-    color: "#f2b8a8",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["peach", "pink", "blush"],
-  },
-  {
-    id: "aquamarine",
-    label: "Aquamarine",
-    color: "#7cc4d8",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["sea blue", "light blue", "march birthstone"],
-  },
-  {
-    id: "tanzanite",
-    label: "Tanzanite",
-    color: "#4b3fa6",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["violet", "purple blue", "december birthstone"],
-  },
-  {
-    id: "amethyst",
-    label: "Amethyst",
-    color: "#8d4fb8",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["purple", "february birthstone"],
-  },
-  {
-    id: "citrine",
-    label: "Citrine",
-    color: "#e9a23b",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["golden", "honey", "november birthstone"],
-  },
-  {
-    id: "garnet",
-    label: "Garnet",
-    color: "#8c1f2f",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["deep red", "january birthstone"],
-  },
-  {
-    id: "blue-topaz",
-    label: "Blue Topaz",
-    color: "#5fb6e0",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["topaz", "sky blue", "light blue", "november birthstone"],
-  },
-  {
-    id: "tourmaline",
-    label: "Pink Tourmaline",
-    color: "#d8437f",
-    kind: "gemstone",
-    origins: NATURAL,
-    aliases: ["tourmaline", "pink", "rubellite", "october birthstone"],
-  },
+  ...family("diamonds", diamonds),
+  ...family("precious", precious),
+  ...family("semi-precious", semiPrecious),
+  ...family("lab", labCreated),
 ];
 
 export const gemById = Object.fromEntries(gems.map((g) => [g.id, g])) as Record<
@@ -300,41 +425,18 @@ export const gemById = Object.fromEntries(gems.map((g) => [g.id, g])) as Record<
   Gem
 >;
 
-/** The coloured stones pieces are set with, by the name in the picture file. */
-export type StoneColour =
-  | "pink"
-  | "yellow"
-  | "blue"
-  | "orange"
-  | "emerald"
-  | "sapphire"
-  | "ruby"
-  | "pink-sapphire"
-  | "morganite"
-  | "aquamarine"
-  | "tanzanite"
-  | "amethyst"
-  | "citrine"
-  | "garnet"
-  | "topaz"
-  | "tourmaline";
+/** The gems of one family. */
+export const gemsIn = (group: StoneGroupId) =>
+  gems.filter((g) => g.group === group);
 
-const GEM_OF: Partial<Record<StoneColour, string>> = {
-  pink: "pink-diamond",
-  yellow: "yellow-diamond",
-  blue: "blue-diamond",
-  orange: "orange-diamond",
-  sapphire: "blue-sapphire",
-  topaz: "blue-topaz",
-};
+/** Diamonds, whichever way they grew, without a color of their own. */
+export const isPlainDiamond = (id: string) =>
+  id === "diamond" || id === "lab-diamond";
 
-/** The gem behind a stone colour. */
-export const colourGem = (c: StoneColour): Gem => gemById[GEM_OF[c] ?? c];
-
-/** "Pink diamond", "Blue sapphire", "Ruby". */
-export const colourLabel = (c: StoneColour) => {
-  const l = colourGem(c).label;
-  return l[0] + l.slice(1).toLowerCase();
+/** "Natural ruby", "Lab-grown diamond": a stone at the start of a line. */
+export const stoneTitle = (id: string) => {
+  const n = gemById[id].name;
+  return n[0].toUpperCase() + n.slice(1);
 };
 
 /** "a, b or c", or "a, b and c". */

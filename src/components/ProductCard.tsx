@@ -4,25 +4,22 @@ import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  colourGem,
-  colourLabel,
+  gemById,
   type MetalFamily,
   type MetalId,
   metalById,
   metalFamilies,
   metalWith,
-  originText,
   type Product,
   priceFor,
   productHref,
-  type StoneColour,
   stoneLine,
 } from "@/lib/catalog";
 import { type Market, metalsFor, pickMetal } from "@/lib/markets";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
-/** One representative metal per colour family, so cards show simple swatches. */
+/** One representative metal per color family, so cards show simple swatches. */
 function familyOptions(p: Product, market: Market) {
   const map = new Map<MetalFamily, MetalId>();
   for (const m of metalsFor(market, p.metals)) {
@@ -34,25 +31,30 @@ function familyOptions(p: Product, market: Market) {
     .map((f) => ({ ...f, metal: map.get(f.id) as MetalId }));
 }
 
+/** A few stones to try on a card, from every side of the color wheel. */
+const TRY = ["ruby", "sapphire", "emerald", "lab-pink-diamond"];
+
 export function ProductCard({
   product: p,
-  colour: fixed,
+  stone: first = p.stone,
   priority = false,
 }: {
   product: Product;
-  /** Show the piece in this stone colour (a grid with one card per colour). */
-  colour?: StoneColour;
+  /** The stone to show the piece in; the one it was drawn with by default. */
+  stone?: string;
   priority?: boolean;
 }) {
   const { price, toggleWish, isWished, market } = useStore();
   const opts = familyOptions(p, market);
   const wished = isWished(p.slug);
-  const [colour, setColour] = useState(fixed ?? p.defaultColour);
-  const [picked, setMetal] = useState<MetalId>(metalWith(p, colour));
+  const [stone, setStone] = useState(first);
+  const [picked, setMetal] = useState<MetalId>(metalWith(p, stone));
   const metal = pickMetal(market, p.metals, picked);
-  const amount = priceFor(p, metal, undefined, colour);
-  const href = productHref(p, colour, metal);
-  const stones = fixed ? [] : (p.colours ?? []);
+  const amount = priceFor(p, metal, undefined, stone);
+  const href = productHref(p, stone, metal);
+  const tries = [
+    ...new Set([first, ...TRY.filter((s) => p.stones.includes(s)), p.stone]),
+  ].slice(0, 5);
 
   return (
     <article className="group relative" data-priority={priority || undefined}>
@@ -65,7 +67,7 @@ export function ProductCard({
           <ProductImage
             product={p}
             metal={metal}
-            colour={colour}
+            stone={stone}
             priority={priority}
             className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
           />
@@ -97,35 +99,44 @@ export function ProductCard({
           {p.name}
         </h3>
         <p className="mt-1.5 text-[0.78rem] leading-snug text-muted">
-          {fixed ? originText(p, fixed) : stoneLine(p)}
+          {stoneLine(p, stone === p.stone ? undefined : stone)}
         </p>
         <p className="mt-1.5 text-[0.82rem] text-ink/80">
           {amount === null ? "Price on request" : price(amount)}
         </p>
       </Link>
-      {stones.length > 1 && (
-        <ul
-          className="mt-3 flex items-center justify-center gap-2"
-          aria-label="Stones"
-        >
-          {stones.map((c) => (
-            <li key={c}>
-              <button
-                type="button"
-                title={colourLabel(c)}
-                aria-label={colourLabel(c)}
-                aria-pressed={colour === c}
-                onClick={() => {
-                  setColour(c);
-                  setMetal(metalWith(p, c));
-                }}
-                className={`block h-[11px] w-[11px] rotate-45 rounded-[1.5px] outline-offset-2 transition ${colour === c ? "outline outline-1 outline-ink/60" : ""}`}
-                style={{ background: colourGem(c).color }}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul
+        className="mt-3 flex items-center justify-center gap-2"
+        aria-label="Stones"
+      >
+        {tries.map((s) => (
+          <li key={s}>
+            <button
+              type="button"
+              title={gemById[s].label}
+              aria-label={gemById[s].label}
+              aria-pressed={stone === s}
+              onClick={() => {
+                setStone(s);
+                setMetal(metalWith(p, s));
+              }}
+              className={`block h-[11px] w-[11px] rotate-45 rounded-[1.5px] border border-black/15 outline-offset-2 transition ${stone === s ? "outline outline-1 outline-ink/60" : ""}`}
+              style={{ background: gemById[s].color }}
+            />
+          </li>
+        ))}
+        {p.stones.length > tries.length && (
+          <li>
+            <Link
+              href={href}
+              className="ml-0.5 text-[0.7rem] text-muted hover:text-ink"
+              aria-label={`${p.stones.length - tries.length} more stones`}
+            >
+              +{p.stones.length - tries.length}
+            </Link>
+          </li>
+        )}
+      </ul>
       <ul
         className="mt-2.5 flex items-center justify-center gap-1.5"
         aria-label="Metals"

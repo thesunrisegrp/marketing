@@ -61,9 +61,9 @@ drop-colour|emerald|blue
 circle-colour|round|pink
 circle-colour|round|yellow
 circle-colour|round|blue
-tennis|round|pink
-tennis|round|yellow
-tennis|round|blue
+tennis-alternate|round|pink
+tennis-alternate|round|yellow
+tennis-alternate|round|blue
 studs|round|pink
 studs|round|yellow
 studs|round|blue

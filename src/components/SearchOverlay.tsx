@@ -4,7 +4,7 @@ import { ArrowRight, Search, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { colourIn, metalWith, productHref } from "@/lib/catalog";
+import { metalWith, priceFor, productHref, stoneIn } from "@/lib/catalog";
 import { quickSuggestions, search } from "@/lib/search";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
@@ -120,7 +120,7 @@ export function SearchOverlay({
                   your own words
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  “Something delicate for my mum’s 60th, she loves green” works
+                  “Something delicate for my mom’s 60th, she loves green” works
                   too. Our AI stylist turns it into the right designs.
                 </p>
               </div>
@@ -159,19 +159,22 @@ export function SearchOverlay({
               {res.results.length > 0 ? (
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {res.results.map((p) => {
-                    const colour = colourIn(p, res.stones);
-                    const metal = metalWith(p, colour);
+                    const stone = stoneIn(p, res.stones);
+                    const metal = metalWith(p, stone);
+                    const from = stone
+                      ? priceFor(p, metal, undefined, stone)
+                      : p.fromPrice;
                     return (
                       <li key={p.id}>
                         <Link
-                          href={productHref(p, colour, metal)}
+                          href={productHref(p, stone, metal)}
                           onClick={onClose}
                           className="group block"
                         >
                           <div className="relative aspect-square overflow-hidden bg-champagne">
                             <ProductImage
                               product={p}
-                              colour={colour}
+                              stone={stone}
                               metal={metal}
                               sizes="180px"
                               className="transition-transform duration-500 group-hover:scale-105"
@@ -181,9 +184,9 @@ export function SearchOverlay({
                             {p.name}
                           </p>
                           <p className="text-xs text-muted">
-                            {p.fromPrice === null
+                            {from === null
                               ? "Price on request"
-                              : `from ${price(p.fromPrice)}`}
+                              : `from ${price(from)}`}
                           </p>
                         </Link>
                       </li>

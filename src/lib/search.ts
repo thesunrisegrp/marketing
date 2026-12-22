@@ -4,7 +4,7 @@
  *
  * - Typos: "solitare", "emrald", "bracelte" still match (edit distance).
  * - Sound-alikes: "safire", "marquis" (consonant skeleton match).
- * - Synonyms and Indian / regional terms: "jhumka", "kada", "mangalsutra",
+ * - Synonyms and regional terms: "jhumka", "kada", "mangalsutra",
  *   "CVD", "man made", "mined", "rose" (metal) vs "pink" (stone).
  * - Intent words: "under $2,000", "18k", "white gold", "vintage", "moon".
  */
@@ -18,19 +18,15 @@ import {
   type Product,
   products,
   type ShapeId,
-  type StoneTypeId,
   shapes,
-  type Tone,
   type TypeId,
 } from "./catalog";
 
 export type SearchFilters = {
   categories?: CategoryId[];
   types?: TypeId[];
-  /** White diamonds only, or coloured stones. */
-  tone?: Tone;
   shapes?: ShapeId[];
-  stoneTypes?: StoneTypeId[];
+  /** Stones by gem id: pieces that can be set with any of them. */
   gems?: string[];
   metalFamilies?: MetalFamily[];
   karats?: Karat[];
@@ -42,13 +38,13 @@ export type SearchResult = {
   results: Product[];
   interpreted: SearchFilters;
   terms: string[];
-  /** Coloured stones named in the query (gem ids), so results can be shown in them. */
+  /** Stones named in the query (gem ids), so results can be shown in them. */
   stones: string[];
   suggestion?: string;
 };
 
 const STOP = new Set(
-  "a an the and or with for in on of to my me i we our her his their him she he want wants looking look show find need something like some any please that this those these is are be from by at it its as best nice beautiful pretty gift gifts buy cheap affordable piece pieces jewellery jewelry jewel jewels design designs one cut cuts shape shaped".split(
+  "a an the and or with for in on of to my me i we our her his their him she he want wants looking look show find need something like some any please that this those these is are be from by at it its as best nice beautiful pretty gift gifts buy cheap affordable piece pieces jewelry jewelry jewel jewels design designs one cut cuts shape shaped".split(
     " ",
   ),
 );
@@ -128,26 +124,25 @@ const SYNONYMS: Record<string, string[]> = {
   gemstone: ["gemstone"],
   gemstones: ["gemstone"],
   gem: ["gemstone"],
-  coloured: ["coloured"],
-  colored: ["coloured"],
-  color: ["coloured"],
-  colour: ["coloured"],
-  colourful: ["coloured"],
-  colorful: ["coloured"],
+  colored: ["colored"],
+  color: ["colored"],
+  colour: ["colored"],
+  coloured: ["colored"],
+  colorful: ["colored"],
   // "Emerald" is the gemstone first and the emerald cut second.
   emerald: ["panna", "emerald"],
   emeralds: ["panna", "emerald"],
-  neelam: ["bluesapphire"],
-  pukhraj: ["yellowdiamond"],
+  neelam: ["sapphire"],
+  pukhraj: ["yellowsapphire"],
   manik: ["ruby"],
   sapphire: ["sapphire"],
   sapphires: ["sapphire"],
   blue: ["blue"],
   pink: ["pink"],
   red: ["ruby", "garnet"],
-  green: ["panna"],
-  purple: ["amethyst", "tanzanite"],
-  violet: ["tanzanite", "amethyst"],
+  green: ["panna", "green"],
+  purple: ["purple", "amethyst"],
+  violet: ["violet", "tanzanite"],
   orange: ["orange", "citrine"],
   yellow: ["yellow", "yellowgold"],
   gold: ["gold"],
@@ -269,11 +264,11 @@ function productTokens(p: Product): Map<string, number> {
   if (p.category === "necklaces") canon.push("necklace");
   if (p.category === "bracelets") canon.push("bracelet");
   if (p.category === "pendants") canon.push("pendant", "necklace");
-  for (const t of p.stoneTypes)
-    canon.push(t.startsWith("lab") ? "labgrown" : "natural");
-  if (p.tone === "colour") canon.push("coloured");
-  for (const id of p.gems) {
-    canon.push(gemById[id].kind, compact(id), ...id.split("-"));
+  canon.push("labgrown", "natural", "colored");
+  for (const id of p.stones) {
+    const g = gemById[id];
+    canon.push(g.kind, compact(id), ...id.split("-"));
+    for (const a of g.aliases) canon.push(compact(a), ...a.split(/[\s-]+/));
   }
   canon.push(...p.shapes, ...p.also);
   if (p.name.includes("Half-Eternity")) canon.push("halfeternity");
@@ -289,7 +284,10 @@ function productTokens(p: Product): Map<string, number> {
   }
   for (const m of p.mood) canon.push(compact(m));
   for (const c of canon) t.set(c, Math.max(t.get(c) ?? 0, 2.2));
-  if (p.gems.includes("emerald")) t.set("panna", 3.4);
+  // A piece drawn with a stone comes before those that can also be set with it.
+  for (const id of p.drawn)
+    for (const w of id.split("-")) t.set(w, Math.max(t.get(w) ?? 0, 3));
+  if (p.stones.includes("emerald")) t.set("panna", 3.4);
   return t;
 }
 
@@ -337,7 +335,7 @@ function matchScore(term: string, tokens: Map<string, number>, known: boolean) {
   return best;
 }
 
-/** Pulls hard facts out of a query: price limits, karat, metal colour, shape, category. */
+/** Pulls hard facts out of a query: price limits, karat, metal color, shape, category. */
 export function interpret(query: string): {
   filters: SearchFilters;
   rest: string;
@@ -392,18 +390,12 @@ export function applyFilters(list: Product[], f: SearchFilters) {
     if (f.categories?.length && !f.categories.includes(p.category))
       return false;
     if (f.types?.length && !f.types.includes(p.type)) return false;
-    if (f.tone && p.tone !== f.tone) return false;
     if (
       f.shapes?.length &&
       ![...p.shapes, ...p.also].some((sh) => f.shapes?.includes(sh))
     )
       return false;
-    if (
-      f.stoneTypes?.length &&
-      !p.stoneTypes.some((t) => f.stoneTypes?.includes(t))
-    )
-      return false;
-    if (f.gems?.length && !p.gems.some((g) => f.gems?.includes(g)))
+    if (f.gems?.length && !p.stones.some((g) => f.gems?.includes(g)))
       return false;
     if (f.metalFamilies?.length || f.karats?.length) {
       const ok = p.metals.some((m) => {
@@ -434,20 +426,41 @@ function expand(term: string): string[] {
   return SYNONYMS[term] ?? [term];
 }
 
-/** The coloured stones a search names, best match first: "emerald ring", "blue earrings". */
+/** What the word stands for in a stone's own name: "sapphire", "topaz". */
+const speciesOf = (id: string) => id.split("-").at(-1) as string;
+const SPECIES = new Set(gems.map((g) => speciesOf(g.id)));
+
+/**
+ * The stones a search names, best match first: "ruby ring", "blue earrings",
+ * "december birthstone". "Diamond" alone names none, because every piece
+ * starts with one.
+ */
 function stonesNamed(terms: string[], shapeIds: ShapeId[] = []): string[] {
-  const said = new Set(terms.flatMap((t) => [t, ...expand(t)]));
-  if (said.has("panna") && !shapeIds.includes("emerald")) said.add("emerald");
-  else said.delete("emerald");
+  const said = new Set(terms.flatMap((t) => [t, t.replace(/s$/, "")]));
+  if (shapeIds.includes("emerald")) said.delete("emerald");
+  const lab = said.has("labgrown") || said.has("lab");
+  const named = [...said].filter((w) => SPECIES.has(w));
   const score = (id: string) => {
-    const words = id.split("-").filter((w) => said.has(w));
-    // "Diamond" alone does not name a colour.
-    return words.every((w) => w === "diamond") ? 0 : words.length;
+    const g = gemById[id];
+    const own = id.split("-").filter((w) => w !== "lab");
+    const words = own.filter((w) => said.has(w));
+    const other = g.aliases
+      .flatMap((a) => a.split(/[\s-]+/))
+      .filter((w) => w !== "birthstone" && w !== "diamond" && said.has(w));
+    if (named.length && !named.includes(speciesOf(id))) return 0;
+    if (own.length === 1 && own[0] === "diamond") return 0;
+    if (words.every((w) => w === "diamond") && !other.length) return 0;
+    return (
+      words.length * 2 +
+      Math.min(other.length, 1) +
+      (lab === (g.origin === "lab") ? 0.6 : 0) -
+      (own.length - words.length) * 0.3
+    );
   };
   return gems
     .map((g) => g.id)
-    .filter(score)
-    .sort((a, b) => score(b) - score(a));
+    .filter((id) => score(id) > 0)
+    .sort((x, y) => score(y) - score(x));
 }
 
 export function search(

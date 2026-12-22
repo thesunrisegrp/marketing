@@ -1,10 +1,12 @@
-import type { ShapeId, StoneColour, TypeId } from "./catalog";
+import type { ShapeId, TypeId } from "./catalog";
 import type { Design } from "./designs";
 
 /**
  * The December designs: chosen by the directors from their seven new
- * catalogues and shown without prices for now (price on request). Each line
- * is one design, with every shape and stone colour it is offered in.
+ * catalogs and shown without prices for now (price on request). Each line
+ * is one design, with every shape it is offered in. Any stone that suits a
+ * design can be set in it (stonesFor in lib/catalog.ts); "the stone" in these
+ * lines is the one the client chooses.
  */
 type Row = [
   name: string,
@@ -20,10 +22,11 @@ type Row = [
   /** One line on how the piece is made. */
   craft: string,
   /**
-   * Stone colours on offer, separated by spaces. A plus sign joins stones set
-   * together in one piece ("garnet+amethyst"). Without: white diamonds.
+   * The stones it was drawn with, separated by spaces; it is first shown in
+   * one of them. A plus sign joins stones set together in one piece
+   * ("garnet+amethyst"). Without: diamonds.
    */
-  colours?: string,
+  stones?: string,
 ];
 
 const rings: Row[] = [
@@ -34,7 +37,7 @@ const rings: Row[] = [
     "two-tone",
     "round oval emerald pear cushion",
     "Aurora",
-    "The band is in the metal you choose and the claws are in white metal, so the diamond stays bright against the colour.",
+    "The band is in the metal you choose and the prongs are in white metal, so the stone stays bright against the color.",
   ],
   [
     "Cathedral Solitaire Ring",
@@ -42,15 +45,15 @@ const rings: Row[] = [
     "cathedral",
     "emerald marquise pear cushion",
     "Aurora",
-    "Two slim arches rise from the band to lift the diamond, like the ribs of a cathedral.",
+    "Two slim arches rise from the band to lift the stone, like the ribs of a cathedral.",
   ],
   [
-    "Six-Claw Solitaire Ring",
+    "Six-Prong Solitaire Ring",
     "solitaire",
     "six-claw",
     "round oval pear",
     "Aurora",
-    "Fine, close-set claws hold the diamond high above a rounded, comfortable band.",
+    "Fine, close-set prongs hold the stone high above a rounded, comfortable band.",
   ],
   [
     "Half-Bezel Ring",
@@ -58,7 +61,7 @@ const rings: Row[] = [
     "half-bezel",
     "radiant pear emerald oval",
     "Linea",
-    "Polished metal cradles the two ends of the diamond and leaves its sides open to the light.",
+    "Polished metal cradles the two ends of the stone and leaves its sides open to the light.",
   ],
   [
     "Bypass Solitaire Ring",
@@ -66,7 +69,7 @@ const rings: Row[] = [
     "bypass",
     "pear marquise",
     "Aurora",
-    "One band sweeps past itself on either side of a diamond set at an angle.",
+    "One band sweeps past itself on either side of a stone set at an angle.",
   ],
   [
     "Split-Shoulder Solitaire Ring",
@@ -74,7 +77,7 @@ const rings: Row[] = [
     "split-shoulder",
     "oval princess",
     "Aurora",
-    "The band parts into two slim strands that meet again under the diamond.",
+    "The band parts into two slim strands that meet again under the stone.",
   ],
   [
     "Heart Chevron Ring",
@@ -82,7 +85,7 @@ const rings: Row[] = [
     "chevron-heart",
     "heart",
     "Camellia",
-    "A heart diamond rests in the point of a V-shaped band.",
+    "A heart-cut stone rests in the point of a V-shaped band.",
   ],
   [
     "Tapered Solitaire Ring",
@@ -90,7 +93,7 @@ const rings: Row[] = [
     "tapered",
     "princess",
     "Aurora",
-    "The band widens towards a generous diamond in a low four-claw head.",
+    "The band widens toward a generous stone in a low four-prong head.",
   ],
   [
     "East-West Ring",
@@ -98,7 +101,7 @@ const rings: Row[] = [
     "east-west",
     "oval marquise radiant",
     "Linea",
-    "The diamond is turned to lie across the finger, for a longer, quieter line.",
+    "The stone is turned to lie across the finger, for a longer, quieter line.",
   ],
   [
     "Wide-Band Solitaire Ring",
@@ -106,7 +109,7 @@ const rings: Row[] = [
     "wide-band",
     "emerald",
     "Heirloom",
-    "A step-cut diamond sits low on a broad, flat band.",
+    "A step-cut stone sits low on a broad, flat band.",
   ],
   [
     "Saddle Bezel Ring",
@@ -114,7 +117,7 @@ const rings: Row[] = [
     "saddle-bezel",
     "oval",
     "Linea",
-    "An oval diamond lies across the finger in a smooth bezel, held between two flowing bands.",
+    "An oval stone lies across the finger in a smooth bezel, held between two flowing bands.",
   ],
   [
     "Marquise Dome Ring",
@@ -122,7 +125,7 @@ const rings: Row[] = [
     "dome-marquise",
     "marquise",
     "Heirloom",
-    "A marquise diamond crowns a softly domed, sculptural band.",
+    "A marquise stone crowns a softly domed, sculptural band.",
   ],
   [
     "Tilted Pear Ring",
@@ -130,7 +133,7 @@ const rings: Row[] = [
     "tilt-bezel",
     "pear",
     "Linea",
-    "A bezel-set pear diamond, turned at an angle on a gently waving band.",
+    "A bezel-set pear, turned at an angle on a gently waving band.",
   ],
   [
     "Split-Band Bezel Ring",
@@ -138,7 +141,7 @@ const rings: Row[] = [
     "bezel-split",
     "oval radiant",
     "Linea",
-    "Two strands open around a bezel-set diamond and close again behind the hand.",
+    "Two strands open around a bezel-set stone and close again behind the hand.",
   ],
   [
     "Tapered Bezel Ring",
@@ -146,7 +149,7 @@ const rings: Row[] = [
     "bezel-tapered",
     "emerald oval pear",
     "Linea",
-    "A bezel-set diamond on a band that swells softly towards the stone.",
+    "A bezel-set stone on a band that swells softly toward it.",
   ],
   [
     "Pear Signet Ring",
@@ -154,7 +157,7 @@ const rings: Row[] = [
     "signet-pear",
     "pear",
     "Heirloom",
-    "A modern signet: a pear diamond set flush in a broad, polished face.",
+    "A modern signet: a pear-cut stone set flush in a broad, polished face.",
   ],
   [
     "Wrapped Cushion Ring",
@@ -162,7 +165,7 @@ const rings: Row[] = [
     "wrap-cushion",
     "cushion",
     "Heirloom",
-    "A cushion diamond held across three bands, the outer two folding over its ends.",
+    "A cushion-cut stone held across three bands, the outer two folding over its ends.",
   ],
   [
     "Bold Bezel Ring",
@@ -170,7 +173,7 @@ const rings: Row[] = [
     "bezel-bold",
     "cushion",
     "Linea",
-    "A cushion diamond in a full, polished bezel on a flat band.",
+    "A cushion-cut stone in a full, polished bezel on a flat band.",
   ],
   [
     "Knife-Edge Solitaire Ring",
@@ -178,7 +181,7 @@ const rings: Row[] = [
     "knife-edge",
     "pear",
     "Aurora",
-    "A pear diamond in fine claws on a band with a crisp knife edge.",
+    "A pear-cut stone in fine prongs on a band with a crisp knife edge.",
   ],
   [
     "Twist Pavé Ring",
@@ -186,7 +189,7 @@ const rings: Row[] = [
     "twist-pave",
     "round",
     "Aurora",
-    "Two pavé strands twist around a round diamond.",
+    "Two strands of diamond pavé twist around a round center stone.",
   ],
   [
     "Baguette Wave Ring",
@@ -194,7 +197,7 @@ const rings: Row[] = [
     "wave-baguette",
     "pear+baguette",
     "Heirloom",
-    "A polished band and a band of baguette diamonds move together in a wave below a pear diamond.",
+    "A polished band and a band of baguette diamonds move together in a wave below a pear-cut stone.",
   ],
   // Two stones
   [
@@ -203,7 +206,7 @@ const rings: Row[] = [
     "duo-bezel-oval-pear",
     "oval+pear",
     "Duetto",
-    "An oval and a pear diamond, each in a polished bezel, lean towards each other.",
+    "An oval and a pear, each in a polished bezel, lean toward each other: your stone and a diamond.",
   ],
   [
     "Emerald-Cut and Heart Ring",
@@ -211,7 +214,7 @@ const rings: Row[] = [
     "duo-bezel-emerald-heart",
     "emerald+heart",
     "Duetto",
-    "An emerald-cut diamond beside a heart, each in its own polished bezel.",
+    "An emerald-cut stone beside a diamond heart, each in its own polished bezel.",
   ],
   [
     "Twin Pear Bezel Ring",
@@ -219,7 +222,7 @@ const rings: Row[] = [
     "duo-bezel-pears",
     "pear",
     "Duetto",
-    "Two pear diamonds of different sizes, bezel-set and turned in opposite directions.",
+    "Two pears of different sizes, bezel-set and turned in opposite directions: your stone and a diamond.",
   ],
   [
     "Petite Pear Ring",
@@ -227,7 +230,7 @@ const rings: Row[] = [
     "duo-bezel-petite",
     "pear",
     "Duetto",
-    "A larger pear diamond with a small one beside it, both in polished bezels.",
+    "A larger pear-cut diamond with a small stone beside it, both in polished bezels.",
   ],
   [
     "Wave Ring",
@@ -235,7 +238,7 @@ const rings: Row[] = [
     "duo-wave",
     "oval+round",
     "Duetto",
-    "An oval diamond and a small round one on a band that dips like a wave.",
+    "An oval stone and a small round diamond on a band that dips like a wave.",
   ],
   [
     "Twin Emerald-Cut Ring",
@@ -243,7 +246,7 @@ const rings: Row[] = [
     "duo-emeralds",
     "emerald",
     "Duetto",
-    "Two emerald-cut diamonds on a pavé band that crosses past itself.",
+    "Two emerald cuts, your stone and a diamond, on a pavé band that crosses past itself.",
   ],
   [
     "Emerald-Cut and Pear Ring",
@@ -251,7 +254,7 @@ const rings: Row[] = [
     "duo-emerald-pear",
     "emerald+pear",
     "Duetto",
-    "An emerald-cut and a pear diamond side by side in fine claws.",
+    "An emerald-cut stone and a pear-cut diamond side by side in fine prongs.",
   ],
   [
     "Radiant and Oval Ring",
@@ -259,7 +262,7 @@ const rings: Row[] = [
     "duo-radiant-oval",
     "radiant+oval",
     "Duetto",
-    "A radiant and an oval diamond, matched in size, side by side in fine claws.",
+    "A radiant-cut stone and an oval diamond, matched in size, side by side in fine prongs.",
   ],
   [
     "Twin Pear Crossover Ring",
@@ -267,7 +270,7 @@ const rings: Row[] = [
     "duo-bypass",
     "pear",
     "Duetto",
-    "Two pear diamonds set top to tail on a band that sweeps past itself.",
+    "Two pears, your stone and a diamond, set top to tail on a band that sweeps past itself.",
   ],
   [
     "Pear Loop Ring",
@@ -275,7 +278,7 @@ const rings: Row[] = [
     "duo-loop",
     "pear",
     "Duetto",
-    "Two pear diamonds, each inside its own polished loop.",
+    "Two pears, your stone and a diamond, each inside its own polished loop.",
   ],
   // Three stones
   [
@@ -284,7 +287,7 @@ const rings: Row[] = [
     "three-pear",
     "pear",
     "Aurora",
-    "A pear diamond between two smaller pears that point away from it.",
+    "A pear-cut stone between two smaller diamond pears that point away from it.",
   ],
   [
     "Pear and Marquise Trilogy Ring",
@@ -292,7 +295,7 @@ const rings: Row[] = [
     "three-pear-marquise",
     "pear+marquise",
     "Aurora",
-    "A pear diamond with a marquise leaf on each side, in white claws on a slim band.",
+    "A pear-cut stone with a marquise diamond leaf on each side, in white prongs on a slim band.",
   ],
   [
     "Emerald-Cut Trilogy Ring",
@@ -300,7 +303,7 @@ const rings: Row[] = [
     "three-emerald",
     "emerald",
     "Aurora",
-    "Three emerald-cut diamonds in white claws, the largest in the middle.",
+    "A large emerald-cut stone between two emerald-cut diamonds, in white prongs.",
   ],
   [
     "Bezel Trilogy Ring",
@@ -308,7 +311,7 @@ const rings: Row[] = [
     "bezel-trilogy",
     "oval emerald",
     "Linea",
-    "Three bezel-set diamonds lie end to end across the finger.",
+    "A bezel-set stone between two diamonds, end to end across the finger.",
   ],
   // Halo
   [
@@ -317,7 +320,7 @@ const rings: Row[] = [
     "bezel-halo",
     "round oval cushion pear",
     "Luna",
-    "A bezel-set diamond inside a halo of small diamonds, on a plain band.",
+    "A bezel-set stone inside a halo of small diamonds, on a plain band.",
   ],
   // Bands
   [
@@ -326,7 +329,7 @@ const rings: Row[] = [
     "half-channel",
     "princess",
     "Eternity",
-    "Princess-cut diamonds set edge to edge in a channel across the top of the band.",
+    "Princess-cut stones set edge to edge in a channel across the top of the band.",
   ],
   [
     "Bezel Half-Eternity Band",
@@ -334,7 +337,7 @@ const rings: Row[] = [
     "half-bezel-band",
     "oval radiant",
     "Eternity",
-    "Diamonds in polished bezels, side by side across the top of the band.",
+    "Stones in polished bezels, side by side across the top of the band.",
   ],
   [
     "East-West Half-Eternity Band",
@@ -342,7 +345,7 @@ const rings: Row[] = [
     "half-claw-ew",
     "oval pear",
     "Eternity",
-    "Diamonds set end to end in fine claws, following the line of the finger.",
+    "Stones set end to end in fine prongs, following the line of the finger.",
   ],
   [
     "Oval Half-Eternity Band",
@@ -350,7 +353,7 @@ const rings: Row[] = [
     "half-oval",
     "oval",
     "Eternity",
-    "Upright ovals in fine claws across the top of a slim band.",
+    "Upright ovals in fine prongs across the top of a slim band.",
   ],
   [
     "Pavé Half-Eternity Band",
@@ -358,15 +361,15 @@ const rings: Row[] = [
     "half-pave",
     "round",
     "Eternity",
-    "A single row of pavé diamonds across the top of the band.",
+    "A single row of pavé across the top of the band.",
   ],
   [
-    "Claw Half-Eternity Band",
+    "Prong-Set Half-Eternity Band",
     "band",
     "half-claw",
     "round",
     "Eternity",
-    "Round diamonds in fine claws across the top of the band, open to light on every side.",
+    "Round stones in fine prongs across the top of the band, open to light on every side.",
   ],
   [
     "Bezel Eternity Band",
@@ -374,7 +377,7 @@ const rings: Row[] = [
     "eternity-bezel",
     "emerald heart marquise oval pear round",
     "Eternity",
-    "Matched diamonds in polished bezels, all the way round the finger.",
+    "Matched stones in polished bezels, all the way around the finger.",
   ],
   [
     "Channel Eternity Band",
@@ -382,15 +385,15 @@ const rings: Row[] = [
     "eternity-channel",
     "round princess baguette",
     "Eternity",
-    "Diamonds set edge to edge between two smooth rails, all the way round.",
+    "Stones set edge to edge between two smooth rails, all the way around.",
   ],
   [
-    "Claw Eternity Band",
+    "Prong-Set Eternity Band",
     "band",
     "eternity-claw",
     "heart pear cushion",
     "Eternity",
-    "Matched diamonds in fine claws, all the way round the finger.",
+    "Matched stones in fine prongs, all the way around the finger.",
   ],
   [
     "Pavé Eternity Band",
@@ -398,7 +401,7 @@ const rings: Row[] = [
     "eternity-pave",
     "round",
     "Eternity",
-    "A full circle of pavé diamonds on a slim band.",
+    "A full circle of pavé on a slim band.",
   ],
   // Open rings
   [
@@ -407,7 +410,7 @@ const rings: Row[] = [
     "open-marquise",
     "marquise",
     "Linea",
-    "A pavé band stops beside an upright marquise diamond, with a polished bead on the other side.",
+    "The band stops beside an upright marquise stone, with a polished bead on the other side.",
   ],
   [
     "Pear and Dot Ring",
@@ -415,7 +418,7 @@ const rings: Row[] = [
     "pear-dot",
     "pear+round",
     "Duetto",
-    "An open band with a pear diamond at one end and a small bezel-set diamond at the other.",
+    "An open band with a pear-cut stone at one end and a small bezel-set diamond at the other.",
   ],
   [
     "Serpent Ring",
@@ -423,25 +426,25 @@ const rings: Row[] = [
     "serpent",
     "pear",
     "Heirloom",
-    "A pavé band winds round the finger like a serpent and ends in a pear diamond with its own halo.",
+    "A pavé band winds around the finger like a serpent and ends in a pear-cut stone with its own halo.",
   ],
-  // Colour
+  // Drawn in color
   [
     "Twin Pear Ring",
     "two-stone",
     "duo-pears",
     "pear",
     "Celeste",
-    "A blush pear and a smaller white diamond pear, each in fine claws.",
+    "A pear-cut stone and a smaller diamond pear, each in fine prongs.",
     "morganite",
   ],
   [
-    "Citrine Bar Ring",
+    "Crossed Bar Ring",
     "solitaire",
     "citrine-bar",
     "emerald",
     "Celeste",
-    "A long step-cut citrine in a slim bezel, crossed by two polished bars.",
+    "A long step-cut stone in a slim bezel, crossed by two polished bars.",
     "citrine",
   ],
   [
@@ -450,7 +453,7 @@ const rings: Row[] = [
     "duo-trillion",
     "trillion",
     "Celeste",
-    "A pink sapphire and a white diamond, both trillion cut, on a broad band with fine lines of pink enamel.",
+    "Your stone and a diamond, both trillion cut, on a broad band with fine lines of pink enamel.",
     "pink-sapphire",
   ],
   [
@@ -459,8 +462,8 @@ const rings: Row[] = [
     "duo-radiant-pear",
     "radiant+pear",
     "Celeste",
-    "A yellow radiant-cut diamond beside a white pear diamond, in fine claws.",
-    "yellow",
+    "A radiant-cut stone beside a pear-cut diamond, in fine prongs.",
+    "lab-yellow-diamond",
   ],
   [
     "Leaf Cluster Ring",
@@ -468,35 +471,17 @@ const rings: Row[] = [
     "leaf-cluster",
     "pear+marquise",
     "Celeste",
-    "A yellow pear diamond and two white marquises, like a bud with two leaves.",
-    "yellow",
+    "A pear-cut stone and two marquise diamonds, like a bud with two leaves.",
+    "lab-yellow-diamond",
   ],
   [
-    "Garnet and Amethyst Ring",
+    "Two-Gem Ring",
     "two-stone",
     "duo-garnet-amethyst",
     "emerald+pear",
     "Celeste",
-    "A step-cut garnet beside a pear-cut amethyst, in fine claws.",
+    "A step-cut stone beside a pear-cut amethyst, in fine prongs.",
     "garnet+amethyst",
-  ],
-  [
-    "Emerald-Cut and Colour Pear Ring",
-    "two-stone",
-    "duo-emerald-pear",
-    "emerald+pear",
-    "Celeste",
-    "One gemstone and one white diamond side by side: an emerald-cut tanzanite with a diamond pear, or an emerald-cut diamond with an aquamarine pear.",
-    "tanzanite aquamarine",
-  ],
-  [
-    "Colour Crossover Ring",
-    "two-stone",
-    "duo-bypass",
-    "pear",
-    "Celeste",
-    "A coloured pear and a white diamond pear, top to tail on a band that sweeps past itself.",
-    "pink yellow emerald",
   ],
   [
     "Open Duo Ring",
@@ -504,7 +489,7 @@ const rings: Row[] = [
     "open-duo",
     "emerald+pear",
     "Celeste",
-    "An open band with an emerald-cut diamond at one end and a pear-cut emerald at the other.",
+    "An open band with an emerald-cut diamond at one end and a pear-cut stone at the other.",
     "emerald",
   ],
   [
@@ -513,16 +498,16 @@ const rings: Row[] = [
     "trio-bezel",
     "round",
     "Celeste",
-    "A pink tourmaline, a violet tanzanite and a pink sapphire, each in its own polished bezel.",
-    "tourmaline+tanzanite+pink-sapphire",
+    "Your stone, a pink sapphire and a violet tanzanite, each in its own polished bezel.",
+    "pink-tourmaline+tanzanite+pink-sapphire",
   ],
   [
-    "Cushion Ring with Sapphire Sides",
+    "Cushion Ring with Trapezoid Sides",
     "three-stone",
     "cushion-trapezoid",
     "cushion",
     "Celeste",
-    "A white cushion diamond between two trapezoid blue sapphires.",
+    "A cushion diamond between two trapezoids in the stone you choose.",
     "sapphire",
   ],
   [
@@ -531,8 +516,8 @@ const rings: Row[] = [
     "bezel-trio",
     "cushion+round",
     "Celeste",
-    "A blue topaz cushion in a polished bezel, with a small round diamond on each side.",
-    "topaz",
+    "A cushion-cut stone in a polished bezel, with a small round diamond on each side.",
+    "blue-topaz",
   ],
   [
     "Double Pavé Pear Ring",
@@ -540,7 +525,7 @@ const rings: Row[] = [
     "double-pave-pear",
     "pear",
     "Celeste",
-    "Two bands of pink sapphire pavé open around a white pear diamond.",
+    "Two bands of pavé, in the stone you choose, open around a pear diamond.",
     "pink-sapphire",
   ],
   [
@@ -549,7 +534,7 @@ const rings: Row[] = [
     "zigzag",
     "pear+round",
     "Celeste",
-    "A line of pavé folds back on itself between a round diamond and a pear-cut emerald.",
+    "A line of diamond pavé folds back on itself between a round diamond and a pear-cut stone.",
     "emerald",
   ],
   [
@@ -558,8 +543,8 @@ const rings: Row[] = [
     "duo-trillion-halo",
     "trillion+baguette",
     "Celeste",
-    "Two trillion diamonds, one yellow and one white, each in a halo of the other colour, on a band of baguettes.",
-    "yellow",
+    "Two trillions, your stone and a diamond, each in a halo of the other, on a band of baguette diamonds.",
+    "lab-yellow-diamond",
   ],
   [
     "Pear Halo Duo Ring",
@@ -567,8 +552,8 @@ const rings: Row[] = [
     "duo-halo",
     "pear+marquise",
     "Celeste",
-    "A yellow pear in a yellow halo beside a white marquise in a white halo, on a yellow pavé band.",
-    "yellow",
+    "A pear in a halo of its own color beside a marquise diamond in a diamond halo, on a pavé band.",
+    "lab-yellow-diamond",
   ],
   [
     "Pavé Twin Pear Ring",
@@ -576,7 +561,7 @@ const rings: Row[] = [
     "duo-pave-pears",
     "pear",
     "Celeste",
-    "A pear-cut emerald and a pear diamond meet on a pavé band.",
+    "Two pears, your stone and a diamond, meet on a diamond pavé band.",
     "emerald",
   ],
   [
@@ -585,7 +570,7 @@ const rings: Row[] = [
     "halo-pave",
     "emerald",
     "Celeste",
-    "An emerald-cut morganite in a diamond halo, on a pavé band.",
+    "An emerald-cut stone in a diamond halo, on a pavé band.",
     "morganite",
   ],
   [
@@ -594,8 +579,8 @@ const rings: Row[] = [
     "halo-pave",
     "radiant",
     "Celeste",
-    "A pink radiant-cut diamond in a halo of white diamonds, on a pavé band.",
-    "pink",
+    "A radiant-cut stone in a halo of diamonds, on a pavé band.",
+    "lab-pink-diamond",
   ],
   [
     "Oval Halo Ring",
@@ -603,35 +588,17 @@ const rings: Row[] = [
     "halo-plain",
     "oval",
     "Celeste",
-    "An oval morganite in a slim bezel and a diamond halo, on a plain band.",
+    "An oval stone in a slim bezel and a diamond halo, on a plain band.",
     "morganite",
   ],
   [
-    "Ruby Heart Halo Ring",
+    "Split-Band Heart Halo Ring",
     "halo",
     "halo-heart",
     "heart",
     "Celeste",
-    "A heart-cut ruby in a diamond halo, on a split pavé band.",
+    "A heart-cut stone in a diamond halo, on a split pavé band.",
     "ruby",
-  ],
-  [
-    "Colour Pear Trilogy Ring",
-    "three-stone",
-    "three-pear",
-    "pear",
-    "Celeste",
-    "An orange pear diamond between two white pears.",
-    "orange",
-  ],
-  [
-    "Colour Baguette Band",
-    "band",
-    "eternity-channel",
-    "baguette",
-    "Celeste",
-    "Baguette-cut gemstones set edge to edge in a channel, all the way round.",
-    "sapphire ruby emerald",
   ],
 ];
 
@@ -642,7 +609,7 @@ const earrings: Row[] = [
     "martini-studs",
     "round",
     "Stella",
-    "Three claws draw to a point behind each round diamond, like the stem of a martini glass.",
+    "Three prongs draw to a point behind each round stone, like the stem of a martini glass.",
   ],
   [
     "Bezel Studs",
@@ -650,15 +617,15 @@ const earrings: Row[] = [
     "bezel-studs",
     "emerald round",
     "Linea",
-    "Each diamond sits in a smooth, polished bezel.",
+    "Each stone sits in a smooth, polished bezel.",
   ],
   [
-    "Claw Studs",
+    "Prong-Set Studs",
     "studs",
     "studs",
-    "emerald cushion asscher pear",
+    "emerald cushion asscher pear princess marquise",
     "Stella",
-    "Fine claws at the corners hold each diamond high, so the light reaches it from every side.",
+    "Fine prongs at the corners hold each stone high, so the light reaches it from every side.",
   ],
   [
     "Double Heart Studs",
@@ -666,7 +633,7 @@ const earrings: Row[] = [
     "double-heart",
     "heart",
     "Camellia",
-    "A larger and a smaller heart diamond, each in a polished bezel, lean together on the ear.",
+    "A larger heart in the stone you choose and a smaller diamond heart, each in a polished bezel, lean together on the ear.",
   ],
   [
     "Open Heart Halo Studs",
@@ -674,7 +641,7 @@ const earrings: Row[] = [
     "heart-halo-studs",
     "heart",
     "Camellia",
-    "A heart diamond floats inside an open outline of small diamonds.",
+    "A heart-cut stone floats inside an open outline of small diamonds.",
   ],
   [
     "Open Pear Halo Studs",
@@ -682,7 +649,7 @@ const earrings: Row[] = [
     "open-halo-studs",
     "pear",
     "Luna",
-    "A pear diamond floats inside an open outline of small diamonds.",
+    "A pear-cut stone floats inside an open outline of small diamonds.",
   ],
   [
     "Round and Heart Studs",
@@ -690,7 +657,7 @@ const earrings: Row[] = [
     "duo-studs",
     "round+heart",
     "Duetto",
-    "A round diamond with a heart diamond just below it.",
+    "A round stone with a diamond heart just below it.",
   ],
   [
     "Trio Studs",
@@ -698,7 +665,7 @@ const earrings: Row[] = [
     "trio-studs",
     "round+pear+emerald",
     "Stella",
-    "A pear, an emerald-cut and a round diamond gathered in one cluster.",
+    "A pear-cut diamond, an emerald-cut diamond and a round stone gathered in one cluster.",
   ],
   [
     "Three-Oval Huggies",
@@ -706,7 +673,7 @@ const earrings: Row[] = [
     "bezel-huggies",
     "oval",
     "Linea",
-    "Three bezel-set ovals curve round the front of each huggie hoop.",
+    "Three bezel-set ovals curve around the front of each huggie hoop.",
   ],
   [
     "Pear Bezel Huggies",
@@ -714,7 +681,7 @@ const earrings: Row[] = [
     "pear-huggies",
     "pear",
     "Linea",
-    "A bezel-set pear diamond on the front of a small, close-fitting hoop.",
+    "A bezel-set pear on the front of a small, close-fitting hoop.",
   ],
   [
     "Pear Rim Drops",
@@ -722,7 +689,7 @@ const earrings: Row[] = [
     "pear-rim-drops",
     "pear",
     "Heirloom",
-    "A pear diamond inside a broad polished rim, hung from a fine hook.",
+    "A pear-cut stone inside a broad polished rim, hung from a fine hook.",
   ],
   [
     "Huggie Drops",
@@ -730,7 +697,7 @@ const earrings: Row[] = [
     "huggie-drops",
     "round",
     "Stella",
-    "A round diamond hangs freely from a small polished hoop.",
+    "A round stone hangs freely from a small polished hoop.",
   ],
   [
     "Cushion Bezel Drops",
@@ -738,7 +705,7 @@ const earrings: Row[] = [
     "duo-bezel-drops",
     "cushion+round",
     "Linea",
-    "A cushion diamond in a broad bezel below a small round one, on a sweeping hook.",
+    "A cushion-cut stone in a broad bezel below a small round diamond, on a sweeping hook.",
   ],
   [
     "Leverback Drops",
@@ -746,7 +713,7 @@ const earrings: Row[] = [
     "leverback",
     "round",
     "Stella",
-    "A claw-set round diamond that moves freely on a secure leverback.",
+    "A prong-set round stone that moves freely on a secure leverback.",
   ],
   [
     "Bezel Leverbacks",
@@ -754,7 +721,7 @@ const earrings: Row[] = [
     "leverback-bezel",
     "round",
     "Linea",
-    "A bezel-set round diamond under a small kite-shaped plate, on a secure leverback.",
+    "A bezel-set round stone under a small kite-shaped plate, on a secure leverback.",
   ],
   [
     "Emerald-Cut Pavé Drops",
@@ -762,34 +729,25 @@ const earrings: Row[] = [
     "pave-hook-drops",
     "emerald",
     "Heirloom",
-    "An emerald-cut diamond hangs under a smaller one, on a hook lined with pavé.",
+    "An emerald-cut stone hangs under a smaller diamond, on a hook lined with pavé.",
   ],
   [
     "Heart Double-Halo Studs",
     "studs",
-    "heart-halo-studs",
+    "heart-double-halo",
     "heart",
     "Celeste",
-    "A pink heart diamond inside two rows of white diamonds.",
-    "pink",
+    "A heart-cut stone inside two rows of diamonds.",
+    "lab-pink-diamond",
   ],
   [
     "Pear and Emerald-Cut Studs",
     "studs",
-    "duo-studs-colour",
+    "duo-studs-color",
     "pear+emerald",
     "Celeste",
-    "A yellow pear diamond beside a white emerald-cut diamond.",
-    "yellow",
-  ],
-  [
-    "Colour Claw Studs",
-    "studs",
-    "studs",
-    "princess marquise asscher",
-    "Celeste",
-    "Fine claws hold each gemstone high, so the colour fills with light.",
-    "sapphire ruby",
+    "A pear-cut stone beside an emerald-cut diamond.",
+    "lab-yellow-diamond",
   ],
   [
     "Oval Bar Drops",
@@ -797,7 +755,7 @@ const earrings: Row[] = [
     "bar-drops",
     "oval",
     "Celeste",
-    "An oval amethyst hangs from a slim bar below a small bezel-set diamond.",
+    "An oval stone hangs from a slim bar below a small bezel-set diamond.",
     "amethyst",
   ],
 ];
@@ -809,7 +767,7 @@ const pendants: Row[] = [
     "bezel-pendant",
     "round emerald heart",
     "Linea",
-    "A diamond in a smooth, polished bezel, with the chain joined at each side.",
+    "One stone in a smooth, polished bezel, with the chain joined at each side.",
   ],
   [
     "Half-Bezel Pendant",
@@ -817,7 +775,7 @@ const pendants: Row[] = [
     "half-bezel-pendant",
     "radiant emerald oval asscher round",
     "Linea",
-    "Polished metal holds two sides of the diamond and leaves the rest open to the light.",
+    "Polished metal holds two sides of the stone and leaves the rest open to the light.",
   ],
   [
     "Loop Pendant",
@@ -825,7 +783,7 @@ const pendants: Row[] = [
     "loop-pendant",
     "radiant",
     "Stella",
-    "A radiant-cut diamond hangs from a tall polished loop on a smooth, round chain.",
+    "A radiant-cut stone hangs from a tall polished loop on a smooth, round chain.",
   ],
   [
     "Bead-Chain Heart Pendant",
@@ -833,7 +791,7 @@ const pendants: Row[] = [
     "bead-heart",
     "heart",
     "Camellia",
-    "A bezel-set heart diamond on a chain of fine polished beads.",
+    "A bezel-set heart on a chain of fine polished beads.",
   ],
   [
     "Twin Heart Pendant",
@@ -841,7 +799,7 @@ const pendants: Row[] = [
     "duo-heart-pendant",
     "heart",
     "Duetto",
-    "Two bezel-set hearts, one a little larger, side by side on a fine chain.",
+    "Two bezel-set hearts, your stone and a smaller diamond, side by side on a fine chain.",
   ],
   [
     "Open Heart Pendant",
@@ -849,7 +807,7 @@ const pendants: Row[] = [
     "open-heart-mixed",
     "mixed+round+marquise+emerald+pear+oval",
     "Camellia",
-    "An open heart drawn in diamonds of five shapes.",
+    "An open heart drawn in stones of five shapes.",
   ],
   [
     "Five-Shape Bar Pendant",
@@ -857,16 +815,7 @@ const pendants: Row[] = [
     "five-shape-bar",
     "mixed+emerald+round+heart+pear+radiant",
     "Linea",
-    "An emerald-cut, a round, a heart, a pear and a radiant diamond, side by side in a gentle curve.",
-  ],
-  [
-    "Colour Bezel Pendant",
-    "solitaire",
-    "bezel-pendant",
-    "emerald",
-    "Celeste",
-    "An emerald-cut gemstone in a smooth, polished bezel, with the chain joined at each side.",
-    "emerald sapphire ruby",
+    "An emerald cut, a round, a heart, a pear and a radiant, side by side in a gentle curve.",
   ],
   [
     "Heart Halo Pendant",
@@ -874,19 +823,19 @@ const pendants: Row[] = [
     "halo-heart-pendant",
     "heart",
     "Celeste",
-    "A yellow heart diamond in a halo of white diamonds, on a fine chain.",
-    "yellow",
+    "A heart-cut stone in a halo of diamonds, on a fine chain.",
+    "lab-yellow-diamond",
   ],
 ];
 
 const necklaces: Row[] = [
   [
-    "Bezel Centre Necklace",
+    "Bezel Center Necklace",
     "station",
-    "station-centre",
+    "station-center",
     "emerald pear",
     "Linea",
-    "One bezel-set diamond lies across the centre, with small round diamonds spaced along the chain.",
+    "One bezel-set stone lies across the center, with small round diamonds spaced along the chain.",
   ],
   [
     "Mixed Station Necklace",
@@ -894,7 +843,7 @@ const necklaces: Row[] = [
     "station-mixed",
     "mixed+oval+emerald+pear+round+princess+marquise",
     "Riviera",
-    "Bezel-set diamonds in six shapes, spaced along a fine chain.",
+    "Bezel-set stones in six shapes, spaced along a fine chain.",
   ],
   [
     "Five-Drop Bead Necklace",
@@ -902,7 +851,7 @@ const necklaces: Row[] = [
     "bead-drops",
     "mixed+pear+oval+round",
     "Stella",
-    "Five bezel-set diamonds, a pear, two ovals and two rounds, hang from a chain of fine beads.",
+    "Five bezel-set stones, a pear, two ovals and two rounds, hang from a chain of fine beads.",
   ],
   [
     "Shape Charm Necklace",
@@ -910,7 +859,7 @@ const necklaces: Row[] = [
     "shape-drops",
     "mixed+heart+oval+emerald+round+pear",
     "Stella",
-    "Nine bezel-set diamonds in five shapes hang from a fine chain, with a heart at the centre.",
+    "Nine bezel-set stones in five shapes hang from a fine chain, with a heart at the center.",
   ],
   [
     "Star Bead Necklace",
@@ -918,7 +867,7 @@ const necklaces: Row[] = [
     "star-beads",
     "round",
     "Stella",
-    "Round diamonds swell and fade in size between small polished beads, all the way round.",
+    "Round stones swell and fade in size between small polished beads, all the way around.",
   ],
   [
     "Mixed-Shape Half Necklace",
@@ -926,7 +875,7 @@ const necklaces: Row[] = [
     "half-mixed",
     "mixed+round+heart+oval+emerald+pear+marquise+cushion",
     "Linea",
-    "Bezel-set diamonds in seven shapes fill the front of the necklace, on a fine chain.",
+    "Bezel-set stones in seven shapes fill the front of the necklace, on a fine chain.",
   ],
   [
     "Drop Half Necklace",
@@ -937,12 +886,12 @@ const necklaces: Row[] = [
     "A row of bezel-set drops across the front, each hung from a small round diamond.",
   ],
   [
-    "Centre-Stone Half Necklace",
+    "Center-Stone Half Necklace",
     "half",
-    "half-centre",
+    "half-center",
     "emerald pear",
     "Linea",
-    "A larger centre diamond in a row of small bezel-set rounds, on a fine chain.",
+    "A larger center stone in a row of small bezel-set diamonds, on a fine chain.",
   ],
   [
     "Baguette Fringe Necklace",
@@ -950,7 +899,7 @@ const necklaces: Row[] = [
     "fringe",
     "baguette+round",
     "Heirloom",
-    "Baguette diamonds hang side by side below a line of rounds, like a fringe of light.",
+    "Baguettes hang side by side below a line of round diamonds, like a fringe of light.",
   ],
   [
     "Bead Fringe Necklace",
@@ -966,7 +915,7 @@ const necklaces: Row[] = [
     "half-tennis",
     "round",
     "Riviera",
-    "A fine line of claw-set round diamonds across the front, on a fine chain.",
+    "A fine line of prong-set round stones across the front, on a fine chain.",
   ],
   [
     "Bead and Round Necklace",
@@ -974,7 +923,7 @@ const necklaces: Row[] = [
     "bead-rounds",
     "round",
     "Stella",
-    "Claw-set round diamonds hang along a chain of fine beads.",
+    "Prong-set round stones hang along a chain of fine beads.",
   ],
   [
     "Noir Rim Necklace",
@@ -982,15 +931,15 @@ const necklaces: Row[] = [
     "noir-necklace",
     "marquise round",
     "Heirloom",
-    "Diamonds in blackened rims, joined by small polished links.",
+    "Stones in blackened rims, joined by small polished links.",
   ],
   [
-    "Claw Drop Necklace",
+    "Three-Prong Drop Necklace",
     "drops",
     "half-claw-drops",
     "round",
     "Stella",
-    "Round diamonds in three-claw settings hang from small polished beads across the front.",
+    "Round stones in three-prong settings hang from small polished beads across the front.",
   ],
   [
     "Marquise Half Necklace",
@@ -998,7 +947,7 @@ const necklaces: Row[] = [
     "half-marquise",
     "marquise",
     "Heirloom",
-    "Marquise diamonds set end to end, on a chain of small polished leaves.",
+    "Marquise stones set end to end, on a chain of small polished leaves.",
   ],
   [
     "Emerald-Cut Half Necklace",
@@ -1006,7 +955,7 @@ const necklaces: Row[] = [
     "half-emerald",
     "emerald",
     "Riviera",
-    "Claw-set emerald-cut diamonds, side by side across the front, on a fine chain.",
+    "Prong-set emerald cuts, side by side across the front, on a fine chain.",
   ],
   [
     "Pear Half Necklace",
@@ -1014,7 +963,7 @@ const necklaces: Row[] = [
     "half-pear",
     "pear",
     "Heirloom",
-    "Bezel-set pear diamonds taper away from the centre, on a fine chain.",
+    "Bezel-set pears taper away from the center, on a fine chain.",
   ],
   [
     "Asscher Half Necklace",
@@ -1022,7 +971,7 @@ const necklaces: Row[] = [
     "half-asscher",
     "asscher",
     "Linea",
-    "Square Asscher-cut diamonds in polished bezels across the front, on a fine chain.",
+    "Square Asscher-cut stones in polished bezels across the front, on a fine chain.",
   ],
   [
     "Half Riviera Necklace",
@@ -1030,7 +979,7 @@ const necklaces: Row[] = [
     "half-riviera",
     "round",
     "Riviera",
-    "Bezel-set round diamonds, the largest at the centre, across the front of a fine chain.",
+    "Bezel-set round stones, the largest at the center, across the front of a fine chain.",
   ],
   [
     "Martini Tennis Necklace",
@@ -1038,7 +987,7 @@ const necklaces: Row[] = [
     "tennis-martini",
     "round",
     "Riviera",
-    "Round diamonds in three-claw settings grow towards the centre.",
+    "Round stones in three-prong settings grow toward the center.",
   ],
   [
     "Mixed-Shape Tennis Necklace",
@@ -1046,7 +995,7 @@ const necklaces: Row[] = [
     "tennis-mixed",
     "mixed+oval+emerald+pear+round+princess+marquise",
     "Riviera",
-    "A full line of claw-set diamonds in six shapes.",
+    "A full line of prong-set stones in six shapes.",
   ],
   [
     "Laurel Necklace",
@@ -1054,7 +1003,7 @@ const necklaces: Row[] = [
     "laurel",
     "marquise",
     "Camellia",
-    "Marquise diamonds set like laurel leaves along the whole necklace.",
+    "Marquise stones set like laurel leaves along the whole necklace.",
   ],
   [
     "Bezel Tennis Necklace",
@@ -1062,7 +1011,7 @@ const necklaces: Row[] = [
     "tennis-bezel",
     "round asscher",
     "Riviera",
-    "A full line of diamonds, each in its own polished bezel.",
+    "A full line of stones, each in its own polished bezel.",
   ],
   [
     "Double-Row Necklace",
@@ -1070,7 +1019,7 @@ const necklaces: Row[] = [
     "double-row",
     "round",
     "Riviera",
-    "Two rows of round diamonds, set close together like brickwork.",
+    "Two rows of round stones, set close together like brickwork.",
   ],
   [
     "Paperclip Necklace",
@@ -1078,7 +1027,7 @@ const necklaces: Row[] = [
     "paperclip",
     "emerald",
     "Linea",
-    "Bezel-set emerald-cut diamonds joined by long paperclip links.",
+    "Bezel-set emerald cuts joined by long paperclip links.",
   ],
   [
     "Marquise Drop Necklace",
@@ -1086,25 +1035,7 @@ const necklaces: Row[] = [
     "marquise-drop",
     "marquise",
     "Heirloom",
-    "A marquise diamond hangs from a line of small marquises and polished beads.",
-  ],
-  [
-    "Colour Centre Necklace",
-    "station",
-    "station-centre",
-    "emerald",
-    "Celeste",
-    "One bezel-set gemstone lies across the centre, with small round diamonds spaced along the chain.",
-    "emerald sapphire ruby",
-  ],
-  [
-    "Colour Pear Drop Necklace",
-    "half",
-    "half-centre",
-    "pear",
-    "Celeste",
-    "A pear-cut gemstone hangs from a row of small bezel-set diamonds.",
-    "sapphire emerald ruby",
+    "A marquise stone hangs from a line of small marquise diamonds and polished beads.",
   ],
 ];
 
@@ -1115,7 +1046,7 @@ const bracelets: Row[] = [
     "bar-link",
     "baguette",
     "Linea",
-    "Baguette diamonds in polished bezels, end to end round the wrist.",
+    "Baguettes in polished bezels, end to end around the wrist.",
   ],
   [
     "Cup Link Bracelet",
@@ -1123,7 +1054,7 @@ const bracelets: Row[] = [
     "cup-link",
     "round",
     "Riviera",
-    "Round diamonds in polished cups, joined by small smooth links.",
+    "Round stones in polished cups, joined by small smooth links.",
   ],
   [
     "Line Bracelet",
@@ -1131,7 +1062,7 @@ const bracelets: Row[] = [
     "tennis",
     "princess baguette",
     "Riviera",
-    "A line of matched, straight-sided diamonds, each held in its own claws.",
+    "A line of matched, straight-sided stones, each held in its own prongs.",
   ],
   [
     "East-West Oval Bracelet",
@@ -1139,7 +1070,7 @@ const bracelets: Row[] = [
     "tennis-ew",
     "oval",
     "Riviera",
-    "Oval diamonds set end to end, each held in its own claws.",
+    "Ovals set end to end, each held in its own prongs.",
   ],
   [
     "Channel Bracelet",
@@ -1147,7 +1078,7 @@ const bracelets: Row[] = [
     "tennis-channel",
     "round",
     "Riviera",
-    "Round diamonds run between two smooth polished rails.",
+    "Round stones run between two smooth polished rails.",
   ],
   [
     "Mixed-Shape Bezel Bracelet",
@@ -1155,7 +1086,7 @@ const bracelets: Row[] = [
     "bezel-line",
     "mixed+heart+oval+emerald+pear+marquise+round+cushion",
     "Linea",
-    "Bezel-set diamonds in seven shapes follow one another round the wrist.",
+    "Bezel-set stones in seven shapes follow one another around the wrist.",
   ],
   [
     "Bezel Tennis Bracelet",
@@ -1163,7 +1094,7 @@ const bracelets: Row[] = [
     "bezel-line",
     "round oval heart marquise asscher cushion pear",
     "Linea",
-    "A tennis bracelet with every diamond in a smooth, polished bezel.",
+    "A tennis bracelet with every stone in a smooth, polished bezel.",
   ],
   [
     "Heart Row Bracelet",
@@ -1179,7 +1110,7 @@ const bracelets: Row[] = [
     "heart-halo-row",
     "heart",
     "Camellia",
-    "Heart diamonds, each in its own halo, across the front of a fine chain.",
+    "Heart-cut stones, each in its own diamond halo, across the front of a fine chain.",
   ],
   [
     "Solitaire Chain Bracelet",
@@ -1187,7 +1118,7 @@ const bracelets: Row[] = [
     "chain-solitaire",
     "marquise emerald oval round pear",
     "Stella",
-    "One bezel-set diamond on a fine chain.",
+    "One bezel-set stone on a fine chain.",
   ],
   [
     "Station Chain Bracelet",
@@ -1195,7 +1126,7 @@ const bracelets: Row[] = [
     "chain-station",
     "oval round marquise emerald",
     "Stella",
-    "Bezel-set diamonds spaced evenly round a fine chain.",
+    "Bezel-set stones spaced evenly around a fine chain.",
   ],
   [
     "Beaded Cuff",
@@ -1203,7 +1134,7 @@ const bracelets: Row[] = [
     "bead-cuff",
     "round",
     "Stella",
-    "A cuff of polished beads, open at the front, with a row of diamonds on each tip.",
+    "A cuff of polished beads, open at the front, with a row of stones on each tip.",
   ],
   [
     "Bar Bangle",
@@ -1211,7 +1142,7 @@ const bracelets: Row[] = [
     "bangle-bar",
     "round",
     "Eternity",
-    "Small groups of diamonds between polished bars, across the front of a slim bangle.",
+    "Small groups of stones between polished bars, across the front of a slim bangle.",
   ],
   [
     "Pavé Loop Cuff",
@@ -1219,15 +1150,15 @@ const bracelets: Row[] = [
     "loop-cuff",
     "round",
     "Heirloom",
-    "Pavé loops grow towards the opening of a twisted cuff.",
+    "Pavé loops grow toward the opening of a twisted cuff.",
   ],
   [
-    "Claw Bangle",
+    "Prong-Set Bangle",
     "cuff",
     "bangle-claw",
     "round",
     "Riviera",
-    "Round diamonds held high in claws across the front of a slim bangle.",
+    "Round stones held high in prongs across the front of a slim bangle.",
   ],
   [
     "Clover Cuff",
@@ -1235,15 +1166,15 @@ const bracelets: Row[] = [
     "clover-cuff",
     "round",
     "Camellia",
-    "A clover of four diamonds on each tip of an open, beaded cuff.",
+    "A clover of four stones on each tip of an open, beaded cuff.",
   ],
   [
-    "Colour Line Bracelet",
+    "Color Line Bracelet",
     "tennis",
     "gem-line",
     "oval+round",
     "Celeste",
-    "An oval gemstone after every run of round white diamonds.",
+    "An oval stone after every run of round diamonds.",
     "sapphire ruby",
   ],
   [
@@ -1252,16 +1183,16 @@ const bracelets: Row[] = [
     "gem-duet",
     "oval+round",
     "Celeste",
-    "Oval gemstones alternate with small squares of four white diamonds.",
+    "Ovals alternate with small squares of four diamonds.",
     "sapphire ruby",
   ],
   [
-    "Alternating Bracelet",
+    "Alternating Bezel Bracelet",
     "tennis",
     "gem-alternate",
     "round",
     "Celeste",
-    "Rubies and white diamonds, one after the other, all the way round.",
+    "Colored stones and diamonds, one after the other, all the way around.",
     "ruby",
   ],
   [
@@ -1270,7 +1201,7 @@ const bracelets: Row[] = [
     "gem-eye",
     "oval+round",
     "Celeste",
-    "Oval sapphires in open, eye-shaped links, with bezel-set diamonds between them.",
+    "Ovals in open, eye-shaped links, with bezel-set diamonds between them.",
     "sapphire",
   ],
   [
@@ -1279,7 +1210,7 @@ const bracelets: Row[] = [
     "gem-halo-link",
     "emerald+round",
     "Celeste",
-    "Emerald-cut gemstones in diamond halos alternate with round white diamonds.",
+    "Emerald cuts in diamond halos alternate with round diamonds.",
     "ruby sapphire",
   ],
 ];
@@ -1292,15 +1223,15 @@ const joined = (s: string) =>
 
 const build =
   (category: Design["category"]) =>
-  ([name, type, kind, shapes, collection, craft, colours]: Row): Design => ({
+  ([name, type, kind, shapes, collection, craft, stones]: Row): Design => ({
     name,
     category,
     type,
     kind,
     shapes: offered(shapes) as (ShapeId | "mixed")[],
     also: joined(shapes) as ShapeId[],
-    colours: colours ? (offered(colours) as StoneColour[]) : undefined,
-    beside: joined(colours ?? "") as StoneColour[],
+    stones: stones ? offered(stones) : undefined,
+    beside: joined(stones ?? ""),
     collection,
     craft,
     variants: [],

@@ -8,8 +8,8 @@ import type { ShapeId, Tone } from "@/lib/catalog";
 export type ShapeTile = {
   id: ShapeId;
   label: string;
-  /** Designs in white diamonds and in colour. */
-  count: Record<Tone, number>;
+  /** Designs that come in this shape. */
+  count: number;
   /** The gemstone this shape is shown in. */
   gem: string;
 };
@@ -19,15 +19,15 @@ export type ShapeTile = {
  * between diamonds and gemstones.
  */
 export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
-  const [tone, setTone] = useState<Tone>("white");
+  const [tone, setTone] = useState<Tone>("diamond");
   return (
     <div className="mx-auto max-w-[1200px] px-4">
       <fieldset className="mx-auto mt-8 flex w-fit border border-ink/80 p-1">
         <legend className="sr-only">Diamonds or gemstones</legend>
         {(
           [
-            ["white", "Diamonds"],
-            ["colour", "Gemstones"],
+            ["diamond", "Diamonds"],
+            ["color", "Gemstones"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -49,14 +49,14 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
               className="group block text-center"
             >
               <span className="relative mx-auto block aspect-square w-full max-w-[148px]">
-                {(["white", "colour"] as const).map((t) => (
+                {(["diamond", "color"] as const).map((t) => (
                   <ShapeIcon
                     key={t}
                     shape={s.id}
-                    colour={t === "colour"}
+                    color={t === "color"}
                     alt={
                       t === tone
-                        ? `${s.label} cut ${t === "white" ? "diamond" : s.gem.toLowerCase()}`
+                        ? `${s.label} cut ${t === "diamond" ? "diamond" : s.gem.toLowerCase()}`
                         : ""
                     }
                     sizes="(min-width: 640px) 148px, 30vw"
@@ -68,8 +68,8 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
                 {s.label}
               </span>
               <span className="mt-1 block text-[0.75rem] text-muted leading-relaxed">
-                {s.count[tone]} {s.count[tone] === 1 ? "design" : "designs"}
-                {tone === "colour" && (
+                {s.count} {s.count === 1 ? "design" : "designs"}
+                {tone === "color" && (
                   <span className="block">Shown in {s.gem.toLowerCase()}</span>
                 )}
               </span>
@@ -79,7 +79,7 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
       </ul>
       <div className="mt-14 text-center">
         <Link href={`/shop?tone=${tone}`} className="link-cta">
-          {tone === "white" ? "All white diamonds" : "All coloured stones"}
+          {tone === "diamond" ? "All diamonds" : "All colored stones"}
         </Link>
       </div>
     </div>
