@@ -1,59 +1,57 @@
 import type { Metadata } from "next";
-import { metalById, products, renderSrc } from "@/lib/catalog";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { products } from "@/lib/catalog";
+import { retailerById } from "@/lib/retailer-store";
+import { canSee, isActive } from "@/lib/retailers";
+import { tradeItems } from "@/lib/trade";
 import {
-  isPriced,
-  leadTime,
-  moq,
-  TRADE_SHARE,
-  volumeBreaks,
-} from "@/lib/trade";
-import { TradeCatalogue, type TradeItem } from "./TradeCatalogue";
+  portalPreview,
+  readSession,
+  retailerOf,
+  TRADE_COOKIE,
+} from "@/lib/trade-auth";
+import { logout } from "../actions";
+import { NothingHere } from "../PortalBar";
+import { PreviewPortal } from "../preview/PreviewPortal";
+import { Portal } from "./Portal";
 
-export const metadata: Metadata = { title: "Retailer Catalogue" };
+export const metadata: Metadata = { title: "Retailer Catalog" };
 
-export default function PortalPage() {
-  const items: TradeItem[] = products.filter(isPriced).map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    sku: p.sku,
-    category: p.category,
-    tone: p.tone,
-    stone: p.colours
-      ? "Lab-grown fancy colour diamond"
-      : "Lab-grown white diamond",
-    carat: p.carat,
-    image: renderSrc(p.render, p.defaultMetal, undefined, p.defaultColour),
-    alt: p.alt,
-    moq: moq(p),
-    lead: leadTime(p),
-    metals: p.metals.map((m) => ({
-      id: m,
-      label: metalById[m].label,
-      retail: p.prices[m] ?? p.fromPrice,
-    })),
-    defaultMetal: p.defaultMetal,
-  }));
-  const onRequest = products.length - items.length;
+/**
+ * The catalog of one retailer. What the login may see is read again on every
+ * visit, so a change by the owner counts at once, and a closed login is out.
+ * The owner can open any retailer's catalog with ?as=<login ID>.
+ */
+export default async function PortalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ as?: string }>;
+}) {
+  if (portalPreview())
+    return <PreviewPortal retailItems={tradeItems(products, 1)} />;
+
+  const session = await readSession((await cookies()).get(TRADE_COOKIE)?.value);
+  if (!session) redirect("/retailers");
+  const isOwner = session.role === "owner";
+  const retailer = isOwner
+    ? await retailerById(String((await searchParams).as ?? ""))
+    : await retailerOf(session);
+  if (!retailer && !isOwner) redirect("/retailers");
+  if (!retailer || (!isOwner && !isActive(retailer)))
+    return <NothingHere>This login is closed. Please contact us.</NothingHere>;
+
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 lg:px-10">
-      <div className="flex flex-col justify-between gap-4 border-b border-line pb-8 lg:flex-row lg:items-end">
-        <div>
-          <p className="eyebrow">Retailer catalogue</p>
-          <h1 className="mt-3 font-display text-4xl">{items.length} designs</h1>
-        </div>
-        <p className="max-w-xl text-sm text-muted">
-          Wholesale prices in USD, ex-works, excluding duties and shipping.
-          Volume breaks:{" "}
-          {volumeBreaks
-            .filter((b) => b.off)
-            .map((b) => `${b.label} −${Math.round(b.off * 100)}%`)
-            .join(", ")}{" "}
-          per line. Indicative demo terms at {Math.round(TRADE_SHARE * 100)}% of
-          retail until the official price list is loaded. A further {onRequest}{" "}
-          new designs, and natural stones in any design, are quoted on request.
-        </p>
-      </div>
-      <TradeCatalogue items={items} />
-    </div>
+    <Portal
+      id={retailer.id}
+      company={retailer.company}
+      items={tradeItems(
+        products.filter((p) => canSee(retailer, p)),
+        retailer.share,
+      )}
+      priced={retailer.share !== null}
+      asOwner={isOwner}
+      signOut={logout}
+    />
   );
 }

@@ -1,15 +1,10 @@
 import { byFeatured, categoryById, metalById, products } from "./catalog";
-import {
-  isPriced,
-  leadTime,
-  moq,
-  type PricedProduct,
-  tradePrice,
-} from "./trade";
+import { isPriced, leadTime, moq, type PricedProduct } from "./trade";
 
 /**
- * Public stockist programme: what a store sees before it has a login.
- * Every figure here is indicative and still to be confirmed by Aurevane.
+ * Public stockist program: what a store sees before it has a login. Trade
+ * prices are never shown here, only in the catalog of a signed-in retailer.
+ * Every figure is indicative and still to be confirmed by Aurevane.
  */
 
 export const whyStock = [
@@ -19,7 +14,7 @@ export const whyStock = [
   },
   {
     title: "Lab-grown and natural",
-    text: "Diamonds and gemstones, each lab-grown or natural. Stock lab-grown for value and natural for heritage buyers, in the same designs.",
+    text: "Forty diamonds and gemstones, natural and lab-created. Stock lab-grown for value and natural for heritage buyers, in the same designs.",
   },
   {
     title: "Eleven metals",
@@ -31,72 +26,64 @@ export const whyStock = [
   },
   {
     title: "A certificate with every order",
-    text: "Every piece ships with a complimentary certificate from an independent laboratory, for diamonds and gemstones alike.",
+    text: "GIA and IGI certificates for diamonds of 1 carat and above, and our own report by a GIA-credentialed gemologist for smaller diamonds and gemstones. All complimentary.",
   },
   {
-    title: "Typical lead time",
-    text: "Ready stock ships in 3 working days. Made-to-order runs take 17 to 25 working days.",
+    title: "Delivered in 15 days",
+    text: "Single pieces and first orders are crafted and delivered within 15 days. For larger runs we agree the date with you before we begin.",
   },
 ];
 
 export const termsAtAGlance = [
   ["First order", "From US$3,000, mixed designs allowed"],
   ["Re-orders", "From US$1,000, or a single piece for special orders"],
-  ["Minimum per design", "1 to 6 pieces, shown on the line sheet"],
+  ["Minimum per design", "1 to 6 pieces, shown beside each design"],
   ["Volume breaks", "5% off at 10 pieces, 10% off at 25 pieces"],
-  ["Payment", "50% with order, 50% before dispatch. Net 30 after three orders"],
+  ["Payment", "50% with order, 50% before shipment. Net 30 after three orders"],
   ["Shipping", "Insured door to door. DAP by default, DDP on request"],
   ["Samples", "Memo samples for approved stores, returned within 30 days"],
 ] as const;
 
 /**
- * US duty: since 2026 jewellery made in India attracts an additional US
- * tariff on top of the normal duty rate. Under DAP the US importer of record
- * pays it; under DDP we quote it on the pro forma.
+ * Duty: since 2026 imported jewelry can attract additional US tariffs on top
+ * of the normal duty rate. Under DAP the importer of record pays them; under
+ * DDP we quote them on the pro forma.
  */
-export const usDutyNote =
-  "For US stores: jewellery made in India currently carries an additional US import tariff on top of the normal duty. On our default DAP terms the importer of record pays it on arrival. Ask for DDP and we quote the full duty on the pro forma, so the landed cost is fixed before you pay.";
+export const dutyNote =
+  "On duty: imported jewelry can carry additional tariffs on top of the normal rate, in the United States and elsewhere. On our default DAP terms the importer of record pays them on arrival. Ask for DDP and we quote the full duty on the pro forma, so the landed cost is fixed before you pay.";
 
 export const termsNote =
   "Indicative terms for this preview. Final terms are confirmed in writing with each approved partner.";
 
-/** The twenty priced designs shown on the sample line sheet and in the lookbook. */
-export function lineSheet(): PricedProduct[] {
+/** Twenty priced designs for a first look, also in the printable lookbook. */
+export function starters(): PricedProduct[] {
   const ranked = products.filter(isPriced).sort(byFeatured);
-  // Keep the sheet balanced: at most four designs from one category.
+  // Keep the list balanced: four designs from each category first, then the
+  // next best where a category has fewer.
   const per = new Map<string, number>();
-  const out: PricedProduct[] = [];
-  for (const p of ranked) {
-    const n = per.get(p.category) ?? 0;
-    if (n >= 4) continue;
-    per.set(p.category, n + 1);
-    out.push(p);
-    if (out.length === 20) break;
-  }
-  return out.sort(
-    (a, b) =>
-      a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
-  );
+  const first = ranked.filter((p) => {
+    const n = (per.get(p.category) ?? 0) + 1;
+    per.set(p.category, n);
+    return n <= 4;
+  });
+  const rest = ranked.filter((p) => !first.includes(p));
+  return [...first, ...rest]
+    .slice(0, 20)
+    .sort(
+      (a, b) =>
+        a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
+    );
 }
 
-export function lineSheetRow(p: PricedProduct) {
+export function starterRow(p: PricedProduct) {
   return {
     sku: p.sku,
     name: p.name,
     category: categoryById[p.category].label,
-    collection: p.collection,
     metal: metalById[p.defaultMetal].label,
-    // The listed prices are for lab-grown diamonds.
-    stone: p.colours
-      ? "Lab-grown fancy colour diamond"
-      : "Lab-grown white diamond",
-    carat: p.carat,
     retail: p.prices[p.defaultMetal] ?? p.fromPrice,
-    trade: tradePrice(p),
-    trade10: tradePrice(p, p.defaultMetal, 10),
-    trade25: tradePrice(p, p.defaultMetal, 25),
     moq: moq(p),
-    lead: leadTime(p),
+    lead: leadTime,
     slug: p.slug,
   };
 }
