@@ -51,6 +51,7 @@ export default async function CollectionPage({
         intro={`${c.story} ${c.products.length} designs, each handcrafted to order.`}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
+        <h2 className="sr-only">Designs</h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
           {c.products.map((p) => (
             <ProductCard key={p.id} product={p} />

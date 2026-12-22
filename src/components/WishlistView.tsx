@@ -61,6 +61,7 @@ function Inner() {
               <Share2 className="h-4 w-4" aria-hidden /> Share wishlist
             </button>
           )}
+          <h2 className="sr-only">Designs</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
             {items.map((p) => (
               <ProductCard key={p.id} product={p} />

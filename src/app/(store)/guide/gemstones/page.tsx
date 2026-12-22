@@ -176,17 +176,17 @@ export default function GemstoneGuide() {
                     className="mt-6 grid grid-cols-[6.2rem_1fr] gap-x-4 gap-y-2.5 border-t pt-6 text-[0.9rem] leading-relaxed"
                     style={{ borderColor: wash(gem.color, 0.45) }}
                   >
-                    <dt className="text-ink/60">Hardness</dt>
+                    <dt className="text-ink/70">Hardness</dt>
                     <dd>{g.hardness}</dd>
                     {g.month && (
                       <>
-                        <dt className="text-ink/60">Birthstone</dt>
+                        <dt className="text-ink/70">Birthstone</dt>
                         <dd>{g.month}</dd>
                       </>
                     )}
-                    <dt className="text-ink/60">We offer it</dt>
+                    <dt className="text-ink/70">We offer it</dt>
                     <dd>{originsText(g.id)}</dd>
-                    <dt className="text-ink/60">Treatment</dt>
+                    <dt className="text-ink/70">Treatment</dt>
                     <dd>{g.treatment}</dd>
                   </dl>
                   <span className="link-cta mt-8 self-start">

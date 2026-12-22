@@ -82,7 +82,10 @@ export function Header() {
 
   return (
     <>
-      <div className="no-print bg-ink text-center text-[0.68rem] tracking-[0.14em] text-white">
+      <section
+        aria-label="Contact and country"
+        className="no-print bg-ink text-center text-[0.68rem] tracking-[0.14em] text-white"
+      >
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 lg:px-10">
           <div className="hidden items-center gap-5 uppercase lg:flex">
             <a
@@ -139,7 +142,7 @@ export function Header() {
             </Link>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* biome-ignore lint/a11y/noStaticElementInteractions: closes the hover menu; keyboard users close it with Escape */}
       <header

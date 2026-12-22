@@ -519,6 +519,7 @@ function Shelf({
             </div>
           ) : (
             <>
+              <h2 className="sr-only">Designs</h2>
               <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3">
                 {cards.slice(0, shown).map(({ p, colour }) => (
                   <ProductCard
