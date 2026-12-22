@@ -68,7 +68,7 @@ export const policies: Policy[] = [
         heading: "Refunds",
         body: [
           "Once your return arrives and passes inspection, we issue the refund within 5 business days to your original payment method. Your bank may take a further 5 to 10 business days to show it.",
-          "Refunds are made in the currency you paid in. We cannot refund differences caused by exchange-rate movements or by fees charged by your bank.",
+          "Refunds are made in US dollars, the currency you paid in. We cannot refund differences caused by exchange-rate movements or by fees charged by your bank.",
           "Original shipping charges, if any, are refundable only if the piece arrived faulty or was not what you ordered. Import duties and taxes may be reclaimable from your local customs authority; we provide the paperwork you need.",
         ],
       },
@@ -125,7 +125,7 @@ export const policies: Policy[] = [
       {
         heading: "Duties and taxes",
         body: [
-          "Import duties, VAT, GST or other taxes depend on the destination country. Before you pay, we confirm whether they are included in your price or payable on delivery, and the approximate amount. For the UK, EU and Australia we aim to ship with duties paid wherever possible.",
+          "Import duties, sales tax, VAT, GST or other taxes depend on the destination country. Before you pay, we confirm whether they are included in your price or payable on delivery, and the approximate amount. For the UK, EU and Australia we aim to ship with duties paid wherever possible.",
         ],
       },
       {

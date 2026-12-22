@@ -96,10 +96,12 @@ const orgLd = {
   email: site.email,
   telephone: site.phone,
   address: { "@type": "PostalAddress", streetAddress: site.address.line1 },
-  areaServed: site.markets,
+  areaServed: [...site.markets, "Worldwide"],
+  currenciesAccepted: "USD",
   priceRange: "$$-$$$$",
+  // The first three founded the house together.
   founder: directors
-    .filter((d) => d.role.startsWith("Founder"))
+    .slice(0, 3)
     .map((d) => ({ "@type": "Person", name: d.name })),
   employee: directors.map((d) => ({
     "@type": "Person",

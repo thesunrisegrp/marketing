@@ -17,7 +17,6 @@ import {
   type CategoryId,
   type Choice,
   choiceWords,
-  cutLabel,
   DELIVERY_DAYS,
   gemById,
   isPlainDiamond,
@@ -270,13 +269,14 @@ export function ProductView({
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-      {/* Gallery */}
-      <div className="lg:sticky lg:top-24 lg:self-start">
+    <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+      {/* Gallery: the small pictures stand beside the large one on a wide
+          screen, so that all of them are in view at once. */}
+      <div className="lg:sticky lg:top-24 lg:grid lg:grid-cols-[84px_1fr] lg:gap-x-3 lg:self-start">
         <div className="relative aspect-[4/5] overflow-hidden bg-[#f7f4ef]">
           {picture(view)}
         </div>
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+        <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3 lg:order-first lg:mt-0 lg:grid-cols-1 lg:content-start">
           {VIEWS.map((label, v) => (
             <button
               key={label}
@@ -291,7 +291,7 @@ export function ProductView({
             </button>
           ))}
         </div>
-        <p className="mt-3 text-center text-xs text-muted">
+        <p className="mt-3 text-center text-xs text-muted lg:col-start-2">
           Every picture follows your choice of stone and metal. We send photos
           and a film of your exact piece for approval before it ships.
         </p>

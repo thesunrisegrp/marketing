@@ -170,9 +170,10 @@ export default function DiamondGuide() {
                 you something the earth made once, long before us.
               </p>
               <p>
-                Pink, yellow, blue and orange diamonds come both ways too. In
-                nature those colors are very rare; grown above ground, they
-                become possible for far more people.
+                Color comes both ways too: natural black, blue and brown
+                diamonds, and lab-created pink, yellow and blue. In nature a
+                vivid color is very rare; grown above ground, it becomes
+                possible for far more people.
               </p>
             </div>
           </div>
@@ -181,7 +182,7 @@ export default function DiamondGuide() {
             links={[
               ["/shop?tone=diamond", "Shop diamonds"],
               [
-                "/shop?gem=pink-diamond,yellow-diamond,blue-diamond,orange-diamond",
+                "/shop?gem=lab-pink-diamond,lab-yellow-diamond,lab-blue-diamond,blue-diamond,brown-diamond,black-diamond",
                 "Shop colored diamonds",
               ],
             ]}

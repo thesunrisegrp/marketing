@@ -48,6 +48,22 @@ COLOURS = {
     "peridot": ((0.45, 0.06, 1.3), L.gem_ior(1.67)),
     "pink-sapphire": ((0.05, 0.85, 0.36), L.gem_ior(1.765)),
     "tourmaline": ((0.09, 1.12, 0.50), L.gem_ior(1.65)),
+    "ceylon": ((1.20, 0.62, 0.07), L.gem_ior(1.765)),
+    "yellow-sapphire": ((0.02, 0.22, 1.55), L.gem_ior(1.765)),
+    "white-sapphire": ((0.05, 0.04, 0.02), L.gem_ior(1.765)),
+    "orange-sapphire": ((0.02, 0.50, 1.70), L.gem_ior(1.765)),
+    "green-sapphire": ((0.95, 0.14, 1.05), L.gem_ior(1.765)),
+    "violet-sapphire": ((0.80, 1.10, 0.16), L.gem_ior(1.765)),
+    "brown": ((0.36, 0.70, 1.20), L.DIAMOND),
+    "iolite": ((1.25, 1.12, 0.38), L.gem_ior(1.62)),
+    "london-topaz": ((1.90, 0.72, 0.42), L.gem_ior(1.62)),
+    "rose-quartz": ((0.03, 0.26, 0.20), L.gem_ior(1.60)),
+    "smoky-quartz": ((0.55, 0.86, 1.25), L.gem_ior(1.60)),
+    "tsavorite": ((1.50, 0.24, 1.35), L.gem_ior(1.74)),
+    "white-topaz": ((0.04, 0.02, 0.01), L.gem_ior(1.62)),
+    "alexandrite-day": ((1.35, 0.42, 0.62), L.gem_ior(1.75)),
+    "alexandrite-evening": ((0.55, 1.45, 0.50), L.gem_ior(1.75)),
+    "moissanite": ((0.02, 0.005, 0.03), (2.622, 2.654, 2.712)),
 }
 # A stone to be coloured later: red, green and blue hold three depths of colour.
 PROBE = (0.0, 0.8, 2.6)
@@ -55,7 +71,8 @@ COLOURS["probe"] = (PROBE, (1.765, 1.765, 1.765))
 # A design drawn for a coloured stone, set with a diamond instead.
 COLOURS["clear"] = COLOURS["diamond"]
 # Rich colours are lit with more contrast; pale stones would only turn grey.
-RICH = {"ruby", "sapphire", "emerald", "amethyst", "tanzanite", "garnet", "topaz", "pink-sapphire", "tourmaline"}
+RICH = {"ruby", "sapphire", "emerald", "amethyst", "tanzanite", "garnet", "topaz", "pink-sapphire", "tourmaline",
+        "ceylon", "iolite", "london-topaz", "tsavorite"}
 
 
 # Leather, cloth and paper: colour (linear light), softness of the shine, and
@@ -76,6 +93,7 @@ STUFF = {
     "gilt": ((0.265, 0.140, 0.040), 0.35, (0.0, 1.0)),      # printed gold, for pale satin
     "linen": ((0.72, 0.66, 0.58), 0.95, (0.05, 60.0)),
     "warmtop": ((0.80, 0.56, 0.25), 0.22, (0.0, 1.0)),
+    "jet": ((0.004, 0.004, 0.005), 0.0, (0.0, 1.0)),        # a black diamond
 }
 
 
@@ -140,8 +158,8 @@ class Studio:
         if name.startswith("hold-"):    # the same for a box that is already in the picture
             colour, rough, _ = STUFF[name[5:]]
             return mats.get(name, L.HOLD, colour, rough=rough)
-        if name in STUFF:
-            colour, rough, grain = STUFF[name]
+        if name.partition("@")[0] in STUFF:
+            colour, rough, grain = STUFF[name.partition("@")[0]]
             return mats.get(name, L.ENAMEL, colour, rough=rough, grain=grain)
         # a stone: "<colour>" or "<colour>@<radius>" so small stones keep their colour
         base, _, r = name.partition("@")

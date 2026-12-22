@@ -36,7 +36,14 @@ ${mission}
 - Business: third-generation family of jewelers specializing in handcrafted fine jewelry (B2C, and B2B for retailers).
 - Headquarters: United States. Ships worldwide, fully insured; shipping is complimentary on orders above US$500.
 - Delivery guarantee: every piece is crafted to order and delivered within ${DELIVERY_DAYS} days. For bespoke pieces the ${DELIVERY_DAYS} days begin when the client approves the final design and stone.
-- Stones: every design can be set with the stones that suit it, chosen on its page. ${stoneGroups.map((g) => `${g.label}: ${gemsIn(g.id).map((x) => x.label.toLowerCase()).join(", ")}.`).join(" ")}
+- Stones: every design can be set with the stones that suit it, chosen on its page. ${stoneGroups
+    .map(
+      (g) =>
+        `${g.label}: ${gemsIn(g.id)
+          .map((x) => x.label.toLowerCase())
+          .join(", ")}.`,
+    )
+    .join(" ")}
 - Prices: in US dollars. Listed prices are for lab-grown diamonds. Carat weight and price differ by stone, so other stones and the newest designs are quoted on request, within one business day.
 - Metals: 10, 14 and 18KT yellow, rose and white gold, 950 platinum and 925 sterling silver.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.

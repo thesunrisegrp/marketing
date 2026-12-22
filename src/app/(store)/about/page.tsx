@@ -103,8 +103,8 @@ export default function AboutPage() {
           </p>
           <p>
             Our headquarters are in the United States. From there we look after
-            private clients and fine jewelers around the world, from New York
-            to London, Dubai and Sydney. Every piece is crafted to order and
+            private clients and fine jewelers around the world, from New York to
+            London, Dubai and Sydney. Every piece is crafted to order and
             delivered within 15 days.
           </p>
         </div>
@@ -164,24 +164,21 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl lg:text-[3.4rem]">
             Our directors
           </h2>
-          <ul className="mt-12 grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
             {directors.map((d) => (
-              <li
-                key={d.name}
-                className="flex min-h-[230px] flex-col justify-between border-b border-white/20 py-8 sm:px-7 sm:odd:border-r lg:min-h-[340px] lg:border-b-0 lg:border-r lg:last:border-r-0"
-              >
-                <p
-                  aria-hidden
-                  className="font-display text-7xl leading-none text-white/25 lg:text-[6.5rem]"
-                >
-                  {d.initials}
-                </p>
-                <div>
-                  <p className="font-display text-[1.75rem] leading-tight">
-                    {d.name}
-                  </p>
-                  <p className="mt-1.5 text-white/70">{d.role}</p>
+              <li key={d.name}>
+                <div className="relative aspect-[4/5] overflow-hidden bg-white/10">
+                  <Photo
+                    photo={photos[d.photo]}
+                    sizes="(min-width: 1024px) 23vw, 46vw"
+                  />
                 </div>
+                <p className="mt-5 font-display text-[1.4rem] leading-tight sm:text-[1.75rem]">
+                  {d.name}
+                </p>
+                <p className="mt-1.5 text-[0.95rem] text-white/70 sm:text-base">
+                  {d.role}
+                </p>
               </li>
             ))}
           </ul>

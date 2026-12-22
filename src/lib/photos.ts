@@ -43,6 +43,9 @@ const unsplash = (name: string, id: string): PhotoCredit => ({
 
 const MOMENTS = [700, 1200, 1600];
 
+const portrait = (file: string, name: string) =>
+  photo(`director-${file}`, `Portrait of ${name}`, { widths: [400, 800] });
+
 export const photos = {
   // Homepage promises, our own studio pictures.
   certificate: photo(
@@ -68,6 +71,12 @@ export const photos = {
   finished: photo("finished", "The finished ring, polished and set", {
     widths: MOMENTS,
   }),
+
+  // About us: the directors, from their own photographs.
+  abhishek: portrait("abhishek", "Abhishek Waghela"),
+  krish: portrait("krish", "Krish Parekh"),
+  mike: portrait("mike", "Mike Patel"),
+  harry: portrait("harry", "Mr. Harry"),
 
   // Guides, our own studio pictures.
   certificateBox: photo(
@@ -117,43 +126,6 @@ export const photos = {
     credit: unsplash("Diai Desai", "1749125380446-60fd7c5ba4cb"),
   }),
 
-  // Shown on product pages, for scale.
-  wornRing: photo("worn-ring", "An oval and pear diamond ring worn on a hand", {
-    credit: pexels(
-      "The Glorious Studio",
-      "diamond-ring-on-persons-hand-8680199",
-    ),
-  }),
-  wornEarrings: photo(
-    "worn-earrings",
-    "A woman wearing diamond drop earrings",
-    {
-      credit: pexels(
-        "Nilufar Kurbanova",
-        "portrait-of-woman-wearing-red-dress-in-sunlight-22475821",
-      ),
-    },
-  ),
-  wornNecklace: photo("worn-necklace", "A woman wearing a diamond necklace", {
-    credit: pexels(
-      "Déjà vu Studio",
-      "elegant-diamond-necklace-on-woman-s-neck-34760894",
-    ),
-  }),
-  wornBracelet: photo(
-    "worn-bracelet",
-    "A woman wearing a diamond bracelet and rings",
-    {
-      credit: pexels(
-        "Lucky Digital",
-        "young-woman-posing-and-wearing-rings-and-a-bracelet-17301151",
-      ),
-    },
-  ),
-  wornPendant: photo("worn-pendant", "A solitaire diamond pendant, worn", {
-    widths: [700, 1200, 1721],
-    credit: unsplash("Shoham Avisrur", "1762505464446-c0760d740aee"),
-  }),
   gemsWorn: photo(
     "gems-worn",
     "A woman wearing an emerald and diamond necklace with matching earrings",
@@ -214,3 +186,32 @@ export const photos = {
     credit: pexels("The Glorious Studio", "19895205"),
   }),
 } satisfies Record<string, SitePhoto>;
+
+/**
+ * The model photographs that our own pieces are rendered into, for the "worn"
+ * picture on product pages (scripts/render/studio/worn.py).
+ */
+export const models: { label: string; credit: PhotoCredit }[] = [
+  {
+    label: "The hand that wears our rings",
+    credit: pexels("Photo Tora", "close-up-photo-of-woman-s-hands-6683151"),
+  },
+  {
+    label: "The ear that wears our earrings",
+    credit: pexels("Kaboompics", "close-up-photo-of-a-person-s-ear-8092973"),
+  },
+  {
+    label: "The neck that wears our necklaces and pendants",
+    credit: pexels(
+      "Arash Kh",
+      "elegant-female-portrait-with-styled-hair-and-makeup-38253201",
+    ),
+  },
+  {
+    label: "The wrist that wears our bracelets",
+    credit: pexels(
+      "Vera Emilie",
+      "close-up-of-a-hand-of-a-woman-against-a-white-background-20805378",
+    ),
+  },
+];

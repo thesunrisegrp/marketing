@@ -6,11 +6,11 @@ import { Breadcrumbs } from "@/components/PageHero";
 import { asset } from "@/lib/asset";
 import { formatPrice } from "@/lib/currency";
 import {
+  dutyNote,
   lineSheet,
   lineSheetRow,
   termsAtAGlance,
   termsNote,
-  dutyNote,
   whyStock,
 } from "@/lib/stockists";
 

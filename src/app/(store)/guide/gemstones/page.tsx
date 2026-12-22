@@ -143,7 +143,10 @@ const scale = [...new Set(Object.values(gemNotes).map((n) => n.at))]
       at,
       hardness: gemNotes[ids[0]].hardness,
       // A lab-created stone is as hard as the natural one beside it.
-      ids: ids.filter((id) => !ids.includes(id.replace(/^lab-/, "")) || !id.startsWith("lab-")),
+      ids: ids.filter(
+        (id) =>
+          !ids.includes(id.replace(/^lab-/, "")) || !id.startsWith("lab-"),
+      ),
     };
   });
 
@@ -341,7 +344,12 @@ export default function GemstoneGuide() {
                 <span className="block">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     {row.ids.map((id) => (
-                      <GemIcon key={id} gem={id} sizes="34px" className="h-8 w-8" />
+                      <GemIcon
+                        key={id}
+                        gem={id}
+                        sizes="34px"
+                        className="h-8 w-8"
+                      />
                     ))}
                   </span>
                   <span className="mt-1.5 block text-[0.92rem] leading-snug">
