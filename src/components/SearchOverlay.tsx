@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { quickSuggestions, search } from "@/lib/search";
-import { Photo } from "./Photo";
+import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
 const popular = [
@@ -165,10 +165,8 @@ export function SearchOverlay({
                         className="group block"
                       >
                         <div className="relative aspect-square overflow-hidden bg-champagne">
-                          <Photo
-                            id={p.photo}
-                            alt={p.alt}
-                            sizes="200px"
+                          <ProductImage
+                            product={p}
                             className="transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>

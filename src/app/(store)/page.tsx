@@ -146,12 +146,12 @@ const edit: { title: string; href: string; photo: EditorialPhoto }[] = [
     photo: editorial.tennisLayers,
   },
   {
-    title: "Coloured gemstones",
+    title: "Coloured diamonds",
     href: "/collections/celeste",
-    photo: editorial.emeraldSet,
+    photo: editorial.pinkRing,
   },
   {
-    title: "For him",
+    title: "Wedding bands",
     href: "/shop/wedding-bands",
     photo: editorial.weddingHands,
   },
@@ -204,9 +204,9 @@ const popular: [string, string][] = [
   ["Diamond tennis bracelets", "/collections/riviera"],
   ["Diamond stud earrings", "/shop/earrings"],
   ["Eternity rings", "/collections/eternity"],
-  ["Sapphire rings", "/shop?gem=blue-sapphire"],
-  ["Emerald jewellery", "/shop?gem=emerald"],
-  ["Natural diamond rings", "/shop?stone=natural-diamond"],
+  ["Pink diamond rings", "/shop/rings?gem=pink-diamond"],
+  ["Yellow diamond jewellery", "/shop?gem=yellow-diamond"],
+  ["Blue diamond jewellery", "/shop?gem=blue-diamond"],
   ["Lab-grown diamond necklaces", "/shop/necklaces?stone=lab-diamond"],
   ["Men's wedding bands", "/shop/wedding-bands"],
 ];
@@ -461,8 +461,9 @@ export default function Home() {
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted">
             Lab-grown and natural diamonds are the same crystal with the same
             hardness and fire; the difference is where they formed, and the
-            price. Gemstones bring colour. We offer all three, always clearly
-            described, so the choice is yours.
+            price. Gemstones bring colour. Our collection is in lab-grown white
+            and coloured diamonds; natural diamonds and gemstones are made by
+            commission.
           </p>
         </div>
         <div className="mt-12 overflow-x-auto">
@@ -496,17 +497,17 @@ export default function Home() {
           </table>
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-6">
-          <Link href="/shop?stone=lab-diamond" className="link-cta">
+          <Link href="/shop" className="link-cta">
             Shop lab-grown
           </Link>
-          <Link href="/shop?stone=natural-diamond" className="link-cta">
-            Shop natural
-          </Link>
           <Link
-            href="/shop?stone=lab-gemstone,natural-gemstone"
+            href="/shop?gem=pink-diamond,yellow-diamond,blue-diamond"
             className="link-cta"
           >
-            Shop gemstones
+            Shop coloured diamonds
+          </Link>
+          <Link href="/bespoke" className="link-cta">
+            Natural &amp; gemstones
           </Link>
           <Link href="/guide" className="link-cta">
             Diamond and gemstone guide

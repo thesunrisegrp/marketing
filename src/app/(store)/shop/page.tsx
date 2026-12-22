@@ -7,7 +7,7 @@ import { editorial } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Shop Fine Jewellery",
   description:
-    "Sixty signature designs: engagement rings, wedding bands, earrings, necklaces and bracelets in lab-grown and natural diamonds and gemstones.",
+    "Our signature designs: engagement rings, wedding bands, coloured diamond rings, earrings, necklaces and bracelets in lab-grown diamonds, in gold, platinum or silver.",
   alternates: { canonical: "/shop" },
 };
 
@@ -19,7 +19,7 @@ export default function ShopPage() {
         eyebrow="The collection"
         title="Every piece, made by hand"
         photo={editorial.heroMain}
-        intro="Sixty signature designs in eight collections, each in lab-grown or natural stones. Our workshop crafts every piece to order."
+        intro="Our signature designs in eight collections, in lab-grown white and coloured diamonds. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver."
       />
       <div className="pt-8">
         <Suspense>

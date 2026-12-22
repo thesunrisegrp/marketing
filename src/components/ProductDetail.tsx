@@ -13,13 +13,15 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
+  colourLabel,
+  gemById,
   type MetalFamily,
   type MetalId,
   metalById,
   metalFamilies,
   type Product,
   type ShapeId,
-  type StoneTypeId,
+  type StoneColour,
   shapeLabel,
   stoneLabel,
 } from "@/lib/catalog";
@@ -78,15 +80,7 @@ const lifestyle = {
   bracelets: editorial.braceletWrist,
 } as const;
 
-export type Sibling = { slug: string; stoneType: StoneTypeId; price: number };
-
-export function ProductDetail({
-  product: p,
-  sibling,
-}: {
-  product: Product;
-  sibling?: Sibling;
-}) {
+export function ProductDetail({ product: p }: { product: Product }) {
   const params = useSearchParams();
   const initial = (params.get("metal") as MetalId) || p.defaultMetal;
   const [metal, setMetal] = useState<MetalId>(
@@ -94,6 +88,22 @@ export function ProductDetail({
   );
   const [view, setView] = useState<0 | 1 | 2>(0);
   const [shape, setShape] = useState<ShapeId>(p.shape);
+  const [colour, setColour] = useState<StoneColour | undefined>(p.colours?.[0]);
+  const [carat, setCarat] = useState(p.carat);
+  // Carat weights on offer for the chosen stone colour.
+  const carats = useMemo(
+    () =>
+      p.variants
+        .filter((v) => !colour || v.colour === colour)
+        .map((v) => v.carat),
+    [p.variants, colour],
+  );
+  const variant =
+    p.variants.find(
+      (v) => v.carat === carat && (!colour || v.colour === colour),
+    ) ??
+    p.variants.find((v) => !colour || v.colour === colour) ??
+    p.variants[0];
   const [size, setSize] = useState("");
   const [engraving, setEngraving] = useState("");
   const [sizeError, setSizeError] = useState(false);
@@ -113,6 +123,8 @@ export function ProductDetail({
     p.category === "wedding-bands" ||
     p.category === "rings";
   const current = metalById[metal];
+  // The close-up zooms on the centre stone, which sits high in ring renders.
+  const zoomOrigin = isRing ? "origin-[50%_18%]" : "origin-center";
   const families = useMemo(() => {
     const set = new Set<MetalFamily>(allowed.map((m) => metalById[m].family));
     return metalFamilies.filter((f) => set.has(f.id));
@@ -131,23 +143,21 @@ export function ProductDetail({
     );
   };
 
-  const unit = p.prices[metal] ?? p.fromPrice;
+  const unit = variant.prices[metal] ?? p.fromPrice;
   const wished = isWished(p.slug);
   const ships = p.readyToShip
     ? addBusinessDays(3)
     : addBusinessDays(p.leadDays);
 
   const waText = encodeURIComponent(
-    `Hello, I'm interested in ${p.name} (${p.sku}) in ${current.label}${p.shapes.length > 1 ? `, ${shapeLabel(shape)} shape` : ""}${size ? `, ring size ${size}` : ""}. ${site.url}/product/${p.slug}`,
+    `Hello, I'm interested in ${p.name} (${p.sku}) in ${current.label}, ${variant.carat} ct${colour ? `, ${colourLabel(colour)}` : ""}${p.shapes.length > 1 ? `, ${shapeLabel(shape)} shape` : ""}${size ? `, ring size ${size}` : ""}. ${site.url}/product/${p.slug}`,
   );
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       {/* Gallery */}
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div
-          className={`relative overflow-hidden bg-[#f7f4ef] ${p.render ? "aspect-[4/5]" : "aspect-square"}`}
-        >
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#f7f4ef]">
           {view === 2 ? (
             <Photo
               id={lifestyle[p.category].id}
@@ -160,12 +170,13 @@ export function ProductDetail({
               product={p}
               metal={metal}
               shape={shape}
+              colour={colour}
               priority
               inset={false}
               sizes="(min-width: 1024px) 55vw, 100vw"
               className={
                 view === 1
-                  ? "scale-[1.7] transition-transform duration-700"
+                  ? `scale-[1.7] transition-transform duration-700 ${zoomOrigin}`
                   : ""
               }
             />
@@ -193,20 +204,19 @@ export function ProductDetail({
                   product={p}
                   metal={metal}
                   shape={shape}
+                  colour={colour}
                   inset={false}
                   sizes="160px"
-                  className={v === 1 ? "scale-[1.7]" : ""}
+                  className={v === 1 ? `scale-[1.7] ${zoomOrigin}` : ""}
                 />
               )}
             </button>
           ))}
         </div>
         <p className="mt-3 text-center text-xs text-muted">
-          {p.render
-            ? "Studio render in your chosen metal."
-            : "Photography of a comparable handcrafted piece."}{" "}
-          Photos and a film of your exact piece are sent for approval before
-          dispatch.
+          Studio render in your chosen metal
+          {colour ? " and stone colour" : ""}. Photos and a film of your exact
+          piece are sent for approval before dispatch.
         </p>
       </div>
 
@@ -224,9 +234,12 @@ export function ProductDetail({
           {p.name}
         </h1>
         <p className="mt-2 text-sm text-muted">
-          {stoneLabel(p.stoneType)} ·{" "}
+          {colour
+            ? `Lab-grown ${colourLabel(colour).toLowerCase()} diamond`
+            : stoneLabel(p.stoneType)}{" "}
+          ·{" "}
           {p.shapes.length > 1 || p.shapeKnown ? `${shapeLabel(shape)} · ` : ""}
-          {p.carat.toFixed(2)} ct total · {p.sku}
+          {variant.carat} ct total weight · {p.sku}
         </p>
         <p className="mt-5 font-display text-4xl">{price(unit)}</p>
         <p className="mt-1 text-xs text-muted">
@@ -234,41 +247,71 @@ export function ProductDetail({
         </p>
 
         <div className="mt-8 space-y-7">
-          {sibling && (
+          {p.colours && (
             <fieldset>
-              <legend className="mb-3 text-sm font-semibold">
-                Stone origin
+              <legend className="mb-3 flex w-full justify-between text-sm">
+                <span className="font-semibold">Diamond colour</span>
+                <span className="text-muted">
+                  {colour ? colourLabel(colour) : ""}
+                </span>
               </legend>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { slug: p.slug, stoneType: p.stoneType, price: unit },
-                  sibling,
-                ]
-                  .sort(
-                    (a, b) =>
-                      Number(!a.stoneType.startsWith("lab")) -
-                      Number(!b.stoneType.startsWith("lab")),
-                  )
-                  .map((o) => {
-                    const active = o.slug === p.slug;
-                    return (
-                      <Link
-                        key={o.slug}
-                        href={`/product/${o.slug}`}
-                        aria-current={active ? "page" : undefined}
-                        className={` border px-4 py-3 text-sm transition ${active ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
-                      >
-                        <span className="block font-medium">
-                          {o.stoneType.startsWith("lab")
-                            ? "Lab-grown"
-                            : "Natural"}
-                        </span>
-                        <span className="text-xs text-muted">
-                          {active ? price(o.price) : `from ${price(o.price)}`}
-                        </span>
-                      </Link>
-                    );
-                  })}
+              <div className="flex flex-wrap gap-3">
+                {p.colours.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      setColour(c);
+                      const ok = p.variants.some(
+                        (v) => v.colour === c && v.carat === carat,
+                      );
+                      if (!ok)
+                        setCarat(
+                          p.variants.find((v) => v.colour === c)?.carat ??
+                            carat,
+                        );
+                    }}
+                    aria-pressed={colour === c}
+                    className={`flex min-h-11 items-center gap-2 border px-4 text-sm transition ${colour === c ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
+                  >
+                    <span
+                      className="h-4 w-4 rotate-45 rounded-[2px] shadow-inner"
+                      style={{ background: gemById[`${c}-diamond`]?.color }}
+                      aria-hidden
+                    />
+                    {colourLabel(c)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {carats.length > 1 && (
+            <fieldset>
+              <legend className="mb-3 flex w-full justify-between text-sm">
+                <span className="font-semibold">Total carat weight</span>
+                <span className="text-muted">{variant.carat} ct</span>
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {carats.map((c) => {
+                  const v = p.variants.find(
+                    (x) => x.carat === c && (!colour || x.colour === colour),
+                  );
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCarat(c)}
+                      aria-pressed={variant.carat === c}
+                      className={`min-h-11 min-w-20 border px-3 py-1 text-sm transition ${variant.carat === c ? "border-ink bg-white ring-1 ring-ink" : "border-line bg-white hover:border-ink/40"}`}
+                    >
+                      {c} ct
+                      <span className="block text-[0.68rem] text-muted">
+                        {price(v?.prices[metal] ?? 0)}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </fieldset>
           )}
@@ -337,7 +380,7 @@ export function ProductDetail({
                   >
                     {metalById[m].karat}KT
                     <span className="block text-[0.68rem] text-muted">
-                      {price(p.prices[m] ?? 0)}
+                      {price(variant.prices[m] ?? 0)}
                     </span>
                   </button>
                 ))}
@@ -427,6 +470,8 @@ export function ProductDetail({
                   slug: p.slug,
                   metal,
                   shape: p.shapes.length > 1 ? shape : undefined,
+                  carat: variant.carat,
+                  colour,
                   size: size || undefined,
                   engraving: engraving || undefined,
                 });
@@ -463,7 +508,7 @@ export function ProductDetail({
                 <strong className="font-medium">
                   Complimentary certificate with every order.
                 </strong>{" "}
-                {certificationFor(p.stoneType, p.carat).text}
+                {certificationFor(p.stoneType, variant.carat).text}
               </span>
             </li>
             <li className="flex gap-3">
@@ -507,7 +552,7 @@ export function ProductDetail({
             <p className="leading-relaxed text-muted">{p.description}</p>
           </Accordion>
           <Accordion title="Certification">
-            <CertificateCard product={p} />
+            <CertificateCard product={p} carat={variant.carat} />
           </Accordion>
           <Accordion title="Specifications">
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
@@ -519,14 +564,21 @@ export function ProductDetail({
               ))}
               <dt className="text-muted">Metal</dt>
               <dd>{current.label}</dd>
+              <dt className="text-muted">Chosen weight</dt>
+              <dd>
+                {variant.carat} ct total
+                {colour
+                  ? `, ${colourLabel(colour).toLowerCase()} diamonds`
+                  : ""}
+              </dd>
             </dl>
           </Accordion>
           <Accordion title="Shipping & returns">
             <p className="text-sm leading-relaxed text-muted">
-              Complimentary insured delivery to {market.to}, in our presentation
-              box with the piece's certificate. Every parcel is discreet and
-              requires a signature. Return unworn pieces within 30 days of
-              delivery. Engraved and bespoke pieces are final sale.
+              Complimentary insured delivery on orders over US$500, in our
+              presentation box with the piece's certificate. Every parcel is
+              discreet and requires a signature. Return unworn pieces within 30
+              days of delivery. Engraved and bespoke pieces are final sale.
             </p>
           </Accordion>
           <Accordion title="Care">

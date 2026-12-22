@@ -15,7 +15,6 @@ import {
   shapeLabel,
   stoneLabel,
 } from "@/lib/catalog";
-import { photoSrc } from "@/lib/photo-src";
 import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -35,10 +34,15 @@ export async function generateMetadata({
   if (!p) return {};
   const shapeText =
     p.shapes.length > 1
-      ? `available in ${p.shapes.length} diamond shapes,`
-      : `${shapeLabel(p.shape).toLowerCase()}`;
+      ? `in ${p.shapes.length} diamond shapes`
+      : `${shapeLabel(p.shape).toLowerCase()} cut`;
+  const carats = p.variants.map((v) => v.carat);
+  const caratText =
+    Math.min(...carats) === Math.max(...carats)
+      ? `${p.carat} ct`
+      : `${Math.min(...carats)} to ${Math.max(...carats)} ct`;
   const desc = metaClip(
-    `${p.name}, ${shapeText} ${stoneLabel(p.stoneType).toLowerCase()}, ${p.carat.toFixed(2)} ct. Handcrafted in India from US$${p.fromPrice.toLocaleString("en-US")}. Certified, with 30-day returns.`,
+    `${p.name}: ${stoneLabel(p.stoneType).toLowerCase()}s ${shapeText}, ${caratText}, in gold, platinum or silver. Handcrafted from US$${p.fromPrice.toLocaleString("en-US")}, with a complimentary certificate and 30-day returns.`,
   );
   return {
     title: `${p.name} · ${stoneLabel(p.stoneType)}`,
@@ -50,9 +54,9 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: `${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop`,
+          url: `${site.url}${p.image}`,
           width: 1200,
-          height: 630,
+          height: 1500,
           alt: p.alt,
         },
       ],
@@ -69,9 +73,6 @@ export default async function ProductPage({
   const p = productBySlug.get(slug);
   if (!p) notFound();
   const cat = categoryById[p.category];
-  const sibling = products.find(
-    (x) => x.designId === p.designId && x.id !== p.id,
-  );
   const sameCollection = products.filter(
     (x) =>
       x.collection === p.collection &&
@@ -99,7 +100,7 @@ export default async function ProductPage({
             name: p.name,
             sku: p.sku,
             url,
-            image: `${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200`,
+            image: `${site.url}${p.image}`,
             description: p.description,
             category: cat.label,
             brand: { "@type": "Brand", name: site.brand },
@@ -135,6 +136,16 @@ export default async function ProductPage({
               "@type": "Offer",
               priceCurrency: "USD",
               price: p.fromPrice,
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                priceCurrency: "USD",
+                minPrice: p.fromPrice,
+                maxPrice: Math.max(
+                  ...p.variants.flatMap(
+                    (v) => Object.values(v.prices) as number[],
+                  ),
+                ),
+              },
               availability: p.readyToShip
                 ? "https://schema.org/InStock"
                 : "https://schema.org/MadeToOrder",
@@ -210,20 +221,7 @@ export default async function ProductPage({
         />
         <div className="mt-6">
           <Suspense>
-            <ProductDetail
-              product={p}
-              sibling={
-                sibling
-                  ? {
-                      slug: sibling.slug,
-                      stoneType: sibling.stoneType,
-                      price:
-                        sibling.prices[sibling.defaultMetal] ??
-                        sibling.fromPrice,
-                    }
-                  : undefined
-              }
-            />
+            <ProductDetail product={p} />
           </Suspense>
         </div>
       </div>

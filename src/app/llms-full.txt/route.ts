@@ -1,54 +1,51 @@
 import {
   categoryById,
+  colourLabel,
   gemById,
   metalById,
   type Product,
   products,
   shapeLabel,
-  stoneLabel,
+  type Variant,
 } from "@/lib/catalog";
 import { certificationFor } from "@/lib/certification";
 import { site } from "@/lib/site";
 
 /**
- * Every design in plain text, for AI assistants answering shopping questions.
- * One entry per design: lab-grown and natural versions are listed together.
+ * Every design in plain text, for AI assistants answering shopping questions:
+ * each carat weight (and stone colour) with its price in every metal.
  */
 export const dynamic = "force-static";
 
-function priceLine(p: Product) {
+function priceLine(p: Product, v: Variant) {
   return p.metals
     .map(
       (m) =>
-        `${metalById[m].label} US$${(p.prices[m] ?? 0).toLocaleString("en-US")}`,
+        `${metalById[m].label} US$${(v.prices[m] ?? 0).toLocaleString("en-US")}`,
     )
     .join("; ");
 }
 
 export function GET() {
-  const designs = new Map<string, Product[]>();
-  for (const p of products) {
-    designs.set(p.designId, [...(designs.get(p.designId) ?? []), p]);
-  }
-  const lines = [...designs.values()].map((versions) => {
-    const p = versions[0];
-    const options = versions
+  const lines = products.map((p) => {
+    const options = p.variants
       .map(
-        (v) => `### ${stoneLabel(v.stoneType)}
-- URL: ${site.url}/product/${v.slug}
-- SKU: ${v.sku} · ${v.carat.toFixed(2)} ct total · ${certificationFor(v.stoneType, v.carat).label}
-- Indicative prices: ${priceLine(v)}`,
+        (v) =>
+          `- ${v.colour ? `${colourLabel(v.colour)}, ` : ""}${v.carat} ct total: ${priceLine(p, v)}`,
       )
       .join("\n");
     return `## ${p.name}
-- Category: ${categoryById[p.category].label} · Style: ${p.style} · Collection: ${p.collection}
-- Stone: ${gemById[p.gem]?.label}, ${p.shapes.length > 1 ? `any of ${p.shapes.length} shapes` : `${shapeLabel(p.shape)} cut`}
+- URL: ${site.url}/product/${p.slug}
+- SKU: ${p.sku} · Category: ${categoryById[p.category].label} · Collection: ${p.collection}
+- Stone: lab-grown ${p.colours ? `fancy-colour diamonds (${p.colours.map(colourLabel).join(", ")})` : (gemById[p.gem]?.label ?? "diamond").toLowerCase()}, ${p.shapes.length > 1 ? `in ${p.shapes.map(shapeLabel).join(", ")}` : p.shapeKnown ? `${shapeLabel(p.shape)} cut` : "mixed shapes"}
+- ${certificationFor(p.stoneType, p.carat).label} with every order
 - Availability: ${p.readyToShip ? "ready to ship" : `made to order in about ${p.leadDays} working days`}
+- Indicative prices:
 ${options}`;
   });
   const text = `# ${site.brand}: full catalogue
 
-> ${designs.size} handcrafted designs (${products.length} listings, lab-grown and natural). Made in India. Prices are indicative in USD before local taxes and confirmed on order. WhatsApp ${site.phone} · ${site.email}
+> ${products.length} handcrafted designs in lab-grown diamonds, each in several carat weights, in 10, 14 and 18KT gold, platinum and silver. Prices are indicative in USD before local taxes and confirmed on order. WhatsApp ${site.phone} · ${site.email}
 
 ${lines.join("\n\n")}
 `;

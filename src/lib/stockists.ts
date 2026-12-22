@@ -25,7 +25,7 @@ export const whyStock = [
   },
   {
     title: "Sixteen metals",
-    text: "10, 14 and 18KT yellow, rose, white and black gold, 21KT yellow gold for the Gulf, plus platinum and silver.",
+    text: "10, 14 and 18KT yellow, rose and white gold, plus 950 platinum and 925 silver.",
   },
   {
     title: "Private label",

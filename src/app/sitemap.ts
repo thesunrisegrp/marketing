@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { categories, collectionList, products } from "@/lib/catalog";
-import { photoSrc } from "@/lib/photo-src";
 import { policies } from "@/lib/policies";
 import { site } from "@/lib/site";
 
@@ -24,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collectionList.map((c) => page(`/collections/${c.slug}`, 0.6)),
     ...products.map((p) => ({
       ...page(`/product/${p.slug}`, 0.8),
-      images: [`${photoSrc(p.photo)}?auto=compress&cs=tinysrgb&w=1200`],
+      images: [`${site.url}${p.image}`],
     })),
     page("/responsibility", 0.5, "monthly"),
     page("/bespoke", 0.7, "monthly"),

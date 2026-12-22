@@ -1,7 +1,6 @@
 import {
   categories,
   collectionList,
-  metals,
   onePerDesign,
   products,
   shapes,
@@ -35,8 +34,8 @@ ${mission}
 ## Key facts
 - Brand: ${site.brand}, operated by ${site.legalName}.
 - Business: third-generation family of jewellers specialising in handcrafted fine jewellery (B2C, and B2B for retailers).
-- Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. Gemstones include emerald, blue, pink and yellow sapphire, ruby, morganite, aquamarine, tanzanite and amethyst.
-- Metals: ${metals.map((m) => m.label).join(", ")}.
+- Stones: ${stoneTypes.map((s) => s.label.toLowerCase()).join(", ")}. The collection is in lab-grown diamonds, white and fancy pink, yellow and blue; natural diamonds and gemstones such as sapphire, ruby and emerald are made by commission.
+- Metals: 10, 14 and 18KT yellow, rose and white gold, 950 platinum and 925 sterling silver.
 - Shapes: ${shapes.map((s) => s.label).join(", ")}.
 - Markets: ${site.markets.join(", ")}.
 - Certification: ${certificationSummary}

@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { MetalId, ShapeId } from "@/lib/catalog";
+import type { MetalId, ShapeId, StoneColour } from "@/lib/catalog";
 import { type CurrencyCode, currencies, formatPrice } from "@/lib/currency";
 import {
   MARKET_COOKIE,
@@ -22,6 +22,8 @@ export type BagItem = {
   slug: string;
   metal: MetalId;
   shape?: ShapeId;
+  carat?: number;
+  colour?: StoneColour;
   size?: string;
   engraving?: string;
   qty: number;
@@ -131,6 +133,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           item.slug,
           item.metal,
           item.shape ?? "",
+          item.carat ?? "",
+          item.colour ?? "",
           item.size ?? "",
           item.engraving ?? "",
         ].join("|");

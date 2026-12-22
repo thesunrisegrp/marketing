@@ -5,7 +5,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you sell natural diamonds and gemstones too?",
-    a: "Yes. Every design can be made with a lab-grown or a natural diamond, and many with lab-grown or natural coloured gemstones such as emerald, sapphire and ruby. Every order comes with a complimentary certificate from an independent laboratory, for diamonds and gemstones alike.",
+    a: "Our collection is made in lab-grown diamonds, white and in pink, yellow and blue. Natural diamonds and coloured gemstones such as sapphire, ruby and emerald are available by commission. Every order comes with a complimentary certificate from an independent laboratory, for diamonds and gemstones alike.",
   },
   {
     q: "Which metals can I choose?",

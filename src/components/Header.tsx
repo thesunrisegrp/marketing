@@ -226,11 +226,9 @@ export function Header() {
                       "/shop/engagement-rings?stone=lab-diamond",
                       "Lab-grown diamond",
                     ],
-                    [
-                      "/shop/engagement-rings?stone=natural-diamond",
-                      "Natural diamond",
-                    ],
-                    ["/bespoke", "Bespoke commission"],
+                    ["/shop/engagement-rings?shape=oval", "Oval solitaires"],
+                    ["/shop/rings", "Coloured diamond rings"],
+                    ["/bespoke", "Natural diamonds, by commission"],
                   ]}
                 />
                 <div>
@@ -282,15 +280,15 @@ export function Header() {
                 <MenuCol
                   title="By stone"
                   links={[
-                    ["/shop?stone=lab-diamond", "Lab-grown diamonds"],
-                    ["/shop?stone=natural-diamond", "Natural diamonds"],
+                    ["/shop?gem=diamond", "White diamonds"],
                     [
-                      "/shop?stone=lab-gemstone,natural-gemstone",
-                      "Coloured gemstones",
+                      "/shop?gem=pink-diamond,yellow-diamond,blue-diamond",
+                      "Coloured diamonds",
                     ],
-                    ["/shop?gem=emerald", "Emerald"],
-                    ["/shop?gem=blue-sapphire", "Sapphire"],
-                    ["/shop?gem=ruby", "Ruby"],
+                    ["/shop?gem=pink-diamond", "Pink diamonds"],
+                    ["/shop?gem=yellow-diamond", "Yellow diamonds"],
+                    ["/shop?gem=blue-diamond", "Blue diamonds"],
+                    ["/bespoke", "Gemstones, by commission"],
                   ]}
                 />
                 <MenuCol

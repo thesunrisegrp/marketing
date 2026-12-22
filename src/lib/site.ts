@@ -83,7 +83,7 @@ export const mission =
 export const navCategories = [
   { slug: "engagement-rings", label: "Engagement" },
   { slug: "wedding-bands", label: "Wedding Bands" },
-  { slug: "rings", label: "Rings" },
+  { slug: "rings", label: "Coloured Rings" },
   { slug: "earrings", label: "Earrings" },
   { slug: "necklaces", label: "Necklaces" },
   { slug: "bracelets", label: "Bracelets" },

@@ -14,7 +14,7 @@ export default function PortalPage() {
     stone: stoneLabel(p.stoneType),
     stoneType: p.stoneType,
     carat: p.carat,
-    photo: p.photo,
+    image: p.image,
     alt: p.alt,
     moq: moq(p),
     lead: leadTime(p),

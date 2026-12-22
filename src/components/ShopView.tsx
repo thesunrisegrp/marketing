@@ -11,6 +11,7 @@ import {
   type MetalFamily,
   metalFamilies,
   onePerDesign,
+  products,
   type ShapeId,
   type StoneTypeId,
   shapes,
@@ -21,15 +22,33 @@ import { ProductCard } from "./ProductCard";
 import { GemIcon, ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
 
+// Only offer filters that match something in the catalogue.
+const SHAPES = shapes.filter((s) =>
+  products.some((p) => p.shapes.includes(s.id)),
+);
+const STONES = stoneTypes.filter((s) =>
+  products.some((p) => p.stoneType === s.id),
+);
+const GEMS = gems.filter((g) =>
+  products.some(
+    (p) => p.gem === g.id || p.colours?.some((c) => `${c}-diamond` === g.id),
+  ),
+);
+const FAMILIES = metalFamilies.filter((m) =>
+  products.some((p) =>
+    p.metals.some((id) => id === m.id || id.endsWith(`-${m.id}`)),
+  ),
+);
+
 type Sort = "featured" | "price-asc" | "price-desc" | "new" | "carat";
 
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
 const PRICE_BANDS: { label: string; min?: number; max?: number }[] = [
   { label: "Under $500", max: 500 },
-  { label: "$500 – $1,500", min: 500, max: 1500 },
-  { label: "$1,500 – $5,000", min: 1500, max: 5000 },
-  { label: "$5,000+", min: 5000 },
+  { label: "$500 – $1,000", min: 500, max: 1000 },
+  { label: "$1,000 – $2,000", min: 1000, max: 2000 },
+  { label: "$2,000+", min: 2000 },
 ];
 
 type AiState = {
@@ -191,7 +210,7 @@ export function ShopView({
       )}
       <FilterGroup title="Shape">
         <div className="grid grid-cols-5 gap-x-1 gap-y-2">
-          {shapes.map((s) => (
+          {SHAPES.map((s) => (
             <button
               key={s.id}
               type="button"
@@ -206,24 +225,26 @@ export function ShopView({
           ))}
         </div>
       </FilterGroup>
-      <FilterGroup title="Stone">
-        <div className="flex flex-wrap gap-2">
-          {stoneTypes.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className="chip"
-              aria-pressed={f.stone.includes(s.id)}
-              onClick={() => toggle("stone", f.stone, s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </FilterGroup>
-      <FilterGroup title="Gemstone">
+      {STONES.length > 1 && (
+        <FilterGroup title="Stone">
+          <div className="flex flex-wrap gap-2">
+            {STONES.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className="chip"
+                aria-pressed={f.stone.includes(s.id)}
+                onClick={() => toggle("stone", f.stone, s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </FilterGroup>
+      )}
+      <FilterGroup title="Diamond colour">
         <div className="grid grid-cols-5 gap-x-1 gap-y-2">
-          {gems.map((g) => (
+          {GEMS.map((g) => (
             <button
               key={g.id}
               type="button"
@@ -234,7 +255,9 @@ export function ShopView({
             >
               <GemIcon gem={g.id} className="h-10 w-10" />
               <span className="leading-tight">
-                {g.label.replace(" Sapphire", "")}
+                {g.id === "diamond"
+                  ? "White"
+                  : g.label.replace(/ (Sapphire|Diamond)$/, "")}
               </span>
             </button>
           ))}
@@ -242,7 +265,7 @@ export function ShopView({
       </FilterGroup>
       <FilterGroup title="Metal">
         <div className="flex flex-wrap gap-4">
-          {metalFamilies.map((m) => (
+          {FAMILIES.map((m) => (
             <button
               key={m.id}
               type="button"
