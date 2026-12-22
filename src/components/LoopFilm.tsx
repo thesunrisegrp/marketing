@@ -10,7 +10,7 @@ export function FilmSources({ file }: { file: string }) {
     <>
       <source
         src={asset(`/film/${file}.av1.mp4`)}
-        type='video/mp4; codecs="av01.0.08M.08"'
+        type='video/mp4; codecs="av01.0.08M.10"'
       />
       <source src={asset(`/film/${file}.mp4`)} type="video/mp4" />
     </>
