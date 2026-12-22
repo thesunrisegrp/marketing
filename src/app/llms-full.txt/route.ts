@@ -1,11 +1,12 @@
 import {
   categoryById,
   colourLabel,
-  gemById,
   metalById,
   type Product,
   products,
   shapeLabel,
+  stoneLine,
+  typeLabel,
   type Variant,
 } from "@/lib/catalog";
 import { certificationFor } from "@/lib/certification";
@@ -13,7 +14,8 @@ import { site } from "@/lib/site";
 
 /**
  * Every design in plain text, for AI assistants answering shopping questions:
- * each carat weight (and stone colour) with its price in every metal.
+ * each carat weight (and stone colour) with its price in every metal. Designs
+ * without a price yet say "price on request".
  */
 export const dynamic = "force-static";
 
@@ -34,18 +36,21 @@ export function GET() {
           `- ${v.colour ? `${colourLabel(v.colour)}, ` : ""}${v.carat} ct total: ${priceLine(p, v)}`,
       )
       .join("\n");
+    const shapeText = p.shapeKnown
+      ? `${p.shapes.map(shapeLabel).join(", ")}${p.also.length ? ` (set with ${p.also.map((x) => shapeLabel(x).toLowerCase()).join(", ")})` : ""}`
+      : p.also.map(shapeLabel).join(", ");
     return `## ${p.name}
 - URL: ${site.url}/product/${p.slug}
-- SKU: ${p.sku} · Category: ${categoryById[p.category].label} · Collection: ${p.collection}
-- Stone: lab-grown ${p.colours ? `fancy-colour diamonds (${p.colours.map(colourLabel).join(", ")})` : (gemById[p.gem]?.label ?? "diamond").toLowerCase()}, ${p.shapes.length > 1 ? `in ${p.shapes.map(shapeLabel).join(", ")}` : p.shapeKnown ? `${shapeLabel(p.shape)} cut` : "mixed shapes"}
-- ${certificationFor(p.stoneType, p.carat).label} with every order
+- SKU: ${p.sku} · Category: ${categoryById[p.category].label} (${typeLabel(p.category, p.type)}) · Collection: ${p.collection}
+- Stone: ${stoneLine(p)}
+- Shape: ${shapeText}
+- ${certificationFor(p.stoneTypes[0]).label} with every order
 - Availability: ${p.readyToShip ? "ready to ship" : `made to order in about ${p.leadDays} working days`}
-- Indicative prices:
-${options}`;
+${p.priced ? `- Indicative prices with lab-grown diamonds (natural on request):\n${options}` : "- Price on request, in 10, 14 and 18KT gold, platinum or silver"}`;
   });
   const text = `# ${site.brand}: full catalogue
 
-> ${products.length} handcrafted designs in lab-grown diamonds, each in several carat weights, in 10, 14 and 18KT gold, platinum and silver. Prices are indicative in USD before local taxes and confirmed on order. WhatsApp ${site.phone} · ${site.email}
+> ${products.length} handcrafted designs in lab-grown and natural diamonds and gemstones, in 10, 14 and 18KT gold, platinum and silver. Prices are indicative in USD before local taxes and confirmed on order. WhatsApp ${site.phone} · ${site.email}
 
 ${lines.join("\n\n")}
 `;

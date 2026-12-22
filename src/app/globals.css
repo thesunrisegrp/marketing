@@ -229,7 +229,8 @@ body {
     gap: 0.35rem;
     padding: 0.35rem 0 0.45rem;
     font-size: 0.66rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
+    text-align: center;
     color: var(--color-muted);
     border-bottom: 1px solid transparent;
     transition:

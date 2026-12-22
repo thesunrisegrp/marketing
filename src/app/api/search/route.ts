@@ -67,7 +67,7 @@ const schema = {
       type: "array",
       items: {
         type: "string",
-        enum: ["yellow", "rose", "white", "black", "silver", "platinum"],
+        enum: ["yellow", "rose", "white", "silver", "platinum"],
       },
     },
     karats: { type: "array", items: { type: "integer", enum: [10, 14, 18] } },
@@ -80,13 +80,13 @@ const SYSTEM = `You are the search assistant for Aurevane, a third-generation fa
 Turn the shopper's message into catalogue filters for our search engine. Only set a filter when the shopper clearly implies it; leave arrays empty otherwise, because every filter narrows the results.
 Catalogue facts:
 - Categories: ${categories.map((c) => `${c.id} (${c.label})`).join(", ")}.
-- Stone types: lab-diamond, natural-diamond, lab-gemstone, natural-gemstone. "Real" or "mined" means natural; "CVD", "HPHT", "man-made" means lab.
+- Stone types: lab-diamond, natural-diamond, lab-gemstone, natural-gemstone. "Real" or "mined" means natural; "CVD", "HPHT", "man-made" means lab. Most pieces can be made either way, so only set this when the shopper asks for one.
 - Gems: ${gems.map((g) => `${g.id} (${g.label}; ${g.aliases.join(", ")})`).join("; ")}.
 - Shapes: ${shapes.map((s) => s.id).join(", ")}.
 - Metals: 10/14/18KT yellow, rose or white gold; 925 silver; 950 platinum.
 - Collections and their motifs (use motif or collection words as keywords when the shopper describes a theme): ${collections.map((c) => `${c.name}: ${c.motifs.slice(0, 3).join("/")}`).join("; ")}.
 - Mood words that rank well as keywords: minimal, everyday, vintage, art deco, floral, celestial, royal, bold, romantic, bridal, glamour, nature, heritage, playful.
-Convert budgets in other currencies to USD roughly (GBP x1.27, EUR x1.09, AUD x0.66, AED x0.27, INR /84). Map Indian terms: jhumka = earrings (chandelier), kada = bracelets (bangle/cuff), mangalsutra = necklaces.
+Convert budgets in other currencies to USD roughly (GBP x1.27, EUR x1.09, AUD x0.66, AED x0.27, INR /84). Map Indian terms: jhumka = earrings (drops), kada = bracelets (bangle/cuff), mangalsutra = pendants. Engagement and wedding rings are in the rings category: keywords "engagement" or "wedding band".
 If the message is not about jewellery, return empty filters, empty keywords, and a note inviting them to describe a piece.`;
 
 const hits = new Map<string, { n: number; t: number }>();

@@ -3,29 +3,20 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { ShopView } from "@/components/ShopView";
+import { ShopShelf, ShopView } from "@/components/ShopView";
 import {
+  byFeatured,
   type CategoryId,
   categories,
   categoryById,
-  onePerDesign,
   products,
 } from "@/lib/catalog";
-import { type EditorialPhoto, editorial } from "@/lib/photos";
+import { photos } from "@/lib/photos";
 import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.id }));
 }
-
-const categoryBanner: Partial<Record<CategoryId, EditorialPhoto>> = {
-  "engagement-rings": editorial.heroRing,
-  "wedding-bands": editorial.weddingHands,
-  rings: editorial.ringOnHand2,
-  earrings: editorial.heroEarrings,
-  necklaces: editorial.heroNecklace,
-  bracelets: editorial.braceletWrist,
-};
 
 export async function generateMetadata({
   params,
@@ -36,9 +27,9 @@ export async function generateMetadata({
   const cat = categoryById[category as CategoryId];
   if (!cat) return {};
   return {
-    title: `${cat.label} in Lab-Grown & Natural Diamonds`,
+    title: `${cat.label}: Lab-Grown & Natural Diamonds and Gemstones`,
     description: metaClip(
-      `${cat.blurb} Handcrafted in India in gold, platinum and silver, with a complimentary certificate and insured delivery.`,
+      `${cat.blurb} Handcrafted in gold, platinum and silver, in white diamonds or in colour, with a complimentary certificate.`,
     ),
     alternates: { canonical: `/shop/${cat.id}` },
   };
@@ -52,7 +43,7 @@ export default async function CategoryPage({
   const { category } = await params;
   const cat = categoryById[category as CategoryId];
   if (!cat) notFound();
-  const items = onePerDesign(products.filter((p) => p.category === cat.id));
+  const items = products.filter((p) => p.category === cat.id).sort(byFeatured);
 
   return (
     <>
@@ -80,10 +71,10 @@ export default async function CategoryPage({
         eyebrow={`${items.length} designs`}
         title={cat.label}
         intro={cat.blurb}
-        photo={categoryBanner[cat.id]}
+        photo={photos[cat.id]}
       />
       <div className="pt-8">
-        <Suspense>
+        <Suspense fallback={<ShopShelf fixedCategory={cat.id} />}>
           <ShopView fixedCategory={cat.id} />
         </Suspense>
       </div>

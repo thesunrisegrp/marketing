@@ -14,10 +14,7 @@ export type Certification = {
 
 export const COMPLIMENTARY_CERTIFICATE = "Complimentary certificate";
 
-export function certificationFor(
-  stoneType: StoneTypeId,
-  _carat: number,
-): Certification {
+export function certificationFor(stoneType: StoneTypeId): Certification {
   const stones = stoneType.endsWith("diamond") ? "diamonds" : "gemstones";
   return {
     label: COMPLIMENTARY_CERTIFICATE,

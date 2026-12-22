@@ -1,13 +1,11 @@
+import { byFeatured, categoryById, metalById, products } from "./catalog";
 import {
-  categoryById,
-  gemById,
-  metalById,
-  onePerDesign,
-  type Product,
-  products,
-  stoneLabel,
-} from "./catalog";
-import { leadTime, moq, tradePrice } from "./trade";
+  isPriced,
+  leadTime,
+  moq,
+  type PricedProduct,
+  tradePrice,
+} from "./trade";
 
 /**
  * Public stockist programme: what a store sees before it has a login.
@@ -17,14 +15,14 @@ import { leadTime, moq, tradePrice } from "./trade";
 export const whyStock = [
   {
     title: "Made in our own workshop",
-    text: "Every piece is cast, set and finished by hand in our family workshop in India. No middlemen between your order and the bench.",
+    text: "Every piece is cast, set and finished by hand in our family workshop. No middlemen between your order and the bench.",
   },
   {
     title: "Lab-grown and natural",
-    text: "One design, two stone choices. Stock lab-grown for value and natural for heritage buyers, from the same line sheet.",
+    text: "Diamonds and gemstones, each lab-grown or natural. Stock lab-grown for value and natural for heritage buyers, in the same designs.",
   },
   {
-    title: "Sixteen metals",
+    title: "Eleven metals",
     text: "10, 14 and 18KT yellow, rose and white gold, plus 950 platinum and 925 silver.",
   },
   {
@@ -62,18 +60,12 @@ export const usDutyNote =
 export const termsNote =
   "Indicative terms for this preview. Final terms are confirmed in writing with each approved partner.";
 
-/** The twenty designs shown on the sample line sheet and in the lookbook. */
-export function lineSheet(): Product[] {
-  const list = onePerDesign(products);
-  const ranked = [...list].sort(
-    (a, b) =>
-      Number(b.bestseller) - Number(a.bestseller) ||
-      Number(b.isNew) - Number(a.isNew) ||
-      a.fromPrice - b.fromPrice,
-  );
+/** The twenty priced designs shown on the sample line sheet and in the lookbook. */
+export function lineSheet(): PricedProduct[] {
+  const ranked = products.filter(isPriced).sort(byFeatured);
   // Keep the sheet balanced: at most four designs from one category.
   const per = new Map<string, number>();
-  const out: Product[] = [];
+  const out: PricedProduct[] = [];
   for (const p of ranked) {
     const n = per.get(p.category) ?? 0;
     if (n >= 4) continue;
@@ -87,20 +79,19 @@ export function lineSheet(): Product[] {
   );
 }
 
-export function lineSheetRow(p: Product) {
-  const retail = p.prices[p.defaultMetal] ?? p.fromPrice;
+export function lineSheetRow(p: PricedProduct) {
   return {
     sku: p.sku,
     name: p.name,
     category: categoryById[p.category].label,
     collection: p.collection,
     metal: metalById[p.defaultMetal].label,
-    stone:
-      p.gem === "diamond"
-        ? stoneLabel(p.stoneType)
-        : `${p.stoneType.startsWith("lab") ? "Lab-grown" : "Natural"} ${gemById[p.gem]?.label.toLowerCase() ?? p.gem}`,
+    // The listed prices are for lab-grown diamonds.
+    stone: p.colours
+      ? "Lab-grown fancy colour diamond"
+      : "Lab-grown white diamond",
     carat: p.carat,
-    retail,
+    retail: p.prices[p.defaultMetal] ?? p.fromPrice,
     trade: tradePrice(p),
     trade10: tradePrice(p, p.defaultMetal, 10),
     trade25: tradePrice(p, p.defaultMetal, 25),

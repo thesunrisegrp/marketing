@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { editorial } from "@/lib/photos";
+import { photos } from "@/lib/photos";
 import { termsAtAGlance } from "@/lib/stockists";
 import {
   DEMO_ACCOUNT,
@@ -43,12 +43,7 @@ export default async function TradeHome({
     <>
       <section className="grid lg:min-h-[640px] lg:grid-cols-2">
         <div className="relative hidden bg-champagne lg:block">
-          <Photo
-            id={editorial.craftDesign.id}
-            alt={editorial.craftDesign.alt}
-            priority
-            sizes="50vw"
-          />
+          <Photo photo={photos.retailers} priority sizes="50vw" />
         </div>
         <div className="flex flex-col justify-center px-6 py-16 lg:px-20 xl:px-28">
           <p className="eyebrow">For Retailers · by invitation</p>
