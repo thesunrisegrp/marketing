@@ -30,7 +30,7 @@ const metalsTable = [
   [
     "18KT gold",
     "75% gold",
-    "Richer colour and a luxurious weight; slightly softer. Preferred in Europe, the UAE and India.",
+    "Richer colour and a luxurious weight; slightly softer. Preferred in Europe and the UAE.",
   ],
   [
     "Black gold",
@@ -90,8 +90,8 @@ const labNatural = [
   ],
   [
     "Grading",
-    "IGI or GIA certificate from 1 ct; GIA-gemologist report below.",
-    "IGI or GIA certificate from 1 ct; Kimberley Process compliant.",
+    "Complimentary certificate with every order.",
+    "Complimentary certificate with every order; Kimberley Process compliant.",
   ],
 ];
 
@@ -371,9 +371,7 @@ export default function GuidePage() {
               We offer the karats each market expects: 10KT, 14KT and 18KT in
               the United States and Canada; 14KT and 18KT in the United Kingdom
               and Australia; 18KT in Italy and Europe; 18KT and 21KT yellow gold
-              in the UAE; and 18KT and 22KT in India. Gold for the UK is
-              hallmarked by a UK assay office, and gold for India carries a BIS
-              hallmark.
+              in the UAE. Gold for the UK is hallmarked by a UK assay office.
             </p>
           </Chapter>
 
@@ -427,19 +425,19 @@ export default function GuidePage() {
             <ul className="grid gap-px bg-line sm:grid-cols-3">
               {[
                 [
-                  "Diamonds, 1 ct and above",
-                  "IGI or GIA certificate",
-                  "Natural or lab-grown, graded by the International Gemological Institute or the Gemological Institute of America.",
+                  "Lab-grown diamonds",
+                  "Complimentary certificate",
+                  "Graded by an independent laboratory for cut, colour, clarity and carat weight.",
                 ],
                 [
-                  "Diamonds below 1 ct",
-                  "GIA-gemologist report",
-                  "Graded by a GIA-trained gemologist, with a written report for your piece.",
+                  "Natural diamonds",
+                  "Complimentary certificate",
+                  "Graded by an independent laboratory, and sourced in line with the Kimberley Process.",
                 ],
                 [
                   "Coloured gemstones",
-                  "Gemologist report",
-                  "Identified and graded by a qualified gemologist. An IGI certificate can be added for US$175.",
+                  "Complimentary certificate",
+                  "Identified by an independent laboratory, with any treatment disclosed in full.",
                 ],
               ].map(([t, c, d]) => (
                 <li key={t} className="bg-white p-8">
@@ -452,8 +450,8 @@ export default function GuidePage() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-muted">
-              Every Aurevane piece is certified, and the certificate or report
-              travels with it in the presentation box.
+              Every order comes with a complimentary certificate, which travels
+              with your piece in the presentation box.
             </p>
           </Chapter>
           <Chapter id="faq" n="07" title="Questions">

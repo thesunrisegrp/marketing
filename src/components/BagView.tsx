@@ -15,7 +15,6 @@ const COUNTRIES = [
   "Australia",
   "United Arab Emirates",
   "Italy",
-  "India",
   "Other",
 ];
 

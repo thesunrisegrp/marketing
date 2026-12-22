@@ -7,7 +7,7 @@ import type { CurrencyCode } from "./currency";
  * header), and can switch at any time. Each market has its own currency,
  * gold karats, ring sizes and price display.
  */
-export type MarketId = "us" | "uk" | "ca" | "au" | "ae" | "it" | "in";
+export type MarketId = "us" | "uk" | "ca" | "au" | "ae" | "it";
 
 export type RingSizeSystem = "US" | "UK" | "EU";
 
@@ -110,19 +110,6 @@ export const markets: Market[] = [
     karats: [18],
     priceFactor: 1.25,
     priceNote: "Including IVA and duties.",
-  },
-  {
-    id: "in",
-    name: "India",
-    to: "India",
-    flag: "🇮🇳",
-    currency: "INR",
-    ringSizes: "US",
-    countries: ["IN"],
-    karats: [18, 22],
-    priceFactor: 1.03,
-    priceNote: "Including GST.",
-    hallmark: "Gold is BIS hallmarked with a HUID number.",
   },
 ];
 

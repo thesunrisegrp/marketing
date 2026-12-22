@@ -6,6 +6,7 @@ import { ModelVideo } from "@/components/ModelVideo";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
+import { type PromiseItem, PromiseStrip } from "@/components/PromiseStrip";
 import { ShapeIcon } from "@/components/ShapeIcon";
 import { WatchFilm } from "@/components/WatchFilm";
 import { asset } from "@/lib/asset";
@@ -21,11 +22,44 @@ const heroPosters: EditorialPhoto[] = [
   editorial.diamondNecklaceModel,
 ];
 
-const promises = [
-  "Certified diamonds",
-  "Complimentary insured delivery",
-  "30-day returns",
-  "Lifetime warranty",
+const promises: PromiseItem[] = [
+  {
+    id: "certificate",
+    title: "Complimentary certificate",
+    detail:
+      "Every order comes with a certificate from an independent laboratory, for diamonds and gemstones alike, at no extra cost. It travels with your piece in the presentation box.",
+    href: "/guide#certification",
+    cta: "How we certify",
+    photo: editorial.labDiamond,
+  },
+  {
+    id: "delivery",
+    title: "Insured delivery",
+    detail:
+      "Complimentary delivery on orders over US$500, fully insured until it is signed for. Duties and taxes are shown before you pay, and we send photos or a video of your actual piece before it leaves the workshop.",
+    href: "/policies/shipping",
+    cta: "Delivery and duties",
+    photo: editorial.ringBox,
+    film: films.necklaceTouch,
+  },
+  {
+    id: "returns",
+    title: "30-day returns",
+    detail:
+      "If it is not quite right, return it within 30 days for a refund or an exchange. Bespoke pieces, and pieces changed at your request, are made just for you and cannot be returned.",
+    href: "/policies/returns-and-refunds",
+    cta: "Returns and refunds",
+    photo: editorial.weddingHands,
+  },
+  {
+    id: "warranty",
+    title: "Lifetime warranty",
+    detail:
+      "A lifetime manufacturing warranty, one free resize within 30 days, and complimentary cleaning and inspections for life.",
+    href: "/policies/warranty-and-care",
+    cta: "Warranty and care",
+    photo: editorial.craftBench,
+  },
 ];
 
 const categoryTiles: { href: string; label: string; photo: EditorialPhoto }[] =
@@ -140,11 +174,7 @@ const comparison: [string, string, string][] = [
     "Identical: 10 on the Mohs scale, the same fire and sparkle",
     "Identical: 10 on the Mohs scale, the same fire and sparkle",
   ],
-  [
-    "Certification",
-    "IGI or GIA certificate from 1 ct; GIA-gemologist report below",
-    "IGI or GIA certificate from 1 ct; GIA-gemologist report below",
-  ],
+  ["Certification", "Complimentary certificate", "Complimentary certificate"],
   [
     "Price",
     "Usually a fraction of a natural diamond of the same size",
@@ -227,14 +257,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Promise strip */}
-      <section className="border-b border-line bg-white">
-        <ul className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-4 px-4 py-5 text-center text-[0.66rem] uppercase tracking-[0.2em] text-muted lg:grid-cols-4 lg:px-10">
-          {promises.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      </section>
+      {/* Our promises, each said once, with a photo or film */}
+      <PromiseStrip items={promises} />
 
       {/* Shop by category */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 lg:px-10 lg:py-28">

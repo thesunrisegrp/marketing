@@ -25,15 +25,15 @@ export const whyStock = [
   },
   {
     title: "Sixteen metals",
-    text: "10, 14 and 18KT yellow, rose, white and black gold, 21 and 22KT yellow gold for the Gulf and India, plus platinum and silver.",
+    text: "10, 14 and 18KT yellow, rose, white and black gold, 21KT yellow gold for the Gulf, plus platinum and silver.",
   },
   {
     title: "Private label",
     text: "Your hallmark, your packaging and your certificates, on runs from a single design.",
   },
   {
-    title: "Certified, every piece",
-    text: "IGI or GIA certificates on diamonds of 1 ct and above, a GIA-gemologist report below that, and a gemologist report on every gemstone.",
+    title: "A certificate with every order",
+    text: "Every piece ships with a complimentary certificate from an independent laboratory, for diamonds and gemstones alike.",
   },
   {
     title: "Typical lead time",
