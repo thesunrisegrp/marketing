@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Cuts the Aurevane home film from free-licence clips of a model wearing fine
-diamond jewellery (see SHOTS for the sources, all credited on /credits).
+"""Cuts the Aurevane films from free-licence clips of models wearing fine
+jewellery (sources in SHOTS and LOOPS, all credited on /credits).
 
-Every shot is slowed to half speed (60 fps footage played at 30 fps), framed
-close on the jewellery with one slow, eased camera move, graded to one warm
-look and dissolved into the next. The last shot dissolves into the first, so
-the film loops without a visible seam.
+The home film: every shot comes from its own clip and no clip appears twice.
+Footage at 60 fps plays at half speed, framed close on the jewellery with one
+slow, eased camera move, graded to one warm look and dissolved into the next.
+The last shot dissolves into the first, so the film loops without a seam.
 
-  python3 film.py stills   three stills of every shot, wide and tall
-  python3 film.py final    the finished films, posters and a check sheet
+The loops: one short clip for each kind of jewellery and one for the workshop.
+Each clip is used once on the whole site.
+
+  python3 film.py stills               three stills of every shot, wide and tall
+  python3 film.py final-wide|final-tall   the finished home film, its first picture and a check sheet
+  python3 film.py looksheets           frames of the loop clips, to choose the moment
+  python3 film.py loops                the finished loops, first pictures and check sheets
 """
-import json, os, subprocess, sys
+import csv, json, os, subprocess, sys
 import cv2
 import numpy as np
 
@@ -19,20 +24,16 @@ OUT = os.environ.get("OUT", "out/film")
 FPS = 30
 FADE = 27  # frames of dissolve between shots (0.9 s)
 
-# id, start, end (seconds in the source), then the camera window as
-# (centre x, centre y, width) in fractions of the source, start -> end,
+# id, start, end (seconds in the source), then the camera windows as
+# (centre x, centre y, width) in fractions of the source, evenly spaced in time,
 # for the wide 16:9 film and for the tall 9:16 film; then the grade.
 SHOTS = [
-    ("31291157", 1.0, 4.2, ((.50, .385, 1.0), (.50, .385, .93)), ((.50, .42, .96), (.49, .36, .74)), {}),
-    ("31405445", 0.7, 3.2, ((.50, .725, 1.0), (.50, .535, .97)), ((.48, .60, .80), (.50, .53, .80)), {}),
-    ("20594247", 4.6, 7.3, ((.50, .40, 1.0), (.52, .41, .94)), ((.55, .44, .80), (.56, .42, .74)), {}),
-    ("31291163", 0.9, 3.4, ((.50, .56, 1.0), (.50, .585, .92)), ((.50, .52, .92), (.50, .54, .78)), {"gain": 1.05}),
-    ("31291134", 5.5, 8.1, ((.48, .52, .98), (.48, .60, .92)), ((.46, .52, .90), (.46, .54, .78)), {}),
-    ("31405448", 1.0, 4.0, ((.61, .735, .78), (.57, .70, .88)), ((.56, .66, .70), (.54, .58, .84)), {"noblue": True}),
-    ("31291145", 3.6, 6.5, ((.46, .50, 1.0), (.46, .60, .94)), ((.46, .50, .92), (.44, .53, .78)), {"wb": (1.01, 1.0, 1.025), "gain": 1.02}),
-    ("20594247", 10.2, 12.9, ((.52, .42, .90), (.54, .42, 1.0)), ((.50, .42, .70), (.52, .43, .80)), {}),
-    ("31291134", 1.9, 4.5, ((.50, .49, 1.0), (.50, .62, .94)), ((.50, .46, .94), (.50, .54, .78)), {}),
-    ("31291163", 4.9, 7.4, ((.50, .64, 1.0), (.50, .495, .98)), ((.48, .60, .86), (.48, .52, .86)), {"gain": 1.05}),
+    ("31291157", 0.9, 5.0, ((.50, .385, 1.0), (.475, .378, .88)), ((.50, .42, .92), (.48, .365, .66)), {}),
+    ("31291134", 5.3, 9.4, ((.48, .52, .98), (.48, .60, .92)), ((.46, .52, .90), (.47, .54, .78)), {}),
+    ("31405445", 0.6, 4.7, ((.50, .725, 1.0), (.50, .56, .97), (.50, .70, .97)), ((.48, .62, .80), (.50, .54, .82), (.50, .64, .80)), {}),
+    ("31291145", 3.6, 7.7, ((.46, .50, 1.0), (.46, .60, .94)), ((.46, .50, .92), (.44, .53, .78)), {"wb": (1.01, 1.0, 1.025), "gain": 1.02}),
+    ("31405448", 1.0, 5.1, ((.61, .735, .78), (.57, .70, .88)), ((.56, .66, .70), (.54, .58, .84)), {"noblue": True}),
+    ("31291163", 0.8, 4.9, ((.50, .56, 1.0), (.50, .585, .94), (.49, .615, .97)), ((.50, .52, .92), (.49, .56, .80)), {"gain": 1.05}),
 ]
 
 SIZES = {"wide": (1920, 1080), "tall": (1080, 1920)}
@@ -73,8 +74,11 @@ def ease(t):
 
 
 def window(path, t):
-    (a, b), e = path, ease(t)
-    return tuple(x + (y - x) * e for x, y in zip(a, b))
+    """Two or three camera windows, joined by one soft move after another."""
+    n = len(path) - 1
+    k = min(int(t * n), n - 1)
+    e = ease(t * n - k)
+    return tuple(x + (y - x) * e for x, y in zip(path[k], path[k + 1]))
 
 
 def shoot(img, win, size):
@@ -235,9 +239,11 @@ def encoder(path, size, args):
         stdin=subprocess.PIPE)
 
 
-def final():
+def final(only=None):
     os.makedirs(OUT, exist_ok=True)
     for name, size in SIZES.items():
+        if only and name != only:
+            continue
         master = f"/tmp/master-{name}.mp4"
         enc = encoder(master, size, ["-c:v", "libx264", "-preset", "fast", "-crf", "8"])
         n = 0
@@ -265,10 +271,94 @@ def final():
                                "-crf", "21", "-maxrate", rate[0], "-bufsize", rate[1], "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
                                "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1", "-g", "60",
                                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.mp4"])
-        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", "30",
+        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", "31",
                                "-pix_fmt", "yuv420p10le", "-svtav1-params", "tune=0:film-grain=6:film-grain-denoise=0", "-g", "120",
                                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.av1.mp4"])
 
 
+# name, id, start, end, output size, camera windows, grade
+LOOPS = [r for r in csv.reader(open("studio/loops.csv")) if r and not r[0].startswith("#")] if os.path.exists("studio/loops.csv") else []
+
+
+def looksheets():
+    """Labelled frames of the loop clips: id, from, to in studio/looks.txt."""
+    os.makedirs("out/looks", exist_ok=True)
+    for line in open("studio/looks.txt"):
+        r = line.split("#")[0].split()
+        if not r or not os.path.exists(f"{CLIPS}/{r[0]}.mp4"):
+            continue
+        path = f"{CLIPS}/{r[0]}.mp4"
+        w, h, fps, _ = probe(path)
+        tall = h > w
+        cols, tw = (8, 240) if tall else (5, 380)
+        cells = []
+        for t in np.linspace(float(r[1]), float(r[2]), 24 if tall else 20):
+            f = next(frames(path, float(t), 1, w, h), None)
+            if f is None:
+                continue
+            im = cv2.resize(f, (tw, tw * h // w), interpolation=cv2.INTER_AREA)
+            cv2.putText(im, f"{t:.1f}", (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+            cells.append(im)
+        while len(cells) % cols:
+            cells.append(np.zeros_like(cells[0]))
+        cv2.imwrite(f"out/looks/{r[0]}.jpg", np.vstack([np.hstack(cells[k:k + cols]) for k in range(0, len(cells), cols)]), [cv2.IMWRITE_JPEG_QUALITY, 86])
+        print(r[0], w, h, fps)
+
+
+def loops():
+    """studio/loops.csv: name, id, start, end, width, height, windows (x y w; ...), gain, warmth, saturation, contrast."""
+    os.makedirs("out/loops", exist_ok=True)
+    for r in LOOPS:
+        name, cid, t0, t1, size = r[0], r[1], float(r[2]), float(r[3]), (int(r[4]), int(r[5]))
+        move = tuple(tuple(map(float, k.split())) for k in r[6].split(";"))
+        warm = float(r[8] or 0)
+        g = {"gain": float(r[7] or 1), "wb": (1 + warm, 1.0, 1 - warm), "sat": float(r[9] or 1), "contrast": float(r[10] or 0.22), "sharp": 0.25}
+        path = f"{CLIPS}/{cid}.mp4"
+        w, h, src, _ = probe(path)
+        rate = src / 2 if src > 45 else src
+        n = int(round((t1 - t0) * src))
+        fade = int(round(rate * 0.8))
+        lut = look(g)
+        # the camera eases there and back, so the end meets the beginning
+        shot = lambda k, f: grade(shoot(f, window(move, 0.5 - 0.5 * np.cos(2 * np.pi * k / max(n - fade, 1))), size), lut, g)
+        master = f"/tmp/loop-{name}.mp4"
+        enc = subprocess.Popen(
+            ["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{size[0]}x{size[1]}", "-r", f"{rate:.5f}", "-i", "-",
+             "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "8",
+             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", master], stdin=subprocess.PIPE)
+        lead, sheet, count = [], [], 0
+        for k, f in enumerate(frames(path, t0, n, w, h)):
+            f = shot(k, f)
+            if k < fade:
+                lead.append(f)
+                continue
+            if k >= n - fade:
+                a = ease((k - (n - fade) + 1) / (fade + 1))
+                f = cv2.addWeighted(f, 1 - a, lead[k - (n - fade)], a, 0)
+            if count == 0:
+                cv2.imwrite(f"out/loops/{name}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 90])
+            if count % max(int(rate / 2), 1) == 0:
+                tw = 220 if size[1] > size[0] else 380
+                sheet.append(cv2.resize(f, (tw, tw * size[1] // size[0]), interpolation=cv2.INTER_AREA))
+            enc.stdin.write(f.tobytes())
+            count += 1
+        enc.stdin.close()
+        enc.wait()
+        cols = 8 if size[1] > size[0] else 5
+        while len(sheet) % cols:
+            sheet.append(np.zeros_like(sheet[0]))
+        cv2.imwrite(f"out/loops/check-{name}.jpg", np.vstack([np.hstack(sheet[k:k + cols]) for k in range(0, len(sheet), cols)]), [cv2.IMWRITE_JPEG_QUALITY, 85])
+        colour = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart"]
+        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libx264", "-preset", "veryslow", "-crf", "22",
+                               "-profile:v", "high", "-pix_fmt", "yuv420p", "-x264-params", "aq-mode=3", *colour, f"out/loops/{name}.mp4"])
+        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", "33",
+                               "-pix_fmt", "yuv420p10le", "-svtav1-params", "tune=0:film-grain=5:film-grain-denoise=0", *colour, f"out/loops/{name}.av1.mp4"])
+        print(name, cid, count, "frames", round(count / rate, 1), "seconds", *(os.path.getsize(f"out/loops/{name}{e}.mp4") // 1000 for e in ("", ".av1")), "kB")
+
+
 if __name__ == "__main__":
-    {"stills": stills, "final": final, "grabs": grabs}[sys.argv[1] if len(sys.argv) > 1 else "stills"]()
+    job = sys.argv[1] if len(sys.argv) > 1 else "stills"
+    if job.startswith("final"):
+        final(job[6:] or None)
+    else:
+        {"stills": stills, "grabs": grabs, "looksheets": looksheets, "loops": loops}[job]()

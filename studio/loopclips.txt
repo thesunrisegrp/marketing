@@ -1,0 +1,15 @@
+# The short loops: clip and address of its file
+9430541 https://videos.pexels.com/video-files/9430541/9430541-uhd_1440_2732_25fps.mp4
+20594247 https://videos.pexels.com/video-files/20594247/20594247-hd_1080_1920_60fps.mp4
+20594249 https://videos.pexels.com/video-files/20594249/20594249-hd_1080_1920_60fps.mp4
+20594251 https://videos.pexels.com/video-files/20594251/20594251-hd_1080_1920_60fps.mp4
+20594252 https://videos.pexels.com/video-files/20594252/20594252-hd_1080_1920_60fps.mp4
+20594253 https://videos.pexels.com/video-files/20594253/20594253-hd_1080_1920_60fps.mp4
+8183385 https://videos.pexels.com/video-files/8183385/8183385-hd_1080_1920_30fps.mp4
+8184066 https://videos.pexels.com/video-files/8184066/8184066-hd_1080_1920_30fps.mp4
+6262806 https://videos.pexels.com/video-files/6262806/6262806-uhd_2560_1440_25fps.mp4
+6262813 https://videos.pexels.com/video-files/6262813/6262813-uhd_2560_1440_25fps.mp4
+6263163 https://videos.pexels.com/video-files/6263163/6263163-uhd_2560_1440_25fps.mp4
+6263480 https://videos.pexels.com/video-files/6263480/6263480-uhd_2560_1440_25fps.mp4
+34369900 https://videos.pexels.com/video-files/34369900/14560194_1440_1440_30fps.mp4
+34369898 https://videos.pexels.com/video-files/34369898/14560197_1440_1440_30fps.mp4

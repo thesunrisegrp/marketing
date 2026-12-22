@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Runs the jobs named in studio/jobs.txt: scout, stills, grabs, final.
+# Runs one job of studio/jobs.txt: scout, stills, grabs, looksheets, loops,
+# final-wide, final-tall, photosheets, photofinal.
 set -u
-mkdir -p out/film /tmp/clips
-log=out/film/log.txt; : > "$log"
+job="$1"
+mkdir -p out/film out/logs /tmp/clips
+log="out/logs/$job.txt"; : > "$log"
 say() { echo "$*" | tee -a "$log"; }
 pip install -q --break-system-packages opencv-python-headless numpy 2>&1 | tail -1
 good() { ffprobe -v error "$1" >/dev/null 2>&1; }
@@ -44,10 +46,19 @@ scout() { # size, length and sixteen frames of every candidate
   done < studio/scout.txt
 }
 
-for job in $(cat studio/jobs.txt); do
-  say "== $job"
-  case "$job" in
-    scout) scout ;;
-    *) fetch_film; python3 studio/film.py "$job" 2>&1 | tee -a "$log" ;;
-  esac
-done
+fetch_loops() { # the clips of the short loops: id and address
+  while read -r id src; do
+    [[ -z "$id" || "$id" == \#* ]] && continue
+    f="/tmp/clips/$id.mp4"; [[ -s "$f" ]] && continue
+    get "https://www.pexels.com/download/video/$id/" "$f" || get "$src" "$f" || { say "$id not found"; rm -f "$f"; continue; }
+    say "$id $(stat -c %s "$f")"
+  done < studio/loopclips.txt
+}
+
+say "== $job"
+case "$job" in
+  scout) scout ;;
+  photo*) python3 studio/photos.py "$job" 2>&1 | tee -a "$log" ;;
+  look*|loop*) fetch_loops; python3 studio/film.py "$job" 2>&1 | tee -a "$log" ;;
+  *) fetch_film; python3 studio/film.py "$job" 2>&1 | tee -a "$log" ;;
+esac

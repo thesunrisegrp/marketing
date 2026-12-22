@@ -4,21 +4,38 @@ on:
     branches: [claude/aurevane-film-studio]
 permissions:
   contents: write
-concurrency: film-studio
 jobs:
-  studio:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: list
+        run: echo "jobs=$(grep -v '^#' studio/jobs.txt | tr -s ' ' '\n' | grep . | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  studio:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v5
       - name: Tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Run
-        run: bash studio/run.sh
+        run: bash studio/run.sh "${{ matrix.job }}"
       - name: Keep the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -Af out
-          git diff --cached --quiet || git commit -q -m "Results of the film studio run"
-          git push -q
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Film studio: results of ${{ matrix.job }}"
+          for i in 1 2 3 4 5 6; do
+            git pull -q --rebase origin claude/aurevane-film-studio && git push -q origin HEAD:claude/aurevane-film-studio && exit 0
+            sleep $((i * 4))
+          done
+          exit 1
