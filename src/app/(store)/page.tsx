@@ -7,7 +7,7 @@ import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
 import { type PromiseItem, PromiseStrip } from "@/components/PromiseStrip";
-import { ShapeIcon } from "@/components/ShapeIcon";
+import { ShapeBrowser } from "@/components/ShapeBrowser";
 import { WatchFilm } from "@/components/WatchFilm";
 import { asset } from "@/lib/asset";
 import { collectionList, onePerDesign, products, shapes } from "@/lib/catalog";
@@ -285,25 +285,7 @@ export default function Home() {
         <h2 className="text-center font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
           Browse by shape
         </h2>
-        <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-5 gap-x-2 gap-y-8 px-4 lg:grid-cols-10">
-          {shapes.map((s) => (
-            <li key={s.id}>
-              <Link
-                href={`/shop/engagement-rings?shape=${s.id}`}
-                className="group flex flex-col items-center gap-3 text-[0.66rem] uppercase tracking-[0.16em] text-muted hover:text-ink"
-              >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-champagne transition-colors group-hover:bg-sand lg:h-[5.5rem] lg:w-[5.5rem]">
-                  <ShapeIcon
-                    shape={s.id}
-                    alt={`${s.label} diamond`}
-                    className="h-12 w-12 transition-transform duration-500 group-hover:scale-110 lg:h-16 lg:w-16"
-                  />
-                </span>
-                {s.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ShapeBrowser shapes={shapes} />
       </section>
 
       {/* Worn by you: campaign films */}
