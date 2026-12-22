@@ -688,7 +688,7 @@ function SortSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Sort)}
-        className="h-10 border border-line bg-white px-3 text-sm"
+        className="h-10 border border-line bg-white pl-3 text-sm"
       >
         <option value="featured">Featured</option>
         <option value="new">New designs</option>

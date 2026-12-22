@@ -138,7 +138,7 @@ export function Header() {
               id="market"
               value={market.id}
               onChange={(e) => setMarket(e.target.value as MarketId)}
-              className="max-w-[11rem] cursor-pointer bg-transparent text-white [&>option]:text-ink text-[0.68rem] uppercase tracking-[0.14em] lg:max-w-none"
+              className="on-dark max-w-[11rem] cursor-pointer text-[0.68rem] text-white uppercase tracking-[0.14em] lg:max-w-none [&>option]:text-ink"
             >
               {markets.map((m) => (
                 <option key={m.id} value={m.id}>
