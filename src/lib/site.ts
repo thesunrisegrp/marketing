@@ -82,9 +82,9 @@ export const mission =
 
 /** Pages under "Guides" in the menu. */
 export const guideLinks: [href: string, label: string][] = [
-  ["/guide#4cs", "Diamond guide"],
-  ["/guide#lab-vs-natural", "Lab-grown or natural"],
-  ["/guide#metals", "Metal guide"],
+  ["/guide/diamonds", "Diamond guide"],
+  ["/guide/gemstones", "Gemstone guide"],
+  ["/guide/metals", "Metal guide"],
   ["/guide#ring-size", "Ring sizes"],
   ["/guide#certification", "Certificates"],
 ];
