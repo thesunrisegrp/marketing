@@ -685,7 +685,7 @@ function buildCatalog(): Product[] {
     const craft = d.craft ?? CRAFT[d.kind] ?? "";
 
     const description = [
-      `${name} belongs to our ${col.name} collection: ${col.meaning}.`,
+      `${name} belongs to our ${col.name} collection (${col.meaning}).`,
       craft,
       `Made with ${stonePhrase(colours, beside)}${
         known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""
