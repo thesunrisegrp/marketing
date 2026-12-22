@@ -102,6 +102,11 @@ export function shapeLabel(id: ShapeId) {
   return shapes.find((s) => s.id === id)?.label ?? id;
 }
 
+/** The shape beside other words, where "Emerald" alone could mean the gem. */
+export function cutLabel(id: ShapeId) {
+  return `${shapeLabel(id)} cut`;
+}
+
 /** How a stone came to be. */
 export type Origin = "lab" | "natural";
 

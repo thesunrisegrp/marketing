@@ -16,6 +16,7 @@ import {
   type CategoryId,
   colourGem,
   colourLabel,
+  cutLabel,
   type MetalFamily,
   type MetalId,
   metalById,
@@ -187,7 +188,7 @@ export function ProductView({
     : addBusinessDays(p.leadDays);
 
   const waText = encodeURIComponent(
-    `Hello, I'm interested in ${p.name} (${p.sku}) in ${current.label}, ${stoneText.toLowerCase()}${variant ? `, ${variant.carat} ct` : ""}${p.shapes.length > 1 ? `, ${shapeLabel(shape)} shape` : ""}${size ? `, ring size ${size}` : ""}. ${site.url}/product/${p.slug}`,
+    `Hello, I'm interested in ${p.name} (${p.sku}) in ${current.label}, ${stoneText.toLowerCase()}${variant ? `, ${variant.carat} ct` : ""}${p.shapes.length > 1 ? `, ${cutLabel(shape).toLowerCase()}` : ""}${size ? `, ring size ${size}` : ""}. ${site.url}/product/${p.slug}`,
   );
 
   const add = () => {
@@ -290,7 +291,7 @@ export function ProductView({
         <p className="mt-2 text-sm text-muted">
           {[
             stoneText,
-            p.shapeKnown ? shapeLabel(shape) : "",
+            p.shapeKnown ? cutLabel(shape) : "",
             variant ? `${variant.carat} ct total weight` : "",
             p.sku,
           ]
@@ -657,7 +658,7 @@ export function ProductView({
               <dd>
                 {[
                   stoneText,
-                  p.shapes.length > 1 ? shapeLabel(shape) : "",
+                  p.shapes.length > 1 ? cutLabel(shape) : "",
                   variant ? `${variant.carat} ct total` : "",
                 ]
                   .filter(Boolean)

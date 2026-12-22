@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   colourGem,
+  cutLabel,
   metalById,
   originLabel,
   originsFor,
   priceFor,
   productBySlug,
-  shapeLabel,
 } from "@/lib/catalog";
 import { currencies } from "@/lib/currency";
 import { site } from "@/lib/site";
@@ -301,7 +301,7 @@ function choiceText(b: BagItem, stone: string) {
   return [
     metalById[b.metal].label,
     stone,
-    b.shape ? shapeLabel(b.shape) : "",
+    b.shape ? cutLabel(b.shape) : "",
     b.carat ? `${b.carat} ct` : "",
     b.size
       ? b.size === "unsure"

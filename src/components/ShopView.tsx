@@ -188,6 +188,9 @@ function Shelf({
         colour: colourIn(p, f.gem.length > 0 ? f.gem : result.stones),
       }));
 
+  const found = result.results.length;
+  const count = `${found} ${found === 1 ? "design" : "designs"}${cards.length > found ? ", shown in every colour" : ""}`;
+
   // Only offer what the pieces in view can actually be made in.
   const range = fixedCategory
     ? products.filter((p) => p.category === fixedCategory)
@@ -485,10 +488,7 @@ function Shelf({
 
         <section aria-label="Products">
           <div className="mb-5 hidden items-center justify-between lg:flex">
-            <p className="text-sm text-muted">
-              {result.results.length}{" "}
-              {result.results.length === 1 ? "design" : "designs"}
-            </p>
+            <p className="text-sm text-muted">{count}</p>
             <SortSelect
               value={f.sort}
               onChange={(v) =>
@@ -496,9 +496,7 @@ function Shelf({
               }
             />
           </div>
-          <p className="mb-4 text-sm text-muted lg:hidden">
-            {result.results.length} designs
-          </p>
+          <p className="mb-4 text-sm text-muted lg:hidden">{count}</p>
           {result.results.length === 0 ? (
             <div className=" bg-white p-10 text-center">
               <p className="font-display text-3xl">Nothing matches just yet</p>
