@@ -74,7 +74,9 @@ export function PromiseStrip({ items }: { items: PromiseItem[] }) {
           className="bg-champagne"
         >
           <div className="mx-auto grid max-w-[1440px] items-stretch md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <div className="relative aspect-[3/2] overflow-hidden bg-sand">
+            {/* The inner box sets the least height; longer text makes the
+                picture taller, never wider. */}
+            <div className="relative overflow-hidden bg-sand before:block before:aspect-[3/2]">
               {"film" in p.media ? (
                 <LoopFilm film={p.media.film} />
               ) : (

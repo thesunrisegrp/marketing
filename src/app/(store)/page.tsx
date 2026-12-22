@@ -320,21 +320,21 @@ export default function Home() {
             All collections
           </Link>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-5 lg:gap-x-5">
           {collectionList.map((c) => (
             <li key={c.slug}>
               <Link href={`/collections/${c.slug}`} className="group block">
                 <span className="relative block aspect-[4/5] overflow-hidden bg-champagne">
                   <ProductImage
                     product={c.cover}
-                    sizes="(min-width: 1440px) 270px, (min-width: 1024px) 19vw, (min-width: 640px) 33vw, 50vw"
+                    sizes="(min-width: 1440px) 270px, (min-width: 768px) 19vw, 50vw"
                     className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                   />
                 </span>
-                <span className="mt-4 block font-display text-2xl">
+                <span className="mt-4 block font-display text-2xl md:text-xl lg:text-2xl">
                   {c.name}
                 </span>
-                <span className="mt-1 block text-sm leading-snug text-muted first-letter:uppercase">
+                <span className="mt-1 block text-sm leading-snug text-muted first-letter:uppercase md:text-[0.8rem] lg:text-sm">
                   {c.meaning}
                 </span>
               </Link>

@@ -20,7 +20,7 @@ export default function CollectionsPage() {
         title="Stories told in gold"
         intro="Each collection is named for something we love: a flower, a piece of sky, a family memory. Every design inside it is an original from our workshop."
       />
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-10 px-4 py-14 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-5 lg:px-10">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-10 px-4 py-14 md:grid-cols-5 lg:gap-x-5 lg:px-10">
         {collectionList.map((c) => {
           return (
             <Link
@@ -31,12 +31,14 @@ export default function CollectionsPage() {
               <div className="relative aspect-[4/5] overflow-hidden bg-champagne">
                 <ProductImage
                   product={c.cover}
-                  sizes="(min-width: 1024px) 20vw, 50vw"
+                  sizes="(min-width: 1440px) 270px, (min-width: 768px) 19vw, 50vw"
                   className="transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <p className="mt-4 font-display text-2xl text-ink">{c.name}</p>
-              <p className="mt-1 text-sm leading-snug text-muted first-letter:uppercase">
+              <p className="mt-4 font-display text-2xl text-ink md:text-xl lg:text-2xl">
+                {c.name}
+              </p>
+              <p className="mt-1 text-sm leading-snug text-muted first-letter:uppercase md:text-[0.8rem] lg:text-sm">
                 {c.meaning}
               </p>
               <p className="mt-2 text-[0.66rem] uppercase tracking-[0.2em] text-muted">

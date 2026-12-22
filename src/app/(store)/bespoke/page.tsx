@@ -61,7 +61,7 @@ const chapters = [
 export default function BespokePage() {
   return (
     <>
-      <div className="mx-auto max-w-[1440px] px-4 pt-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-4 py-6 lg:px-10">
         <Breadcrumbs items={[{ label: "Bespoke" }]} />
       </div>
 
@@ -114,7 +114,7 @@ export default function BespokePage() {
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               </div>
-              <div className="max-w-md text-center lg:text-left">
+              <div className="mx-auto max-w-md text-center lg:mx-0 lg:text-left">
                 <p className="eyebrow">{c.eyebrow}</p>
                 <h3 className="mt-5 font-display text-[2.2rem]">{c.title}</h3>
                 <p className="mt-5 leading-[1.85] text-muted">{c.text}</p>
