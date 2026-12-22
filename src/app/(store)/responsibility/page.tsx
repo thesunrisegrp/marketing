@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/PageHero";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Aurevane Light · Our Commitment",
   description:
-    "Aurevane Light, launching in 2027: a share of every piece we sell will fund education and health for children in India, with a named partner and yearly report.",
+    "Aurevane Light, launching in 2027: a share of every piece we sell will fund education and health for children who need it most, with a named partner and a yearly report.",
   alternates: { canonical: "/responsibility" },
 };
 
@@ -17,7 +18,7 @@ const pillars = [
   {
     n: "I",
     title: "Education",
-    text: "School fees, books and uniforms for children, above all girls, in villages where a year of schooling can change the course of a family. A child who learns carries that light for life.",
+    text: "School fees, books and uniforms for children, above all girls, in places where a year of schooling can change the course of a family. A child who learns carries that light for life.",
   },
   {
     n: "II",
@@ -74,7 +75,12 @@ export default function ResponsibilityPage() {
         }}
       />
       <div className="mx-auto max-w-[1440px] px-4 pt-6 lg:px-10">
-        <Breadcrumbs items={[{ label: "Aurevane Light" }]} />
+        <Breadcrumbs
+          items={[
+            { href: "/about", label: "About us" },
+            { label: "Aurevane Light" },
+          ]}
+        />
       </div>
 
       <section className="mx-auto max-w-4xl px-6 pb-24 pt-14 text-center lg:pb-32 lg:pt-20">
@@ -87,20 +93,40 @@ export default function ResponsibilityPage() {
         <p className="mx-auto mt-8 max-w-2xl text-[1.05rem] leading-[1.85] text-muted">
           A jewel is made to celebrate a life. We believe it should also help
           another life begin. From 2027, Aurevane Light will set aside a fixed
-          share of every piece we sell for children and families in India,
-          through a registered charity we name here before the first rupee is
-          given.
+          share of every piece we sell for children and families who need it
+          most, through a registered charity we name here before the first gift
+          is made.
         </p>
       </section>
 
-      <section className="bg-maroon-deep px-6 py-24 text-center text-white lg:py-32">
-        <p className="mx-auto max-w-3xl font-display text-[1.8rem] leading-[1.45] sm:text-[2.4rem]">
-          “Our family has always measured a jewel by the joy it brings. Aurevane
-          Light lets that joy travel further than we ever could alone.”
-        </p>
-        <p className="mt-8 text-[0.68rem] uppercase tracking-[0.24em] text-white/60">
-          The directors of Aurevane
-        </p>
+      <section className="overflow-hidden bg-maroon-deep text-white">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 py-20 text-center md:grid-cols-[1fr_1.25fr] md:text-left lg:gap-24 lg:px-10 lg:py-28">
+          <div className="relative mx-auto w-[min(62vw,21rem)] lg:w-[25rem]">
+            <span
+              aria-hidden
+              className="absolute -inset-[45%] bg-[radial-gradient(closest-side,rgba(255,232,206,0.34),transparent)]"
+            />
+            {/* biome-ignore lint/performance/noImgElement: static studio picture */}
+            <img
+              src={asset("/stones/1200/round.webp")}
+              alt="A round diamond giving back the light around it"
+              loading="lazy"
+              decoding="async"
+              className="relative w-full"
+            />
+          </div>
+          <div>
+            <p className="font-display text-[1.8rem] leading-[1.4] sm:text-[2.3rem] lg:text-[2.7rem]">
+              Our family has always measured a jewel by the joy it brings.
+              Aurevane Light lets that joy travel further than we ever could
+              alone.
+            </p>
+            <p className="mt-8 leading-relaxed text-white/70">
+              A diamond makes no light of its own. It takes what it is given and
+              returns it, brighter.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-[1440px] px-6 py-24 lg:px-10 lg:py-32">
