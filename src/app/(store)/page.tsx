@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
+import { HeroReel } from "@/components/HeroReel";
 import { JsonLd } from "@/components/JsonLd";
 import { ModelVideo } from "@/components/ModelVideo";
 import { Photo } from "@/components/Photo";
@@ -10,7 +11,7 @@ import { WatchFilm } from "@/components/WatchFilm";
 import { asset } from "@/lib/asset";
 import { collectionList, onePerDesign, products, shapes } from "@/lib/catalog";
 import { faqs } from "@/lib/faq";
-import { films, heroFilms, type ModelFilm } from "@/lib/films";
+import { films, HERO_SECONDS, heroReel, type ModelFilm } from "@/lib/films";
 import { type EditorialPhoto, editorial } from "@/lib/photos";
 
 /** Stills shown under the hero films until they start playing. */
@@ -192,46 +193,37 @@ export default function Home() {
         }}
       />
 
-      {/* Hero: three campaign films of models wearing the jewellery */}
+      {/* Hero: a 30-second film of models wearing the jewellery */}
       <section className="relative h-[calc(100svh-6.25rem)] min-h-[560px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-8.5rem)] lg:min-h-[640px]">
         <div className="absolute inset-0 grid lg:grid-cols-3">
-          {heroFilms.map((f, i) => (
+          {heroPosters.map((poster, i) => (
             <div
-              key={f.id}
+              key={poster.id}
               className={`relative overflow-hidden ${i === 1 ? "" : "hidden lg:block"}`}
             >
               <Photo
-                id={heroPosters[i].id}
+                id={poster.id}
                 alt=""
                 priority={i === 1}
                 sizes="(min-width: 1024px) 34vw, 100vw"
               />
-              <ModelVideo film={f} priority />
+              <HeroReel
+                clips={heroReel}
+                seconds={HERO_SECONDS}
+                offset={i * 2}
+                label="Aurevane film"
+              />
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.7),rgba(12,10,10,0.05)_50%,rgba(12,10,10,0.2))]" />
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-14 text-center lg:pb-20">
-          <p className="text-[0.68rem] uppercase tracking-[0.34em] text-white/85">
-            Aurevane · Fine jewellery, handcrafted in India
-          </p>
-          <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.3rem] uppercase leading-[1.08] tracking-[0.06em] sm:text-5xl xl:text-[4.2rem]">
-            Lab-grown &amp; natural diamonds
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.6),rgba(12,10,10,0)_45%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-14 text-center lg:pb-20">
+          <h1 className="font-display text-[2.1rem] uppercase leading-[1.08] tracking-[0.14em] sm:text-5xl xl:text-[4rem]">
+            Handcrafted
           </h1>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/shop/engagement-rings" className="btn btn-light">
-              Engagement rings
-            </Link>
-            <Link href="/customise" className="btn btn-ghost-light">
-              Design your ring
-            </Link>
-          </div>
-          <Link
-            href="/shop"
-            className="mt-6 inline-block text-[0.7rem] uppercase tracking-[0.24em] underline-offset-8 hover:underline"
-          >
-            Fine jewellery
-          </Link>
+          <p className="mt-4 text-[0.7rem] uppercase tracking-[0.34em] text-white/85">
+            Fine jewellery by Aurevane
+          </p>
         </div>
       </section>
 
