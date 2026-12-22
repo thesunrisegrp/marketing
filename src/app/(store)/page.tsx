@@ -233,17 +233,16 @@ export default function Home() {
         }}
       />
 
-      {/* One film of a model wearing the jewellery, 44 seconds long */}
-      <section className="relative h-[calc(100svh-6.25rem)] min-h-[560px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-8.5rem)] lg:min-h-[640px]">
+      {/* One film of a model wearing the jewellery, 44 seconds long. With the
+          bars above it, it fills the first screen exactly. */}
+      <section className="relative h-[calc(100svh-6.25rem)] min-h-[440px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-181px)] lg:min-h-[480px]">
         <HomeFilm wide={films.homeWide} tall={films.homeTall} />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.55),rgba(12,10,10,0)_38%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-8 lg:px-10 lg:pb-11">
           <h1 className="font-display text-[2.3rem] leading-none sm:text-5xl xl:text-[4rem]">
             Handcrafted
+            <span className="sr-only"> fine jewellery by Aurevane</span>
           </h1>
-          <p className="mt-3 text-[0.68rem] uppercase tracking-[0.3em] text-white/85">
-            Fine jewellery by Aurevane
-          </p>
         </div>
       </section>
 

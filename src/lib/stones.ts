@@ -107,6 +107,13 @@ export function cutLabel(id: ShapeId) {
   return `${shapeLabel(id)} cut`;
 }
 
+/** What a stone of this weight measures: "6.5 mm" or "7.7 × 5.5 mm". */
+export function stoneSize(id: ShapeId, carat: number) {
+  const { mm } = shapes.find((s) => s.id === id) ?? shapes[0];
+  const [long, wide] = mm.map((n) => (n * Math.cbrt(carat)).toFixed(1));
+  return long === wide ? `${long} mm` : `${long} × ${wide} mm`;
+}
+
 /** How a stone came to be. */
 export type Origin = "lab" | "natural";
 

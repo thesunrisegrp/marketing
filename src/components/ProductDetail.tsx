@@ -29,6 +29,7 @@ import {
   type ShapeId,
   type StoneColour,
   shapeLabel,
+  stoneSize,
   variantFor,
 } from "@/lib/catalog";
 import { certificationFor } from "@/lib/certification";
@@ -40,6 +41,13 @@ import { Photo } from "./Photo";
 import { ProductImage } from "./ProductImage";
 import { ShapeIcon } from "./ShapeIcon";
 import { useStore } from "./StoreProvider";
+
+/** Pieces with one stone, or a matched pair, whose size follows from the carat weight. */
+const SINGLE_SIZE: Record<string, number> = {
+  solitaire: 1,
+  "pendant-solitaire": 1,
+  studs: 2,
+};
 
 const RING_SIZES = [
   "3",
@@ -140,6 +148,11 @@ export function ProductView({
   const carats = p.variants
     .filter((v) => !colour || v.colour === colour)
     .map((v) => v.carat);
+  const stones = SINGLE_SIZE[p.render.kind];
+  const measure =
+    variant && stones
+      ? `${stones > 1 ? "each " : ""}about ${stoneSize(shape, variant.carat / stones)}`
+      : "";
   const [size, setSize] = useState("");
   const [engraving, setEngraving] = useState("");
   const [sizeError, setSizeError] = useState(false);
@@ -380,7 +393,10 @@ export function ProductView({
             <fieldset>
               <legend className="mb-3 flex w-full justify-between text-sm">
                 <span className="font-semibold">Total carat weight</span>
-                <span className="text-muted">{variant.carat} ct</span>
+                <span className="text-muted">
+                  {variant.carat} ct
+                  {measure && `, ${measure}`}
+                </span>
               </legend>
               <div className="flex flex-wrap gap-2">
                 {carats.map((c) => (
@@ -654,6 +670,12 @@ export function ProductView({
               ))}
               <dt className="text-muted">Metal</dt>
               <dd>{current.label}</dd>
+              {measure && (
+                <>
+                  <dt className="text-muted">Stone size</dt>
+                  <dd className="first-letter:uppercase">{measure}</dd>
+                </>
+              )}
               <dt className="text-muted">Your choice</dt>
               <dd>
                 {[
