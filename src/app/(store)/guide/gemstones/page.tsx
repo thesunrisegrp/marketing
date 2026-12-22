@@ -3,9 +3,11 @@ import Link from "next/link";
 import { GuideNav } from "@/components/guide/GuideNav";
 import { JsonLd } from "@/components/JsonLd";
 import { OriginCompare } from "@/components/OriginCompare";
+import { Photo } from "@/components/Photo";
 import { GemIcon } from "@/components/ShapeIcon";
 import { gemNotes } from "@/lib/gem-guide";
 import { originGuides } from "@/lib/origin-facts";
+import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
 import { gemById } from "@/lib/stones";
 
@@ -309,21 +311,30 @@ export default function GemstoneGuide() {
         </ul>
       </section>
 
-      <section className="bg-[#2a0a13] px-5 py-20 text-center text-white lg:py-28">
-        <h2 className="font-display text-4xl leading-tight lg:text-5xl">
-          Looking for one particular colour?
-        </h2>
-        <p className="mx-auto mt-4 max-w-lg leading-[1.8] text-white/75">
-          Send us a photo or describe it, and we will film matching stones for
-          you in daylight.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
-          <Link href="/contact" className="btn btn-light">
-            Ask for a stone
-          </Link>
-          <Link href="/guide/metals" className="link-cta">
-            Next: metals
-          </Link>
+      <section className="grid bg-[#2a0a13] text-white lg:grid-cols-2">
+        <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[720px]">
+          <Photo
+            photo={photos.gemsWorn}
+            position="50% 70%"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        </div>
+        <div className="flex flex-col items-start justify-center px-6 py-16 lg:px-20 lg:py-24 xl:px-28">
+          <h2 className="font-display text-4xl leading-tight lg:text-[3.4rem]">
+            Looking for one particular colour?
+          </h2>
+          <p className="mt-5 max-w-md leading-[1.8] text-white/75">
+            Send us a photo or describe it, and we will film matching stones for
+            you in daylight.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <Link href="/contact" className="btn btn-light">
+              Ask for a stone
+            </Link>
+            <Link href="/guide/metals" className="link-cta">
+              Next: metals
+            </Link>
+          </div>
         </div>
       </section>
     </>

@@ -185,9 +185,8 @@ export default function AboutPage() {
             ))}
           </ul>
           <p className="mt-12 max-w-2xl leading-[1.8] text-white/75">
-            Together they lead the house as their parents and grandparents did
-            before them: at the bench, with the client, and with their name on
-            every piece.
+            Together they lead the house in its third generation: at the bench,
+            beside the client, and behind every piece we make.
           </p>
         </div>
       </section>

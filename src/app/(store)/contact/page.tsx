@@ -1,3 +1,4 @@
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Breadcrumbs } from "@/components/PageHero";
@@ -11,100 +12,126 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const ways = [
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: "Message a jeweller",
+    href: site.whatsappHref,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: site.email,
+    href: `mailto:${site.email}`,
+  },
+  { icon: Phone, label: "Call us", value: site.phone, href: site.phoneHref },
+];
+
+const steps = [
+  "Tell us what you have in mind and a time that suits you.",
+  "We confirm by email with a private link for Google Meet, Zoom or WhatsApp video.",
+  "Your jeweller prepares a selection and shows it to you live, under the loupe.",
+];
+
 export default function ContactPage() {
   return (
     <>
-      <div className="mx-auto max-w-[1440px] px-4 pt-6 lg:px-10">
-        <Breadcrumbs items={[{ label: "Contact us" }]} />
-      </div>
-
-      <section className="mx-auto max-w-4xl px-6 pb-16 pt-14 text-center lg:pt-20">
-        <p className="eyebrow">Client services</p>
-        <h1 className="mt-6 font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
-          Contact us
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted">
-          However you prefer to talk, a jeweller will answer personally: to help
-          you choose, to find a particular stone, or to follow a piece from our
-          workshop to your door.
-        </p>
-      </section>
-
-      <section className="mx-auto grid max-w-[1440px] border-y border-line sm:grid-cols-3">
-        {[
-          {
-            label: "WhatsApp",
-            value: "Message a jeweller",
-            href: site.whatsappHref,
-          },
-          {
-            label: "Email",
-            value: site.email,
-            href: `mailto:${site.email}`,
-          },
-          { label: "Call us", value: site.phone, href: site.phoneHref },
-        ].map((c) => (
-          <a
-            key={c.label}
-            href={c.href}
-            target={c.href.startsWith("http") ? "_blank" : undefined}
-            rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            className="group border-line px-8 py-12 text-center transition hover:bg-champagne sm:border-r sm:[&:nth-child(3)]:border-r-0"
-          >
-            <span className="eyebrow block">{c.label}</span>
-            <span className="mt-4 block font-display text-[1.35rem]">
-              {c.value}
-            </span>
-          </a>
-        ))}
+      <section className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="px-5 pb-14 pt-6 lg:px-10 lg:pb-24 min-[1440px]:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
+          <Breadcrumbs items={[{ label: "Contact us" }]} />
+          <h1 className="mt-14 font-display text-[3rem] leading-[1.02] sm:text-6xl lg:mt-24 xl:text-7xl">
+            Contact us
+          </h1>
+          <p className="mt-6 max-w-md text-[1rem] leading-[1.8] text-muted">
+            A jeweller answers every message personally: to help you choose, to
+            find a particular stone, or to follow a piece from our workshop to
+            your door.
+          </p>
+          <ul className="mt-12 max-w-md divide-y divide-line border-y border-line">
+            {ways.map(({ icon: Icon, label, value, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    href.startsWith("http") ? "noopener noreferrer" : undefined
+                  }
+                  className="group flex items-center gap-5 py-5"
+                >
+                  <Icon
+                    className="h-5 w-5 shrink-0"
+                    strokeWidth={1.3}
+                    aria-hidden
+                  />
+                  <span>
+                    <span className="block text-[0.82rem] text-muted">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 block font-display text-[1.35rem] group-hover:text-maroon">
+                      {value}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[0.92rem] text-muted">{site.hours}.</p>
+        </div>
+        <div
+          id="book"
+          className="scroll-mt-24 bg-champagne px-5 py-14 lg:px-16 lg:py-20 xl:px-24"
+        >
+          <h2 className="font-display text-4xl">Write to us</h2>
+          <EnquiryForm kind="General" />
+        </div>
       </section>
 
       <section
         id="appointment"
-        className="mx-auto grid max-w-[1440px] scroll-mt-28 gap-14 px-6 py-24 lg:grid-cols-2 lg:gap-24 lg:px-10 lg:py-28"
+        className="scroll-mt-24 bg-maroon-deep text-white lg:grid lg:grid-cols-2"
       >
-        <div>
-          <p className="eyebrow">Private appointments</p>
-          <h2 className="mt-5 font-display text-4xl">
-            Book a video appointment
-          </h2>
-          <p className="mt-5 max-w-md leading-relaxed text-muted">
-            A private, unhurried conversation with one of our jewellers, by
-            video call, wherever you are. We show you designs and stones live
-            under the loupe, so you can see how each one moves in the light.
-            There is no charge and no obligation.
-          </p>
-          <ol className="mt-8 max-w-md space-y-3 text-sm text-muted">
-            <li>
-              <span className="mr-3 font-display text-ink">I.</span>Tell us a
-              little about what you have in mind and a time that suits you.
-            </li>
-            <li>
-              <span className="mr-3 font-display text-ink">II.</span>We confirm
-              by email with a private video link (Google Meet, Zoom or WhatsApp
-              video).
-            </li>
-            <li>
-              <span className="mr-3 font-display text-ink">III.</span>Your
-              jeweller prepares a selection for you to see on the call.
-            </li>
-          </ol>
-          {site.bookingUrl && (
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary mt-8"
-            >
-              Choose a time
-            </a>
-          )}
-          <div className="mt-6">
-            <EnquiryForm kind="General" />
-          </div>
+        <div className="relative aspect-[4/5] overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[720px]">
+          <Photo
+            photo={photos.appointment}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
         </div>
-        <div className="relative hidden aspect-[4/5] bg-champagne lg:block">
-          <Photo photo={photos.contact} sizes="45vw" />
+        <div className="flex flex-col items-start justify-center px-6 py-16 lg:px-10 lg:py-24 min-[1440px]:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
+          <h2 className="max-w-lg font-display text-4xl leading-tight lg:text-[3.2rem]">
+            Meet a jeweller by video
+          </h2>
+          <p className="mt-6 max-w-md leading-[1.8] text-white/75">
+            A private, unhurried conversation, wherever you are. See stones and
+            settings move in the light before you decide. There is no charge and
+            no obligation.
+          </p>
+          <ol className="mt-9 max-w-md space-y-5 border-t border-white/20 pt-8 leading-relaxed text-white/85">
+            {steps.map((s, i) => (
+              <li key={s} className="grid grid-cols-[2.2rem_1fr]">
+                <span className="font-display text-xl leading-snug">
+                  {i + 1}
+                </span>
+                {s}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            {site.bookingUrl ? (
+              <a
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
+              >
+                Choose a time
+              </a>
+            ) : (
+              <a href="#book" className="btn btn-light">
+                Ask for a time
+              </a>
+            )}
+          </div>
         </div>
       </section>
     </>

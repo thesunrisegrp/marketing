@@ -1,10 +1,13 @@
 "use client";
 
 import { MessageCircle, Send } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { site } from "@/lib/site";
 
 type Kind = "Bespoke" | "Trade" | "General";
+
+/** Chosen for visitors who come to the form from a link that ends in #book. */
+const APPOINTMENT = "Book a video appointment";
 
 const topics: Record<Kind, string[]> = {
   Bespoke: [
@@ -28,7 +31,7 @@ const topics: Record<Kind, string[]> = {
     "Product question",
     "Order or delivery",
     "Returns or repairs",
-    "Book a video appointment",
+    APPOINTMENT,
     "Something else",
   ],
 };
@@ -99,6 +102,17 @@ export function EnquiryForm({ kind = "General" }: { kind?: Kind }) {
   const [topic, setTopic] = useState(topics[kind][0]);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [sent, setSent] = useState<"email" | "whatsapp" | null>(null);
+
+  useEffect(() => {
+    const choose = () => {
+      if (kind === "General" && window.location.hash === "#book") {
+        setTopic(APPOINTMENT);
+      }
+    };
+    choose();
+    window.addEventListener("hashchange", choose);
+    return () => window.removeEventListener("hashchange", choose);
+  }, [kind]);
 
   /** Props shared by every text field. */
   const field = (name: FieldName, message: string) => ({

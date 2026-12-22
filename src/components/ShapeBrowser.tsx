@@ -55,9 +55,9 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
                     shape={s.id}
                     colour={t === "colour"}
                     alt={
-                      t === "white"
-                        ? `${s.label} cut diamond`
-                        : `${s.label} cut ${s.gem.toLowerCase()}`
+                      t === tone
+                        ? `${s.label} cut ${t === "white" ? "diamond" : s.gem.toLowerCase()}`
+                        : ""
                     }
                     sizes="(min-width: 640px) 148px, 30vw"
                     className={`absolute inset-0 h-full w-full drop-shadow-[0_16px_14px_rgba(48,38,28,0.20)] transition duration-700 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] ${tone === t ? "opacity-100" : "opacity-0"}`}
@@ -67,9 +67,11 @@ export function ShapeBrowser({ shapes }: { shapes: ShapeTile[] }) {
               <span className="mt-5 block font-display text-lg leading-tight lg:text-xl">
                 {s.label}
               </span>
-              <span className="mt-1 block text-[0.72rem] text-muted">
-                {tone === "colour" ? `${s.gem} · ` : ""}
+              <span className="mt-1 block text-[0.75rem] text-muted leading-relaxed">
                 {s.count[tone]} {s.count[tone] === 1 ? "design" : "designs"}
+                {tone === "colour" && (
+                  <span className="block">Shown in {s.gem.toLowerCase()}</span>
+                )}
               </span>
             </Link>
           </li>

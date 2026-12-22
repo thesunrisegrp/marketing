@@ -124,13 +124,18 @@ export default function MetalGuide() {
       <GuideNav current="/guide/metals" />
 
       {/* Opening: the five metals together */}
-      <section className="relative min-h-[560px] overflow-hidden bg-[#e9d6ac] lg:min-h-[700px]">
-        <Photo photo={photos.metalsWide} priority sizes="100vw" />
-        <div className="relative mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end px-5 pb-12 lg:min-h-[700px] lg:justify-center lg:px-20 lg:pb-0">
+      <section className="relative min-h-[620px] overflow-hidden bg-[#e9d6ac] sm:min-h-[560px] lg:min-h-[700px]">
+        <Photo
+          photo={photos.metalsWide}
+          small={photos.metals}
+          priority
+          sizes="100vw"
+        />
+        <div className="relative mx-auto flex min-h-[620px] max-w-[1440px] flex-col justify-end px-5 pb-8 sm:min-h-[560px] sm:justify-center sm:pb-0 lg:min-h-[700px] lg:px-20">
           <h1 className="font-display text-[3.4rem] leading-[0.98] sm:text-7xl xl:text-[6.4rem]">
             Metals
           </h1>
-          <p className="mt-5 max-w-sm text-[1.05rem] leading-[1.8]">
+          <p className="mt-3 max-w-sm text-[1.05rem] leading-[1.75] sm:mt-5 sm:max-w-[18rem] lg:max-w-sm">
             Three golds, platinum and silver: how they look, how they wear, and
             what the numbers mean.
           </p>

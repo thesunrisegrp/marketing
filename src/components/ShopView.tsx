@@ -275,7 +275,7 @@ export function ShopView({
         </FilterGroup>
       )}
       <FilterGroup title="Stone">
-        <div className="grid grid-cols-5 gap-x-1 gap-y-2">
+        <div className="grid grid-cols-4 gap-x-1 gap-y-3">
           {gemOptions.map((g) => (
             <button
               key={g.id}
@@ -622,7 +622,7 @@ function ChipRow({
   onPick: (id: string) => void;
 }) {
   return (
-    <fieldset className="scrollbar-none -mx-4 overflow-x-auto px-4">
+    <fieldset className="scrollbar-none -mx-4 min-w-0 overflow-x-auto px-4">
       <legend className="sr-only">{label}</legend>
       <div className="mx-auto flex w-max gap-6 lg:gap-8">
         <button

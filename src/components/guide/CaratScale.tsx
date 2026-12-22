@@ -33,7 +33,7 @@ export function CaratScale() {
         {CARATS.map((ct) => {
           const [long, wide] = size(ct);
           // Pictures are square with a small margin around the long side.
-          const px = (long * SCALE) / 0.96;
+          const px = (long * SCALE) / 0.97;
           return (
             <li key={ct} className="shrink-0 text-center">
               <span

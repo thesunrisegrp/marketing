@@ -29,61 +29,183 @@ const photo = (
   rest: Partial<SitePhoto> = {},
 ): SitePhoto => ({ file, alt, widths: WIDE, ...rest });
 
+const pexels = (name: string, slug: string): PhotoCredit => ({
+  name,
+  source: "Pexels",
+  url: `https://www.pexels.com/photo/${slug}/`,
+});
+
+const unsplash = (name: string, id: string): PhotoCredit => ({
+  name,
+  source: "Unsplash",
+  url: `https://images.unsplash.com/photo-${id}`,
+});
+
+const MOMENTS = [700, 1200, 1600];
+
 export const photos = {
   // Homepage promises, our own studio pictures.
   certificate: photo(
     "certificate",
-    "A certificate with a loose diamond resting on it",
+    "A diamond certificate with a loose round diamond resting on it",
   ),
-  returns: photo("returns", "A ring in its presentation box, tied with ribbon"),
-  warranty: photo("warranty", "Close-up of the claws that hold a diamond"),
+  returns: photo(
+    "returns",
+    "A diamond ring in front of an Aurevane box tied with ribbon",
+  ),
+  warranty: photo(
+    "warranty",
+    "Close-up of the six claws that hold a round diamond in its ring",
+  ),
 
   // About us, our own studio pictures of one ring.
-  drawn: photo("drawn", "A pencil drawing of a halo ring", {
-    widths: [700, 1200, 1600],
+  drawn: photo("drawn", "A pencil drawing of an oval halo ring", {
+    widths: MOMENTS,
   }),
   cast: photo("cast", "The same ring cast in gold, before its stones are set", {
-    widths: [700, 1200, 1600],
+    widths: MOMENTS,
   }),
-  finished: photo("finished", "The finished ring, set with diamonds", {
-    widths: [700, 1200, 1600],
+  finished: photo("finished", "The finished ring, polished and set", {
+    widths: MOMENTS,
   }),
 
   // Guides, our own studio pictures.
   metals: photo(
     "metals",
-    "Five bands in yellow, rose and white gold, platinum and silver",
+    "Five bands, one on another: yellow, rose and white gold, platinum and silver",
     { widths: [700, 1200, 1800] },
   ),
-
   metalsWide: photo(
     "metals-wide",
-    "Five bands in yellow, rose and white gold, platinum and silver",
+    "Five bands in a row: yellow, rose and white gold, platinum and silver",
     { widths: [1000, 1600, 2600] },
   ),
 
-  // Category banners.
-  rings: photo("rings", "A hand wearing diamond rings"),
-  earrings: photo("earrings", "A model wearing diamond earrings"),
-  necklaces: photo("necklaces", "A model wearing a diamond necklace"),
-  bracelets: photo("bracelets", "A wrist wearing diamond bracelets"),
-  pendants: photo("pendants", "A model wearing a pendant"),
-  shop: photo("shop", "A model wearing fine jewellery"),
+  // Category pages.
+  rings: photo("rings", "Two hands wearing four diamond rings", {
+    credit: unsplash("Shoham Avisrur", "1762505464529-1a37df13674f"),
+  }),
+  earrings: photo(
+    "earrings",
+    "A woman wearing a diamond cluster drop earring",
+    {
+      position: "50% 60%",
+      credit: pexels("Moni Rathnak", "earring-on-woman-ear-20594285"),
+    },
+  ),
+  necklaces: photo("necklaces", "A woman wearing a diamond collar necklace", {
+    position: "50% 60%",
+    credit: pexels(
+      "Kings Studio",
+      "elegant-diamond-necklace-on-woman-s-neck-36599395",
+    ),
+  }),
+  bracelets: photo("bracelets", "A wrist wearing a diamond tennis bracelet", {
+    position: "50% 60%",
+    credit: unsplash("Giustina Barison", "1763029513623-37d488cb97b1"),
+  }),
+  pendants: photo("pendants", "A woman wearing two fine pendants", {
+    position: "50% 70%",
+    credit: unsplash("Kateryna Hliznitsova", "1611652022419-a9419f74343d"),
+  }),
+  shop: photo("shop", "A tennis necklace, a bar necklace and a pendant, worn", {
+    credit: unsplash("Diai Desai", "1749125380446-60fd7c5ba4cb"),
+  }),
 
   // Shown on product pages, for scale.
-  wornRing: photo("worn-ring", "A diamond ring worn on the hand"),
-  wornEarrings: photo("worn-earrings", "Diamond earrings worn"),
-  wornNecklace: photo("worn-necklace", "A diamond necklace worn"),
-  wornBracelet: photo("worn-bracelet", "A diamond bracelet worn on the wrist"),
-  wornPendant: photo("worn-pendant", "A pendant worn"),
+  wornRing: photo("worn-ring", "An oval and pear diamond ring worn on a hand", {
+    credit: pexels(
+      "The Glorious Studio",
+      "diamond-ring-on-persons-hand-8680199",
+    ),
+  }),
+  wornEarrings: photo(
+    "worn-earrings",
+    "A woman wearing diamond drop earrings",
+    {
+      credit: pexels(
+        "Nilufar Kurbanova",
+        "portrait-of-woman-wearing-red-dress-in-sunlight-22475821",
+      ),
+    },
+  ),
+  wornNecklace: photo("worn-necklace", "A woman wearing a diamond necklace", {
+    credit: pexels(
+      "Déjà vu Studio",
+      "elegant-diamond-necklace-on-woman-s-neck-34760894",
+    ),
+  }),
+  wornBracelet: photo(
+    "worn-bracelet",
+    "A woman wearing a diamond bracelet and rings",
+    {
+      credit: pexels(
+        "Lucky Digital",
+        "young-woman-posing-and-wearing-rings-and-a-bracelet-17301151",
+      ),
+    },
+  ),
+  wornPendant: photo("worn-pendant", "A solitaire diamond pendant, worn", {
+    widths: [700, 1200, 1721],
+    credit: unsplash("Shoham Avisrur", "1762505464446-c0760d740aee"),
+  }),
+  gemsWorn: photo(
+    "gems-worn",
+    "A woman wearing an emerald and diamond necklace with matching earrings",
+    { credit: unsplash("Muhammad Mousavi", "1744822220368-c380740bfc7f") },
+  ),
 
-  // Bespoke, contact, retailers.
-  appointment: photo("appointment", "A model wearing diamond jewellery"),
-  contact: photo("contact", "A model wearing diamond jewellery"),
-  bespoke: photo("bespoke", "A ring with a coloured stone"),
-  conversation: photo("conversation", "A couple choosing a ring"),
-  stone: photo("stone", "A loose diamond held in tweezers"),
-  drawing: photo("drawing", "A jeweller drawing a design"),
-  bench: photo("bench", "A jeweller working at the bench"),
-  retailers: photo("retailers", "A jeweller working on a ring"),
+  // Contact, bespoke, retailers.
+  appointment: photo(
+    "appointment",
+    "A gold solitaire ring held up between two fingers",
+    {
+      position: "50% 40%",
+      credit: pexels(
+        "The Glorious Studio",
+        "a-person-holding-a-diamond-ring-8680200",
+      ),
+    },
+  ),
+  bespoke: photo(
+    "bespoke",
+    "A jeweller setting a green pear-shaped stone in a halo ring",
+    {
+      credit: pexels(
+        "Tima Miroshnichenko",
+        "a-jeweler-making-an-emerald-ring-6263143",
+      ),
+    },
+  ),
+  conversation: photo(
+    "conversation",
+    "A jeweller showing a customer a ring at the bench",
+    {
+      credit: pexels(
+        "Antoni Shkraba",
+        "woman-in-white-blazer-holding-a-silver-ring-7167029",
+      ),
+    },
+  ),
+  stone: photo("stone", "A loose cushion-cut diamond held in tweezers", {
+    credit: pexels(
+      "The Glorious Studio",
+      "exquisite-lab-grown-diamond-in-tweezers-close-up-32492519",
+    ),
+  }),
+  drawing: photo("drawing", "A designer drawing jewellery on paper", {
+    credit: pexels(
+      "Andrea Piacquadio",
+      "jewelry-designer-designs-jewelries-on-paper-1050312",
+    ),
+  }),
+  bench: photo("bench", "A jeweller filing the inside of a gold ring", {
+    credit: pexels(
+      "Tima Miroshnichenko",
+      "close-up-photo-of-person-designing-a-ring-6262835",
+    ),
+  }),
+  retailers: photo("retailers", "An emerald-cut diamond on black velvet", {
+    credit: pexels("The Glorious Studio", "19895205"),
+  }),
 } satisfies Record<string, SitePhoto>;

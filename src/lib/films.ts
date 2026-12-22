@@ -15,27 +15,19 @@ export type Film = {
   credits: FilmCredit[];
 };
 
-const pexels = (name: string, slug: string, id: number): FilmCredit => ({
+const pexels = (name: string, id: number, slug = ""): FilmCredit => ({
   name,
-  url: `https://www.pexels.com/video/${slug}-${id}/`,
+  url: `https://www.pexels.com/video/${slug && `${slug}-`}${id}/`,
 });
 
-const usman = (slug: string, id: number) => pexels("Ali Usman", slug, id);
-
 const homeLabel =
-  "One film of a model wearing diamond necklaces, earrings, bracelets and rings";
+  "A model wearing diamond necklaces, earrings, bracelets and rings";
 const homeCredits = [
-  usman("elegant-model-in-black-dress-with-jewelry", 31291157),
-  usman("elegant-woman-wearing-luxury-jewelry-indoors", 31405445),
-  usman("elegant-woman-wearing-glamorous-jewelry", 31291163),
-  usman("elegant-fashion-model-with-jewelry-pose", 31291134),
-  usman("elegant-woman-in-black-dress-with-jewelry", 31405448),
-  usman("elegant-woman-wearing-glamorous-jewelry-close-up", 31291145),
-  pexels("Moni Rathnak", "a-woman-wearing-jewelry", 20594247),
-];
+  31291157, 31291134, 31405445, 31291145, 31405448, 31291163,
+].map((id) => pexels("Ali Usman", id));
 
 export const films = {
-  /** Homepage, first screen: 45 seconds, in a wide and an upright cut. */
+  /** Homepage, first screen: 44 seconds, in a wide and an upright cut. */
   homeWide: { file: "home-wide", label: homeLabel, credits: homeCredits },
   homeTall: { file: "home-tall", label: homeLabel, credits: homeCredits },
   /** Homepage, insured delivery. */
@@ -44,23 +36,56 @@ export const films = {
     label: "An Aurevane presentation box opening on a diamond ring",
     credits: [],
   },
-  /** Homepage, made to be lived in. */
+  /** Homepage, made to be lived in: one clip for each category. */
   lookRings: {
     file: "look-rings",
-    label: "Rings worn on the hand",
-    credits: [],
+    label: "A woman slipping a diamond ring onto her finger",
+    credits: [pexels("Michelle Leman", 6763320, "a-woman-wearing-a-ring")],
   },
-  lookEarrings: { file: "look-earrings", label: "Earrings worn", credits: [] },
+  lookEarrings: {
+    file: "look-earrings",
+    label: "A woman wearing diamond drop earrings",
+    credits: [pexels("Moni Rathnak", 20594247)],
+  },
   lookNecklaces: {
     file: "look-necklaces",
-    label: "A necklace worn",
-    credits: [],
+    label: "A woman wearing a diamond necklace",
+    credits: [pexels("Moni Rathnak", 20594249)],
   },
   lookBracelets: {
     file: "look-bracelets",
-    label: "Bracelets worn on the wrist",
-    credits: [],
+    label: "Hands wearing bracelets and rings",
+    credits: [
+      pexels("RDNE Stock project", 8183385, "a-hands-full-of-jewelries"),
+    ],
+  },
+  lookPendants: {
+    file: "look-pendants",
+    label: "A woman wearing a fine pendant",
+    credits: [pexels("Moni Rathnak", 20594253)],
+  },
+  /** Homepage, video appointments. */
+  turning: {
+    file: "turning",
+    label: "Round, radiant and marquise diamond rings turning in the light",
+    credits: [
+      pexels(
+        "Kat IE",
+        34369900,
+        "stunning-diamond-rings-on-reflective-black-surface",
+      ),
+    ],
   },
   /** About us. */
-  bench: { file: "bench", label: "A jeweller at the bench", credits: [] },
+  bench: {
+    file: "bench",
+    label: "A jeweller polishing a gold ring",
+    credits: [
+      pexels(
+        "Tima Miroshnichenko",
+        6262806,
+        "close-up-shot-of-a-person-making-jewelry",
+      ),
+    ],
+  },
 } satisfies Record<string, Film>;

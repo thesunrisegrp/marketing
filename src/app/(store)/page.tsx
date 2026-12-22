@@ -5,7 +5,6 @@ import { HomeFilm } from "@/components/HomeFilm";
 import { JsonLd } from "@/components/JsonLd";
 import { LoopFilm } from "@/components/LoopFilm";
 import { OriginCompare } from "@/components/OriginCompare";
-import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
 import { type PromiseItem, PromiseStrip } from "@/components/PromiseStrip";
@@ -123,6 +122,12 @@ const shapeGem: Record<ShapeId, string> = {
 
 const looks: { film: Film; title: string; cta: string; href: string }[] = [
   {
+    film: films.lookRings,
+    title: "Yours, every day",
+    cta: "Shop rings",
+    href: "/shop/rings",
+  },
+  {
     film: films.lookEarrings,
     title: "Light at every turn",
     cta: "Shop earrings",
@@ -141,10 +146,10 @@ const looks: { film: Film; title: string; cta: string; href: string }[] = [
     href: "/shop/bracelets",
   },
   {
-    film: films.lookRings,
-    title: "Yours, every day",
-    cta: "Shop rings",
-    href: "/shop/rings",
+    film: films.lookPendants,
+    title: "One small light",
+    cta: "Shop pendants",
+    href: "/shop/pendants",
   },
 ];
 
@@ -215,7 +220,7 @@ export default function Home() {
         }}
       />
 
-      {/* One film of models wearing the jewellery, 45 seconds long */}
+      {/* One film of a model wearing the jewellery, 44 seconds long */}
       <section className="relative h-[calc(100svh-6.25rem)] min-h-[560px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-8.5rem)] lg:min-h-[640px]">
         <HomeFilm wide={films.homeWide} tall={films.homeTall} />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.55),rgba(12,10,10,0)_38%)]" />
@@ -267,13 +272,16 @@ export default function Home() {
         />
       </section>
 
-      {/* Worn by you: four films, one for each way to wear it */}
+      {/* Worn by you: one film for each category */}
       <section className="bg-ink py-20 text-white lg:py-28">
         <div className="mx-auto max-w-[1440px] px-4 lg:px-10">
           <h2 className={`text-center ${H2}`}>Made to be lived in</h2>
-          <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+          <ul className="scrollbar-none -mx-4 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0">
             {looks.map((l) => (
-              <li key={l.film.file}>
+              <li
+                key={l.film.file}
+                className="w-[64vw] shrink-0 snap-center sm:w-[36vw] lg:w-auto"
+              >
                 <Link href={l.href} className="group block">
                   <span className="relative block aspect-[9/16] overflow-hidden bg-[#1c1918]">
                     <LoopFilm film={l.film} />
@@ -366,11 +374,8 @@ export default function Home() {
 
       {/* Private appointments */}
       <section className="grid lg:grid-cols-2">
-        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[620px]">
-          <Photo
-            photo={photos.appointment}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
+        <div className="relative aspect-[4/3] bg-black lg:aspect-auto lg:min-h-[620px]">
+          <LoopFilm film={films.turning} />
         </div>
         <div className="flex flex-col justify-center bg-maroon-deep px-6 py-20 text-center text-white lg:px-20 xl:px-24">
           <h2 className="font-display text-4xl leading-tight lg:text-[3rem]">
