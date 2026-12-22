@@ -54,7 +54,7 @@ ${mission}
 ## Shop
 ${categories.map((c) => `- [${c.label}](${u}/shop/${c.id}): ${c.blurb} ${products.filter((p) => p.category === c.id).length} designs, ${priceRange(c.id)}. Kinds: ${c.types.map((t) => `[${t.label}](${u}/shop/${c.id}?type=${t.id})`).join(", ")}. Also split into [white diamonds](${u}/shop/${c.id}?tone=white) and [colour](${u}/shop/${c.id}?tone=colour).`).join("\n")}
 - [All designs](${u}/shop)
-- [Search](${u}/search?q=oval+halo+ring): understands typos, Indian terms (jhumka, kada, mangalsutra) and descriptions.
+- [Search](${u}/search?q=oval+halo+ring): understands typos, regional terms (jhumka, kada, mangalsutra) and descriptions.
 
 ## Collections
 ${collectionList.map((c) => `- [${c.name}](${u}/collections/${c.slug}): ${c.meaning}. Pieces: ${[...new Set(c.products.map((p) => p.name))].join(", ")}.`).join("\n")}
