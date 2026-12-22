@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { films } from "@/lib/films";
-import { designPhotos, editorial, pexelsPage } from "@/lib/photos";
+import { editorial, pexelsPage } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Photo Credits",
@@ -20,11 +20,6 @@ export default function CreditsPage() {
           alt: e.alt,
           credit: e.credit,
         })),
-        ...designPhotos.map((d) => ({
-          id: d.id as number | string,
-          alt: d.alt,
-          credit: "Pexels",
-        })),
       ].map((p) => [p.id, p]),
     ).values(),
   ];
@@ -34,7 +29,7 @@ export default function CreditsPage() {
         crumbs={[{ label: "Photo credits" }]}
         eyebrow="Credits"
         title="Photography"
-        intro="The homepage film and the diamond, gemstone and ring studio images are Aurevane's own renders. Until our own campaign photography is ready, this site also uses photographs and films published on Unsplash, Pexels and Mixkit under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
+        intro="Every product image, our own 60-second film, and the diamond and gemstone images are Aurevane's own studio renders. Until our own campaign photography is ready, this site also uses photographs and films published on Unsplash, Pexels and Mixkit under licences that allow free commercial use. They show comparable pieces; your own piece is photographed for your approval before dispatch."
       />
       <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8">
         <p className="mb-3 text-sm text-muted">

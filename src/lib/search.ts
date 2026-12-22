@@ -382,7 +382,12 @@ export function applyFilters(list: Product[], f: SearchFilters) {
       return false;
     if (f.stoneTypes?.length && !f.stoneTypes.includes(p.stoneType))
       return false;
-    if (f.gems?.length && !f.gems.includes(p.gem)) return false;
+    if (
+      f.gems?.length &&
+      !f.gems.includes(p.gem) &&
+      !p.colours?.some((c) => f.gems?.includes(`${c}-diamond`))
+    )
+      return false;
     if (f.metalFamilies?.length || f.karats?.length) {
       const ok = p.metals.some((m) => {
         if (m === "silver" || m === "platinum") {

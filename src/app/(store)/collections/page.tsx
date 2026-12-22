@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { Photo } from "@/components/Photo";
+import { ProductImage } from "@/components/ProductImage";
 import { collectionList } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -30,10 +30,8 @@ export default function CollectionsPage() {
               className="group bg-white p-3 ring-1 ring-line transition hover:ring-ink/40"
             >
               <div className="relative aspect-square overflow-hidden bg-champagne">
-                <Photo
-                  id={p.photo}
-                  alt={p.alt}
-                  sizes="(min-width: 1024px) 18vw, 45vw"
+                <ProductImage
+                  product={p}
                   className="transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

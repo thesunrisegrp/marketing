@@ -83,7 +83,7 @@ Catalogue facts:
 - Stone types: lab-diamond, natural-diamond, lab-gemstone, natural-gemstone. "Real" or "mined" means natural; "CVD", "HPHT", "man-made" means lab.
 - Gems: ${gems.map((g) => `${g.id} (${g.label}; ${g.aliases.join(", ")})`).join("; ")}.
 - Shapes: ${shapes.map((s) => s.id).join(", ")}.
-- Metals: 10/14/18KT yellow, rose, white or black gold; 925 silver; 950 platinum.
+- Metals: 10/14/18KT yellow, rose or white gold; 925 silver; 950 platinum.
 - Collections and their motifs (use motif or collection words as keywords when the shopper describes a theme): ${collections.map((c) => `${c.name}: ${c.motifs.slice(0, 3).join("/")}`).join("; ")}.
 - Mood words that rank well as keywords: minimal, everyday, vintage, art deco, floral, celestial, royal, bold, romantic, bridal, glamour, nature, heritage, playful.
 Convert budgets in other currencies to USD roughly (GBP x1.27, EUR x1.09, AUD x0.66, AED x0.27, INR /84). Map Indian terms: jhumka = earrings (chandelier), kada = bracelets (bangle/cuff), mangalsutra = necklaces.

@@ -6,22 +6,33 @@ import { certificationFor } from "@/lib/certification";
  * clearly labelled as an illustration: the real document, with its own
  * report number, is sent with the piece and shared before dispatch.
  */
-export function CertificateCard({ product: p }: { product: Product }) {
-  const cert = certificationFor(p.stoneType, p.carat);
+export function CertificateCard({
+  product: p,
+  carat = p.carat,
+}: {
+  product: Product;
+  /** The carat weight chosen on the product page. */
+  carat?: number;
+}) {
+  const cert = certificationFor(p.stoneType, carat);
   const diamond = p.stoneType.endsWith("diamond");
   const origin = p.stoneType.startsWith("lab") ? "Laboratory-grown" : "Natural";
   const rows: [string, string][] = diamond
     ? [
         ["Origin", origin],
         ["Shape and cut", `${shapeName(p.shape)} brilliant`],
-        ["Carat weight", `${p.carat.toFixed(2)} ct (total)`],
+        ["Carat weight", `${carat.toFixed(2)} ct (total)`],
         [
           "Colour grade",
-          p.stoneType === "lab-diamond" ? "E–F" : "G–H or better",
+          p.colours
+            ? "Fancy colour, graded"
+            : p.stoneType === "lab-diamond"
+              ? "D–G"
+              : "G–H or better",
         ],
         [
           "Clarity grade",
-          p.stoneType === "lab-diamond" ? "VS1 or better" : "VS2 or better",
+          p.stoneType === "lab-diamond" ? "VVS–VS" : "VS2 or better",
         ],
         ["Cut, polish, symmetry", "Excellent or Very Good"],
         ["Report number", "Issued with your piece"],
@@ -29,7 +40,7 @@ export function CertificateCard({ product: p }: { product: Product }) {
     : [
         ["Identification", `${origin} ${gemName(p.gem)}`],
         ["Shape", shapeName(p.shape)],
-        ["Carat weight", `${p.carat.toFixed(2)} ct (total)`],
+        ["Carat weight", `${carat.toFixed(2)} ct (total)`],
         ["Treatments", "Disclosed in full"],
         ["Report number", "Issued with your piece"],
       ];

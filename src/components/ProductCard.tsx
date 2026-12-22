@@ -76,7 +76,7 @@ export function ProductCard({
       <Link href={href} className="mt-4 block text-center">
         <p className="text-[0.62rem] uppercase tracking-[0.22em] text-muted">
           {p.isNew ? "New · " : ""}
-          {stoneLabel(p.stoneType)}
+          {p.colours ? "Pink, yellow or blue diamond" : stoneLabel(p.stoneType)}
         </p>
         <h3 className="mt-2 font-display text-[1.02rem] leading-snug text-ink">
           {p.name}

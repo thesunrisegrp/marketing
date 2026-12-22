@@ -1,0 +1,1947 @@
+import type { CategoryId, StoneColour } from "./catalog";
+
+/**
+ * The launch catalogue (December 2026): every design the directors chose,
+ * with its carat weights and our prices in USD for 10KT and 14KT gold.
+ * 18KT gold, platinum and silver are priced from these in catalog.ts
+ * (pricesFrom).
+ * Pieces are shown with our own studio renders (scripts/render).
+ */
+export type DesignVariant = {
+  colour?: StoneColour;
+  /** Total carat weight. */
+  carat: number;
+  p10: number;
+  p14: number;
+};
+
+export type Design = {
+  name: string;
+  category: CategoryId;
+  /** Render set: rings (ring studio) or pieces (pieces.py). */
+  art: "rings" | "pieces";
+  kind: string;
+  /** Shapes on offer; "mixed" for a piece set with several shapes. */
+  shapes: string[];
+  colours?: StoneColour[];
+  collection: string;
+  variants: DesignVariant[];
+};
+
+export const designs: Design[] = [
+  {
+    name: "Solitaire Ring",
+    category: "engagement-rings",
+    kind: "solitaire",
+    shapes: ["round"],
+    collection: "Aurora",
+    art: "rings",
+    variants: [
+      {
+        carat: 0.5,
+        p10: 518,
+        p14: 738,
+      },
+      {
+        carat: 0.75,
+        p10: 658,
+        p14: 778,
+      },
+      {
+        carat: 1.0,
+        p10: 778,
+        p14: 918,
+      },
+      {
+        carat: 1.5,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        carat: 2.0,
+        p10: 1178,
+        p14: 1358,
+      },
+      {
+        carat: 3.0,
+        p10: 1558,
+        p14: 1818,
+      },
+      {
+        carat: 4.0,
+        p10: 1958,
+        p14: 2338,
+      },
+    ],
+  },
+  {
+    name: "Round Studs",
+    category: "earrings",
+    kind: "studs",
+    shapes: ["round"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 0.5,
+        p10: 258,
+        p14: 338,
+      },
+      {
+        carat: 0.75,
+        p10: 398,
+        p14: 478,
+      },
+      {
+        carat: 1.0,
+        p10: 478,
+        p14: 518,
+      },
+      {
+        carat: 1.5,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        carat: 2.0,
+        p10: 778,
+        p14: 778,
+      },
+      {
+        carat: 3.0,
+        p10: 1038,
+        p14: 1178,
+      },
+      {
+        carat: 4.0,
+        p10: 1698,
+        p14: 1958,
+      },
+    ],
+  },
+  {
+    name: "Flex Bangle",
+    category: "bracelets",
+    kind: "bangle",
+    shapes: ["round"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.5,
+        p10: 1178,
+        p14: 1558,
+      },
+      {
+        carat: 3.0,
+        p10: 1818,
+        p14: 2478,
+      },
+      {
+        carat: 5.0,
+        p10: 2478,
+        p14: 3258,
+      },
+      {
+        carat: 7.0,
+        p10: 3118,
+        p14: 4038,
+      },
+      {
+        carat: 10.0,
+        p10: 4418,
+        p14: 5458,
+      },
+    ],
+  },
+  {
+    name: "Solitaire Pendant",
+    category: "necklaces",
+    kind: "pendant-solitaire",
+    shapes: ["round"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 0.5,
+        p10: 338,
+        p14: 398,
+      },
+      {
+        carat: 0.75,
+        p10: 398,
+        p14: 438,
+      },
+      {
+        carat: 1.0,
+        p10: 518,
+        p14: 518,
+      },
+      {
+        carat: 1.5,
+        p10: 658,
+        p14: 698,
+      },
+      {
+        carat: 2.0,
+        p10: 858,
+        p14: 918,
+      },
+      {
+        carat: 3.0,
+        p10: 1298,
+        p14: 1438,
+      },
+      {
+        carat: 4.0,
+        p10: 1818,
+        p14: 1958,
+      },
+      {
+        carat: 5.0,
+        p10: 2218,
+        p14: 2478,
+      },
+    ],
+  },
+  {
+    name: "Three-Stone Ring",
+    category: "engagement-rings",
+    kind: "three-stone",
+    shapes: ["round"],
+    collection: "Aurora",
+    art: "rings",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        carat: 1.5,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        carat: 2.0,
+        p10: 1298,
+        p14: 1558,
+      },
+    ],
+  },
+  {
+    name: "Five-Stone Ring",
+    category: "wedding-bands",
+    kind: "five-stone",
+    shapes: ["round"],
+    collection: "Eternity",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 658,
+        p14: 918,
+      },
+      {
+        carat: 1.5,
+        p10: 758,
+        p14: 1038,
+      },
+      {
+        carat: 2.0,
+        p10: 918,
+        p14: 1098,
+      },
+    ],
+  },
+  {
+    name: "Seven-Stone Ring",
+    category: "wedding-bands",
+    kind: "seven-stone",
+    shapes: ["round"],
+    collection: "Eternity",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 658,
+        p14: 918,
+      },
+      {
+        carat: 1.5,
+        p10: 758,
+        p14: 1038,
+      },
+      {
+        carat: 2.0,
+        p10: 918,
+        p14: 1098,
+      },
+    ],
+  },
+  {
+    name: "Station Necklace",
+    category: "necklaces",
+    kind: "station",
+    shapes: ["round"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 918,
+        p14: 1298,
+      },
+      {
+        carat: 2.0,
+        p10: 1298,
+        p14: 1818,
+      },
+    ],
+  },
+  {
+    name: "Tennis Necklace",
+    category: "necklaces",
+    kind: "tennis-necklace",
+    shapes: ["round"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 5.0,
+        p10: 3518,
+        p14: 4678,
+      },
+      {
+        carat: 7.0,
+        p10: 4158,
+        p14: 5598,
+      },
+      {
+        carat: 10.0,
+        p10: 4678,
+        p14: 6378,
+      },
+    ],
+  },
+  {
+    name: "Tennis Bracelet",
+    category: "bracelets",
+    kind: "tennis",
+    shapes: ["round"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 1178,
+        p14: 1698,
+      },
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1438,
+      },
+      {
+        carat: 3.0,
+        p10: 1438,
+        p14: 1818,
+      },
+      {
+        carat: 5.0,
+        p10: 1958,
+        p14: 2598,
+      },
+      {
+        carat: 7.0,
+        p10: 2598,
+        p14: 3378,
+      },
+    ],
+  },
+  {
+    name: "Graduated Necklace",
+    category: "necklaces",
+    kind: "graduated",
+    shapes: ["round"],
+    collection: "Heirloom",
+    art: "pieces",
+    variants: [
+      {
+        carat: 7.0,
+        p10: 4818,
+        p14: 6498,
+      },
+      {
+        carat: 10.0,
+        p10: 5198,
+        p14: 7278,
+      },
+      {
+        carat: 15.0,
+        p10: 6638,
+        p14: 8578,
+      },
+      {
+        carat: 20.0,
+        p10: 8378,
+        p14: 11058,
+      },
+    ],
+  },
+  {
+    name: "Cross Pendant",
+    category: "necklaces",
+    kind: "cross",
+    shapes: ["round"],
+    collection: "Camellia",
+    art: "pieces",
+    variants: [
+      {
+        carat: 0.5,
+        p10: 258,
+        p14: 398,
+      },
+      {
+        carat: 0.75,
+        p10: 398,
+        p14: 518,
+      },
+      {
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        carat: 1.5,
+        p10: 658,
+        p14: 778,
+      },
+      {
+        carat: 2.0,
+        p10: 778,
+        p14: 1038,
+      },
+    ],
+  },
+  {
+    name: "Heart Pendant",
+    category: "necklaces",
+    kind: "heart-outline",
+    shapes: ["round"],
+    collection: "Camellia",
+    art: "pieces",
+    variants: [
+      {
+        carat: 0.25,
+        p10: 258,
+        p14: 258,
+      },
+      {
+        carat: 0.5,
+        p10: 258,
+        p14: 398,
+      },
+      {
+        carat: 1.0,
+        p10: 398,
+        p14: 518,
+      },
+      {
+        carat: 1.5,
+        p10: 658,
+        p14: 918,
+      },
+    ],
+  },
+  {
+    name: "Round Eternity Band",
+    category: "wedding-bands",
+    kind: "eternity",
+    shapes: ["round"],
+    collection: "Eternity",
+    art: "rings",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 518,
+        p14: 698,
+      },
+      {
+        carat: 2.0,
+        p10: 658,
+        p14: 838,
+      },
+      {
+        carat: 3.0,
+        p10: 1018,
+        p14: 1278,
+      },
+      {
+        carat: 4.0,
+        p10: 1378,
+        p14: 1698,
+      },
+      {
+        carat: 5.0,
+        p10: 1698,
+        p14: 2078,
+      },
+    ],
+  },
+  {
+    name: "Pav\u00e9 Solitaire Ring",
+    category: "engagement-rings",
+    kind: "pave-eng",
+    shapes: ["round"],
+    collection: "Aurora",
+    art: "rings",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 778,
+        p14: 918,
+      },
+      {
+        carat: 1.5,
+        p10: 918,
+        p14: 1038,
+      },
+      {
+        carat: 2.0,
+        p10: 1178,
+        p14: 1298,
+      },
+      {
+        carat: 3.0,
+        p10: 1698,
+        p14: 1958,
+      },
+    ],
+  },
+  {
+    name: "Cluster Studs",
+    category: "earrings",
+    kind: "cluster-studs",
+    shapes: ["round"],
+    collection: "Camellia",
+    art: "pieces",
+    variants: [
+      {
+        carat: 0.25,
+        p10: 398,
+        p14: 518,
+      },
+      {
+        carat: 0.5,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        carat: 1.0,
+        p10: 658,
+        p14: 918,
+      },
+      {
+        carat: 1.5,
+        p10: 778,
+        p14: 1038,
+      },
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1358,
+      },
+    ],
+  },
+  {
+    name: "Inside-Out Hoops",
+    category: "earrings",
+    kind: "hoop-inout",
+    shapes: ["round"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 2.0,
+        p10: 1298,
+        p14: 1818,
+      },
+      {
+        carat: 3.0,
+        p10: 1438,
+        p14: 1898,
+      },
+    ],
+  },
+  {
+    name: "Grand Inside-Out Hoops",
+    category: "earrings",
+    kind: "hoop-inout",
+    shapes: ["round"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        carat: 3.0,
+        p10: 1118,
+        p14: 1438,
+      },
+      {
+        carat: 4.0,
+        p10: 1558,
+        p14: 1958,
+      },
+      {
+        carat: 5.0,
+        p10: 1898,
+        p14: 2338,
+      },
+    ],
+  },
+  {
+    name: "Huggie Hoops",
+    category: "earrings",
+    kind: "hoop-out",
+    shapes: ["round"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 2.0,
+        p10: 1558,
+        p14: 2078,
+      },
+      {
+        carat: 3.0,
+        p10: 2218,
+        p14: 2998,
+      },
+      {
+        carat: 4.0,
+        p10: 2338,
+        p14: 3258,
+      },
+      {
+        carat: 5.0,
+        p10: 2998,
+        p14: 3898,
+      },
+    ],
+  },
+  {
+    name: "Emerald-Cut Eternity Band",
+    category: "wedding-bands",
+    kind: "eternity",
+    shapes: ["emerald"],
+    collection: "Eternity",
+    art: "pieces",
+    variants: [
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1178,
+      },
+      {
+        carat: 3.0,
+        p10: 1298,
+        p14: 1558,
+      },
+    ],
+  },
+  {
+    name: "Radiant-Cut Eternity Band",
+    category: "wedding-bands",
+    kind: "eternity",
+    shapes: ["radiant"],
+    collection: "Eternity",
+    art: "pieces",
+    variants: [
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1178,
+      },
+      {
+        carat: 3.0,
+        p10: 1298,
+        p14: 1558,
+      },
+    ],
+  },
+  {
+    name: "Emerald-Cut Tennis Bracelet",
+    category: "bracelets",
+    kind: "tennis",
+    shapes: ["emerald"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 5.0,
+        p10: 3638,
+        p14: 4678,
+      },
+      {
+        carat: 7.0,
+        p10: 4038,
+        p14: 5198,
+      },
+      {
+        carat: 10.0,
+        p10: 4938,
+        p14: 6118,
+      },
+    ],
+  },
+  {
+    name: "Oval Eternity Band",
+    category: "wedding-bands",
+    kind: "eternity",
+    shapes: ["oval"],
+    collection: "Eternity",
+    art: "pieces",
+    variants: [
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1178,
+      },
+      {
+        carat: 3.0,
+        p10: 1298,
+        p14: 1558,
+      },
+      {
+        carat: 4.0,
+        p10: 2078,
+        p14: 2598,
+      },
+    ],
+  },
+  {
+    name: "Pear Tennis Bracelet",
+    category: "bracelets",
+    kind: "tennis",
+    shapes: ["pear"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 5.0,
+        p10: 3118,
+        p14: 4158,
+      },
+      {
+        carat: 7.0,
+        p10: 3378,
+        p14: 4298,
+      },
+    ],
+  },
+  {
+    name: "Oval Tennis Bracelet",
+    category: "bracelets",
+    kind: "tennis",
+    shapes: ["oval"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 5.5,
+        p10: 2858,
+        p14: 3518,
+      },
+      {
+        carat: 7.5,
+        p10: 3518,
+        p14: 4418,
+      },
+      {
+        carat: 10.0,
+        p10: 5198,
+        p14: 6498,
+      },
+    ],
+  },
+  {
+    name: "Fancy-Cut Solitaire Ring",
+    category: "engagement-rings",
+    kind: "solitaire",
+    shapes: ["radiant", "pear", "oval", "princess"],
+    collection: "Aurora",
+    art: "rings",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 658,
+        p14: 778,
+      },
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1178,
+      },
+      {
+        carat: 3.0,
+        p10: 1558,
+        p14: 1818,
+      },
+      {
+        carat: 4.0,
+        p10: 1958,
+        p14: 2218,
+      },
+      {
+        carat: 5.0,
+        p10: 2338,
+        p14: 2598,
+      },
+    ],
+  },
+  {
+    name: "Emerald-Cut Ring with Trillion Side Stones",
+    category: "engagement-rings",
+    kind: "trillion-side",
+    shapes: ["emerald"],
+    collection: "Aurora",
+    art: "pieces",
+    variants: [
+      {
+        carat: 3.0,
+        p10: 1818,
+        p14: 2218,
+      },
+    ],
+  },
+  {
+    name: "Radiant Three-Stone Ring",
+    category: "engagement-rings",
+    kind: "three-stone",
+    shapes: ["radiant"],
+    collection: "Aurora",
+    art: "rings",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 918,
+        p14: 1298,
+      },
+      {
+        carat: 2.0,
+        p10: 1298,
+        p14: 1558,
+      },
+    ],
+  },
+  {
+    name: "Fancy-Cut Studs",
+    category: "earrings",
+    kind: "studs",
+    shapes: ["princess", "oval", "radiant", "heart"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        carat: 2.0,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        carat: 3.0,
+        p10: 1298,
+        p14: 1438,
+      },
+      {
+        carat: 4.0,
+        p10: 1698,
+        p14: 1818,
+      },
+      {
+        carat: 5.0,
+        p10: 2338,
+        p14: 2478,
+      },
+    ],
+  },
+  {
+    name: "Oval Ring with Trillion Side Stones",
+    category: "engagement-rings",
+    kind: "trillion-side",
+    shapes: ["oval"],
+    collection: "Aurora",
+    art: "pieces",
+    variants: [
+      {
+        carat: 3.0,
+        p10: 1818,
+        p14: 2218,
+      },
+    ],
+  },
+  {
+    name: "Oval Three-Stone Ring",
+    category: "engagement-rings",
+    kind: "three-stone",
+    shapes: ["oval"],
+    collection: "Aurora",
+    art: "rings",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 918,
+        p14: 1298,
+      },
+      {
+        carat: 2.0,
+        p10: 1298,
+        p14: 1698,
+      },
+    ],
+  },
+  {
+    name: "Halo Pendant",
+    category: "necklaces",
+    kind: "pendant-halo",
+    shapes: ["round"],
+    collection: "Luna",
+    art: "pieces",
+    variants: [
+      {
+        carat: 0.5,
+        p10: 398,
+        p14: 658,
+      },
+      {
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        carat: 1.5,
+        p10: 658,
+        p14: 1038,
+      },
+    ],
+  },
+  {
+    name: "Halo Studs",
+    category: "earrings",
+    kind: "halo-studs",
+    shapes: ["round"],
+    collection: "Luna",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 778,
+        p14: 1038,
+      },
+      {
+        carat: 1.5,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        carat: 2.0,
+        p10: 1118,
+        p14: 1438,
+      },
+    ],
+  },
+  {
+    name: "Three-Stone Huggies",
+    category: "earrings",
+    kind: "three-stone-huggie",
+    shapes: ["round"],
+    collection: "Stella",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        carat: 1.5,
+        p10: 1178,
+        p14: 1438,
+      },
+      {
+        carat: 2.0,
+        p10: 1298,
+        p14: 1698,
+      },
+    ],
+  },
+  {
+    name: "Illusion Studs",
+    category: "earrings",
+    kind: "illusion",
+    shapes: ["princess"],
+    collection: "Heirloom",
+    art: "pieces",
+    variants: [
+      {
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        carat: 2.0,
+        p10: 778,
+        p14: 1038,
+      },
+      {
+        carat: 3.0,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        carat: 5.0,
+        p10: 1558,
+        p14: 1818,
+      },
+    ],
+  },
+  {
+    name: "Emerald and Round Drops",
+    category: "earrings",
+    kind: "drop",
+    shapes: ["emerald"],
+    collection: "Heirloom",
+    art: "pieces",
+    variants: [
+      {
+        carat: 4.0,
+        p10: 1558,
+        p14: 1698,
+      },
+      {
+        carat: 5.0,
+        p10: 2078,
+        p14: 2338,
+      },
+    ],
+  },
+  {
+    name: "Oval and Round Drops",
+    category: "earrings",
+    kind: "drop",
+    shapes: ["oval"],
+    collection: "Heirloom",
+    art: "pieces",
+    variants: [
+      {
+        carat: 4.0,
+        p10: 1558,
+        p14: 1818,
+      },
+      {
+        carat: 6.0,
+        p10: 2338,
+        p14: 2738,
+      },
+    ],
+  },
+  {
+    name: "Pear and Round Drops",
+    category: "earrings",
+    kind: "drop",
+    shapes: ["pear"],
+    collection: "Heirloom",
+    art: "pieces",
+    variants: [
+      {
+        carat: 4.0,
+        p10: 1558,
+        p14: 1698,
+      },
+      {
+        carat: 6.0,
+        p10: 2478,
+        p14: 2738,
+      },
+    ],
+  },
+  {
+    name: "Mixed-Shape Tennis Bracelet",
+    category: "bracelets",
+    kind: "tennis",
+    shapes: ["mixed"],
+    collection: "Riviera",
+    art: "pieces",
+    variants: [
+      {
+        carat: 7.0,
+        p10: 2998,
+        p14: 3778,
+      },
+      {
+        carat: 9.0,
+        p10: 3898,
+        p14: 4818,
+      },
+    ],
+  },
+  {
+    name: "Five-Stone Ring",
+    category: "rings",
+    kind: "five-stone-colour",
+    shapes: ["round"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 1.0,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        colour: "pink",
+        carat: 1.5,
+        p10: 918,
+        p14: 1298,
+      },
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1438,
+      },
+      {
+        colour: "yellow",
+        carat: 1.0,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        colour: "yellow",
+        carat: 1.5,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1558,
+      },
+      {
+        colour: "blue",
+        carat: 1.0,
+        p10: 1178,
+        p14: 1558,
+      },
+      {
+        colour: "blue",
+        carat: 1.5,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1438,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Alternating Hoops",
+    category: "earrings",
+    kind: "hoop-inout-colour",
+    shapes: ["round"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1438,
+        p14: 1818,
+      },
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 2078,
+        p14: 2738,
+      },
+      {
+        colour: "pink",
+        carat: 4.0,
+        p10: 2858,
+        p14: 3778,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1438,
+        p14: 1958,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 2078,
+        p14: 2738,
+      },
+      {
+        colour: "yellow",
+        carat: 4.0,
+        p10: 2858,
+        p14: 3778,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1298,
+        p14: 1818,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 1958,
+        p14: 2598,
+      },
+      {
+        colour: "blue",
+        carat: 4.0,
+        p10: 2738,
+        p14: 3638,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Seven-Stone Ring",
+    category: "rings",
+    kind: "seven-stone-colour",
+    shapes: ["round"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 1.0,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        colour: "pink",
+        carat: 1.5,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1558,
+      },
+      {
+        colour: "yellow",
+        carat: 1.0,
+        p10: 778,
+        p14: 1038,
+      },
+      {
+        colour: "yellow",
+        carat: 1.5,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1298,
+      },
+      {
+        colour: "blue",
+        carat: 1.0,
+        p10: 778,
+        p14: 1038,
+      },
+      {
+        colour: "blue",
+        carat: 1.5,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1038,
+        p14: 1438,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Oval Halo Studs",
+    category: "earrings",
+    kind: "halo-studs",
+    shapes: ["oval"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1298,
+        p14: 1558,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1298,
+        p14: 1558,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1298,
+        p14: 1558,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Halo Drop Earrings",
+    category: "earrings",
+    kind: "drop-colour",
+    shapes: ["emerald"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 4.0,
+        p10: 2078,
+        p14: 2598,
+      },
+      {
+        colour: "yellow",
+        carat: 4.0,
+        p10: 2078,
+        p14: 2598,
+      },
+      {
+        colour: "blue",
+        carat: 4.0,
+        p10: 2078,
+        p14: 2598,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Circle Pendant",
+    category: "necklaces",
+    kind: "circle-colour",
+    shapes: ["round"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1038,
+        p14: 1178,
+      },
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 1438,
+        p14: 1698,
+      },
+      {
+        colour: "yellow",
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1038,
+        p14: 1298,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 1558,
+        p14: 1818,
+      },
+      {
+        colour: "blue",
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 918,
+        p14: 1178,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 1298,
+        p14: 1558,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Tennis Bracelet",
+    category: "bracelets",
+    kind: "tennis",
+    shapes: ["round"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1558,
+        p14: 2218,
+      },
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 1698,
+        p14: 2338,
+      },
+      {
+        colour: "pink",
+        carat: 4.0,
+        p10: 1698,
+        p14: 2338,
+      },
+      {
+        colour: "pink",
+        carat: 5.0,
+        p10: 2338,
+        p14: 3118,
+      },
+      {
+        colour: "pink",
+        carat: 7.0,
+        p10: 2998,
+        p14: 3898,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1558,
+        p14: 2218,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 1698,
+        p14: 2338,
+      },
+      {
+        colour: "yellow",
+        carat: 4.0,
+        p10: 1698,
+        p14: 2338,
+      },
+      {
+        colour: "yellow",
+        carat: 5.0,
+        p10: 2478,
+        p14: 3118,
+      },
+      {
+        colour: "yellow",
+        carat: 7.0,
+        p10: 3118,
+        p14: 3898,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1558,
+        p14: 2218,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 1698,
+        p14: 2338,
+      },
+      {
+        colour: "blue",
+        carat: 4.0,
+        p10: 1698,
+        p14: 2338,
+      },
+      {
+        colour: "blue",
+        carat: 5.0,
+        p10: 2218,
+        p14: 2998,
+      },
+      {
+        colour: "blue",
+        carat: 7.0,
+        p10: 2858,
+        p14: 3638,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Four-Prong Studs",
+    category: "earrings",
+    kind: "studs",
+    shapes: ["round"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1298,
+      },
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 1698,
+        p14: 1818,
+      },
+      {
+        colour: "pink",
+        carat: 4.0,
+        p10: 2598,
+        p14: 2858,
+      },
+      {
+        colour: "yellow",
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1178,
+        p14: 1298,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 1818,
+        p14: 1958,
+      },
+      {
+        colour: "yellow",
+        carat: 4.0,
+        p10: 2738,
+        p14: 2998,
+      },
+      {
+        colour: "blue",
+        carat: 1.0,
+        p10: 518,
+        p14: 658,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1038,
+        p14: 1038,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 1558,
+        p14: 1698,
+      },
+      {
+        colour: "blue",
+        carat: 4.0,
+        p10: 2478,
+        p14: 2738,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Oval Double-Halo Ring",
+    category: "rings",
+    kind: "bridal-oval-double",
+    shapes: ["oval"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 2598,
+        p14: 3258,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 2598,
+        p14: 3258,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 2218,
+        p14: 2738,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Radiant Halo Ring with Side Stones",
+    category: "rings",
+    kind: "bridal-radiant-halo",
+    shapes: ["radiant"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 3.5,
+        p10: 2078,
+        p14: 2598,
+      },
+      {
+        colour: "yellow",
+        carat: 3.5,
+        p10: 2078,
+        p14: 2598,
+      },
+      {
+        colour: "blue",
+        carat: 3.5,
+        p10: 2078,
+        p14: 2598,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Radiant Cluster Ring",
+    category: "rings",
+    kind: "bridal-radiant-cluster",
+    shapes: ["radiant"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 5.0,
+        p10: 2598,
+        p14: 3258,
+      },
+      {
+        colour: "yellow",
+        carat: 5.0,
+        p10: 2598,
+        p14: 3258,
+      },
+      {
+        colour: "blue",
+        carat: 5.0,
+        p10: 2598,
+        p14: 3258,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Heart Halo Ring",
+    category: "rings",
+    kind: "bridal-heart-halo",
+    shapes: ["heart"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.5,
+        p10: 2338,
+        p14: 2858,
+      },
+      {
+        colour: "yellow",
+        carat: 2.5,
+        p10: 2338,
+        p14: 2858,
+      },
+      {
+        colour: "blue",
+        carat: 2.5,
+        p10: 2218,
+        p14: 2738,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Pear Chevron Ring",
+    category: "rings",
+    kind: "bridal-pear-chevron",
+    shapes: ["pear"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 2218,
+        p14: 2598,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 2218,
+        p14: 2598,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 2078,
+        p14: 2478,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Pear Halo Ring",
+    category: "rings",
+    kind: "bridal-pear-halo",
+    shapes: ["pear"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.5,
+        p10: 1698,
+        p14: 2078,
+      },
+      {
+        colour: "yellow",
+        carat: 2.5,
+        p10: 1698,
+        p14: 2078,
+      },
+      {
+        colour: "blue",
+        carat: 2.5,
+        p10: 1698,
+        p14: 2078,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Oval Halo Ring with Pear Sides",
+    category: "rings",
+    kind: "bridal-oval-halo-pears",
+    shapes: ["oval"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Pear Halo Crown Ring",
+    category: "rings",
+    kind: "bridal-pear-halo-crown",
+    shapes: ["pear"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 3.0,
+        p10: 2078,
+        p14: 2738,
+      },
+      {
+        colour: "yellow",
+        carat: 3.0,
+        p10: 2078,
+        p14: 2738,
+      },
+      {
+        colour: "blue",
+        carat: 3.0,
+        p10: 2078,
+        p14: 2738,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Radiant Ring with Trapezoid Sides",
+    category: "rings",
+    kind: "bridal-radiant-trapezoid",
+    shapes: ["radiant"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.5,
+        p10: 2078,
+        p14: 2598,
+      },
+      {
+        colour: "yellow",
+        carat: 2.5,
+        p10: 2078,
+        p14: 2598,
+      },
+      {
+        colour: "blue",
+        carat: 2.5,
+        p10: 2078,
+        p14: 2598,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Pear Halo Ring with Pear Sides",
+    category: "rings",
+    kind: "bridal-pear-halo-pears",
+    shapes: ["pear"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Oval Ring with Trillion Sides",
+    category: "rings",
+    kind: "bridal-oval-trillion",
+    shapes: ["oval"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+      {
+        colour: "yellow",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+      {
+        colour: "blue",
+        carat: 2.0,
+        p10: 1818,
+        p14: 2338,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+  {
+    name: "Oval Ring with Trapezoid Sides",
+    category: "rings",
+    kind: "bridal-oval-trapezoid",
+    shapes: ["oval"],
+    collection: "Celeste",
+    art: "pieces",
+    variants: [
+      {
+        colour: "pink",
+        carat: 2.5,
+        p10: 2338,
+        p14: 2858,
+      },
+      {
+        colour: "yellow",
+        carat: 2.5,
+        p10: 2478,
+        p14: 2998,
+      },
+      {
+        colour: "blue",
+        carat: 2.5,
+        p10: 2338,
+        p14: 2858,
+      },
+    ],
+    colours: ["pink", "yellow", "blue"],
+  },
+];

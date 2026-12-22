@@ -25,4 +25,16 @@ Set `BRIGHT=0` for the older dark studio.
   at 12 fps in short chunks to keep memory flat; `encode.sh` joins them into
   a 24 fps loop with motion interpolation and writes `public/film`.
 
-Copy the results into `public/stones`, `public/gems` and `public/rings`.
+- `pieces.py kind:shape[:colour] ...`: the catalogue pieces (studs, hoops,
+  pendants, necklaces, bracelets, bands and the coloured bridal rings), output
+  to /tmp/r2/pieces as `<kind>-<metal>-<shape>[-<colour>].webp`. Each piece
+  is rendered once in white metal with fire, plus a quick matte pass that
+  marks the metal; the metal is then tinted to yellow, rose, white, platinum
+  and silver, so one render gives all five. Colours are `pink`, `yellow` and
+  `blue` fancy diamonds. The site uses RES 1100, SPP 96, OUTSZ 1200.
+  Run one `pieces.py` at a time: it writes its meshes to /tmp/r2/mesh.
+- `gemshapes.py`: the ten shapes as coloured stones, for "Browse by shape"
+  (public/gems/shapes).
+
+Copy the results into `public/stones`, `public/gems`, `public/rings` and
+`public/pieces`.

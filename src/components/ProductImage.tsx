@@ -6,67 +6,52 @@ import {
   type Product,
   renderSrc,
   type ShapeId,
+  type StoneColour,
 } from "@/lib/catalog";
-import { Photo } from "./Photo";
 
 /**
- * The main image of a product. Engagement rings and wedding bands use our
- * studio renders, which share one background and follow the chosen metal.
- * Other pieces show their photograph inset on the same champagne ground, so
- * every tile in a grid reads as one set.
+ * The main image of a product: our studio render, on one shared background,
+ * in the chosen metal, shape and stone colour.
  */
 export function ProductImage({
   product: p,
   metal,
   shape,
+  colour,
   priority = false,
-  sizes = "(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw",
   className = "",
-  inset = true,
 }: {
   product: Product;
   metal?: MetalId;
   shape?: ShapeId;
+  colour?: StoneColour;
   priority?: boolean;
+  /** Kept for call sites that size photos; renders are served at one size. */
   sizes?: string;
   className?: string;
   inset?: boolean;
 }) {
   const [failed, setFailed] = useState<string[]>([]);
-  if (p.render) {
-    const m = metal ?? p.defaultMetal;
-    // Not every shape is rendered in every metal: fall back gracefully.
-    const candidates = [
-      renderSrc({ ...p.render, shape: shape ?? p.render.shape }, m),
-      renderSrc(p.render, m),
-      renderSrc({ ...p.render, shape: shape ?? p.render.shape }, "platinum"),
-      renderSrc(p.render, "14k-white"),
-    ];
-    const src = candidates.find((c) => !failed.includes(c)) ?? candidates[0];
-    return (
-      // biome-ignore lint/performance/noImgElement: static studio render that swaps with the metal
-      <img
-        key={src}
-        src={src}
-        alt={p.alt}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        onError={() => setFailed((f) => [...f, src])}
-        className={`animate-fade-in absolute inset-0 h-full w-full object-cover ${className}`}
-      />
-    );
-  }
+  const m = metal ?? p.defaultMetal;
+  const c = colour ?? p.colours?.[0];
+  // Fall back gracefully if a shape or metal has not been rendered.
+  const candidates = [
+    renderSrc(p.render, m, shape, c),
+    renderSrc(p.render, m, undefined, c),
+    renderSrc(p.render, "14k-white", shape, c),
+    p.image,
+  ];
+  const src = candidates.find((s) => !failed.includes(s)) ?? p.image;
   return (
-    <span
-      className={`absolute bg-champagne ${inset ? "inset-[9%] shadow-[0_18px_40px_-24px_rgba(60,40,20,0.35)]" : "inset-0"}`}
-    >
-      <Photo
-        id={p.photo}
-        alt={p.alt}
-        priority={priority}
-        sizes={sizes}
-        className={className}
-      />
-    </span>
+    // biome-ignore lint/performance/noImgElement: static studio render that swaps with the metal
+    <img
+      key={src}
+      src={src}
+      alt={p.alt}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      onError={() => setFailed((f) => [...f, src])}
+      className={`animate-fade-in absolute inset-0 h-full w-full object-cover ${className}`}
+    />
   );
 }

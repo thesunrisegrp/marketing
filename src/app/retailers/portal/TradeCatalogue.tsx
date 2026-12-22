@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Photo } from "@/components/Photo";
 import { categories } from "@/lib/catalog";
 import { TRADE_SHARE, volumeBreaks } from "@/lib/trade";
 import { usd, useTradeOrder } from "./TradeOrder";
@@ -14,7 +13,7 @@ export type TradeItem = {
   stone: string;
   stoneType: string;
   carat: number;
-  photo: number | string;
+  image: string;
   alt: string;
   moq: number;
   lead: string;
@@ -100,7 +99,13 @@ function Row({ item: i }: { item: TradeItem }) {
   return (
     <li className="grid grid-cols-[88px_1fr] gap-x-5 gap-y-4 py-6 lg:grid-cols-[96px_1.6fr_1.2fr_0.8fr_1fr_auto] lg:items-center">
       <div className="relative aspect-square w-[88px] bg-champagne lg:w-24">
-        <Photo id={i.photo} alt={i.alt} sizes="96px" />
+        {/* biome-ignore lint/performance/noImgElement: static studio render */}
+        <img
+          src={i.image}
+          alt={i.alt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
       <div>
         <p className="font-display text-lg leading-snug">{i.name}</p>

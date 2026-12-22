@@ -3,10 +3,16 @@
 import { Lock, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { metalById, productBySlug, shapeLabel } from "@/lib/catalog";
+import {
+  colourLabel,
+  metalById,
+  priceFor,
+  productBySlug,
+  shapeLabel,
+} from "@/lib/catalog";
 import { currencies } from "@/lib/currency";
 import { site } from "@/lib/site";
-import { Photo } from "./Photo";
+import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
 
 const COUNTRIES = [
@@ -35,7 +41,7 @@ export function BagView() {
       Boolean(l.product),
     );
   const subtotal = lines.reduce(
-    (s, l) => s + (l.product.prices[l.metal] ?? l.product.fromPrice) * l.qty,
+    (s, l) => s + priceFor(l.product, l.metal, l.carat, l.colour) * l.qty,
     0,
   );
   const shippingFree = subtotal >= 500;
@@ -86,7 +92,7 @@ export function BagView() {
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <p className="font-display text-3xl">Your bag is empty</p>
         <p className="mt-2 text-muted">
-          Discover sixty signature designs, or save favourites to your wishlist.
+          Discover our signature designs, or save favourites to your wishlist.
         </p>
         <Link href="/shop" className="btn btn-primary mt-8">
           Shop the collection
@@ -98,7 +104,7 @@ export function BagView() {
   const summary = lines
     .map(
       (l, i) =>
-        `${i + 1}. ${l.product.name} (${l.product.sku}) | ${metalById[l.metal].label}${l.shape ? ` | ${shapeLabel(l.shape)}` : ""}${l.size ? ` | Size ${l.size}` : ""}${l.engraving ? ` | Engraving: "${l.engraving}"` : ""} | Qty ${l.qty} | ${price((l.product.prices[l.metal] ?? 0) * l.qty)}`,
+        `${i + 1}. ${l.product.name} (${l.product.sku}) | ${metalById[l.metal].label}${l.shape ? ` | ${shapeLabel(l.shape)}` : ""}${l.carat ? ` | ${l.carat} ct` : ""}${l.colour ? ` | ${colourLabel(l.colour)}` : ""}${l.size ? ` | Size ${l.size}` : ""}${l.engraving ? ` | Engraving: "${l.engraving}"` : ""} | Qty ${l.qty} | ${price(priceFor(l.product, l.metal, l.carat, l.colour) * l.qty)}`,
     )
     .join("\n");
 
@@ -118,7 +124,13 @@ export function BagView() {
               href={`/product/${l.product.slug}?metal=${l.metal}`}
               className="relative aspect-square w-24 shrink-0 overflow-hidden bg-champagne sm:w-32"
             >
-              <Photo id={l.product.photo} alt={l.product.alt} sizes="128px" />
+              <ProductImage
+                product={l.product}
+                metal={l.metal}
+                shape={l.shape}
+                colour={l.colour}
+                inset={false}
+              />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex justify-between gap-3">
@@ -129,12 +141,16 @@ export function BagView() {
                   {l.product.name}
                 </Link>
                 <p className="font-semibold">
-                  {price((l.product.prices[l.metal] ?? 0) * l.qty)}
+                  {price(
+                    priceFor(l.product, l.metal, l.carat, l.colour) * l.qty,
+                  )}
                 </p>
               </div>
               <p className="mt-1 text-sm text-muted">
                 {metalById[l.metal].label}
                 {l.shape && ` · ${shapeLabel(l.shape)}`}
+                {l.carat && ` · ${l.carat} ct`}
+                {l.colour && ` · ${colourLabel(l.colour)}`}
                 {l.size && ` · Size ${l.size}`}
                 {l.engraving && ` · “${l.engraving}”`}
               </p>
