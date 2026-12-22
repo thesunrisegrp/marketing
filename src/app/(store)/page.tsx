@@ -157,27 +157,42 @@ const edit: { title: string; href: string; photo: EditorialPhoto }[] = [
   },
 ];
 
-const comparison: [string, string, string][] = [
+const comparison: [string, string, string, string][] = [
   [
     "What it is",
     "Pure carbon crystal, grown in a laboratory over weeks",
     "Pure carbon crystal, formed in the earth over a billion years",
+    "Coloured crystals such as sapphire, ruby and emerald, natural or lab-grown",
   ],
   [
-    "Look and hardness",
-    "Identical: 10 on the Mohs scale, the same fire and sparkle",
-    "Identical: 10 on the Mohs scale, the same fire and sparkle",
+    "Look",
+    "Colourless, with the same fire and sparkle as a natural diamond",
+    "Colourless, with the same fire and sparkle as a lab-grown diamond",
+    "Rich colour: blue, pink, red, green, yellow and more",
   ],
-  ["Certification", "Complimentary certificate", "Complimentary certificate"],
+  [
+    "Hardness",
+    "10 on the Mohs scale, for every day",
+    "10 on the Mohs scale, for every day",
+    "9 for sapphire and ruby, 7.5 to 8 for emerald and aquamarine",
+  ],
+  [
+    "Certification",
+    "Complimentary certificate",
+    "Complimentary certificate",
+    "Complimentary certificate",
+  ],
   [
     "Price",
     "Usually a fraction of a natural diamond of the same size",
     "Higher, reflecting rarity",
+    "Depends on the stone and its colour, often less than a diamond",
   ],
   [
     "Best for",
     "A larger or finer stone for the budget",
     "Heritage, rarity and tradition",
+    "Colour, birthstones and a piece that stands apart",
   ],
 ];
 
@@ -439,37 +454,42 @@ export default function Home() {
       {/* Lab-grown and natural, explained */}
       <section className="mx-auto max-w-5xl px-6 py-20 lg:py-28">
         <div className="text-center">
-          <p className="eyebrow">Our diamonds</p>
+          <p className="eyebrow">Our stones</p>
           <h2 className="mt-4 font-display text-3xl uppercase tracking-[0.08em] lg:text-[2.4rem]">
-            Lab-grown or natural?
+            Lab-grown, natural or gemstone?
           </h2>
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted">
-            Both are real diamonds: the same crystal, the same hardness and the
-            same fire. The difference is where they were formed, and the price.
-            We offer both, always clearly described, so the choice is yours.
+            Lab-grown and natural diamonds are the same crystal with the same
+            hardness and fire; the difference is where they formed, and the
+            price. Gemstones bring colour. We offer all three, always clearly
+            described, so the choice is yours.
           </p>
         </div>
         <div className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
               <tr className="border-b border-ink">
                 <th className="py-4 pr-4 font-normal" />
                 <th className="py-4 pr-4 font-display text-xl font-normal">
                   Lab-grown diamond
                 </th>
-                <th className="py-4 font-display text-xl font-normal">
+                <th className="py-4 pr-4 font-display text-xl font-normal">
                   Natural diamond
+                </th>
+                <th className="py-4 font-display text-xl font-normal">
+                  Gemstone
                 </th>
               </tr>
             </thead>
             <tbody>
-              {comparison.map(([k, lab, nat]) => (
+              {comparison.map(([k, lab, nat, gem]) => (
                 <tr key={k} className="border-b border-line align-top">
                   <th className="label-caps py-4 pr-4 font-normal text-muted">
                     {k}
                   </th>
                   <td className="py-4 pr-4 leading-relaxed">{lab}</td>
-                  <td className="py-4 leading-relaxed">{nat}</td>
+                  <td className="py-4 pr-4 leading-relaxed">{nat}</td>
+                  <td className="py-4 leading-relaxed">{gem}</td>
                 </tr>
               ))}
             </tbody>
@@ -482,8 +502,14 @@ export default function Home() {
           <Link href="/shop?stone=natural-diamond" className="link-cta">
             Shop natural
           </Link>
+          <Link
+            href="/shop?stone=lab-gemstone,natural-gemstone"
+            className="link-cta"
+          >
+            Shop gemstones
+          </Link>
           <Link href="/guide" className="link-cta">
-            Diamond guide
+            Diamond and gemstone guide
           </Link>
         </div>
       </section>

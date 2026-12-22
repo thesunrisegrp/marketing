@@ -63,7 +63,7 @@ const sizes = [
 ];
 
 const toc = [
-  ["#lab-vs-natural", "Lab-grown or natural"],
+  ["#lab-vs-natural", "Lab-grown, natural or gemstone"],
   ["#4cs", "The four Cs"],
   ["#shapes", "Shapes"],
   ["#metals", "Metals & karats"],
@@ -77,21 +77,37 @@ const labNatural = [
     "Origin",
     "Grown above ground by CVD or HPHT in a matter of weeks.",
     "Formed deep in the earth over one to three billion years.",
+    "Mined, or grown in a laboratory with the same chemistry as the natural stone.",
   ],
   [
     "Composition",
     "Pure carbon: chemically, physically and optically diamond.",
     "Pure carbon, with a unique geological history.",
+    "Corundum (sapphire, ruby), beryl (emerald, aquamarine, morganite) and more.",
+  ],
+  [
+    "Colour",
+    "Colourless, or fancy pink, yellow and blue.",
+    "Colourless, with fancy colours rare and prized.",
+    "Colour is the point: blue, pink, red, green, violet and yellow.",
+  ],
+  [
+    "Hardness",
+    "10 on the Mohs scale.",
+    "10 on the Mohs scale.",
+    "9 for sapphire and ruby; 7.5 to 8 for emerald and aquamarine.",
   ],
   [
     "Price",
     "Typically 60–85% less than a natural stone of the same quality.",
     "Priced for rarity; holds its value better over time.",
+    "Set by species, colour and origin; often less than a diamond.",
   ],
   [
     "Grading",
     "Complimentary certificate with every order.",
     "Complimentary certificate with every order; Kimberley Process compliant.",
+    "Complimentary certificate with every order; treatments disclosed in full.",
   ],
 ];
 
@@ -232,14 +248,19 @@ export default function GuidePage() {
         </nav>
 
         <div className="min-w-0 space-y-28">
-          <Chapter id="lab-vs-natural" n="01" title="Lab-grown or natural?">
+          <Chapter
+            id="lab-vs-natural"
+            n="01"
+            title="Lab-grown, natural or gemstone?"
+          >
             <p className="max-w-2xl leading-[1.85] text-muted">
-              Both are real diamonds. The difference is their origin, their
-              rarity and their price. We offer both, and every stone is clearly
-              disclosed.
+              Lab-grown and natural diamonds are both real diamonds; the
+              difference is their origin, their rarity and their price.
+              Gemstones bring colour. We offer all three, and every stone is
+              clearly disclosed.
             </p>
             <div className="mt-10 overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-[0.95rem]">
+              <table className="w-full min-w-[760px] text-left text-[0.95rem]">
                 <thead>
                   <tr className="border-b border-ink">
                     <th className="w-1/4 py-4 font-normal" />
@@ -249,16 +270,20 @@ export default function GuidePage() {
                     <th className="py-4 font-display text-xl font-normal">
                       Natural
                     </th>
+                    <th className="py-4 font-display text-xl font-normal">
+                      Gemstone
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
-                  {labNatural.map(([k, a, b]) => (
+                  {labNatural.map(([k, a, b, c]) => (
                     <tr key={k}>
                       <td className="py-5 pr-4 text-[0.68rem] uppercase tracking-[0.2em] text-muted">
                         {k}
                       </td>
                       <td className="py-5 pr-6 text-muted">{a}</td>
-                      <td className="py-5 text-muted">{b}</td>
+                      <td className="py-5 pr-6 text-muted">{b}</td>
+                      <td className="py-5 text-muted">{c}</td>
                     </tr>
                   ))}
                 </tbody>
