@@ -4,19 +4,23 @@
  *   REVIEW_PASSWORD="four random words" bun scripts/review-copy/lock.ts \
  *     <exported folder> <new folder> </path/on/the/host/>
  *
- * Every file is encrypted with a key of its own copy (AES-256), and that key is
- * sealed with the password (PBKDF2 with 600,000 rounds). The host therefore
- * stores nothing that can be read: neither pages, nor pictures, nor names.
- * gate.html asks for the password and sw.js decrypts on the visitor's device.
+ * Every file is encrypted with a key that comes from the password (AES-256,
+ * PBKDF2 with 600,000 rounds). The host therefore stores nothing that can be
+ * read: neither pages, nor pictures, nor names. gate.html asks for the password
+ * and copy.js decrypts on the visitor's device, for the worker (sw.js) or, in a
+ * browser without workers, for the page itself (shell.js).
+ *
+ * A file that has not changed is encrypted to the same file under the same name,
+ * so an update of a copy uploads only what is new.
  */
 import {
   createCipheriv,
   createHash,
+  createHmac,
   pbkdf2Sync,
   randomBytes,
 } from "node:crypto";
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -70,37 +74,41 @@ function seal(key: Buffer, data: Buffer) {
   ]);
 }
 
-/** Encrypts file number n. The number is the nonce, so none is used twice. */
-function encrypt(key: Buffer, n: number, data: Buffer) {
+/** Encrypts a file. Its name is the nonce, so other contents get another. */
+function encrypt(key: Buffer, name: string, data: Buffer) {
   const counter = Buffer.alloc(16);
-  counter.writeUInt32BE(n, 4);
+  counter.writeBigUInt64BE(BigInt(name));
   const box = createCipheriv("aes-256-ctr", key, counter);
   return Buffer.concat([box.update(data), box.final()]);
 }
 
-const key = randomBytes(32);
+const secret = (key: Buffer, data: string | Buffer) =>
+  createHmac("sha256", key).update(data).digest();
+
 // Each copy has a random folder of its own, so its address serves as the salt.
 // An update in the same folder then opens without a second password.
 const salt = createHash("sha256").update(root).digest();
 const pass = pbkdf2Sync(password, salt, ROUNDS, 32, "sha256");
+const key = secret(pass, "files");
+const names = secret(pass, "names");
 
 mkdirSync(join(to, "f"), { recursive: true });
-const files: Record<string, [n: number, size: number, zipped: 0 | 1]> = {};
-let n = 0;
+const files: Record<string, [name: string, size: number, zipped: 0 | 1]> = {};
 let total = 0;
 for (const name of readdirSync(from, { recursive: true }) as string[]) {
   const path = join(from, name);
   if (name === ".nojekyll" || statSync(path).isDirectory()) continue;
   const data = readFileSync(path);
   const zipped = TEXT.has(extname(name));
-  const locked = encrypt(key, ++n, zipped ? gzipSync(data) : data);
-  writeFileSync(join(to, "f", `${n}.bin`), locked);
+  const packed = zipped ? gzipSync(data) : data;
+  const as = `0x${secret(names, packed).toString("hex", 0, 8)}`;
+  writeFileSync(join(to, "f", `${as}.bin`), encrypt(key, as, packed));
   files[relative(from, path).split(sep).join("/")] = [
-    n,
+    as,
     data.length,
     zipped ? 1 : 0,
   ];
-  total += locked.length;
+  total += packed.length;
 }
 if (!files["index.html"] || !files["404.html"]) {
   console.error(
@@ -120,20 +128,26 @@ writeFileSync(
     key: seal(pass, key).toString("base64"),
   }),
 );
-// Under a new address, a browser that has the old worker takes the new one.
-const worker = join(import.meta.dirname, "sw.js");
+
+// Under a new address, a browser that has an older worker takes the new one.
+const parts = ["sw.js", "copy.js", "shell.js"].map(
+  (part) => [part, readFileSync(join(import.meta.dirname, part))] as const,
+);
 const version = createHash("sha256")
-  .update(readFileSync(worker))
+  .update(Buffer.concat(parts.map(([, code]) => code)))
   .digest("hex")
   .slice(0, 12);
-const gate = readFileSync(
-  join(import.meta.dirname, "gate.html"),
-  "utf8",
-).replace(
-  "<html ",
-  `<html data-root="${root}" data-worker="sw.js?v=${version}" `,
-);
+for (const [part, code] of parts)
+  writeFileSync(join(to, part === "sw.js" ? "" : "f", part), code);
+const gate = readFileSync(join(import.meta.dirname, "gate.html"), "utf8");
 for (const place of ["", "f"])
-  writeFileSync(join(to, place, "index.html"), gate);
-copyFileSync(worker, join(to, "sw.js"));
-console.log(`${n} files locked, ${Math.round(total / 1e6)} MB`);
+  writeFileSync(
+    join(to, place, "index.html"),
+    gate.replace(
+      "<html ",
+      `<html data-root="${root}" data-version="${version}" `,
+    ),
+  );
+console.log(
+  `${Object.keys(files).length} files locked, ${Math.round(total / 1e6)} MB`,
+);

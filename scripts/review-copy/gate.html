@@ -48,7 +48,7 @@ button:focus-visible { outline: 2px solid #cdbca6; outline-offset: 3px; }
 (() => {
   const at = (id) => document.getElementById(id);
   const say = (text) => { at("say").textContent = text; };
-  const { root: home, worker: script } = document.documentElement.dataset;
+  const { root: home, version } = document.documentElement.dataset;
   // The gate also stands at "f/", where no worker is in between. A link to it
   // works even for a visitor whose browser still has an older worker.
   const own = location.pathname.startsWith(home + "f/");
@@ -62,33 +62,109 @@ button:focus-visible { outline: 2px solid #cdbca6; outline-offset: 3px; }
   const given = hash.startsWith("/") ? "" : hash;
   if (given) history.replaceState(null, "", location.pathname + location.search);
 
-  if (!("serviceWorker" in navigator && "DecompressionStream" in window && window.crypto?.subtle)) {
-    say("This browser cannot open the preview. Please open the link in an up-to-date Safari or Chrome.");
+  if (!("DecompressionStream" in window && window.crypto?.subtle)) {
+    say("This browser is too old to open the preview. Please use an up-to-date Safari or Chrome.");
     return;
   }
 
-  // The worker (sw.js) opens the files. It has the last word on whether the
-  // copy is open, so nobody is sent on to a page that it cannot show.
-  const worker = navigator.serviceWorker
-    .register(home + script, { scope: home, updateViaCache: "none" })
-    .then(async (all) => {
-      // It may have to take the place of an older worker first.
-      for (let n = 0; !all.active?.scriptURL.endsWith(script); n++) {
-        if (n === 200) throw new Error((all.installing ?? all.waiting ?? all.active)?.state);
-        await new Promise((next) => setTimeout(next, 50));
-      }
-      return all.active;
-    });
-  worker.catch(() => {});
-  const ask = (pass) => new Promise((resolve, reject) => {
+  // What this browser remembers of the copy: the key, so that the password is
+  // asked for once, and in this tab how the copy was opened.
+  const note = (area, name, value) => {
+    try {
+      const store = window[area];
+      if (value === null) store.removeItem(home + name);
+      else if (value !== undefined) store.setItem(home + name, value);
+      return store.getItem(home + name);
+    } catch {}
+  };
+
+  /* ------------------------------------------------------- the password */
+
+  const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  const text = (data) => btoa(String.fromCharCode(...new Uint8Array(data)));
+  const lock = async () => (await fetch(home + "meta.json", { cache: "no-cache" })).json();
+  const made = async (typed, meta) => {
+    const words = await crypto.subtle.importKey("raw", new TextEncoder().encode(typed), "PBKDF2", false, ["deriveBits"]);
+    return crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: bytes(meta.salt), iterations: meta.rounds }, words, 256,
+    );
+  };
+  const fits = async (pass, meta) => {
+    const key = await crypto.subtle.importKey("raw", pass, "AES-GCM", false, ["decrypt"]);
+    const box = bytes(meta.key);
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: box.subarray(0, 12) }, key, box.subarray(12)).then(() => true, () => false);
+  };
+
+  /* ------------------------------------------------------------- the way in */
+
+  /** Hands the key to the worker (sw.js), which says when the copy is open. */
+  const worker = async (pass) => {
+    const script = `${home}sw.js?v=${version}`;
+    const all = await navigator.serviceWorker.register(script, { scope: home, updateViaCache: "none" });
+    // It may have to take the place of an older worker first.
+    for (let n = 0; n < 160 && !all.active?.scriptURL.endsWith(script); n++)
+      await new Promise((next) => setTimeout(next, 50));
     const { port1, port2 } = new MessageChannel();
-    port1.onmessage = (event) => resolve(event.data);
-    worker.then((active) => active.postMessage({ pass }, [port2])).catch(reject);
-    setTimeout(() => reject(new Error("no answer")), 12000);
+    all.active.postMessage({ pass }, [port2]);
+    const { open, error } = await new Promise((resolve) => {
+      port1.onmessage = (event) => resolve(event.data);
+    });
+    if (!open) throw new Error(error ?? "locked");
+  };
+  const script = (name) => new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = `${home}f/${name}?v=${version}`;
+    el.onload = resolve;
+    el.onerror = () => reject(new Error(name));
+    document.head.append(el);
   });
-  const enter = () => {
-    if (target === here && !own) location.reload();
-    else location.replace(target);
+
+  const enter = async (pass) => {
+    // A worker that let the visitor in a moment ago, yet the gate is back: this
+    // browser does not let it do its part.
+    if (Date.now() - Number(note("sessionStorage", "in")) < 20000) note("sessionStorage", "alone", "1");
+    if ("serviceWorker" in navigator && !note("sessionStorage", "alone")) {
+      const late = new Promise((_, reject) => setTimeout(() => reject(new Error("no answer")), 8000));
+      const open = await Promise.race([worker(pass), late]).then(() => true, () => false);
+      if (open) {
+        note("sessionStorage", "in", String(Date.now()));
+        if (target === here && !own) location.reload();
+        else location.replace(target);
+        return;
+      }
+      note("sessionStorage", "alone", "1");
+    }
+    // Without a worker, the page opens the files by itself.
+    await script("copy.js");
+    await script("shell.js");
+    await shell(pass, target);
+  };
+
+  const failed = (error) => {
+    say("The preview could not be opened. Please check your connection and try again, or open the link in Safari or Chrome.");
+    at("why").textContent = `${error?.message ?? error} · ${navigator.userAgent}`;
+  };
+  const open = async (typed) => {
+    // "Velvet Harbor", "velvet harbor" and "velvet-harbor" are the same.
+    const words = typed.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!words) return;
+    at("enter").disabled = true;
+    say("Opening…");
+    at("why").textContent = "";
+    try {
+      const meta = await lock();
+      const pass = await made(words, meta);
+      if (await fits(pass, meta)) {
+        note("localStorage", "key", text(pass));
+        await enter(pass);
+        return;
+      }
+      say("That password does not match. Please check it and try again.");
+      at("pass").select();
+    } catch (error) {
+      failed(error);
+    }
+    at("enter").disabled = false;
   };
 
   at("show").onclick = () => {
@@ -98,78 +174,31 @@ button:focus-visible { outline: 2px solid #cdbca6; outline-offset: 3px; }
     at("show").setAttribute("aria-pressed", String(hidden));
     at("pass").focus();
   };
-
-  const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-  /** The key made from the password, or nothing if it is not the right one. */
-  const made = async (typed) => {
-    const meta = await (await fetch(home + "meta.json", { cache: "no-cache" })).json();
-    const words = await crypto.subtle.importKey("raw", new TextEncoder().encode(typed), "PBKDF2", false, ["deriveBits"]);
-    const pass = await crypto.subtle.deriveBits(
-      { name: "PBKDF2", hash: "SHA-256", salt: bytes(meta.salt), iterations: meta.rounds }, words, 256,
-    );
-    const key = await crypto.subtle.importKey("raw", pass, "AES-GCM", false, ["decrypt"]);
-    const box = bytes(meta.key);
-    return crypto.subtle.decrypt({ name: "AES-GCM", iv: box.subarray(0, 12) }, key, box.subarray(12)).then(() => pass, () => {});
-  };
-
-  const open = async (text) => {
-    // "Velvet Harbor", "velvet harbor" and "velvet-harbor" are the same.
-    const typed = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (!typed) return;
-    at("enter").disabled = true;
-    say("Opening…");
-    let step = "password";
-    try {
-      const pass = await made(typed);
-      if (!pass) {
-        say("That password does not match. Please check it and try again.");
-        at("pass").select();
-        return;
-      }
-      step = "worker";
-      const answer = await ask(pass);
-      if (answer.open) return enter();
-      throw new Error(answer.error);
-    } catch (error) {
-      say(
-        step === "password"
-          ? "The preview could not be opened. Please check your connection and try again."
-          : "The password is right, but this browser did not open the preview. Please open the link in Safari or Chrome, not in a private window.",
-      );
-      at("why").textContent = `${step}: ${error?.message ?? error} · ${navigator.userAgent}`;
-    } finally {
-      at("enter").disabled = false;
-    }
-  };
   at("gate").onsubmit = (event) => {
     event.preventDefault();
     open(at("pass").value);
   };
-
-  const show = () => {
-    if (!at("gate").hidden) return;
+  const ask = () => {
     at("gate").hidden = false;
     at("pass").focus();
   };
+
+  const known = note("localStorage", "key");
   if (given) {
-    show();
+    ask();
     at("pass").value = given;
     open(given);
-    return;
-  }
-  // A worker that is open already can take the visitor in, but not twice in a
-  // row: then the browser does not let it do its part.
-  const last = Number(sessionStorage.getItem("entered"));
-  if (Date.now() - last < 20000) return show();
-  const late = setTimeout(show, 1500);
-  ask()
-    .then((answer) => {
-      if (!answer.open) return show();
-      sessionStorage.setItem("entered", String(Date.now()));
-      enter();
-    })
-    .catch(show)
-    .finally(() => clearTimeout(late));
+  } else if (known) {
+    (async () => {
+      const pass = bytes(known).buffer;
+      if (await fits(pass, await lock())) return enter(pass);
+      note("localStorage", "key", null);
+      ask();
+    })().catch((error) => {
+      ask();
+      failed(error);
+    });
+  } else ask();
 })();
 </script>
 </body>

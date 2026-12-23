@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -465,9 +466,9 @@ function Shelf({
                 >
                   Clear filters
                 </button>
-                <a href="/bespoke" className="btn btn-primary">
+                <Link href="/bespoke" className="btn btn-primary">
                   Design it with us
-                </a>
+                </Link>
               </div>
             </div>
           ) : (
