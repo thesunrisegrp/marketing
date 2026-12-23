@@ -48,7 +48,10 @@ export function Design({
         />
       </div>
       <p className="mt-4 font-display text-xl leading-snug">{i.name}</p>
-      <p className="mt-1 text-sm text-muted">{i.sku}</p>
+      <p className="mt-1 text-sm text-muted">
+        {i.sku}
+        {i.closure && ` · ${i.closure}`}
+      </p>
       <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
         <select
           value={metal}

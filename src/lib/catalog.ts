@@ -1,4 +1,5 @@
 import { asset } from "./asset";
+import { type Closure, closureOf, closures } from "./closures";
 import { designs } from "./designs";
 import { newDesigns } from "./designs-new";
 import {
@@ -407,6 +408,8 @@ export type Product = {
   drawn: string[];
   /** Other colored stones set in the same piece, beside the chosen one. */
   beside: string[];
+  /** How it closes, for earrings. */
+  closure?: Closure;
   /** False: price on request. */
   priced: boolean;
   /** Carat weight of the default variant, where weights are listed. */
@@ -519,7 +522,8 @@ const CRAFT: Record<string, string> = {
     "Colored stones and diamonds take turns in a row of five, each held in fine prongs.",
   "seven-stone-color":
     "Colored stones and diamonds take turns in a row of seven, each held in fine prongs.",
-  studs: "Four-prong studs that hold the stone high, with secure screw backs.",
+  studs:
+    "Four prongs hold each stone high, so the light reaches it from every side.",
   "halo-studs": "Each stud frames its center stone in a halo of diamonds.",
   "cluster-studs": "Small stones gathered into a flower-like cluster.",
   illusion:
@@ -588,7 +592,7 @@ const BESTSELLERS = new Set([
   "Inside-Out Hoops",
 ]);
 
-/** Our delivery guarantee: days from order to door, for every design. */
+/** Our delivery target: days from payment to door, for every design. */
 export const DELIVERY_DAYS = 15;
 
 const ctw = (n: number) => `${n % 1 === 0 ? n.toFixed(0) : String(n)} ct`;
@@ -698,14 +702,19 @@ function buildCatalog(): Product[] {
     const shapeNames = known.map((s) => shapeLabel(s).toLowerCase());
     const craft = d.craft ?? CRAFT[d.kind] ?? "";
     const pair = d.category === "earrings";
+    const closure = pair ? closures[d.closure ?? closureOf[d.kind]] : undefined;
+    if (pair && !closure) throw new Error(`No closure for ${name}`);
 
     const description = [
       `${name} ${pair ? "belong" : "belongs"} to our ${col.name} collection (${col.meaning}).`,
       craft,
       `Choose ${pair ? "them" : "it"} in a natural or lab-grown diamond, or in any of ${stones.filter((s) => !isPlainDiamond(s)).length} other stones that suit the design${known.length > 1 ? `, in ${orList(shapeNames)} cut` : ""}.`,
-      `Each stone is set by hand in our workshop, then the ${pair ? "pair" : "piece"} is polished and inspected by hand.`,
-      `Crafted to order in 10KT, 14KT or 18KT yellow, rose or white gold, 950 platinum or 925 sterling silver, and delivered within ${DELIVERY_DAYS} days, with a complimentary certificate.`,
-    ].join(" ");
+      closure?.sentence,
+      `Each stone is set by hand in our own workshop, and the ${pair ? "pair" : "piece"} is polished and inspected before it leaves.`,
+      `Made to order in 10KT, 14KT or 18KT yellow, rose or white gold, 950 platinum or 925 sterling silver, in about ${DELIVERY_DAYS} days, with a complimentary certificate.`,
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     const tags = [
       cat.label,
@@ -743,6 +752,7 @@ function buildCatalog(): Product[] {
       stone,
       drawn,
       beside: d.beside ?? [],
+      closure,
       priced,
       carat: first?.carat,
       variants,
@@ -971,7 +981,7 @@ export function specsFor(p: Product, c: Choice): [string, string][] {
       !c.carat
         ? "Chosen with you, to suit your size and budget"
         : listed
-          ? ctw(c.carat)
+          ? `${ctw(c.carat)}, approximate. Your certificate states the exact weight`
           : isPlainDiamond(c.stone)
             ? `About ${ctw(c.carat)}, confirmed with your price`
             : `The size of ${ctw(c.carat)} in diamond; its own weight is confirmed with your price`,
@@ -986,7 +996,12 @@ export function specsFor(p: Product, c: Choice): [string, string][] {
           ? "95% pure platinum"
           : "92.5% pure silver",
     ],
+    [
+      "Finish",
+      metal.family === "white" && "Rhodium plated, for a bright white color",
+    ],
     ["Ring size", p.category === "rings" && (c.size || "Your choice")],
+    [p.closure?.title ?? "", p.closure?.label],
     ["Engraving", c.engraving && `“${c.engraving}”`],
     [
       "Chain",

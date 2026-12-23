@@ -1,4 +1,5 @@
 import type { CategoryId, ShapeId, TypeId } from "./catalog";
+import type { ClosureId } from "./closures";
 
 /**
  * The launch catalog (December 2026): every design the directors chose,
@@ -35,6 +36,8 @@ export type Design = {
   collection: string;
   /** One line on how the piece is made (or CRAFT in catalog.ts, by kind). */
   craft?: string;
+  /** How an earring closes (or closureOf in closures.ts, by kind). */
+  closure?: ClosureId;
   /** Carat weights with their prices. None: price on request. */
   variants: DesignVariant[];
 };

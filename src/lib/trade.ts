@@ -42,7 +42,7 @@ export function moq(p: Product) {
   return 3;
 }
 
-export const leadTime = `Crafted to order · ${DELIVERY_DAYS} days`;
+export const leadTime = `Made to order · about ${DELIVERY_DAYS} days`;
 
 /** A design as a signed-in retailer sees it. */
 export type TradeItem = {
@@ -53,6 +53,8 @@ export type TradeItem = {
   collectionSlug: string;
   image: string;
   alt: string;
+  /** How a pair of earrings closes, e.g. "Screw backs". */
+  closure?: string;
   moq: number;
   /** The metal and stone it is first shown in, and all its stones. */
   metal: MetalId;
@@ -78,6 +80,7 @@ export const tradeItems = (
     collectionSlug: p.collectionSlug,
     image: renderSrc(p.render, p.defaultMetal, undefined, p.stone),
     alt: p.alt,
+    closure: p.closure?.label,
     moq: moq(p),
     metal: p.defaultMetal,
     stone: p.stone,

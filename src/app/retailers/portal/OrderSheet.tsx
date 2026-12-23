@@ -37,6 +37,7 @@ export function OrderSheet({
       metalById[l.metal].label,
       gemById[l.stone].label,
       caratText(l.carat),
+      l.item.closure ?? "",
     ].filter(Boolean),
     total: l.unit === null ? null : l.unit * l.qty,
   }));
@@ -44,7 +45,7 @@ export function OrderSheet({
   const quoted = rows.filter((r) => r.total === null).length;
 
   const csv = [
-    "SKU,Design,Metal,Stone,Size (ct),Pieces,Per piece USD,Total USD",
+    "SKU,Design,Metal,Stone,Size (ct),Closure,Pieces,Per piece USD,Total USD",
     ...rows.map((r) =>
       [
         r.item.sku,
@@ -52,12 +53,13 @@ export function OrderSheet({
         `"${metalById[r.metal].label}"`,
         `"${gemById[r.stone].label}"`,
         r.carat ?? "",
+        r.item.closure ?? "",
         r.qty,
         r.unit ?? "on request",
         r.total ?? "on request",
       ].join(","),
     ),
-    `,,,,,${pieces},,${total || "on request"}`,
+    `,,,,,,${pieces},,${total || "on request"}`,
   ].join("\n");
 
   const text = [
