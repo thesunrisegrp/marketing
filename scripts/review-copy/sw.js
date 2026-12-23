@@ -2,7 +2,7 @@
  * Opens the locked review copy. Every file on the server is encrypted; this
  * worker fetches it, decrypts it on the visitor's own device and hands it to
  * the page. The key comes from the password typed on the gate page
- * (gate.html), which stores it in the browser.
+ * (gate.html), and this worker keeps it in the browser.
  */
 const ROOT = new URL(self.registration.scope).pathname;
 /** How often to ask whether the copy has changed or has been taken down. */
@@ -45,24 +45,51 @@ self.addEventListener("fetch", (event) => {
 
 /* ------------------------------------------------------------- the key */
 
-/** What the gate page stored: the key made from the password. */
-function stored(clear) {
-  return new Promise((resolve, reject) => {
-    const open = indexedDB.open(`review ${ROOT}`, 1);
-    open.onupgradeneeded = () => open.result.createObjectStore("keys");
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => {
-      const db = open.result;
-      const tx = db.transaction("keys", clear ? "readwrite" : "readonly");
-      const store = tx.objectStore("keys");
-      const ask = clear ? store.clear() : store.get("pass");
-      tx.oncomplete = () => {
-        db.close();
-        resolve(clear ? undefined : ask.result);
-      };
-      tx.onerror = () => reject(tx.error);
-    };
-  });
+/**
+ * The gate page hands over the key made from the password, or asks with none
+ * whether the copy is open, and hears the answer.
+ */
+self.addEventListener("message", (event) => {
+  const { pass } = event.data;
+  event.waitUntil(
+    (pass ? keep(pass) : Promise.resolve())
+      .then(() => unlocked(true))
+      .then(
+        (open) => ({ open: Boolean(open) }),
+        (error) => ({ open: false, error: String(error) }),
+      )
+      .then((answer) => event.ports[0].postMessage(answer)),
+  );
+});
+
+// The key is kept as plain bytes. Safari before version 18 cannot read a
+// CryptoKey in a service worker, and the copy then never opened there.
+const shelf = () => caches.open(`review ${ROOT}`);
+/** For a browser that refuses to store it: good for as long as we run. */
+let held;
+
+async function keep(pass) {
+  held = pass;
+  book = undefined;
+  try {
+    await (await shelf()).put(`${ROOT}key`, new Response(pass));
+  } catch {}
+}
+
+async function forget() {
+  held = undefined;
+  book = undefined;
+  try {
+    await (await shelf()).delete(`${ROOT}key`);
+  } catch {}
+}
+
+async function kept() {
+  if (held) return held;
+  try {
+    held = await (await (await shelf()).match(`${ROOT}key`))?.arrayBuffer();
+  } catch {}
+  return held;
 }
 
 const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
@@ -88,20 +115,15 @@ function unlocked(page) {
 }
 
 async function load() {
-  const pass = await stored();
-  if (!pass) {
-    book = undefined;
-    return;
-  }
+  const pass = await kept();
+  if (!pass) return;
   let meta;
   let sealed;
   try {
     const answer = await fetch(`${ROOT}meta.json`, { cache: "no-cache" });
     if (answer.status === 404) {
       // The copy has been taken down.
-      await stored(true);
-      book = undefined;
-      return;
+      return forget();
     }
     meta = await answer.json();
     if (book?.version === meta.version) {
@@ -115,23 +137,20 @@ async function load() {
     if (book) return book;
     throw error;
   }
-  try {
-    const raw = await unseal(pass, bytes(meta.key));
-    const use = (name) =>
-      crypto.subtle.importKey("raw", raw, name, false, ["decrypt"]);
-    const list = await unseal(await use("AES-GCM"), sealed);
-    book = {
-      version: meta.version,
-      key: await use("AES-CTR"),
-      files: await new Response(unzipped(new Response(list).body)).json(),
-      checked: Date.now(),
-    };
-    return book;
-  } catch {
-    // The password has changed.
-    await stored(true);
-    book = undefined;
-  }
+  const use = (raw, name) =>
+    crypto.subtle.importKey("raw", raw, name, false, ["decrypt"]);
+  const lock = await use(pass, "AES-GCM");
+  const raw = await unseal(lock, bytes(meta.key)).catch(() => {});
+  // The password has changed.
+  if (!raw) return forget();
+  const list = await unseal(await use(raw, "AES-GCM"), sealed);
+  book = {
+    version: meta.version,
+    key: await use(raw, "AES-CTR"),
+    files: await new Response(unzipped(new Response(list).body)).json(),
+    checked: Date.now(),
+  };
+  return book;
 }
 
 /* ----------------------------------------------------------- the files */
@@ -184,7 +203,9 @@ async function serve(request, url, asked) {
   const page = request.mode === "navigate";
   const open = await unlocked(page);
   if (!open)
-    return page ? fetch(ROOT) : new Response("Locked", { status: 403 });
+    return page
+      ? fetch(ROOT, { cache: "no-cache" })
+      : new Response("Locked", { status: 403 });
 
   let path = asked === "" || asked.endsWith("/") ? `${asked}index.html` : asked;
   if (page && !open.files[path] && open.files[`${path}/index.html`])

@@ -26,6 +26,7 @@ button { cursor: pointer; font: inherit; }
 .enter:disabled { opacity: 0.6; cursor: wait; }
 button:focus-visible { outline: 2px solid #cdbca6; outline-offset: 3px; }
 #say { min-height: 52px; margin-top: 20px; font-size: 14px; color: #f0d9c4; text-align: center; }
+#why { margin-top: 12px; font-size: 11px; line-height: 1.5; color: rgba(255, 255, 255, 0.55); overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -41,28 +42,52 @@ button:focus-visible { outline: 2px solid #cdbca6; outline-offset: 3px; }
 <button class="enter" id="enter">Enter</button>
 </form>
 <p id="say" role="status"><noscript>Please turn on JavaScript to open this preview.</noscript></p>
+<p id="why"></p>
 </main>
 <script>
 (() => {
   const at = (id) => document.getElementById(id);
   const say = (text) => { at("say").textContent = text; };
+  const { root: home, worker: script } = document.documentElement.dataset;
+  // The gate also stands at "f/", where no worker is in between. A link to it
+  // works even for a visitor whose browser still has an older worker.
+  const own = location.pathname.startsWith(home + "f/");
+  const here = own ? home : location.pathname + location.search;
 
-  // The gate is also shown in place of a deeper page, and 404.html sends such
-  // addresses here as "#/the/page/".
-  const home = document.documentElement.dataset.root;
-  const here = location.pathname + location.search;
-  const target = location.hash.startsWith("#/") ? home + location.hash.slice(2) : here;
+  // "#/the/page/" is a deeper page: 404.html sends such addresses here. Any
+  // other "#…" is the password, so that a link can open the copy by itself.
+  // It never reaches the host, and it leaves the address bar at once.
+  const hash = location.hash.slice(1);
+  const target = hash.startsWith("/") ? home + hash.slice(1) : here;
+  const given = hash.startsWith("/") ? "" : hash;
+  if (given) history.replaceState(null, "", location.pathname + location.search);
 
-  if (!("serviceWorker" in navigator && "DecompressionStream" in window && window.crypto?.subtle && window.indexedDB)) {
+  if (!("serviceWorker" in navigator && "DecompressionStream" in window && window.crypto?.subtle)) {
     say("This browser cannot open the preview. Please open the link in an up-to-date Safari or Chrome.");
     return;
   }
-  const worker = navigator.serviceWorker.register(home + "sw.js", { scope: home, updateViaCache: "none" });
+
+  // The worker (sw.js) opens the files. It has the last word on whether the
+  // copy is open, so nobody is sent on to a page that it cannot show.
+  const worker = navigator.serviceWorker
+    .register(home + script, { scope: home, updateViaCache: "none" })
+    .then(async (all) => {
+      // It may have to take the place of an older worker first.
+      for (let n = 0; !all.active?.scriptURL.endsWith(script); n++) {
+        if (n === 200) throw new Error((all.installing ?? all.waiting ?? all.active)?.state);
+        await new Promise((next) => setTimeout(next, 50));
+      }
+      return all.active;
+    });
   worker.catch(() => {});
-  const enter = async () => {
-    await worker;
-    await navigator.serviceWorker.ready;
-    if (target === here) location.reload();
+  const ask = (pass) => new Promise((resolve, reject) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = (event) => resolve(event.data);
+    worker.then((active) => active.postMessage({ pass }, [port2])).catch(reject);
+    setTimeout(() => reject(new Error("no answer")), 12000);
+  });
+  const enter = () => {
+    if (target === here && !own) location.reload();
     else location.replace(target);
   };
 
@@ -75,69 +100,76 @@ button:focus-visible { outline: 2px solid #cdbca6; outline-offset: 3px; }
   };
 
   const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-  // The key stays in this browser, so the password is asked for once.
-  const stored = (pass) => new Promise((resolve, reject) => {
-    const open = indexedDB.open("review " + home, 1);
-    open.onupgradeneeded = () => open.result.createObjectStore("keys");
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => {
-      const tx = open.result.transaction("keys", pass ? "readwrite" : "readonly");
-      const store = tx.objectStore("keys");
-      const ask = pass ? store.put(pass, "pass") : store.get("pass");
-      tx.oncomplete = () => { open.result.close(); resolve(ask.result); };
-      tx.onerror = () => reject(tx.error);
-    };
-  });
-  const lock = async () => (await fetch(home + "meta.json", { cache: "no-cache" })).json();
-  const fits = (pass, meta) => {
+  /** The key made from the password, or nothing if it is not the right one. */
+  const made = async (typed) => {
+    const meta = await (await fetch(home + "meta.json", { cache: "no-cache" })).json();
+    const words = await crypto.subtle.importKey("raw", new TextEncoder().encode(typed), "PBKDF2", false, ["deriveBits"]);
+    const pass = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: bytes(meta.salt), iterations: meta.rounds }, words, 256,
+    );
+    const key = await crypto.subtle.importKey("raw", pass, "AES-GCM", false, ["decrypt"]);
     const box = bytes(meta.key);
-    return crypto.subtle.decrypt({ name: "AES-GCM", iv: box.subarray(0, 12) }, pass, box.subarray(12)).then(() => true, () => false);
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: box.subarray(0, 12) }, key, box.subarray(12)).then(() => pass, () => {});
   };
 
-  at("gate").onsubmit = async (event) => {
-    event.preventDefault();
+  const open = async (text) => {
     // "Velvet Harbor", "velvet harbor" and "velvet-harbor" are the same.
-    const typed = at("pass").value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const typed = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (!typed) return;
     at("enter").disabled = true;
     say("Opening…");
+    let step = "password";
     try {
-      const meta = await lock();
-      const words = await crypto.subtle.importKey("raw", new TextEncoder().encode(typed), "PBKDF2", false, ["deriveKey"]);
-      const pass = await crypto.subtle.deriveKey(
-        { name: "PBKDF2", hash: "SHA-256", salt: bytes(meta.salt), iterations: meta.rounds },
-        words, { name: "AES-GCM", length: 256 }, false, ["decrypt"],
-      );
-      if (!(await fits(pass, meta))) {
+      const pass = await made(typed);
+      if (!pass) {
         say("That password does not match. Please check it and try again.");
-        at("enter").disabled = false;
         at("pass").select();
         return;
       }
-      await stored(pass);
-      await enter();
-    } catch {
-      say("The preview could not be opened. Please check your connection and try again. A private window may not work.");
+      step = "worker";
+      const answer = await ask(pass);
+      if (answer.open) return enter();
+      throw new Error(answer.error);
+    } catch (error) {
+      say(
+        step === "password"
+          ? "The preview could not be opened. Please check your connection and try again."
+          : "The password is right, but this browser did not open the preview. Please open the link in Safari or Chrome, not in a private window.",
+      );
+      at("why").textContent = `${step}: ${error?.message ?? error} · ${navigator.userAgent}`;
+    } finally {
       at("enter").disabled = false;
     }
   };
+  at("gate").onsubmit = (event) => {
+    event.preventDefault();
+    open(at("pass").value);
+  };
 
-  const ask = () => {
+  const show = () => {
+    if (!at("gate").hidden) return;
     at("gate").hidden = false;
     at("pass").focus();
   };
-  // A browser that already has the key can skip the gate, but not twice in a
-  // row: then the worker is not doing its part, and the password is asked for.
+  if (given) {
+    show();
+    at("pass").value = given;
+    open(given);
+    return;
+  }
+  // A worker that is open already can take the visitor in, but not twice in a
+  // row: then the browser does not let it do its part.
   const last = Number(sessionStorage.getItem("entered"));
-  if (Date.now() - last < 20000) ask();
-  else
-    Promise.all([stored(), lock()])
-      .then(async ([pass, meta]) => {
-        if (!pass || !(await fits(pass, meta))) return ask();
-        sessionStorage.setItem("entered", String(Date.now()));
-        await enter();
-      })
-      .catch(ask);
+  if (Date.now() - last < 20000) return show();
+  const late = setTimeout(show, 1500);
+  ask()
+    .then((answer) => {
+      if (!answer.open) return show();
+      sessionStorage.setItem("entered", String(Date.now()));
+      enter();
+    })
+    .catch(show)
+    .finally(() => clearTimeout(late));
 })();
 </script>
 </body>

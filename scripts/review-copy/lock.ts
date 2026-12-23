@@ -120,10 +120,20 @@ writeFileSync(
     key: seal(pass, key).toString("base64"),
   }),
 );
-const gate = readFileSync(join(import.meta.dirname, "gate.html"), "utf8");
-writeFileSync(
-  join(to, "index.html"),
-  gate.replace("<html ", `<html data-root="${root}" `),
+// Under a new address, a browser that has the old worker takes the new one.
+const worker = join(import.meta.dirname, "sw.js");
+const version = createHash("sha256")
+  .update(readFileSync(worker))
+  .digest("hex")
+  .slice(0, 12);
+const gate = readFileSync(
+  join(import.meta.dirname, "gate.html"),
+  "utf8",
+).replace(
+  "<html ",
+  `<html data-root="${root}" data-worker="sw.js?v=${version}" `,
 );
-copyFileSync(join(import.meta.dirname, "sw.js"), join(to, "sw.js"));
+for (const place of ["", "f"])
+  writeFileSync(join(to, place, "index.html"), gate);
+copyFileSync(worker, join(to, "sw.js"));
 console.log(`${n} files locked, ${Math.round(total / 1e6)} MB`);

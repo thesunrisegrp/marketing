@@ -88,6 +88,6 @@ REVIEW_PASSWORD="four random words" \
   scripts/review-copy/build.sh /marketing/p-<random>/ <new folder>
 ```
 
-Put the new folder on the `gh-pages` branch under that name, with `scripts/review-copy/ended.html` as `404.html` and `index.html` beside it. Every file is encrypted before it leaves the computer that builds it; the browser of a visitor who knows the password decrypts them (`gate.html`, `sw.js`). To take the copy down, remove the folder. To update it, build into the same folder name with the same password. Never write the password in this repository, which is public.
+Put the new folder on the `gh-pages` branch under that name, with `scripts/review-copy/ended.html` as `404.html` and `index.html` beside it. Every file is encrypted before it leaves the computer that builds it; the browser of a visitor who knows the password decrypts them (`gate.html`, `sw.js`). A link that ends in `/f/#four-random-words` opens the copy without typing; the part after `#` never reaches the host, but whoever has the link has the password. To take the copy down, remove the folder. To update it, build into the same folder name with the same password. Never write the password in this repository, which is public.
 
 Country detection and AI search need the Vercel version, and the retailer section runs with its example logins.
