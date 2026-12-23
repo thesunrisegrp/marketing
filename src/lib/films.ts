@@ -27,9 +27,12 @@ const homeCredits = [
 ].map((id) => pexels("Ali Usman", id));
 
 export const films = {
-  /** Homepage, first screen: 44 seconds, in a wide and an upright cut. */
-  homeWide: { file: "home-wide", label: homeLabel, credits: homeCredits },
+  /** Homepage, first screen: 44 seconds. One cut for phones, and three that
+      stand side by side on a laptop. */
   homeTall: { file: "home-tall", label: homeLabel, credits: homeCredits },
+  homeLeft: { file: "home-left", label: homeLabel, credits: homeCredits },
+  homeCenter: { file: "home-center", label: homeLabel, credits: homeCredits },
+  homeRight: { file: "home-right", label: homeLabel, credits: homeCredits },
   /** Homepage, insured delivery. */
   delivery: {
     file: "delivery",

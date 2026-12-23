@@ -402,7 +402,7 @@ export default function GemstoneGuide() {
         <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[720px]">
           <Photo
             photo={photos.gemsWorn}
-            position="50% 70%"
+            position="50% 96%"
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
         </div>

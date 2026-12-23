@@ -127,7 +127,7 @@ export function Header() {
           >
             <MessageCircle className="h-3 w-3" aria-hidden /> WhatsApp us
           </a>
-          <p className="hidden flex-1 truncate text-left uppercase sm:block lg:flex-none lg:text-center">
+          <p className="hidden flex-1 truncate text-left uppercase sm:block lg:hidden xl:block xl:flex-none xl:text-center">
             Handcrafted to order, worldwide
           </p>
           <div className="flex items-center gap-5">
@@ -162,7 +162,7 @@ export function Header() {
         onMouseLeave={() => setPanel(null)}
       >
         <div
-          className={`mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 transition-all duration-300 lg:px-10 ${scrolled ? "h-16" : "h-16 lg:h-24"}`}
+          className={`mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 transition-all duration-300 lg:px-10 ${scrolled ? "h-16" : "h-16 lg:h-24 lg:low:h-16"}`}
         >
           <div className="flex items-center gap-1">
             <button

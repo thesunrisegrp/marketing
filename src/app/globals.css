@@ -30,6 +30,21 @@
   --animate-shimmer: shimmer 3.2s linear infinite;
 }
 
+/* Shapes of the window. The homepage film shows three cuts side by side in a
+   wide window, two in a square one and a taller one on a phone, so that no
+   face is ever cropped (HomeFilm.tsx uses the same numbers). */
+@custom-variant trio (@media (min-aspect-ratio: 7/5));
+@custom-variant duo (@media (min-aspect-ratio: 19/20));
+@custom-variant upright (@media (max-aspect-ratio: 7/10));
+/* Where the film's title fits between its two buttons. */
+@custom-variant broad {
+  @media (min-width: 64rem), (min-aspect-ratio: 7 / 5) {
+    @slot;
+  }
+}
+/* A small laptop, where the header gives some of its height to the page. */
+@custom-variant low (@media (max-height: 720px));
+
 @keyframes fade-in {
   from {
     opacity: 0.35;
@@ -372,10 +387,16 @@ body {
   .prose-policy p {
     margin: 0.6rem 0;
   }
-  .prose-policy ul {
-    list-style: disc;
+  .prose-policy ul,
+  .prose-policy ol {
     padding-left: 1.25rem;
     margin: 0.5rem 0 1rem;
+  }
+  .prose-policy ul {
+    list-style: disc;
+  }
+  .prose-policy ol {
+    list-style: decimal;
   }
   .prose-policy li {
     margin: 0.25rem 0;

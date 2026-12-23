@@ -41,25 +41,25 @@ const promises: PromiseItem[] = [
     id: "delivery",
     title: "Insured delivery",
     detail:
-      "Crafted to order and with you within 15 days, anywhere in the world: we guarantee it. Your piece travels in our presentation box, fully insured until you sign for it, and shipping is complimentary on orders above US$500.",
+      "We make your piece when you order it and aim to have it at your door in about 15 days. It travels in our presentation box, fully insured until you sign for it. Shipping is complimentary on orders above US$500, and US import duties are included.",
     href: "/policies/shipping",
-    cta: "Delivery and duties",
+    cta: "Shipping and delivery",
     media: { film: films.delivery },
   },
   {
     id: "returns",
     title: "30-day returns",
     detail:
-      "If it is not quite right, return it within 30 days for a refund or an exchange. Any stone, metal and size you choose on the product page can come back. Bespoke and engraved pieces are made for you alone and cannot be returned.",
+      "If it is not quite right, send it back within 30 days for a full refund or an exchange, in any stone, metal and size from the product page. Within the United States the insured label is on us. Bespoke and engraved pieces are final sale.",
     href: "/policies/returns-and-refunds",
     cta: "Returns and refunds",
     media: { photo: photos.returns },
   },
   {
     id: "warranty",
-    title: "Lifetime warranty",
+    title: "Limited lifetime warranty",
     detail:
-      "Every piece is covered for life against manufacturing defects. If a fault in the metal, the setting or the workmanship ever shows, we repair or replace the piece free of charge.",
+      "Every piece is covered against manufacturing defects for as long as you own it. If a fault in the metal, the setting or the workmanship shows in normal wear, we repair the piece free of charge, or make it again.",
     href: "/policies/warranty-and-care",
     cta: "What the warranty covers",
     media: { photo: photos.warranty },
@@ -221,21 +221,21 @@ export default function Home() {
         }}
       />
 
-      {/* One film of a model wearing the jewelry, 44 seconds long. With the
-          bars above it, it fills the first screen exactly. */}
-      <section className="relative h-[calc(100svh-6.25rem)] min-h-[440px] overflow-hidden bg-ink text-white lg:h-[calc(100svh-181px)] lg:min-h-[480px]">
+      {/* A model wearing the jewelry, 44 seconds long. With the bars above it,
+          the film fills the first screen exactly. */}
+      <section className="relative h-(--film-h) overflow-hidden bg-ink text-white [--film-h:max(100svh-6.25rem,min(28vw,400px))] lg:[--film-h:max(100svh-181px,min(28vw,400px))] lg:low:[--film-h:max(100svh-149px,min(28vw,400px))]">
         <HomeFilm
-          wide={films.homeWide}
           tall={films.homeTall}
+          left={films.homeLeft}
+          center={films.homeCenter}
+          right={films.homeRight}
           music="home-music"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,10,0.66),rgba(12,10,10,0.28)_26%,rgba(12,10,10,0)_52%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden pb-[6.4rem] text-center lg:pb-[6.6rem]">
-          <h1 className="font-display text-[min(8.6vw,7.2rem)] uppercase leading-[1.1]">
+        >
+          <h1 className="font-display text-[8.6vw] uppercase leading-[1.1] broad:text-[min(6vw,10.5svh,8.5rem)]">
             <span className="film-title inline-block">Handcrafted</span>
             <span className="sr-only"> fine jewelry by Aurevane</span>
           </h1>
-        </div>
+        </HomeFilm>
       </section>
 
       {/* Our promises, each said once, with one picture or one film */}

@@ -47,7 +47,7 @@ BODIES = {
     "hand": dict(photo="hands.jpg", flip=True, crop=(761, 1270, 1480), scale=194.6, expo=1.06, key=(-0.42, -0.62, 0.66), shade=0.40, dark=(128, 58, 48), warm=(1.0, 0.99, 0.985)),
     "wrist": dict(photo="wrist.jpg", flip=False, crop=(1194, 0, 1760), scale=88.0, expo=0.80, key=(-0.45, -0.45, 0.77), shade=0.66, warm=(1.0, 0.985, 0.955), grade=((1.14, 1.09, 1.02), 1.0)),
     "ear": dict(photo="ear.jpg", flip=False, crop=(935, 1491, 1950), scale=265.0, expo=0.94, key=(-0.55, -0.62, 0.56), shade=0.44, warm=(1.0, 0.975, 0.93)),
-    "neck": dict(photo="neck.jpg", flip=False, crop=(857, 338, 1732), scale=95.8, expo=0.88, key=(-0.52, -0.60, 0.61), shade=0.62, warm=(1.0, 0.985, 0.96)),
+    "neck": dict(photo="neck.jpg", flip=False, crop=(857, 675.74, 1732), scale=95.8, expo=0.88, key=(-0.52, -0.60, 0.61), shade=0.62, warm=(1.0, 0.985, 0.96)),
     "chest": dict(photo="neck.jpg", flip=False, crop=(1127, 1172, 1154), scale=143.7, expo=0.88, key=(-0.52, -0.60, 0.61), shade=0.62, warm=(1.0, 0.985, 0.96)),
 }
 
@@ -199,7 +199,7 @@ def on_ear(piece, kind):
 
 
 # ------------------------------------------------- necklaces and pendants
-NECK = dict(at=(814, 1365), a=6.80, r=7.6, drop=8.05)
+NECK = dict(at=(814, 1053), a=6.80, r=7.6, drop=8.05)
 CHAIN = [(0.0, 0.0), (1.35, 2.05), (3.20, 4.95), (4.95, 7.70), (6.10, 9.60), (6.62, 10.70)]
 
 
