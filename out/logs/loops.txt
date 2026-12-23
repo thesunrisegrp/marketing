@@ -140,9 +140,9 @@ Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 33
 Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
 Svt[info]: SVT [config]: film grain synth / denoising / level 				: 1 / 0 / 5
 Svt[info]: -------------------------------------------
-look-rings 6763320 99 frames 5.0 seconds 1394 338 kB
+look-rings 6763320 99 frames 5.0 seconds 1496 334 kB
 look-earrings 20594247 276 frames 9.2 seconds 2538 816 kB
-look-necklaces 20594249 210 frames 7.0 seconds 1787 568 kB
+look-necklaces 20594249 210 frames 7.0 seconds 1789 548 kB
 look-bracelets 8183385 195 frames 6.5 seconds 1653 649 kB
 look-pendants 20594253 276 frames 9.2 seconds 2379 673 kB
 bench 6262806 285 frames 11.4 seconds 3120 883 kB
