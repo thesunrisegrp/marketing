@@ -4,7 +4,7 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import type { Film } from "@/lib/films";
-import { FilmSources } from "./LoopFilm";
+import { AV1, FilmSources } from "./LoopFilm";
 
 /** The shapes upright, duo and trio of globals.css, for the choice of films. */
 const PHONE = "(max-aspect-ratio: 7/10)";
@@ -21,6 +21,28 @@ const FILL =
   "absolute inset-0 h-full w-full object-cover object-[50%_20%] upright:object-[50%_10%]";
 const ROUND =
   "flex h-11 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:bg-white hover:text-ink";
+
+/**
+ * True where a chip in the device plays AV1. Software plays it too, but three
+ * films at once are too much for an older laptop.
+ */
+async function chipPlaysAv1() {
+  try {
+    const { powerEfficient } = await navigator.mediaCapabilities.decodingInfo({
+      type: "file",
+      video: {
+        contentType: AV1,
+        width: 1080,
+        height: 1350,
+        bitrate: 1_600_000,
+        framerate: 30,
+      },
+    });
+    return powerEfficient;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The homepage film. Every cut is upright, with the model's whole face in it,
@@ -64,6 +86,7 @@ export function HomeFilm({
   const wanted = useRef(true);
   /** The films this window plays, by place; null before the page is ready. */
   const [cuts, setCuts] = useState<(Film | null)[] | null>(null);
+  const [av1, setAv1] = useState<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
   const [sound, setSound] = useState(false);
   const [inView, setInView] = useState(true);
@@ -83,6 +106,10 @@ export function HomeFilm({
       for (const q of queries) q.removeEventListener("change", pick);
     };
   }, [tall, left, center, right]);
+
+  useEffect(() => {
+    chipPlaysAv1().then(setAv1);
+  }, []);
 
   // The films are in sight while part of them is on a visible page.
   useEffect(() => {
@@ -112,10 +139,10 @@ export function HomeFilm({
   }, []);
 
   useEffect(() => {
-    if (!cuts) return;
+    if (!cuts || av1 === null) return;
     if (!inView) pause();
     else if (wanted.current) play();
-  }, [cuts, inView, play, pause]);
+  }, [cuts, av1, inView, play, pause]);
 
   /** Glides the music to a loudness; at zero it pauses. */
   const glide = useCallback((to: number) => {
@@ -221,10 +248,11 @@ export function HomeFilm({
                   className={FILL}
                 />
               </picture>
-              {cut && (
+              {cut && av1 !== null && (
                 <Cut
                   key={cut.file}
                   film={cut}
+                  av1={av1}
                   hold={(v) => {
                     videos.current[i] = v;
                   }}
@@ -291,11 +319,13 @@ export function HomeFilm({
 /** One film in its panel, above its first picture until it moves. */
 function Cut({
   film,
+  av1,
   hold,
   start,
   lead,
 }: {
   film: Film;
+  av1: boolean;
   hold: (v: HTMLVideoElement | null) => void;
   /** Where the others are by now, for a film that joins them. */
   start: () => number;
@@ -325,7 +355,7 @@ function Cut({
       onPause={() => lead?.setPlaying(false)}
       onTimeUpdate={(e) => lead?.follow(e.currentTarget)}
     >
-      <FilmSources file={film.file} />
+      <FilmSources file={film.file} av1First={av1} />
     </video>
   );
 }

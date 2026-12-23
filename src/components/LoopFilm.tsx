@@ -4,17 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import type { Film } from "@/lib/films";
 
-/** The two files of a film: AV1 where the browser plays it, else H.264. */
-export function FilmSources({ file }: { file: string }) {
-  return (
-    <>
-      <source
-        src={asset(`/film/${file}.av1.mp4`)}
-        type='video/mp4; codecs="av01.0.08M.10"'
-      />
-      <source src={asset(`/film/${file}.mp4`)} type="video/mp4" />
-    </>
-  );
+export const AV1 = 'video/mp4; codecs="av01.0.08M.10"';
+const H264 = 'video/mp4; codecs="avc1.640028"';
+
+/**
+ * The two files of a film. The browser takes the first it can play: AV1,
+ * which is smaller, or H.264, which is lighter on a device without AV1.
+ */
+export function FilmSources({
+  file,
+  av1First = true,
+}: {
+  file: string;
+  av1First?: boolean;
+}) {
+  const files = [
+    { src: `/film/${file}.av1.mp4`, type: AV1 },
+    { src: `/film/${file}.mp4`, type: H264 },
+  ];
+  return (av1First ? files : files.reverse()).map(({ src, type }) => (
+    <source key={type} src={asset(src)} type={type} />
+  ));
 }
 
 /**
