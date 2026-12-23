@@ -192,6 +192,26 @@ def stills():
         cv2.imwrite(f"{OUT}/sheet-{name}.jpg", np.hstack(parts), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
+def rolls():
+    """The whole length of every clip of the home film, a frame each 0.4 s."""
+    os.makedirs("out/rolls", exist_ok=True)
+    for c in dict.fromkeys(s[0] for s in SHOTS):
+        path = f"{CLIPS}/{c}.mp4"
+        w, h, fps, s = probe(path)
+        cells = []
+        step = int(round(fps * 0.4))
+        for k, f in enumerate(frames(path, 0, int(float(s.get("duration", 10)) * fps), w, h)):
+            if k % step:
+                continue
+            im = cv2.resize(f, (250, 250 * h // w), interpolation=cv2.INTER_AREA)
+            cv2.putText(im, f"{k / fps:.1f}", (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+            cells.append(im)
+        while len(cells) % 10:
+            cells.append(np.zeros_like(cells[0]))
+        cv2.imwrite(f"out/rolls/{c}.jpg", np.vstack([np.hstack(cells[k:k + 10]) for k in range(0, len(cells), 10)]), [cv2.IMWRITE_JPEG_QUALITY, 86])
+        print(c, w, h, fps, len(cells))
+
+
 def grabs():
     """Single full-size frames of the clips, for the still pictures."""
     os.makedirs("out/grabs", exist_ok=True)
@@ -361,4 +381,4 @@ if __name__ == "__main__":
     if job.startswith("final"):
         final(job[6:] or None)
     else:
-        {"stills": stills, "grabs": grabs, "looksheets": looksheets, "loops": loops}[job]()
+        {"stills": stills, "rolls": rolls, "grabs": grabs, "looksheets": looksheets, "loops": loops}[job]()

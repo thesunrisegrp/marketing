@@ -55,8 +55,23 @@ fetch_loops() { # the clips of the short loops: id and address
   done < studio/loopclips.txt
 }
 
+near() { # other clips of the same shoot: one picture of each address that exists
+  mkdir -p out/near; : > out/near.csv
+  while read -r from to; do
+    [[ -z "$from" || "$from" == \#* ]] && continue
+    for id in $(seq "$from" "$to"); do
+      u=$(curl -sIL --max-time 25 -o /dev/null -w '%{http_code} %{url_effective}' "https://www.pexels.com/download/video/$id/")
+      [[ "$u" == 200* ]] || { sleep 0.4; continue; }
+      u="${u#200 }"
+      ffmpeg -nostdin -v error -y -ss 3 -i "$u" -frames:v 1 -vf scale=-2:480 -q:v 4 "out/near/$id.jpg" && echo "$id,$u" >> out/near.csv
+      sleep 0.4
+    done
+  done < studio/near.txt
+}
+
 say "== $job"
 case "$job" in
+  near) near ;;
   scout) scout ;;
   photo*) python3 studio/photos.py "$job" 2>&1 | tee -a "$log" ;;
   look*|loop*) fetch_loops; python3 studio/film.py "$job" 2>&1 | tee -a "$log" ;;
