@@ -195,7 +195,8 @@ def stills():
 def rolls():
     """The whole length of every clip of the home film, a frame each 0.4 s."""
     os.makedirs("out/rolls", exist_ok=True)
-    for c in dict.fromkeys(s[0] for s in SHOTS):
+    only = open("studio/rolls.txt").read().split()
+    for c in only or dict.fromkeys(s[0] for s in SHOTS):
         path = f"{CLIPS}/{c}.mp4"
         w, h, fps, s = probe(path)
         cells = []

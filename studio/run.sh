@@ -13,6 +13,7 @@ get() { curl -fsSL --retry 2 --max-time 400 -o "$2" "$1" 2>/dev/null && good "$2
 fetch_film() { # the clips of the home film, at the best size on offer
   while read -r id file; do
     [[ -z "$id" || "$id" == \#* ]] && continue
+    [[ "$job" == rolls ]] && ! grep -q "$id" studio/rolls.txt && continue
     f="/tmp/clips/$id.mp4"; [[ -s "$f" ]] && continue
     code=$(curl -sL -o "$f" --max-time 400 -w '%{http_code} %{size_download} %{url_effective}' "https://www.pexels.com/download/video/$id/")
     if good "$f"; then say "$id original $code"; continue; fi
