@@ -18,7 +18,7 @@ export default function ShopPage() {
       <PageHero
         crumbs={[{ label: "Shop" }]}
         eyebrow="The collection"
-        title="Every piece, made by hand"
+        title="Every piece, made to order"
         photo={photos.shop}
         intro={`${products.length} designs in diamonds and in color, set with the stone you choose, natural or lab-grown. Every piece is handcrafted to order in 10, 14 or 18KT gold, platinum or silver.`}
       />

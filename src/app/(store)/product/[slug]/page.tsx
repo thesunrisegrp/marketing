@@ -26,10 +26,10 @@ export function generateStaticParams() {
 
 /** Countries we deliver to, for shipping and returns structured data. */
 const SHIP_COUNTRIES = ["US", "GB", "CA", "AU", "AE", "IT"];
-/** Days on the road at most, within our delivery guarantee. */
+/** Days on the road at most, within our delivery target. */
 const TRANSIT_DAYS = 5;
-/** Countries with a prepaid return label (see the returns policy). */
-const FREE_RETURN_COUNTRIES = ["US", "GB", "AU", "AE", "IT"];
+/** Shipping is free on orders above this, in US dollars. */
+const FREE_SHIPPING_OVER = 500;
 
 export async function generateMetadata({
   params,
@@ -87,36 +87,40 @@ function offerFor(p: Product, fromPrice: number) {
     itemCondition: "https://schema.org/NewCondition",
     url,
     seller: { "@id": `${site.url}/#organization` },
-    shippingDetails: SHIP_COUNTRIES.map((country) => ({
-      "@type": "OfferShippingDetails",
-      shippingRate: {
-        "@type": "MonetaryAmount",
-        value: 0,
-        currency: "USD",
-      },
-      shippingDestination: {
-        "@type": "DefinedRegion",
-        addressCountry: country,
-      },
-      deliveryTime: {
-        "@type": "ShippingDeliveryTime",
-        handlingTime: {
-          "@type": "QuantitativeValue",
-          minValue: 5,
-          maxValue: DELIVERY_DAYS - TRANSIT_DAYS,
-          unitCode: "DAY",
+    // Below the threshold the cost is quoted, so it is left out here.
+    shippingDetails: (fromPrice > FREE_SHIPPING_OVER ? SHIP_COUNTRIES : []).map(
+      (country) => ({
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: 0,
+          currency: "USD",
         },
-        transitTime: {
-          "@type": "QuantitativeValue",
-          minValue: 2,
-          maxValue: TRANSIT_DAYS,
-          unitCode: "DAY",
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: country,
         },
-      },
-    })),
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 5,
+            maxValue: DELIVERY_DAYS - TRANSIT_DAYS,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 2,
+            maxValue: TRANSIT_DAYS,
+            unitCode: "DAY",
+          },
+        },
+      }),
+    ),
+    // The return label is prepaid in the United States (see the policy).
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy",
-      applicableCountry: FREE_RETURN_COUNTRIES,
+      applicableCountry: "US",
       returnPolicyCategory:
         "https://schema.org/MerchantReturnFiniteReturnWindow",
       merchantReturnDays: 30,
@@ -184,7 +188,16 @@ export default async function ProductPage({
                     {
                       "@type": "PropertyValue",
                       name: "Carat weight",
-                      value: `${p.carat.toFixed(2)} ct`,
+                      value: `About ${p.carat} ct in total`,
+                    },
+                  ]
+                : []),
+              ...(p.closure
+                ? [
+                    {
+                      "@type": "PropertyValue",
+                      name: p.closure.title,
+                      value: p.closure.label,
                     },
                   ]
                 : []),

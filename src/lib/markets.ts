@@ -40,7 +40,7 @@ export const markets: Market[] = [
     countries: ["US"],
     karats: [10, 14, 18],
     priceNote:
-      "In US dollars. Any duty and sales tax are confirmed before you pay.",
+      "In US dollars, with US import duties included. Any sales tax is shown before you pay.",
   },
   {
     id: "uk",
@@ -113,7 +113,7 @@ export const marketById = Object.fromEntries(
   markets.map((m) => [m.id, m]),
 ) as Record<MarketId, Market>;
 
-/** Unknown visitors see the United States, our home. */
+/** Unknown visitors see the United States, the market we make for first. */
 export function marketForCountry(country?: string | null): MarketId {
   if (!country) return "us";
   const c = country.toUpperCase();
@@ -130,7 +130,7 @@ export function metalAllowed(market: Market, metal: MetalId) {
 /** Inside diameter of a US ring size, in mm. */
 export const ringDiameter = (us: string) => 11.63 + 0.8128 * Number(us);
 
-/** US sizes 3 to 13 with their UK and Australian letters and EU (ISO) numbers. */
+/** US sizes 3 to 12 with their UK and Australian letters and EU (ISO) numbers. */
 export const ringSizeTable: { us: string; uk: string; eu: string }[] = [
   ["3", "F", "44"],
   ["3.5", "G", "45"],
@@ -151,8 +151,6 @@ export const ringSizeTable: { us: string; uk: string; eu: string }[] = [
   ["11", "V½", "65"],
   ["11.5", "W½", "66"],
   ["12", "Y", "67"],
-  ["12.5", "Z", "68"],
-  ["13", "Z+1", "70"],
 ].map(([us, uk, eu]) => ({ us, uk, eu }));
 
 /** A ring size label in the market's own system, keyed by the US size. */

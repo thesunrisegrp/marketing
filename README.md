@@ -17,11 +17,12 @@ bun run lint     # Biome
 
 | What | File |
 | --- | --- |
-| Phone, email, address, directors | `src/lib/site.ts` |
+| Phone, email, directors, and the registered details of the company | `src/lib/site.ts` |
 | Catalog: 200 designs, 58 of them with prices | `src/lib/designs.ts`, `src/lib/designs-new.ts` |
 | Categories, collections, metals and how prices are worked out | `src/lib/catalog.ts` |
 | The forty stones in four families, shapes, lab-grown and natural | `src/lib/stones.ts`, `src/lib/origin-facts.ts`, `src/lib/gem-guide.ts` |
 | Which certificate comes with which stone | `src/lib/certification.ts` |
+| How each pair of earrings closes: screw backs, push backs, hoops, lever backs or wires | `src/lib/closures.ts` |
 | Films, each used in one place only | `src/lib/films.ts` |
 | The four pictures of a piece, and the stones painted into them | `src/lib/scenes.ts`, `src/lib/paint.ts`, `src/components/ProductImage.tsx`, `src/components/SceneImage.tsx` |
 | Photographs and who took them (credited at `/credits`) | `src/lib/photos.ts` |
@@ -37,12 +38,13 @@ bun run lint     # Biome
 
 - A design without a price goes in `src/lib/designs-new.ts`: name, type, picture set, shapes, collection and one line on how it is made. It reads "Price on request".
 - To give it a price, move it to `src/lib/designs.ts` with its carat weights and their 10KT and 14KT prices. 18KT, platinum and silver are worked out from those in `src/lib/catalog.ts`.
+- A new kind of earring needs a line in `src/lib/closures.ts`, or a `closure` on the design itself. The build stops when a pair has neither.
 - Pictures live in `public/studio/1600` and `public/studio/720` as `<set>-<metal>-<shape>[-<color>].webp`. `public/studio/worn` and `public/studio/gift` hold the same piece on a model and in its box, and the `stones` folders hold the maps that let the page paint any of the forty stones into a picture.
 - Only lab-grown diamonds (and lab pink, yellow and blue where listed) carry prices. Every other stone shows its carat weights and reads "Price on request" until its prices are added.
 
 ## The retailer section
 
-Nobody can sign up. The owner signs in at `/retailers`, issues a login for each store on `/retailers/manage`, and chooses the designs it sees (whole categories and collections, or single designs), its price level or no prices, and the last day it works. Every page checks the login again on the server, so a change, a new password or a closed login counts at once. Passwords are stored as salted hashes and shown once.
+Nobody can sign up. The owner signs in at `/retailers`, issues a login for each store on `/retailers/manage`, and chooses the designs it sees, its price level or no prices, and the last day it works. The owner sees every design as a picture and clicks the ones to show; whole categories can be opened too, with single designs added or held back. The tab "All designs" does the same from the other side: it opens one design and says which stores see it. Every page checks the login again on the server, so a change, a new password or a closed login counts at once. Passwords are stored as salted hashes and shown once.
 
 To open it on the live site, add the three settings marked below. Until then it says that it opens shortly. Preview deployments show it with example logins that exist in the visitor's browser only.
 
@@ -61,12 +63,14 @@ To open it on the live site, add the three settings marked below. Until then it 
 
 - `sitemap.xml` and `robots.txt` are generated (`src/app/sitemap.ts`, `src/app/robots.ts`). AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) are allowed. Preview deployments are set to noindex.
 - `/llms.txt` and `/llms-full.txt` describe the business and every product in plain text for ChatGPT, Claude, Perplexity and others.
-- schema.org JSON-LD: JewelryStore organization, WebSite search, Product, BreadcrumbList, CollectionPage, FAQPage, AboutPage.
+- schema.org JSON-LD: OnlineStore organization, WebSite search, Product, BreadcrumbList, CollectionPage, FAQPage, AboutPage.
 
 ## Before launch
 
 - Confirm the prices, including the 18KT, platinum and silver estimates, and add the carat prices of the other stones.
-- Confirm Mr. Harry's full name and the address of the US headquarters, in `src/lib/site.ts`.
+- Fill in `company` in `src/lib/site.ts`: the registered name, the registered office, the company number and a contact person. They then show at the foot of every page and in the policies. The warranty also needs a postal address in it.
+- Confirm Mr. Harry's full name, in the same file.
+- Agree on an address in the United States that takes returns (`returnsAddress`, in the same place), and on the insurance of returned parcels.
 - Confirm the terms on `/stockists`, and the partner and share for Aurevane Light.
 - Have the policies reviewed by a lawyer, then set `POLICY_STATUS = "final"` in `src/lib/policies.ts`.
 - Connect a payment provider and an email or form service. Orders and inquiries now open the visitor's email app or WhatsApp.
@@ -77,7 +81,7 @@ To open it on the live site, add the three settings marked below. Until then it 
 
 ## Film and music
 
-The homepage film is cut from free clips on Pexels. Its music is Erik Satie's Gymnopédie No. 1 (1888, public domain) in our own setting for piano, harp and strings, played with the MIT-licensed MuseScore General sounds. Browsers only play sound after a tap, so the film starts silent with a "Play music" button.
+The homepage film is cut from free clips on Pexels. It exists in four upright cuts, always with the whole face in the picture: a taller one for phones, and three of 4 by 5 that stand side by side on a laptop, two in a square window, one on a tablet (`src/components/HomeFilm.tsx`). Its music is Erik Satie's Gymnopédie No. 1 (1888, public domain) in our own setting for piano, harp and strings, played with the MIT-licensed MuseScore General sounds. Browsers only play sound after a tap, so the film starts silent with a "Play music" button.
 
 ## Private review copy
 

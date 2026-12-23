@@ -63,7 +63,7 @@ export default function Lookbook() {
         })}
       </ul>
       <p className="mt-12 border-t border-line pt-6 text-center text-xs leading-relaxed text-muted">
-        Retail prices in US dollars, before duties and taxes. {termsNote}{" "}
+        Retail prices in US dollars, as on our website. {termsNote}{" "}
         {site.legalName} · {site.email} · WhatsApp {site.phone}
       </p>
     </div>

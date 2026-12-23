@@ -3,7 +3,7 @@ import { Instrument_Sans, Libre_Caslon_Display } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { StoreProvider } from "@/components/StoreProvider";
-import { directors, site } from "@/lib/site";
+import { company, directors, site } from "@/lib/site";
 
 const caslon = Libre_Caslon_Display({
   variable: "--font-caslon",
@@ -85,17 +85,22 @@ export const viewport: Viewport = {
 
 const orgLd = {
   "@context": "https://schema.org",
-  "@type": "JewelryStore",
+  "@type": "OnlineStore",
   "@id": `${site.url}/#organization`,
   name: site.brand,
-  legalName: site.legalName,
+  legalName: company.name || site.legalName,
   url: site.url,
   logo: `${site.url}/icon.svg`,
   image: `${site.url}/opengraph-image`,
   description: site.description,
   email: site.email,
   telephone: site.phone,
-  address: { "@type": "PostalAddress", streetAddress: site.address.line1 },
+  ...(company.registeredOffice && {
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.registeredOffice,
+    },
+  }),
   areaServed: [...site.markets, "Worldwide"],
   currenciesAccepted: "USD",
   priceRange: "$$-$$$$",
@@ -123,7 +128,7 @@ const orgLd = {
       telephone: site.phone,
       email: site.email,
       contactType: "customer service",
-      availableLanguage: ["English", "Hindi"],
+      availableLanguage: "English",
     },
   ],
 };

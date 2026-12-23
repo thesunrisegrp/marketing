@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categories } from "@/lib/catalog";
-import { guideLinks, site } from "@/lib/site";
+import { company, guideLinks, site } from "@/lib/site";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -19,9 +19,11 @@ const groups: [string, [string, string][]][] = [
     [
       ["/contact", "Contact us"],
       ["/contact#appointment", "Book a video appointment"],
-      ["/policies/shipping", "Delivery & duties"],
+      ["/policies/orders-and-payment", "Orders & payment"],
+      ["/policies/shipping", "Shipping & delivery"],
       ["/policies/returns-and-refunds", "Returns & refunds"],
       ["/policies/warranty-and-care", "Warranty & care"],
+      ["/policies/accessibility", "Accessibility"],
       ["/policies", "All policies"],
     ],
   ],
@@ -95,13 +97,24 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-3 text-[0.68rem] uppercase tracking-[0.16em] text-white/50 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name} · {site.legalName}
+            © {new Date().getFullYear()} {site.name} ·{" "}
+            {company.name || site.legalName}
           </p>
-          <p>
-            Headquartered in the {site.headquarters} · Handcrafted to order ·
-            Shipped worldwide
-          </p>
+          <p>Handcrafted to order · Insured to your door</p>
         </div>
+        {company.name && (
+          <p className="mt-6 text-xs leading-relaxed text-white/50">
+            {[
+              `${site.name} is a brand of ${company.name}`,
+              company.number && `Company number ${company.number}`,
+              company.registeredOffice &&
+                `Registered office: ${company.registeredOffice}`,
+              company.contactPerson && `Contact: ${company.contactPerson}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        )}
       </div>
     </footer>
   );

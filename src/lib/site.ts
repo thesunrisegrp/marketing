@@ -7,19 +7,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thesunrisegrp.com",
   tagline: "Third-generation jewelers. Handcrafted fine jewelry.",
   description:
-    "Fine jewelry handcrafted to order by third-generation jewelers: natural and lab-grown diamonds and gemstones, with a complimentary certificate, delivered worldwide in 15 days.",
+    "Fine jewelry handcrafted to order by third-generation jewelers: lab-grown and natural diamonds and gemstones, with a complimentary certificate, at your door in about 15 days.",
   phone: "+91 97690 22665",
   phoneHref: "tel:+919769022665",
   whatsappHref: "https://wa.me/919769022665",
   email: "info@thesunrisegrp.com",
-  address: {
-    line1: "Shop No. 2, Chapel Road",
-    // TODO: add city, state and postal code once confirmed.
-    full: "Shop No. 2, Chapel Road",
-  },
   // TODO: add opening hours once confirmed.
   hours: "We reply to every message within one business day",
-  headquarters: "United States",
   /**
    * Optional free booking page for video appointments (for example a Google
    * Calendar appointment schedule, Cal.com or Calendly free plan). Without
@@ -36,6 +30,34 @@ export const site = {
   ],
 } as const;
 
+/**
+ * The registered details of the company that sells. They are empty until the
+ * directors confirm them. Once filled in they show at the foot of every page,
+ * in the policies and in the data for search engines. A store that sells
+ * online needs all of them on its homepage, and the warranty needs a postal
+ * address, so fill them in before the first sale.
+ */
+export const company: Record<
+  | "name"
+  | "registeredOffice"
+  | "number"
+  | "contactPerson"
+  /** Where returned pieces go in the United States. It is not an office. */
+  | "returnsAddress",
+  string
+> = {
+  name: "",
+  registeredOffice: "",
+  number: "",
+  contactPerson: "",
+  returnsAddress: "",
+};
+
+/** Who the client buys from, as the policies say it. */
+export const seller = company.name
+  ? `${site.name}, a brand of ${company.name}${company.registeredOffice ? `, ${company.registeredOffice}` : ""}`
+  : `${site.name}, a brand of ${site.legalName}`;
+
 /** Trims a meta description to the length search engines show (about 155). */
 export function metaClip(text: string, max = 155) {
   if (text.length <= max) return text;
@@ -46,20 +68,14 @@ export function metaClip(text: string, max = 155) {
 export type Director = {
   name: string;
   role: string;
-  /** The portrait, in lib/photos.ts. */
-  photo: "abhishek" | "krish" | "mike" | "harry";
 };
 
 export const directors: Director[] = [
-  {
-    name: "Abhishek Waghela",
-    role: "Chairman & Managing Director",
-    photo: "abhishek",
-  },
-  { name: "Krish Parekh", role: "Director", photo: "krish" },
-  { name: "Mike Patel", role: "Director", photo: "mike" },
+  { name: "Abhishek Waghela", role: "Chairman & Managing Director" },
+  { name: "Krish Parekh", role: "Director" },
+  { name: "Mike Patel", role: "Director" },
   // TODO: add the surname once confirmed.
-  { name: "Mr. Harry", role: "Director", photo: "harry" },
+  { name: "Mr. Harry", role: "Director" },
 ];
 
 export const mission =

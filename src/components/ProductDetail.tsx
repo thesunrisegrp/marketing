@@ -46,8 +46,8 @@ import { ShapeIcon } from "./ShapeIcon";
 import { StonePicker } from "./StonePicker";
 import { useStore } from "./StoreProvider";
 
-/** The day an order placed today is with the client at the latest. */
-function deliveredBy() {
+/** About when a piece ordered and paid for today reaches the client. */
+function expectedOn() {
   const d = new Date();
   d.setDate(d.getDate() + DELIVERY_DAYS);
   return d.toLocaleDateString("en-US", {
@@ -471,6 +471,16 @@ export function ProductView({
             )}
           </fieldset>
 
+          {p.closure && (
+            <div className="flex justify-between gap-8 border-y border-line py-4 text-sm">
+              <p className="shrink-0 font-semibold">{p.closure.title}</p>
+              <p className="max-w-64 text-right">
+                {p.closure.label}
+                <span className="mt-1 block text-muted">{p.closure.text}</span>
+              </p>
+            </div>
+          )}
+
           {isRing && (
             <div>
               <div className="mb-2 flex justify-between text-sm">
@@ -575,18 +585,21 @@ export function ProductView({
               We provide a complimentary certificate with this piece.
             </Assurance>
             <Assurance icon={CalendarCheck}>
-              Crafted to order and with you in {DELIVERY_DAYS} days, guaranteed
+              Made to order, and with you in about {DELIVERY_DAYS} days
               {firstPaint ? (
                 "."
               ) : (
                 <>
-                  : by <strong className="font-medium">{deliveredBy()}</strong>{" "}
-                  if you order today.
+                  : around{" "}
+                  <strong className="font-medium">{expectedOn()}</strong> if you
+                  order and pay today.
                 </>
               )}
             </Assurance>
             <Assurance icon={Truck}>
-              Complimentary insured shipping worldwide on orders above US$500.
+              {market.id === "us"
+                ? "Complimentary insured shipping on orders above US$500. US import duties are included."
+                : "Complimentary insured shipping worldwide on orders above US$500."}
             </Assurance>
             <Assurance icon={RotateCcw}>
               30-day returns on unworn pieces.{" "}
@@ -598,7 +611,13 @@ export function ProductView({
               </Link>
             </Assurance>
             <Assurance icon={ShieldCheck}>
-              Lifetime warranty against manufacturing defects
+              <Link
+                href="/policies/warranty-and-care"
+                className="underline underline-offset-2"
+              >
+                Limited lifetime warranty
+              </Link>{" "}
+              against manufacturing defects
               {isRing ? ", and one free resize in the first 30 days" : ""}.
               {market.hallmark ? ` ${market.hallmark}` : ""}
             </Assurance>
@@ -631,10 +650,25 @@ export function ProductView({
           </Accordion>
           <Accordion title="Shipping & returns">
             <p className="text-sm leading-relaxed text-muted">
-              Complimentary insured shipping worldwide on orders above US$500,
-              in our presentation box. Every package is discreet and needs a
-              signature. Return unworn pieces within 30 days of delivery.
-              Engraved and bespoke pieces are final sale.
+              You pay online in full, then we make your piece and send it by
+              insured express courier, in its presentation box and a plain outer
+              carton. An adult signs for it.{" "}
+              <Link
+                href="/policies/shipping"
+                className="underline underline-offset-2"
+              >
+                Where it ships from, delivery and duties
+              </Link>
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              Return it unworn within 30 days of delivery for a full refund.
+              Engraved and bespoke pieces are final sale.{" "}
+              <Link
+                href="/policies/returns-and-refunds"
+                className="underline underline-offset-2"
+              >
+                Returns
+              </Link>
             </p>
           </Accordion>
           <Accordion title="Care">

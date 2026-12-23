@@ -43,9 +43,6 @@ const unsplash = (name: string, id: string): PhotoCredit => ({
 
 const MOMENTS = [700, 1200, 1600];
 
-const portrait = (file: string, name: string) =>
-  photo(`director-${file}`, `Portrait of ${name}`, { widths: [400, 800] });
-
 export const photos = {
   // Homepage promises, our own studio pictures.
   certificate: photo(
@@ -71,12 +68,6 @@ export const photos = {
   finished: photo("finished", "The finished ring, polished and set", {
     widths: MOMENTS,
   }),
-
-  // About us: the directors, from their own photographs.
-  abhishek: portrait("abhishek", "Abhishek Waghela"),
-  krish: portrait("krish", "Krish Parekh"),
-  mike: portrait("mike", "Mike Patel"),
-  harry: portrait("harry", "Mr. Harry"),
 
   // Guides, our own studio pictures.
   certificateBox: photo(
@@ -189,8 +180,7 @@ export const photos = {
 
 /**
  * Photographs we work into our own pictures: the models who wear our rendered
- * pieces on product pages (scripts/render/studio/worn.py), and the office and
- * business clothing in the directors' portraits.
+ * pieces on product pages (scripts/render/studio/worn.py).
  */
 export const models: { label: string; credit: PhotoCredit }[] = [
   {
@@ -213,17 +203,6 @@ export const models: { label: string; credit: PhotoCredit }[] = [
     credit: pexels(
       "Vera Emilie",
       "close-up-of-a-hand-of-a-woman-against-a-white-background-20805378",
-    ),
-  },
-  {
-    label: "An office interior in soft focus",
-    credit: pexels("Karl Solano", "photo-of-a-wooden-bookshelf-2883049"),
-  },
-  {
-    label: "A dark blazer and gray turtleneck",
-    credit: pexels(
-      "Augusto Carneiro Junior",
-      "professional-woman-in-black-blazer-portrait-30479371",
     ),
   },
 ];

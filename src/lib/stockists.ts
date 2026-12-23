@@ -10,7 +10,7 @@ import { isPriced, leadTime, moq, type PricedProduct } from "./trade";
 export const whyStock = [
   {
     title: "Made in our own workshop",
-    text: "Every piece is cast, set and finished by hand in our family workshop. No middlemen between your order and the bench.",
+    text: "Every piece is cast, set and finished in our own family workshop in India, with each stone set by hand. No middlemen between your order and the bench.",
   },
   {
     title: "Lab-grown and natural",
@@ -29,8 +29,8 @@ export const whyStock = [
     text: "GIA and IGI certificates for diamonds of 1 carat and above, and our own report by a GIA-credentialed gemologist for smaller diamonds and gemstones. All complimentary.",
   },
   {
-    title: "Delivered in 15 days",
-    text: "Single pieces and first orders are crafted and delivered within 15 days. For larger runs we agree the date with you before we begin.",
+    title: "With you in about 15 days",
+    text: "That is our target for single pieces and first orders, from payment to your door. For larger runs we agree the date with you before we begin.",
   },
 ];
 
@@ -39,7 +39,7 @@ export const termsAtAGlance = [
   ["Re-orders", "From US$1,000, or a single piece for special orders"],
   ["Minimum per design", "1 to 6 pieces, shown beside each design"],
   ["Volume breaks", "5% off at 10 pieces, 10% off at 25 pieces"],
-  ["Payment", "50% with order, 50% before shipment. Net 30 after three orders"],
+  ["Payment", "In full with each order, before we begin"],
   ["Shipping", "Insured door to door. DAP by default, DDP on request"],
   ["Samples", "Memo samples for approved stores, returned within 30 days"],
 ] as const;
@@ -79,8 +79,11 @@ export function starterRow(p: PricedProduct) {
   return {
     sku: p.sku,
     name: p.name,
-    category: categoryById[p.category].label,
     metal: metalById[p.defaultMetal].label,
+    /** "Earrings, screw backs" */
+    kind: [categoryById[p.category].label, p.closure?.label.toLowerCase()]
+      .filter(Boolean)
+      .join(", "),
     retail: p.prices[p.defaultMetal] ?? p.fromPrice,
     moq: moq(p),
     lead: leadTime,

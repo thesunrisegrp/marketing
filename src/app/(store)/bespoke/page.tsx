@@ -8,14 +8,18 @@ import { photos } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Bespoke & Custom Jewelry",
   description:
-    "Commission a one-of-a-kind ring or jewel from third-generation jewelers: a video consultation, a hand-picked stone, a drawing made for you, finished by hand.",
+    "Commission a one-of-a-kind ring or jewel from third-generation jewelers: a video consultation, a hand-picked stone and a drawing made for you.",
   alternates: { canonical: "/bespoke" },
 };
 
 const bespokeFaqs = [
   {
     q: "How long does a bespoke piece take?",
-    a: "Fifteen days at most, from the day you approve the final design and the stone to the day it reaches you, anywhere in the world. Tell us your date and we will plan backward from it.",
+    a: "About fifteen days from the day you approve the final design and the stone, and pay, to the day it reaches you. Tell us your date and we will plan backward from it.",
+  },
+  {
+    q: "When do I pay?",
+    a: "When you have approved the drawing, the stone and the price. You pay in full online, and then we begin. The consultation is free.",
   },
   {
     q: "Is there a minimum budget?",
@@ -27,7 +31,7 @@ const bespokeFaqs = [
   },
   {
     q: "Can I return a bespoke piece?",
-    a: "Because it is made for you, a bespoke piece is final sale. You approve every detail before production, and it is covered by our lifetime warranty against manufacturing defects.",
+    a: "Because it is made for you, a bespoke piece is final sale. You approve every detail before we begin, and it is covered by our limited lifetime warranty against manufacturing defects.",
   },
 ];
 
@@ -54,7 +58,7 @@ const chapters = [
     photo: photos.bench,
     eyebrow: "Chapter four",
     title: "The making",
-    text: "At the bench, three generations of knowledge meet your design. It is cast, set and polished by hand, inspected under the loupe, and placed in our presentation box, to arrive insured, at your door, as if it had always been yours.",
+    text: "At the bench, three generations of knowledge meet your design. It is cast, its stones are set by hand, and it is polished and inspected under the loupe. Then it travels to your door in our presentation box, fully insured.",
   },
 ];
 

@@ -8,7 +8,7 @@ import {
   policies,
   policyBySlug,
 } from "@/lib/policies";
-import { metaClip } from "@/lib/site";
+import { metaClip, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return policies.map((p) => ({ slug: p.slug }));
@@ -74,26 +74,34 @@ export default async function PolicyPage({
           {p.sections.map((s) => (
             <section key={s.heading}>
               <h2>{s.heading}</h2>
-              {s.body.map((b) =>
-                Array.isArray(b) ? (
-                  <ul key={b[0]}>
-                    {b.map((li) => (
+              {s.body.map((b) => {
+                if (typeof b === "string") return <p key={b}>{b}</p>;
+                const List = Array.isArray(b) ? "ul" : "ol";
+                const items = Array.isArray(b) ? b : b.steps;
+                return (
+                  <List key={items[0]}>
+                    {items.map((li) => (
                       <li key={li}>{li}</li>
                     ))}
-                  </ul>
-                ) : (
-                  <p key={b}>{b}</p>
-                ),
+                  </List>
+                );
+              })}
+              {s.more && (
+                <p>
+                  <Link
+                    href={s.more[0]}
+                    className="text-maroon underline underline-offset-4"
+                  >
+                    {s.more[1]}
+                  </Link>
+                </p>
               )}
             </section>
           ))}
           <p className="mt-10 text-sm text-muted">
             Questions? Email{" "}
-            <a
-              href="mailto:info@thesunrisegrp.com"
-              className="text-maroon underline"
-            >
-              info@thesunrisegrp.com
+            <a href={`mailto:${site.email}`} className="text-maroon underline">
+              {site.email}
             </a>{" "}
             or{" "}
             <Link href="/contact" className="text-maroon underline">

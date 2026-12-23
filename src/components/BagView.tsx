@@ -12,7 +12,7 @@ import {
   productHref,
   sizesOf,
 } from "@/lib/catalog";
-import { markets } from "@/lib/markets";
+import { marketById, markets } from "@/lib/markets";
 import { site } from "@/lib/site";
 import { ProductImage } from "./ProductImage";
 import { useStore } from "./StoreProvider";
@@ -65,6 +65,7 @@ export function BagView() {
     n === null ? "Price on request" : price(n);
   const shippingFree = subtotal >= 500;
   const country = form.country || market.name;
+  const toUS = country === marketById.us.name;
 
   if (!ready)
     return (
@@ -80,9 +81,9 @@ export function BagView() {
           Thank you, {form.name.split(" ")[0] || "friend"}.
         </p>
         <p className="mt-4 text-muted">
-          Your request is in your email app, ready to send to {site.email}. Our
-          team replies within one business day with prices, availability, duties
-          for your country and a secure payment link.
+          Your {allToQuote ? "request" : "order"} is in your email app, ready to
+          send to {site.email}. We reply within one business day with the price,
+          the delivery date and a secure payment link.
         </p>
         <p className="mt-3 text-sm text-muted">
           Email app didn’t open? Write to{" "}
@@ -130,7 +131,7 @@ export function BagView() {
   const totalText = allToQuote
     ? "Price on request"
     : `${price(subtotal)} (US dollars)${toQuote ? " plus the pieces priced on request" : ""}`;
-  const kind = allToQuote ? "Price request" : "Order request";
+  const kind = allToQuote ? "Price request" : "Order";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -217,22 +218,28 @@ export function BagView() {
               request. We send the price with our reply.
             </p>
           )}
-          <div className="flex justify-between">
-            <dt className="text-muted">Insured worldwide shipping</dt>
-            <dd>{shippingFree ? "Complimentary" : "Quoted with your order"}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted">Certificate</dt>
-            <dd>Complimentary</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted">Delivery</dt>
-            <dd>Within {DELIVERY_DAYS} days, guaranteed</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted">Duties & taxes</dt>
-            <dd>Confirmed before payment</dd>
-          </div>
+          {(
+            [
+              [
+                "Insured shipping",
+                shippingFree ? "Complimentary" : "Shown before you pay",
+              ],
+              ["Certificate", "Complimentary"],
+              ...(toUS
+                ? [
+                    ["US import duties", "Included"],
+                    ["Sales tax", "Where it applies, shown before you pay"],
+                  ]
+                : [["Duties & taxes", "Confirmed before you pay"]]),
+              ["Made in and shipped from", "Our workshop in India"],
+              ["Delivery", `About ${DELIVERY_DAYS} days after you pay`],
+            ] as [string, string][]
+          ).map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-6">
+              <dt className="shrink-0 text-muted">{label}</dt>
+              <dd className="text-right">{value}</dd>
+            </div>
+          ))}
         </dl>
 
         <form
@@ -240,7 +247,13 @@ export function BagView() {
           className="mt-6 space-y-3 border-t border-line pt-6"
         >
           <p className="text-sm font-semibold">
-            {allToQuote ? "Request your price" : "Request your order"}
+            {allToQuote ? "Request your price" : "Place your order"}
+          </p>
+          <p className="pb-1 text-sm leading-relaxed text-muted">
+            Within one business day we confirm the price and the date and send
+            you a secure payment link. You pay in full online, and then we make
+            your {lines.length === 1 && lines[0].qty === 1 ? "piece" : "pieces"}
+            .
           </p>
           <input
             required
@@ -285,7 +298,7 @@ export function BagView() {
           />
           <button type="submit" className="btn btn-primary w-full">
             <Lock className="h-4 w-4" aria-hidden />{" "}
-            {allToQuote ? "Send price request" : "Send order request"}
+            {allToQuote ? "Send price request" : "Send order"}
           </button>
           <a
             href={`${site.whatsappHref}?text=${encodeURIComponent(`Hello, ${allToQuote ? "could you give me a price for" : "I'd like to order"}:\n${summary}`)}`}
@@ -297,9 +310,20 @@ export function BagView() {
             {allToQuote ? "Ask on WhatsApp" : "Order on WhatsApp"}
           </a>
           <p className="text-xs leading-relaxed text-muted">
-            No payment is taken on this page. We confirm the price, duties and
-            delivery date, then send a secure payment link. You can pay by card
-            or bank transfer.
+            No payment is taken on this page. You can cancel free of charge
+            within 24 hours of paying. See{" "}
+            <Link href="/policies/orders-and-payment" className="underline">
+              orders and payment
+            </Link>
+            ,{" "}
+            <Link href="/policies/returns-and-refunds" className="underline">
+              returns
+            </Link>{" "}
+            and our{" "}
+            <Link href="/policies/terms" className="underline">
+              terms of sale
+            </Link>
+            .
           </p>
         </form>
       </aside>

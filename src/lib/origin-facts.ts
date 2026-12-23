@@ -18,7 +18,7 @@ export const originGuides: OriginGuide[] = [
     id: "diamonds",
     title: "Diamonds",
     intro:
-      "Both are real diamonds, with the same hardness and the same fire. They differ in where they formed, how rare they are and what they cost.",
+      "Both are carbon in the same crystal, with the same hardness and the same fire. They differ in where they formed, how rare they are and what they cost.",
     pictures: { lab: "round", natural: "oval" },
     facts: [
       {
@@ -67,7 +67,7 @@ export const originGuides: OriginGuide[] = [
     facts: [
       {
         topic: "What it is",
-        lab: "True sapphire, ruby or emerald, grown from the same minerals",
+        lab: "The same mineral as a sapphire, ruby or emerald from the ground",
         natural:
           "Sapphire, ruby, emerald and other gems as the earth made them",
       },

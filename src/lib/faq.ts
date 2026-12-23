@@ -1,11 +1,13 @@
+import { DELIVERY_DAYS } from "./catalog";
+
 export const faqs: { q: string; a: string }[] = [
   {
-    q: "Are lab-grown diamonds real diamonds?",
-    a: "Yes. A lab-grown diamond is physically, chemically and optically the same as a natural one: pure carbon in the same crystal structure, with the same hardness and fire. It is grown above ground in weeks instead of being formed in the earth, which is why it costs a fraction of the price.",
+    q: "How does a lab-grown diamond differ from a natural one?",
+    a: "Only in where it comes from. A lab-grown diamond has essentially the same physical, chemical and optical properties as a natural one: it is carbon in the same crystal structure, with the same hardness and fire. It grows in a laboratory in weeks, which is why it costs a fraction of the price.",
   },
   {
-    q: "Are lab-grown gemstones real gemstones?",
-    a: "Yes. A lab-grown sapphire, ruby or emerald has the same chemistry, crystal structure and hardness as one from the ground. It is usually clearer and more even in color, and it costs far less. It is not an imitation such as glass or cubic zirconia.",
+    q: "How do lab-grown gemstones differ from natural ones?",
+    a: "A lab-grown sapphire, ruby or emerald has essentially the same chemistry, crystal structure and hardness as one from the ground. It is usually clearer and more even in color, and it costs far less. Glass and cubic zirconia are imitations, which we do not use.",
   },
   {
     q: "Can I choose lab-grown or natural stones?",
@@ -16,36 +18,52 @@ export const faqs: { q: string; a: string }[] = [
     a: "Yellow, rose and white gold in 10KT, 14KT and 18KT, plus 950 platinum and 925 sterling silver. The product page shows every metal available for that piece, with a picture of the piece in each one.",
   },
   {
-    q: "Is everything handcrafted?",
-    a: "Yes. Each piece is cast, assembled, stone-set and polished by hand in our family workshop, where we have been making jewelry for three generations. Nothing is taken from a shelf: every piece is crafted to order for the person who will wear it.",
+    q: "Which ring sizes do you make?",
+    a: "US 3 to 12, in whole and half sizes. If you are not sure of yours, choose “Not sure” on the product page and we send you a free ring sizer before we begin.",
+  },
+  {
+    q: "Do your earrings have screw backs or push backs?",
+    a: "It depends on the design, and the page of each pair tells you. Studs that hold their stones on the ear all day have screw backs, which stay on the post until you unscrew them. Lighter pairs and pairs that hang have push backs, which hold with a light click. Hoops, leverbacks and ear wires close in their own way.",
+  },
+  {
+    q: "How is my piece made?",
+    a: "To order, in our own family workshop, where we have been making jewelry for three generations. We draw it, cast it in solid metal, then assemble, set and polish it at the bench. Every stone is set by hand. Nothing is taken from a shelf: your piece is begun when you order it.",
+  },
+  {
+    q: "Where is my jewelry made, and where does it ship from?",
+    a: "In our own workshop in India. It ships from there straight to your door by insured express courier. For delivery in the United States the price includes import duties, so there is nothing to pay at the door.",
   },
   {
     q: "How long will my order take?",
-    a: "Fifteen days at most, from your order to your door, wherever you are: that is our delivery guarantee. For a bespoke piece the 15 days begin when you approve the final design and stone. Should we ever need longer, we tell you before the date, and you may wait or cancel for a full refund.",
+    a: `About ${DELIVERY_DAYS} days from the day you pay to the day it reaches you. For a bespoke piece the ${DELIVERY_DAYS} days begin when you have approved the final design and the stone, and paid. If we are going to be late, we tell you before the date, and you can wait or cancel for a full refund.`,
+  },
+  {
+    q: "When do I pay?",
+    a: "When you order. We confirm the price and send you a secure payment link, you pay in full online, and then we make your piece. You can cancel free of charge within 24 hours of paying.",
+  },
+  {
+    q: "Do I pay duties or taxes on top?",
+    a: "In the United States, import duties are included in the price. Sales tax is added only where we have to collect it, and you see it before you pay. In other countries duties and taxes differ, and we confirm them before you pay. Shipping is complimentary on orders above US$500.",
   },
   {
     q: "Which certificate comes with my piece?",
     a: "Every order comes with a complimentary certificate. Diamonds of 1 carat and above, natural or lab-grown, come with a GIA or IGI certificate. Smaller diamonds and all gemstones come with the Aurevane Gemologist’s Report, our own in-house report written by a GIA-credentialed gemologist.",
   },
   {
-    q: "Where do you ship, and are duties included?",
-    a: "Worldwide. Our headquarters are in the United States, and we ship fully insured to clients everywhere, from the United Kingdom and Australia to the Gulf and Europe. Shipping is complimentary on orders above US$500. Prices are in US dollars. Duties and import taxes depend on your country; we confirm them before you pay, so there are no surprises.",
-  },
-  {
     q: "What is your return policy?",
-    a: "Unworn pieces in their original condition and packaging can be returned within 30 days of delivery for a refund or an exchange. Engraved, personalized and bespoke pieces are made just for you and cannot be returned.",
+    a: "Send an unworn piece back within 30 days of delivery, with its box and certificate, for a full refund or an exchange. Within the United States we send you a prepaid, insured label. Engraved and bespoke pieces are made for you alone and are final sale.",
   },
   {
-    q: "What does the lifetime warranty cover?",
-    a: "Manufacturing defects. If a fault in the metal, the setting or the workmanship ever shows, we repair or replace the piece free of charge. Everyday wear, accidents, loss and work done by another jeweler are not covered.",
+    q: "What does the limited lifetime warranty cover?",
+    a: "Manufacturing defects, for as long as you own the piece. If a fault in the metal, the setting or the workmanship shows in normal wear, we repair the piece free of charge, or make it again. Everyday wear, accidents and loss are not covered.",
   },
   {
-    q: "Why do some pieces say ‘Price on request’?",
+    q: "Why do some pieces say “Price on request”?",
     a: "Because carat weight and price differ from stone to stone. Listed prices are for lab-grown diamonds; every other stone, and our newest designs, are quoted for you. Choose your stone, size and metal and ask for the price; a jeweler replies within one business day.",
   },
   {
     q: "Can you make a custom design?",
-    a: "Yes. Share a sketch, a photo or just an idea, and our jewelers will propose stones, prepare a 3D render for your approval and craft the piece by hand. Consultations are free and held by private video call.",
+    a: "Yes. Share a sketch, a photo or just an idea, and our jewelers will propose stones, prepare a 3D render for your approval and make the piece for you. Consultations are free and held by private video call.",
   },
   {
     q: "Do you work with retailers and wholesale buyers?",

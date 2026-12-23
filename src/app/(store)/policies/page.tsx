@@ -6,7 +6,7 @@ import { policies } from "@/lib/policies";
 export const metadata: Metadata = {
   title: "Client Care & Policies",
   description:
-    "Returns and refunds, shipping and duties, warranty and resizing, privacy and terms of sale at Aurevane.",
+    "How to order and pay, shipping and US duties, 30-day returns, the limited lifetime warranty, privacy and terms of sale at Aurevane.",
   alternates: { canonical: "/policies" },
 };
 

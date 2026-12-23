@@ -44,12 +44,12 @@ export function GET() {
 - Stones: ${p.stones.map((s) => gemById[s].label.toLowerCase()).join(", ")}
 - Shape: ${shapeText}
 - Complimentary certificate with every order
-- Availability: crafted to order, delivered within ${DELIVERY_DAYS} days
+${p.closure ? `- ${p.closure.title}: ${p.closure.label.toLowerCase()}\n` : ""}- Availability: made to order, with the client in about ${DELIVERY_DAYS} days
 ${p.priced ? `- Indicative prices with lab-grown diamonds (other stones on request):\n${options}` : "- Price on request, in 10, 14 and 18KT gold, platinum or silver"}`;
   });
   const text = `# ${site.brand}: full catalog
 
-> ${products.length} handcrafted designs in lab-grown and natural diamonds and gemstones, in 10, 14 and 18KT gold, platinum and silver. Prices are in US dollars, before local taxes, and confirmed on order. WhatsApp ${site.phone} · ${site.email}
+> ${products.length} handcrafted designs in lab-grown and natural diamonds and gemstones, in 10, 14 and 18KT gold, platinum and silver. Prices are in US dollars, with US import duties included, before any sales tax, and confirmed on order. WhatsApp ${site.phone} · ${site.email}
 
 ${lines.join("\n\n")}
 `;

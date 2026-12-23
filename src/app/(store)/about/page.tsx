@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { LoopFilm } from "@/components/LoopFilm";
 import { Photo } from "@/components/Photo";
+import { DELIVERY_DAYS } from "@/lib/catalog";
 import { films } from "@/lib/films";
 import { photos, type SitePhoto } from "@/lib/photos";
 import { directors, mission, site } from "@/lib/site";
@@ -35,8 +36,8 @@ const making: { photo: SitePhoto; title: string; text: string }[] = [
 
 const values: [title: string, text: string][] = [
   [
-    "Made by hand",
-    "Every piece is cast, assembled, set and polished at the bench by our own craftsmen.",
+    "Made for one person",
+    "Nothing waits on a shelf. Each piece is begun when you order it, and every stone in it is set by hand at the bench.",
   ],
   [
     "Honest about every stone",
@@ -44,7 +45,7 @@ const values: [title: string, text: string][] = [
   ],
   [
     "Made to last",
-    "A lifetime warranty against manufacturing defects, and a family you can call.",
+    "A limited lifetime warranty against manufacturing defects, and a family you can call.",
   ],
 ];
 
@@ -96,16 +97,16 @@ export default function AboutPage() {
             grandfather to father to the generation that leads the house today.
           </p>
           <p>
-            We make fine jewelry by hand, in lab-grown and natural diamonds and
+            We make fine jewelry in lab-grown and natural diamonds and
             gemstones, set in 10KT, 14KT and 18KT gold, platinum and sterling
             silver. Every piece leaves our workshop only when it is worthy of
             our own family.
           </p>
           <p>
-            Our headquarters are in the United States. From there we look after
-            private clients and fine jewelers around the world, from New York to
-            London, Dubai and Sydney. Every piece is crafted to order and
-            delivered within 15 days.
+            Good work takes a little time. We begin your piece when you order
+            it, send you pictures when it is finished, and aim to have it at
+            your door in about {DELIVERY_DAYS} days. On the way you deal with us
+            directly, by video, on WhatsApp, by telephone or by email.
           </p>
         </div>
       </section>
@@ -164,25 +165,20 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl lg:text-[3.4rem]">
             Our directors
           </h2>
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+          <ul className="mt-12 border-t border-white/25 lg:mt-16">
             {directors.map((d) => (
-              <li key={d.name}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-white/10">
-                  <Photo
-                    photo={photos[d.photo]}
-                    sizes="(min-width: 1024px) 23vw, 46vw"
-                  />
-                </div>
-                <p className="mt-5 font-display text-[1.4rem] leading-tight sm:text-[1.75rem]">
+              <li
+                key={d.name}
+                className="flex flex-col gap-1.5 border-b border-white/25 py-7 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10 lg:py-9"
+              >
+                <p className="font-display text-[2rem] leading-tight lg:text-[2.9rem]">
                   {d.name}
                 </p>
-                <p className="mt-1.5 text-[0.95rem] text-white/70 sm:text-base">
-                  {d.role}
-                </p>
+                <p className="text-white/75">{d.role}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-12 max-w-2xl leading-[1.8] text-white/75">
+          <p className="mt-10 max-w-2xl leading-[1.8] text-white/75">
             Together they lead the house in its third generation: at the bench,
             beside the client, and behind every piece we make.
           </p>

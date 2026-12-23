@@ -131,7 +131,7 @@ export default function StockistsPage() {
                       {r.name}
                     </Link>
                     <span className="block text-xs text-muted">
-                      {r.sku} · {r.category}
+                      {r.sku} · {r.kind}
                     </span>
                   </td>
                   <td className="py-3 pr-4">{r.metal}</td>
