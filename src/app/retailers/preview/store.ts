@@ -33,9 +33,10 @@ const example = (
 export const examples = [
   example("AUR-STORE1", "Example Store, New York", {
     sees: {
+      // All rings and one necklace.
       by: "groups",
-      categories: ["rings", "earrings"],
-      collections: ["aurora", "luna", "stella", "eternity"],
+      categories: ["rings"],
+      plus: ["riviera-tennis-necklace"],
     },
     share: 0.55,
   }),

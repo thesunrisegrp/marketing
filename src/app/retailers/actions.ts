@@ -107,10 +107,14 @@ function checked(r: Retailer): Retailer | string {
               r.sees?.categories,
               categories.map((c) => c.id),
             ),
-            collections: known(
-              r.sees?.collections,
-              collectionList.map((c) => c.slug),
-            ),
+            collections:
+              r.sees?.collections &&
+              known(
+                r.sees.collections,
+                collectionList.map((c) => c.slug),
+              ),
+            plus: known(r.sees?.plus, productBySlug.keys()),
+            minus: known(r.sees?.minus, productBySlug.keys()),
           },
     share,
     until,

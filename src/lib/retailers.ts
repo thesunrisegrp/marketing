@@ -7,7 +7,16 @@ import { hashPassword, newPassword, randomCode } from "./passwords";
  * sign-up. Where they are kept: lib/retailer-store.ts.
  */
 export type Sees =
-  | { by: "groups"; categories: string[]; collections: string[] }
+  | {
+      /** Whole categories, so that new designs in them show by themselves. */
+      by: "groups";
+      categories: string[];
+      /** Only from these collections. Left out: from all of them. */
+      collections?: string[];
+      /** Single designs shown on top, and designs held back. */
+      plus?: string[];
+      minus?: string[];
+    }
   | { by: "designs"; designs: string[] };
 
 export type Retailer = {
@@ -36,13 +45,67 @@ export const isActive = (r: Retailer) =>
   r.open && (!r.until || r.until >= day());
 
 type Seen = Pick<Product, "slug" | "category" | "collectionSlug">;
+type Groups = Extract<Sees, { by: "groups" }>;
+
+const inGroups = (sees: Groups, p: Seen) =>
+  sees.categories.includes(p.category) &&
+  (!sees.collections || sees.collections.includes(p.collectionSlug));
 
 /** Whether a design is part of what this retailer may see. */
-export const canSee = ({ sees }: Pick<Retailer, "sees">, p: Seen) =>
-  sees.by === "designs"
-    ? sees.designs.includes(p.slug)
-    : sees.categories.includes(p.category) &&
-      sees.collections.includes(p.collectionSlug);
+export function canSee({ sees }: Pick<Retailer, "sees">, p: Seen) {
+  if (sees.by === "designs") return sees.designs.includes(p.slug);
+  if (sees.minus?.includes(p.slug)) return false;
+  return sees.plus?.includes(p.slug) || inGroups(sees, p);
+}
+
+/** The same access, with these designs shown or hidden. */
+export function withDesigns(sees: Sees, designs: Seen[], show: boolean): Sees {
+  if (sees.by === "designs") {
+    const slugs = new Set(sees.designs);
+    for (const d of designs)
+      if (show) slugs.add(d.slug);
+      else slugs.delete(d.slug);
+    return { by: "designs", designs: [...slugs] };
+  }
+  const plus = new Set(sees.plus);
+  const minus = new Set(sees.minus);
+  for (const d of designs) {
+    plus.delete(d.slug);
+    minus.delete(d.slug);
+    if (show !== inGroups(sees, d)) (show ? plus : minus).add(d.slug);
+  }
+  return { ...sees, plus: [...plus], minus: [...minus] };
+}
+
+/**
+ * The same access, opened to other whole groups. Single designs stay as they
+ * were chosen, except in a category that is ticked anew: it shows in full.
+ */
+export function withGroups(
+  sees: Sees,
+  groups: Pick<Groups, "categories" | "collections">,
+  all: Seen[],
+): Sees {
+  const old: Groups =
+    sees.by === "groups"
+      ? sees
+      : { by: "groups", categories: [], plus: sees.designs };
+  const isNew = (c: string) =>
+    groups.categories.includes(c) && !old.categories.includes(c);
+  const next: Groups = { by: "groups", ...groups };
+  const single = all.filter(
+    (d) => old.plus?.includes(d.slug) && !inGroups(next, d),
+  );
+  const held = all.filter(
+    (d) =>
+      old.minus?.includes(d.slug) && inGroups(next, d) && !isNew(d.category),
+  );
+  return {
+    ...next,
+    plus: single.map((d) => d.slug),
+    minus: held.map((d) => d.slug),
+  };
+}
 
 /** The account without its password, for the owner's screen. */
 export function withoutPassword(r: StoredRetailer): Retailer {

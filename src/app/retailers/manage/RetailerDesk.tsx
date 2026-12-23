@@ -10,35 +10,59 @@ import {
 } from "@/lib/catalog";
 import { canSee, isActive, type Retailer, type Saved } from "@/lib/retailers";
 import { PortalBar } from "../PortalBar";
+import { AllDesigns } from "./AllDesigns";
 import { type NewLogin, NewLoginCard } from "./NewLoginCard";
 import { RetailerForm } from "./RetailerForm";
 
-/** A design as the owner picks it from the list. */
+/** A design as the owner sees it on this screen. */
 export type DeskDesign = {
   slug: string;
   name: string;
   sku: string;
   category: CategoryId;
+  /** The kind within its category, e.g. "Hoops". */
+  type: string;
+  collection: string;
   collectionSlug: string;
+  tone: "diamond" | "color";
   image: string;
 };
 
-/** "Rings and earrings", "All categories": what a login opens, in words. */
+/** "20 rings, 1 pair of earrings". */
+export const countText = (list: DeskDesign[]) =>
+  categories
+    .map((c) => {
+      const n = list.filter((d) => d.category === c.id).length;
+      const one = c.id === "earrings" ? "pair of earrings" : c.singular;
+      return n && `${n} ${(n === 1 ? one : c.label).toLowerCase()}`;
+    })
+    .filter(Boolean)
+    .join(", ");
+
+const byCompany = (list: Retailer[]) =>
+  [...list].sort((a, b) => a.company.localeCompare(b.company));
+
+/** How a login was opened: "All rings, plus 1 single design". */
 function seesText({ sees }: Retailer) {
-  if (sees.by === "designs")
-    return `${sees.designs.length} hand-picked ${sees.designs.length === 1 ? "design" : "designs"}`;
+  if (sees.by === "designs") return "Picked one by one";
   const cats = categories.filter((c) => sees.categories.includes(c.id));
   const cols = collections.filter((c) =>
-    sees.collections.includes(slugify(c.name)),
+    sees.collections?.includes(slugify(c.name)),
   );
+  const single = sees.plus?.length ?? 0;
+  const held = sees.minus?.length ?? 0;
   return [
     cats.length === categories.length
-      ? "All categories"
-      : cats.map((c) => c.label).join(", ") || "No category",
-    cols.length === collections.length
-      ? "all collections"
-      : cols.map((c) => c.name).join(", ") || "no collection",
-  ].join(" · ");
+      ? "Whole catalog"
+      : `All ${cats.map((c) => c.label.toLowerCase()).join(", ")}`,
+    sees.collections &&
+      ` from ${cols.map((c) => c.name).join(", ") || "no collection"}`,
+    single > 0 &&
+      `, plus ${single} single ${single === 1 ? "design" : "designs"}`,
+    held > 0 && `, without ${held}`,
+  ]
+    .filter(Boolean)
+    .join("");
 }
 
 const dateText = (day: string) =>
@@ -51,11 +75,8 @@ const dateText = (day: string) =>
 const blank: Retailer = {
   id: "",
   company: "",
-  sees: {
-    by: "groups",
-    categories: categories.map((c) => c.id),
-    collections: collections.map((c) => slugify(c.name)),
-  },
+  // A new login shows nothing until the owner chooses it.
+  sees: { by: "designs", designs: [] },
   share: null,
   until: "",
   open: true,
@@ -79,7 +100,8 @@ export function RetailerDesk({
   remove: (id: string) => Promise<Saved>;
   signOut: () => void | Promise<void>;
 }) {
-  const [list, setList] = useState(retailers);
+  const [list, setList] = useState(() => byCompany(retailers));
+  const [tab, setTab] = useState<"retailers" | "designs">("retailers");
   const [draft, setDraft] = useState<Retailer | null>(null);
   const [login, setLogin] = useState<NewLogin | null>(null);
   const [asking, setAsking] = useState("");
@@ -91,7 +113,7 @@ export function RetailerDesk({
     setError("");
     try {
       const saved = await job();
-      setList(saved.retailers);
+      setList(byCompany(saved.retailers));
       if (saved.error) setError(saved.error);
       else then?.(saved);
     } catch {
@@ -123,9 +145,29 @@ export function RetailerDesk({
   return (
     <>
       <PortalBar name="Owner" signOut={signOut}>
-        <span className="border-b border-ink py-1">Your retailers</span>
+        {(
+          [
+            ["retailers", "Your retailers"],
+            ["designs", "All designs"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={tab === id}
+            onClick={() => {
+              setTab(id);
+              setDraft(null);
+              setLogin(null);
+              setError("");
+            }}
+            className={`border-b py-1 ${tab === id ? "border-ink" : "border-transparent text-muted hover:text-ink"}`}
+          >
+            {label}
+          </button>
+        ))}
       </PortalBar>
-      <div className="mx-auto max-w-[1280px] px-4 py-10 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 lg:px-10 lg:py-14">
         {draft ? (
           <RetailerForm
             draft={draft}
@@ -133,7 +175,19 @@ export function RetailerDesk({
             busy={busy}
             error={error}
             save={(r) => store(r, !r.id)}
-            cancel={() => setDraft(null)}
+            cancel={() => {
+              setDraft(null);
+              setError("");
+              window.scrollTo(0, 0);
+            }}
+          />
+        ) : tab === "designs" ? (
+          <AllDesigns
+            designs={designs}
+            retailers={list}
+            busy={busy}
+            error={error}
+            change={(r) => run(() => save(r, false))}
           />
         ) : (
           <>
@@ -143,7 +197,7 @@ export function RetailerDesk({
                   Your retailers
                 </h1>
                 <p className="mt-4 max-w-xl leading-relaxed text-muted">
-                  Only you can issue a login. You decide which designs each
+                  Only you can issue a login. You choose the exact designs each
                   retailer sees and at what prices, and you can change it or
                   close the login at any time.
                 </p>
@@ -169,7 +223,7 @@ export function RetailerDesk({
                 <Row
                   key={r.id}
                   r={r}
-                  count={designs.filter((d) => canSee(r, d)).length}
+                  sees={designs.filter((d) => canSee(r, d))}
                   busy={busy}
                   asking={asking === r.id}
                   ask={(on) => setAsking(on ? r.id : "")}
@@ -199,7 +253,7 @@ export function RetailerDesk({
 
 function Row({
   r,
-  count,
+  sees,
   busy,
   asking,
   ask,
@@ -209,7 +263,8 @@ function Row({
   remove,
 }: {
   r: Retailer;
-  count: number;
+  /** The designs this login opens today. */
+  sees: DeskDesign[];
   busy: boolean;
   asking: boolean;
   ask: (on: boolean) => void;
@@ -246,7 +301,8 @@ function Row({
       <dl className="grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 text-[0.95rem] leading-relaxed">
         <dt className="text-muted">Sees</dt>
         <dd>
-          {count} {count === 1 ? "design" : "designs"}
+          {sees.length} {sees.length === 1 ? "design" : "designs"}:{" "}
+          {countText(sees)}
           <span className="block text-sm text-muted">{seesText(r)}</span>
         </dd>
         <dt className="text-muted">Prices</dt>
