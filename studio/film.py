@@ -2,16 +2,22 @@
 """Cuts the Aurevane films from free-licence clips of models wearing fine
 jewellery (sources in SHOTS and LOOPS, all credited on /credits).
 
-The home film: every shot comes from its own clip and no clip appears twice.
-Footage at 60 fps plays at half speed, framed close on the jewellery with one
-slow, eased camera move, graded to one warm look and dissolved into the next.
-The last shot dissolves into the first, so the film loops without a seam.
+The home film is made of upright pictures, because the clips are upright: a
+wide cut would show half a face. Phones get one 9:16 film, laptops three 4:5
+films side by side. In every picture the whole head is in the frame, or no
+face at all when the camera is on the jewellery. The three films run in step:
+no clip is ever on two of them at once, and only one shows a detail at a time.
+
+Footage at 60 fps plays at half speed with one slow, eased camera move, graded
+to one warm look and dissolved into the next shot. The last shot dissolves
+into the first, so the film loops without a seam.
 
 The loops: one short clip for each kind of jewellery and one for the workshop.
 Each clip is used once on the whole site.
 
-  python3 film.py stills               three stills of every shot, wide and tall
-  python3 film.py final-wide|final-tall   the finished home film, its first picture and a check sheet
+  python3 film.py film-tall|film-left|film-center|film-right
+                                       one finished film, its first picture and a check sheet
+  python3 film.py stills               three stills of every shot of every film
   python3 film.py looksheets           frames of the loop clips, to choose the moment
   python3 film.py loops                the finished loops, first pictures and check sheets
 """
@@ -24,19 +30,48 @@ OUT = os.environ.get("OUT", "out/film")
 FPS = 30
 FADE = 27  # frames of dissolve between shots (0.9 s)
 
-# id, start, end (seconds in the source), then the camera windows as
-# (centre x, centre y, width) in fractions of the source, evenly spaced in time,
-# for the wide 16:9 film and for the tall 9:16 film; then the grade.
-SHOTS = [
-    ("31291157", 0.9, 5.0, ((.50, .385, 1.0), (.475, .378, .88)), ((.50, .42, .92), (.48, .365, .66)), {}),
-    ("31291134", 5.3, 9.4, ((.48, .52, .98), (.48, .60, .92)), ((.46, .52, .90), (.47, .54, .78)), {}),
-    ("31405445", 0.6, 4.7, ((.50, .725, 1.0), (.50, .56, .97), (.50, .70, .97)), ((.48, .62, .80), (.50, .54, .82), (.50, .64, .80)), {}),
-    ("31291145", 3.6, 7.7, ((.46, .50, 1.0), (.46, .60, .94)), ((.46, .50, .92), (.44, .53, .78)), {"wb": (1.01, 1.0, 1.025), "gain": 1.02}),
-    ("31405448", 1.0, 5.1, ((.61, .735, .78), (.57, .70, .88)), ((.56, .66, .70), (.54, .58, .84)), {"noblue": True}),
-    ("31291163", 0.8, 4.9, ((.50, .56, 1.0), (.50, .585, .94), (.49, .615, .97)), ((.50, .52, .92), (.49, .56, .80)), {"gain": 1.05}),
-]
+DUSK = {"wb": (1.01, 1.0, 1.025), "gain": 1.02}
+SUN = {"noblue": True}
+STONE = {"gain": 1.05}
 
-SIZES = {"wide": (1920, 1080), "tall": (1080, 1920)}
+# name: clip, first second in the source, camera windows, grade. A window is
+# (centre x, centre y, width) in fractions of the source; the windows are
+# evenly spaced in time.
+SHOTS = {
+    # 9:16, for phones
+    "a": ("31291157", 0.5, ((.49, .44, .88), (.455, .385, .77)), {}),
+    "b": ("31291134", 6.8, ((.50, .50, 1.0), (.51, .49, .94)), {}),
+    "c": ("31405445", 3.0, ((.50, .50, 1.0), (.50, .50, .96)), {}),
+    "d": ("31291145", 0.4, ((.50, .50, 1.0), (.49, .49, .94)), DUSK),
+    "e": ("31405448", 0.9, ((.51, .50, .98), (.50, .50, 1.0)), SUN),
+    "f": ("31291163", 1.6, ((.46, .53, .92), (.47, .52, .90)), STONE),
+    # 4:5, for laptops
+    "A1": ("31291157", 0.1, ((.50, .362, .88), (.455, .352, .84)), {}),
+    "A2": ("31291157", 5.05, ((.43, .325, .84), (.40, .297, .84), (.40, .33, .84)), {}),
+    "B1": ("31291134", 0.25, ((.50, .335, .92), (.50, .375, .92), (.52, .40, .90)), {}),
+    "B2": ("31291134", 6.3, ((.50, .415, 1.0), (.52, .405, .92)), {}),
+    "C1": ("31405445", 0.0, ((.48, .42, .96), (.50, .40, 1.0)), {}),
+    "C2": ("31405445", 2.7, ((.50, .372, 1.0), (.51, .385, .96)), {}),
+    "D1": ("31291145", 0.0, ((.50, .39, 1.0), (.49, .385, .94)), DUSK),
+    "D2": ("31291145", 4.9, ((.49, .39, .95), (.50, .40, 1.0)), DUSK),
+    "E1": ("31405448", 0.75, ((.50, .366, 1.0), (.49, .366, .97)), SUN),
+    "E2": ("31405448", 4.8, ((.49, .362, .97), (.50, .36, 1.0)), SUN),
+    "F1": ("31291163", 1.2, ((.45, .452, .86), (.46, .46, .86), (.47, .445, .86)), STONE),
+    # 4:5, the jewellery alone
+    "A hand": ("31291157", 2.2, ((.32, .84, .56), (.30, .83, .52)), {}),
+    "C hand": ("31405445", 2.7, ((.46, .80, .56), (.50, .79, .52)), {}),
+    "D neck": ("31291145", 0.0, ((.48, .63, .52), (.47, .63, .48)), DUSK),
+    "E hand": ("31405448", 0.9, ((.55, .79, .60), (.55, .78, .56)), SUN),
+}
+
+# name: picture size, how many frames into its first shot the film begins, and
+# the shots with their length in frames. Every film is 1314 frames (43.8 s).
+FILMS = {
+    "tall": ((1080, 1920), 0, [(k, 246) for k in "abcdef"]),
+    "left": ((1080, 1350), 45, [("B2", 312), ("F1", 343), ("E2", 279), ("C hand", 282), ("D neck", 233)]),
+    "center": ((1080, 1350), 86, [("A1", 292), ("D2", 301), ("A hand", 292), ("A2", 293), ("E1", 271)]),
+    "right": ((1080, 1350), 138, [("C2", 283), ("E hand", 333), ("C1", 201), ("D1", 290), ("B1", 342)]),
+}
 
 
 def probe(path):
@@ -144,59 +179,39 @@ def grade(img, lut, g):
     return out
 
 
-def clip(i):
-    s = SHOTS[i]
-    path = f"{CLIPS}/{s[0]}.mp4"
+def render(shot, size, n, a=0, b=None):
+    """Frames a to b of a shot that is n film frames long."""
+    c, start, move, g = SHOTS[shot]
+    path = f"{CLIPS}/{c}.mp4"
     w, h, fps, _ = probe(path)
     # 60 fps footage plays at half speed; anything slower keeps its own speed.
-    n = int(round((s[2] - s[1]) * fps)) if fps > 45 else int(round((s[2] - s[1]) * FPS))
-    return s, path, w, h, n
-
-
-def render(i, name):
-    s, path, w, h, n = clip(i)
-    size, move, g = SIZES[name], s[3] if name == "wide" else s[4], s[5]
+    rate = fps if fps > 45 else FPS
     lut = look(g)
-    for k, f in enumerate(frames(path, s[1], n, w, h)):
+    b = n if b is None else b
+    for k, f in enumerate(frames(path, start + a / rate, b - a, w, h), a):
         yield grade(shoot(f, window(move, k / max(n - 1, 1)), size), lut, g)
 
 
 def stills():
     os.makedirs(OUT, exist_ok=True)
-    with open(f"{OUT}/sources.csv", "w") as fh:
-        for c in dict.fromkeys(s[0] for s in SHOTS):
-            w, h, fps, s = probe(f"{CLIPS}/{c}.mp4")
-            fh.write(f"{c},{w},{h},{fps:.3f},{s.get('duration')},{s.get('pix_fmt')},{s.get('color_space')},{s.get('color_transfer')},{s.get('bit_rate')}\n")
-    for name, size in SIZES.items():
+    for name, (size, _, shots) in FILMS.items():
         rows = []
-        for i in range(len(SHOTS)):
-            s, path, w, h, n = clip(i)
-            move, g = (s[3] if name == "wide" else s[4]), s[5]
+        for shot, n in shots:
             row = []
             for q in (0.0, 0.5, 1.0):
-                t = s[1] + (s[2] - s[1]) * min(q, 0.985)
-                f = next(frames(path, t, 1, w, h))
-                im = grade(shoot(f, window(move, q), size), look(g), g)
-                if q == 0.5:
-                    cv2.imwrite(f"{OUT}/{name}-{i + 1:02d}-{s[0]}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 90])
-                tw = 640 if name == "wide" else 300
-                im = cv2.resize(im, (tw, tw * size[1] // size[0]), interpolation=cv2.INTER_AREA)
-                cv2.putText(im, f"{i + 1} {s[0]} {t:.1f}s", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 255), 2)
+                k = int((n - 1) * q)
+                im = cv2.resize(next(render(shot, size, n, k, k + 1)), (300, 300 * size[1] // size[0]), interpolation=cv2.INTER_AREA)
+                cv2.putText(im, f"{shot} {k}", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 255), 2)
                 row.append(im)
-            rows.append(np.hstack(row))
-        cols = 1 if name == "wide" else 2
-        half = (len(rows) + cols - 1) // cols
-        parts = [np.vstack(rows[k * half:(k + 1) * half]) for k in range(cols)]
-        hh = max(p.shape[0] for p in parts)
-        parts = [cv2.copyMakeBorder(p, 0, hh - p.shape[0], 0, 0, cv2.BORDER_CONSTANT) for p in parts]
-        cv2.imwrite(f"{OUT}/sheet-{name}.jpg", np.hstack(parts), [cv2.IMWRITE_JPEG_QUALITY, 85])
+            rows.append(np.vstack(row))
+        cv2.imwrite(f"{OUT}/sheet-{name}.jpg", np.hstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
 def rolls():
     """The whole length of every clip of the home film, a frame each 0.4 s."""
     os.makedirs("out/rolls", exist_ok=True)
     only = open("studio/rolls.txt").read().split()
-    for c in only or dict.fromkeys(s[0] for s in SHOTS):
+    for c in only or dict.fromkeys(s[0] for s in SHOTS.values()):
         path = f"{CLIPS}/{c}.mp4"
         w, h, fps, s = probe(path)
         cells = []
@@ -230,26 +245,23 @@ def grabs():
 
 def film(name):
     """Yields every frame of the finished film, dissolves included."""
-    first = []
+    size, lead, shots = FILMS[name]
+    lead = lead or FADE
+    n0 = shots[0][1]
+    # the film begins inside its first shot and ends where that picture began
+    parts = [(shots[0][0], n0, lead, n0)] + [(s, n, 0, n) for s, n in shots[1:]] + [(shots[0][0], n0, 0, lead)]
     tail = []
-    for i in range(len(SHOTS)):
-        n = clip(i)[4]
+    for shot, n, a, b in parts:
         held = []
-        for k, f in enumerate(render(i, name)):
-            if i == 0 and k < FADE:
-                first.append(f)  # kept for the last dissolve, so the loop has no seam
-                continue
+        for k, f in enumerate(render(shot, size, n, a, b), a):
             if k < FADE and tail:
-                a = ease((k + 1) / (FADE + 1))
-                f = cv2.addWeighted(tail[k], 1 - a, f, a, 0)
-            if k >= n - FADE:
+                x = ease((k + 1) / (FADE + 1))
+                f = cv2.addWeighted(tail[k], 1 - x, f, x, 0)
+            if b == n and k >= n - FADE:
                 held.append(f)
                 continue
             yield f
         tail = held
-    for k in range(min(FADE, len(tail))):
-        a = ease((k + 1) / (FADE + 1))
-        yield cv2.addWeighted(tail[k], 1 - a, first[k], a, 0)
 
 
 def encoder(path, size, args):
@@ -260,41 +272,38 @@ def encoder(path, size, args):
         stdin=subprocess.PIPE)
 
 
-def final(only=None):
+def final(name):
     os.makedirs(OUT, exist_ok=True)
-    for name, size in SIZES.items():
-        if only and name != only:
-            continue
-        master = f"/tmp/master-{name}.mp4"
-        enc = encoder(master, size, ["-c:v", "libx264", "-preset", "fast", "-crf", "8"])
-        n = 0
-        sheet = []
-        for f in film(name):
-            enc.stdin.write(f.tobytes())
-            if n == 0:
-                cv2.imwrite(f"{OUT}/{name}-poster.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 88])
-            if n % FPS == 0:
-                tw = 384 if name == "wide" else 200
-                im = cv2.resize(f, (tw, tw * size[1] // size[0]), interpolation=cv2.INTER_AREA)
-                cv2.putText(im, f"{n // FPS}s", (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 255), 2)
-                sheet.append(im)
-            n += 1
-        enc.stdin.close()
-        enc.wait()
-        cols = 6 if name == "wide" else 10
-        while len(sheet) % cols:
-            sheet.append(np.zeros_like(sheet[0]))
-        cv2.imwrite(f"{OUT}/check-{name}.jpg", np.vstack([np.hstack(sheet[k:k + cols]) for k in range(0, len(sheet), cols)]),
-                    [cv2.IMWRITE_JPEG_QUALITY, 85])
-        print(name, n, "frames", n / FPS, "seconds")
-        rate = {"wide": ("4200k", "8400k"), "tall": ("3800k", "7600k")}[name]
-        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libx264", "-preset", "veryslow",
-                               "-crf", "23", "-maxrate", rate[0], "-bufsize", rate[1], "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
-                               "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1", "-g", "60",
-                               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.mp4"])
-        subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", "36",
-                               "-pix_fmt", "yuv420p10le", "-svtav1-params", "tune=0:film-grain=6:film-grain-denoise=0", "-g", "120",
-                               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.av1.mp4"])
+    size = FILMS[name][0]
+    master = f"/tmp/master-{name}.mp4"
+    enc = encoder(master, size, ["-c:v", "libx264", "-preset", "fast", "-crf", "8"])
+    n = 0
+    sheet = []
+    for f in film(name):
+        enc.stdin.write(f.tobytes())
+        if n == 0:
+            cv2.imwrite(f"{OUT}/{name}-poster.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        if n % FPS == 0:
+            im = cv2.resize(f, (200, 200 * size[1] // size[0]), interpolation=cv2.INTER_AREA)
+            cv2.putText(im, f"{n // FPS}s", (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 255), 2)
+            sheet.append(im)
+        n += 1
+    enc.stdin.close()
+    enc.wait()
+    while len(sheet) % 11:
+        sheet.append(np.zeros_like(sheet[0]))
+    cv2.imwrite(f"{OUT}/check-{name}.jpg", np.vstack([np.hstack(sheet[k:k + 11]) for k in range(0, len(sheet), 11)]),
+                [cv2.IMWRITE_JPEG_QUALITY, 85])
+    print(name, n, "frames", n / FPS, "seconds")
+    rate, crf = (("3800k", "7600k"), ("23", "36")) if name == "tall" else (("2600k", "5200k"), ("23", "37"))
+    subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libx264", "-preset", "veryslow",
+                           "-crf", crf[0], "-maxrate", rate[0], "-bufsize", rate[1], "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+                           "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1", "-g", "60",
+                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.mp4"])
+    subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", "-c:v", "libsvtav1", "-preset", "4", "-crf", crf[1],
+                           "-pix_fmt", "yuv420p10le", "-svtav1-params", "tune=0:film-grain=6:film-grain-denoise=0", "-g", "120",
+                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", f"{OUT}/{name}.av1.mp4"])
+    print(*(f"{os.path.getsize(f'{OUT}/{name}{e}.mp4') / 1e6:.1f} MB" for e in ("", ".av1")))
 
 
 # name, id, start, end, output size, camera windows, grade
@@ -379,7 +388,7 @@ def loops():
 
 if __name__ == "__main__":
     job = sys.argv[1] if len(sys.argv) > 1 else "stills"
-    if job.startswith("final"):
-        final(job[6:] or None)
+    if job.startswith("film-"):
+        final(job[5:])
     else:
         {"stills": stills, "rolls": rolls, "grabs": grabs, "looksheets": looksheets, "loops": loops}[job]()

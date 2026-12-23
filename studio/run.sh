@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs one job of studio/jobs.txt: scout, stills, grabs, looksheets, loops,
-# final-wide, final-tall, photosheets, photofinal.
+# film-tall, film-left, film-center, film-right, photosheets, photofinal.
 set -u
 job="$1"
 mkdir -p out/film out/logs /tmp/clips
