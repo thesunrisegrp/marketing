@@ -215,8 +215,8 @@ export const designs: Design[] = [
     variants: [
       {
         carat: 1.5,
-        p10: 1178,
-        p14: 1558,
+        p10: 1450,
+        p14: 2020,
       },
       {
         carat: 3.0,
@@ -250,28 +250,28 @@ export const designs: Design[] = [
     variants: [
       {
         carat: 0.5,
-        p10: 338,
-        p14: 398,
+        p10: 410,
+        p14: 560,
       },
       {
         carat: 0.75,
-        p10: 398,
-        p14: 438,
+        p10: 470,
+        p14: 630,
       },
       {
         carat: 1.0,
-        p10: 518,
-        p14: 518,
+        p10: 530,
+        p14: 690,
       },
       {
         carat: 1.5,
-        p10: 658,
-        p14: 698,
+        p10: 660,
+        p14: 820,
       },
       {
         carat: 2.0,
-        p10: 858,
-        p14: 918,
+        p10: 860,
+        p14: 950,
       },
       {
         carat: 3.0,
@@ -425,13 +425,13 @@ export const designs: Design[] = [
       },
       {
         carat: 2.0,
-        p10: 1038,
-        p14: 1438,
+        p10: 1230,
+        p14: 1600,
       },
       {
         carat: 3.0,
-        p10: 1438,
-        p14: 1818,
+        p10: 1470,
+        p14: 1860,
       },
       {
         carat: 5.0,
@@ -485,28 +485,28 @@ export const designs: Design[] = [
     variants: [
       {
         carat: 0.5,
-        p10: 258,
-        p14: 398,
+        p10: 520,
+        p14: 710,
       },
       {
         carat: 0.75,
-        p10: 398,
-        p14: 518,
+        p10: 600,
+        p14: 810,
       },
       {
         carat: 1.0,
-        p10: 518,
-        p14: 658,
+        p10: 680,
+        p14: 910,
       },
       {
         carat: 1.5,
-        p10: 658,
-        p14: 778,
+        p10: 840,
+        p14: 1090,
       },
       {
         carat: 2.0,
-        p10: 778,
-        p14: 1038,
+        p10: 990,
+        p14: 1270,
       },
     ],
   },
@@ -520,23 +520,23 @@ export const designs: Design[] = [
     variants: [
       {
         carat: 0.25,
-        p10: 258,
-        p14: 258,
+        p10: 460,
+        p14: 650,
       },
       {
         carat: 0.5,
-        p10: 258,
-        p14: 398,
+        p10: 540,
+        p14: 740,
       },
       {
         carat: 1.0,
-        p10: 398,
-        p14: 518,
+        p10: 700,
+        p14: 940,
       },
       {
         carat: 1.5,
-        p10: 658,
-        p14: 918,
+        p10: 860,
+        p14: 1120,
       },
     ],
   },
@@ -670,23 +670,23 @@ export const designs: Design[] = [
     variants: [
       {
         carat: 2.0,
-        p10: 1038,
-        p14: 1298,
+        p10: 1080,
+        p14: 1390,
       },
       {
         carat: 3.0,
-        p10: 1118,
-        p14: 1438,
+        p10: 1350,
+        p14: 1680,
       },
       {
         carat: 4.0,
-        p10: 1558,
-        p14: 1958,
+        p10: 1670,
+        p14: 2070,
       },
       {
         carat: 5.0,
-        p10: 1898,
-        p14: 2338,
+        p10: 1980,
+        p14: 2430,
       },
     ],
   },
@@ -1012,8 +1012,8 @@ export const designs: Design[] = [
       },
       {
         carat: 1.0,
-        p10: 518,
-        p14: 658,
+        p10: 620,
+        p14: 810,
       },
       {
         carat: 1.5,
@@ -1082,23 +1082,23 @@ export const designs: Design[] = [
     variants: [
       {
         carat: 1.0,
-        p10: 518,
-        p14: 658,
+        p10: 630,
+        p14: 810,
       },
       {
         carat: 2.0,
-        p10: 778,
-        p14: 1038,
+        p10: 930,
+        p14: 1140,
       },
       {
         carat: 3.0,
-        p10: 1038,
-        p14: 1298,
+        p10: 1200,
+        p14: 1440,
       },
       {
         carat: 5.0,
-        p10: 1558,
-        p14: 1818,
+        p10: 1720,
+        p14: 1990,
       },
     ],
   },
@@ -1450,14 +1450,14 @@ export const designs: Design[] = [
       {
         stone: "lab-pink-diamond",
         carat: 1.0,
-        p10: 518,
-        p14: 658,
+        p10: 670,
+        p14: 880,
       },
       {
         stone: "lab-pink-diamond",
         carat: 2.0,
-        p10: 1038,
-        p14: 1178,
+        p10: 1040,
+        p14: 1200,
       },
       {
         stone: "lab-pink-diamond",
@@ -1468,8 +1468,8 @@ export const designs: Design[] = [
       {
         stone: "lab-yellow-diamond",
         carat: 1.0,
-        p10: 518,
-        p14: 658,
+        p10: 670,
+        p14: 880,
       },
       {
         stone: "lab-yellow-diamond",
@@ -1486,14 +1486,14 @@ export const designs: Design[] = [
       {
         stone: "lab-blue-diamond",
         carat: 1.0,
-        p10: 518,
-        p14: 658,
+        p10: 670,
+        p14: 880,
       },
       {
         stone: "lab-blue-diamond",
         carat: 2.0,
-        p10: 918,
-        p14: 1178,
+        p10: 950,
+        p14: 1200,
       },
       {
         stone: "lab-blue-diamond",
