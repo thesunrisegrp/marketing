@@ -1,0 +1,163 @@
+# The designs from the seven December PDFs, without prices.
+# name|category|type|kind|shapes|colours (white = diamond)|collection
+# --- rings: solitaires
+Two-Tone Solitaire Ring|rings|solitaire|two-tone|round,oval,emerald,pear,cushion|white|Aurora
+Cathedral Solitaire Ring|rings|solitaire|cathedral|emerald,marquise,pear,cushion|white|Aurora
+Six-Claw Solitaire Ring|rings|solitaire|six-claw|round,oval,pear|white|Aurora
+Half-Bezel Ring|rings|solitaire|half-bezel|radiant,pear,emerald,oval|white|Linea
+Bypass Solitaire Ring|rings|solitaire|bypass|pear,marquise|white|Aurora
+Open Marquise Ring|rings|open|open-marquise|marquise|white|Linea
+Split-Shoulder Solitaire Ring|rings|solitaire|split-shoulder|oval,princess|white|Aurora
+Heart Chevron Ring|rings|solitaire|chevron-heart|heart|white|Camellia
+Tapered Solitaire Ring|rings|solitaire|tapered|princess|white|Aurora
+East-West Ring|rings|solitaire|east-west|oval,marquise,radiant|white|Linea
+Wide-Band Solitaire Ring|rings|solitaire|wide-band|emerald|white|Heirloom
+Saddle Bezel Ring|rings|solitaire|saddle-bezel|oval|white|Linea
+Marquise Dome Ring|rings|solitaire|dome-marquise|marquise|white|Heirloom
+Tilted Pear Ring|rings|solitaire|tilt-bezel|pear|white|Linea
+Split-Band Bezel Ring|rings|solitaire|bezel-split|oval,radiant|white|Linea
+Tapered Bezel Ring|rings|solitaire|bezel-tapered|emerald,oval,pear|white|Linea
+Pear Signet Ring|rings|solitaire|signet-pear|pear|white|Heirloom
+Wrapped Cushion Ring|rings|solitaire|wrap-cushion|cushion|white|Heirloom
+Bold Bezel Ring|rings|solitaire|bezel-bold|cushion|white|Linea
+Knife-Edge Solitaire Ring|rings|solitaire|knife-edge|pear|white|Aurora
+# --- rings: two stones
+Oval and Pear Ring|rings|two-stone|duo-bezel-oval-pear|oval|white|Duetto
+Emerald-Cut and Heart Ring|rings|two-stone|duo-bezel-emerald-heart|emerald|white|Duetto
+Twin Pear Bezel Ring|rings|two-stone|duo-bezel-pears|pear|white|Duetto
+Petite Pear Ring|rings|two-stone|duo-bezel-petite|pear|white|Duetto
+Wave Ring|rings|two-stone|duo-wave|oval|white|Duetto
+Twin Emerald-Cut Ring|rings|two-stone|duo-emeralds|emerald|white|Duetto
+Pear and Dot Ring|rings|open|pear-dot|pear|white|Duetto
+Emerald-Cut and Pear Ring|rings|two-stone|duo-emerald-pear|emerald|white|Duetto
+Radiant and Oval Ring|rings|two-stone|duo-radiant-oval|radiant|white|Duetto
+Twin Pear Crossover Ring|rings|two-stone|duo-bypass|pear|white|Duetto
+Pear Loop Ring|rings|two-stone|duo-loop|pear|white|Duetto
+# --- rings: three stones
+Pear Trilogy Ring|rings|three-stone|three-pear|pear|white|Aurora
+Pear and Marquise Trilogy Ring|rings|three-stone|three-pear-marquise|pear|white|Aurora
+Emerald-Cut Trilogy Ring|rings|three-stone|three-emerald|emerald|white|Aurora
+Bezel Trilogy Ring|rings|three-stone|bezel-trilogy|oval,emerald|white|Linea
+# --- rings: bands
+Princess Channel Band|rings|band|half-channel|princess|white|Eternity
+Bezel Half-Eternity Band|rings|band|half-bezel-band|oval,radiant|white|Eternity
+East-West Half-Eternity Band|rings|band|half-claw-ew|oval,pear|white|Eternity
+Oval Half-Eternity Band|rings|band|half-oval|oval|white|Eternity
+Pavé Half-Eternity Band|rings|band|half-pave|round|white|Eternity
+Claw Half-Eternity Band|rings|band|half-claw|round|white|Eternity
+Bezel Eternity Band|rings|band|eternity-bezel|emerald,heart,marquise,oval,pear,round|white|Eternity
+Channel Eternity Band|rings|band|eternity-channel|baguette,princess,round|white|Eternity
+Claw Eternity Band|rings|band|eternity-claw|heart,pear,cushion|white|Eternity
+Pavé Eternity Band|rings|band|eternity-pave|round|white|Eternity
+# --- rings: statement and halo
+Twist Pavé Ring|rings|solitaire|twist-pave|round|white|Aurora
+Serpent Ring|rings|open|serpent|pear|white|Heirloom
+Baguette Wave Ring|rings|solitaire|wave-baguette|pear|white|Heirloom
+Bezel Halo Ring|rings|halo|bezel-halo|round,oval,cushion,pear|white|Luna
+# --- rings: colour
+Twin Pear Ring|rings|two-stone|duo-pears|pear|morganite|Celeste
+Citrine Bar Ring|rings|solitaire|citrine-bar|emerald|citrine|Celeste
+Trillion Duo Ring|rings|two-stone|duo-trillion|trillion|pink-sapphire|Celeste
+Radiant and Pear Ring|rings|two-stone|duo-radiant-pear|radiant|yellow|Celeste
+Leaf Cluster Ring|rings|three-stone|leaf-cluster|pear|yellow|Celeste
+Garnet and Amethyst Ring|rings|two-stone|duo-garnet-amethyst|emerald|garnet|Celeste
+Emerald-Cut and Colour Pear Ring|rings|two-stone|duo-emerald-pear|emerald|tanzanite,aquamarine|Celeste
+Colour Crossover Ring|rings|two-stone|duo-bypass|pear|pink,yellow,emerald|Celeste
+Open Duo Ring|rings|open|open-duo|emerald|emerald|Celeste
+Bezel Trio Ring|rings|three-stone|trio-bezel|round|tourmaline|Celeste
+Cushion Ring with Sapphire Sides|rings|three-stone|cushion-trapezoid|cushion|sapphire|Celeste
+Cushion Bezel Trio Ring|rings|three-stone|bezel-trio|cushion|topaz|Celeste
+Double Pavé Pear Ring|rings|solitaire|double-pave-pear|pear|pink-sapphire|Celeste
+Zigzag Ring|rings|open|zigzag|pear|emerald|Celeste
+Trillion Halo Duo Ring|rings|two-stone|duo-trillion-halo|trillion|yellow|Celeste
+Pear Halo Duo Ring|rings|two-stone|duo-halo|pear|yellow|Celeste
+Pavé Twin Pear Ring|rings|two-stone|duo-pave-pears|pear|emerald|Celeste
+Emerald-Cut Halo Ring|rings|halo|halo-pave|emerald|morganite|Celeste
+Radiant Pavé Halo Ring|rings|halo|halo-pave|radiant|pink|Celeste
+Oval Halo Ring|rings|halo|halo-plain|oval|morganite|Celeste
+Ruby Heart Halo Ring|rings|halo|halo-heart|heart|ruby|Celeste
+Colour Pear Trilogy Ring|rings|three-stone|three-pear|pear|orange|Celeste
+# --- earrings
+Martini Studs|earrings|studs|martini-studs|round|white|Stella
+Bezel Studs|earrings|studs|bezel-studs|emerald,round|white|Linea
+Claw Studs|earrings|studs|studs|emerald,cushion,asscher,pear|white|Stella
+Double Heart Studs|earrings|studs|double-heart|heart|white|Camellia
+Three-Oval Huggies|earrings|hoops|bezel-huggies|oval|white|Linea
+Pear Bezel Huggies|earrings|hoops|pear-huggies|pear|white|Linea
+Pear Rim Drops|earrings|drops|pear-rim-drops|pear|white|Heirloom
+Open Heart Halo Studs|earrings|studs|heart-halo-studs|heart|white|Camellia
+Open Pear Halo Studs|earrings|studs|open-halo-studs|pear|white|Luna
+Huggie Drops|earrings|drops|huggie-drops|round|white|Stella
+Cushion Bezel Drops|earrings|drops|duo-bezel-drops|cushion|white|Linea
+Leverback Drops|earrings|drops|leverback|round|white|Stella
+Bezel Leverbacks|earrings|drops|leverback-bezel|round|white|Linea
+Emerald-Cut Pavé Drops|earrings|drops|pave-hook-drops|emerald|white|Heirloom
+Round and Heart Studs|earrings|studs|duo-studs|round|white|Duetto
+Trio Studs|earrings|studs|trio-studs|round|white|Stella
+Heart Double-Halo Studs|earrings|studs|heart-double-halo|heart|pink|Celeste
+Pear and Emerald-Cut Studs|earrings|studs|duo-studs-colour|pear|yellow|Celeste
+Oval Bar Drops|earrings|drops|bar-drops|oval|amethyst|Celeste
+# --- pendants
+Bezel Pendant|pendants|solitaire|bezel-pendant|round,emerald,heart|white|Linea
+Bead-Chain Heart Pendant|pendants|heart|bead-heart|heart|white|Camellia
+Twin Heart Pendant|pendants|heart|duo-heart-pendant|heart|white|Duetto
+Five-Shape Bar Pendant|pendants|bar|five-shape-bar|mixed|white|Linea
+Half-Bezel Pendant|pendants|solitaire|half-bezel-pendant|radiant,emerald,oval,asscher,round|white|Linea
+Open Heart Pendant|pendants|heart|open-heart-mixed|mixed|white|Camellia
+Loop Pendant|pendants|solitaire|loop-pendant|radiant|white|Stella
+Colour Bezel Pendant|pendants|solitaire|bezel-pendant|emerald|emerald,sapphire,ruby|Celeste
+Heart Halo Pendant|pendants|heart|halo-heart-pendant|heart|yellow|Celeste
+# --- necklaces
+Bezel Centre Necklace|necklaces|station|station-centre|emerald,pear|white|Linea
+Mixed Station Necklace|necklaces|station|station-mixed|mixed|white|Riviera
+Five-Drop Bead Necklace|necklaces|drops|bead-drops|mixed|white|Stella
+Shape Charm Necklace|necklaces|drops|shape-drops|mixed|white|Stella
+Star Bead Necklace|necklaces|tennis|star-beads|round|white|Stella
+Mixed-Shape Half Necklace|necklaces|half|half-mixed|mixed|white|Linea
+Drop Half Necklace|necklaces|half|half-drops|oval,pear|white|Heirloom
+Centre-Stone Half Necklace|necklaces|half|half-centre|emerald,pear|white|Linea
+Baguette Fringe Necklace|necklaces|drops|fringe|baguette|white|Heirloom
+Bead Fringe Necklace|necklaces|drops|bead-fringe|mixed|white|Stella
+Petite Half Necklace|necklaces|half|half-tennis|round|white|Riviera
+Bead and Round Necklace|necklaces|drops|bead-rounds|round|white|Stella
+Noir Rim Necklace|necklaces|half|noir-necklace|marquise,round|white|Heirloom
+Claw Drop Necklace|necklaces|drops|half-claw-drops|round|white|Stella
+Marquise Half Necklace|necklaces|half|half-marquise|marquise|white|Heirloom
+Emerald-Cut Half Necklace|necklaces|half|half-emerald|emerald|white|Riviera
+Pear Half Necklace|necklaces|half|half-pear|pear|white|Heirloom
+Asscher Half Necklace|necklaces|half|half-asscher|asscher|white|Linea
+Half Riviera Necklace|necklaces|half|half-riviera|round|white|Riviera
+Martini Tennis Necklace|necklaces|tennis|tennis-martini|round|white|Riviera
+Mixed-Shape Tennis Necklace|necklaces|tennis|tennis-mixed|mixed|white|Riviera
+Laurel Necklace|necklaces|tennis|laurel|marquise|white|Camellia
+Bezel Tennis Necklace|necklaces|tennis|tennis-bezel|round,asscher|white|Riviera
+Double-Row Necklace|necklaces|tennis|double-row|round|white|Riviera
+Paperclip Necklace|necklaces|tennis|paperclip|emerald|white|Linea
+Marquise Drop Necklace|necklaces|drops|marquise-drop|marquise|white|Heirloom
+Colour Centre Necklace|necklaces|station|station-centre|emerald|emerald,sapphire,ruby|Celeste
+Colour Pear Drop Necklace|necklaces|half|half-centre|pear|sapphire,emerald,ruby|Celeste
+# --- bracelets
+Baguette Link Bracelet|bracelets|tennis|bar-link|baguette|white|Linea
+Cup Link Bracelet|bracelets|tennis|cup-link|round|white|Riviera
+Line Bracelet|bracelets|tennis|tennis|princess,baguette|white|Riviera
+East-West Oval Bracelet|bracelets|tennis|tennis-ew|oval|white|Riviera
+Channel Bracelet|bracelets|tennis|tennis-channel|round|white|Riviera
+Mixed-Shape Bezel Bracelet|bracelets|tennis|bezel-line|mixed|white|Linea
+Bezel Tennis Bracelet|bracelets|tennis|bezel-line|round,oval,heart,marquise,asscher,cushion,pear|white|Linea
+Beaded Cuff|bracelets|cuff|bead-cuff|round|white|Stella
+Heart Row Bracelet|bracelets|chain|heart-row|heart|white|Camellia
+Heart Halo Bracelet|bracelets|chain|heart-halo-row|heart|white|Camellia
+Solitaire Chain Bracelet|bracelets|chain|chain-solitaire|marquise,emerald,oval,round,pear|white|Stella
+Station Chain Bracelet|bracelets|chain|chain-station|oval,round,marquise,emerald|white|Stella
+Bar Bangle|bracelets|cuff|bangle-bar|round|white|Eternity
+Pavé Loop Cuff|bracelets|cuff|loop-cuff|round|white|Heirloom
+Claw Bangle|bracelets|cuff|bangle-claw|round|white|Riviera
+Clover Cuff|bracelets|cuff|clover-cuff|round|white|Camellia
+Colour Line Bracelet|bracelets|tennis|gem-line|oval|sapphire,ruby|Celeste
+Oval Duet Bracelet|bracelets|tennis|gem-duet|oval|sapphire,ruby|Celeste
+Alternating Bracelet|bracelets|tennis|gem-alternate|round|ruby|Celeste
+Eye Link Bracelet|bracelets|tennis|gem-eye|oval|sapphire|Celeste
+Halo Link Bracelet|bracelets|tennis|gem-halo-link|emerald|ruby,sapphire|Celeste
+# --- a coloured piece for every shape
+Colour Claw Studs|earrings|studs|studs|princess,marquise,asscher|sapphire,ruby|Celeste
+Colour Baguette Band|rings|band|eternity-channel|baguette|sapphire,ruby,emerald|Celeste
