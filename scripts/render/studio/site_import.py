@@ -192,7 +192,26 @@ def joined(name):
     return out
 
 
+def head(design, box):
+    """The part a close-up of a ring keeps whole: its stones, and what stands
+    above them (a halo, the rim of a signet, a prong)."""
+    kind, shape = re.match(r"(.+)-(%s)$" % SHAPES, design).groups()
+    im = Image.open(os.path.join(PUBLIC, "720", "%s-yellow-%s.webp" % (kind, shape)))
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    piece = np.abs(a - np.median(a[:40], axis=(0, 1))).max(axis=2) > 26
+    top = int(np.flatnonzero(piece.sum(axis=1) > 2)[0] * 2000 / im.height)
+    x, y, w, h = box
+    top = min(top, y)
+    return [x, top, w, y + h - top]
+
+
 def books():
+    for scene in ("worn", "gift"):
+        book = joined(scene + ".json")
+        if book:
+            written(scene + ".json", book)
+    with open(os.path.join(LIB, "worn.json")) as f:
+        rings = {k for k, v in json.load(f).items() if v[0] == "hand"}
     own = {}
     for f in glob.glob(os.path.join(PUBLIC, "720", "*-white-*.webp")):
         m = re.match(r"(.+)-white-(%s)(?:-(.+))?$" % SHAPES, os.path.basename(f)[:-5])
@@ -205,11 +224,8 @@ def books():
     path = os.path.join(LIB, "studio.json")
     with open(path) as f:                   # a design without new maps keeps its place
         boxes = {**{k: v[:4] for k, v in json.load(f).items()}, **boxes}
-    written("studio.json", {k: [*boxes[k], *v[:3], colors[k], *v[3:]] for k, v in stones.items() if k in boxes})
-    for scene in ("worn", "gift"):
-        book = joined(scene + ".json")
-        if book:
-            written(scene + ".json", book)
+    keep = {k: [head(k, boxes[k])] if k in rings else v[3:] for k, v in stones.items() if k in boxes}
+    written("studio.json", {k: [*boxes[k], *stones[k][:3], colors[k], *v] for k, v in keep.items()})
 
 
 if __name__ == "__main__":
