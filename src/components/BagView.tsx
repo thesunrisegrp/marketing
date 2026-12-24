@@ -33,7 +33,7 @@ export function BagView() {
     const product = productBySlug.get(b.slug);
     if (!product || !metalById[b.metal]) return [];
     const stone = product.stones.includes(b.stone) ? b.stone : product.stone;
-    const carat = sizesOf(product).find((c) => c === b.carat);
+    const carat = sizesOf(product, b.shape).find((c) => c === b.carat);
     const each = priceFor(product, b.metal, carat, stone);
     return [
       {

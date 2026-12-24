@@ -874,11 +874,22 @@ const WISHES: Record<CategoryId, Partial<Record<TypeId, number[]>>> = {
   },
 };
 
+/**
+ * The smallest total weight for a kind of piece in one cut, where smaller
+ * stones could not be held. The CAD models showed which.
+ */
+const SMALLEST: Record<string, Partial<Record<ShapeId, number>>> = {
+  // Lighter baguettes are too narrow for the two rails.
+  "eternity-channel": { baguette: 1.5 },
+};
+
 /** The sizes a design is made in, as the carat weights of a diamond. */
-export const sizesOf = (p: Product) =>
+export const sizesOf = (p: Product, shape = p.shape) =>
   p.priced
     ? [...new Set(p.variants.map((v) => v.carat))].sort((a, b) => a - b)
-    : (WISHES[p.category][p.type] ?? []);
+    : (WISHES[p.category][p.type] ?? []).filter(
+        (c) => c >= (SMALLEST[p.render.kind]?.[shape] ?? 0),
+      );
 
 /**
  * Price of a product in a metal, carat weight and stone, or null for price on

@@ -133,7 +133,7 @@ export function ProductView({
   const [shape, setShape] = useState<ShapeId>(
     p.shapeKnown ? shapeWith(p, stone) : p.shape,
   );
-  const [carat, setCarat] = useState(variantFor(p, undefined, stone)?.carat);
+  const [weight, setWeight] = useState(variantFor(p, undefined, stone)?.carat);
   const [size, setSize] = useState("");
   const [engraving, setEngraving] = useState("");
   const [sizeError, setSizeError] = useState(false);
@@ -171,7 +171,9 @@ export function ProductView({
 
   // The carat weights with a price in this stone, or the sizes to ask for.
   const listed = p.variants.filter((v) => v.stone === stone);
-  const sizes = listed.length ? listed.map((v) => v.carat) : sizesOf(p);
+  const sizes = listed.length ? listed.map((v) => v.carat) : sizesOf(p, shape);
+  // A weight that is not made in this cut counts as not chosen.
+  const carat = sizes.find((c) => c === weight);
 
   const chooseStone = (id: string) => {
     setStone(id);
@@ -180,7 +182,7 @@ export function ProductView({
     // Listed weights differ by stone; a size to ask for can stay.
     const next = p.variants.filter((v) => v.stone === id);
     if (next.length && !next.some((v) => v.carat === carat))
-      setCarat(next[0].carat);
+      setWeight(next[0].carat);
   };
 
   // Null means price on request.
@@ -360,7 +362,7 @@ export function ProductView({
                 {!listed.length && (
                   <ChoiceButton
                     on={!carat}
-                    onClick={() => setCarat(undefined)}
+                    onClick={() => setWeight(undefined)}
                     label="Help me choose"
                   />
                 )}
@@ -368,7 +370,7 @@ export function ProductView({
                   <ChoiceButton
                     key={c}
                     on={carat === c}
-                    onClick={() => setCarat(c)}
+                    onClick={() => setWeight(c)}
                     label={`${c} ct`}
                     note={
                       listed.length ? price(amount(metal, c) as number) : ""
