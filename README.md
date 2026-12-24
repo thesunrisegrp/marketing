@@ -18,7 +18,7 @@ bun run lint     # Biome
 | What | File |
 | --- | --- |
 | Phone, email, directors, and the registered details of the company | `src/lib/site.ts` |
-| Catalog: 200 designs, 58 of them with prices | `src/lib/designs.ts`, `src/lib/designs-new.ts` |
+| Catalog: 301 designs, 58 of them with prices | `src/lib/designs.ts`, `src/lib/designs-new.ts`, `src/lib/designs-own.ts` (our own designs) |
 | Categories, collections, metals and how prices are worked out | `src/lib/catalog.ts` |
 | The forty stones in four families, shapes, lab-grown and natural | `src/lib/stones.ts`, `src/lib/origin-facts.ts`, `src/lib/gem-guide.ts` |
 | Which certificate comes with which stone | `src/lib/certification.ts` |
@@ -36,8 +36,8 @@ bun run lint     # Biome
 
 ### Adding a design or a price
 
-- A design without a price goes in `src/lib/designs-new.ts`: name, type, picture set, shapes, collection and one line on how it is made. It reads "Price on request".
-- To give it a price, move it to `src/lib/designs.ts` with its carat weights and their 10KT and 14KT prices. 18KT, platinum and silver are worked out from those in `src/lib/catalog.ts`.
+- The CAD files and the register go by the number of a design (AV-0001 on). In the first two lists the number is the place in the list, so nothing is added to them, moved or taken out. A new design goes in `src/lib/designs-own.ts` with the next free number: name, type, picture set, shapes, collection, carat weights and one line on how it is made. It reads "Price on request".
+- To give a design of the later lists a price, add its carat weights and their 10KT and 14KT prices under its number in `laterPrices` in `src/lib/designs.ts`. 18KT, platinum and silver are worked out from those in `src/lib/catalog.ts`.
 - A new kind of earring needs a line in `src/lib/closures.ts`, or a `closure` on the design itself. The build stops when a pair has neither.
 - Pictures live in `public/studio/1600` and `public/studio/720` as `<set>-<metal>-<shape>[-<color>].webp`. `public/studio/worn` and `public/studio/gift` hold the same piece on a model and in its box, and the `stones` folders hold the maps that let the page paint any of the forty stones into a picture.
 - Only lab-grown diamonds (and lab pink, yellow and blue where listed) carry prices. Every other stone shows its carat weights and reads "Price on request" until its prices are added.

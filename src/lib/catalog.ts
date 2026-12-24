@@ -1,7 +1,8 @@
 import { asset } from "./asset";
 import { type Closure, closureOf, closures } from "./closures";
-import { designs } from "./designs";
+import { designs, laterPrices } from "./designs";
 import { newDesigns } from "./designs-new";
+import { ownDesigns } from "./designs-own";
 import {
   cutLabel,
   gemById,
@@ -19,11 +20,11 @@ export * from "./stones";
 /**
  * The catalog. The launch designs (lib/designs.ts) are priced in US dollars
  * for lab-grown diamonds, by carat weight, in 10, 14 and 18KT gold, platinum
- * and silver. The December designs (lib/designs-new.ts) have no prices yet
- * and read "price on request". Every design can be set with the stones that
- * suit it (lib/stones.ts); carat weight and price differ by stone, so those
- * are quoted. Everything is shown with our own studio pictures, one framing
- * per category (scripts/render/studio).
+ * and silver. The December designs (lib/designs-new.ts) and our own designs
+ * (lib/designs-own.ts) have no prices yet and read "price on request". Every
+ * design can be set with the stones that suit it (lib/stones.ts); carat weight
+ * and price differ by stone, so those are quoted. Everything is shown with our
+ * own studio pictures, one framing per category (scripts/render/studio).
  */
 
 export type CategoryId =
@@ -416,6 +417,8 @@ export type Product = {
   carat?: number;
   /** Every carat weight on offer, by stone, with its prices. */
   variants: Variant[];
+  /** The carat weights to ask for, where the design has a list of its own. */
+  carats?: number[];
   metals: MetalId[];
   defaultMetal: MetalId;
   /** Prices of the default variant. */
@@ -657,11 +660,17 @@ export function firstMetal(collection: string, stone: string): MetalId {
 
 function buildCatalog(): Product[] {
   const usedNames = new Set<string>();
-  const count = { launch: designs.length, new: newDesigns.length };
+  const lists = [designs, newDesigns, ownDesigns];
+  // The CAD files and the register go by the numbers of the designs. In the
+  // first two lists a number is the place in the list, so these are complete.
+  if (designs.length !== 58 || newDesigns.length !== 142)
+    throw new Error("Add new designs to lib/designs-own.ts");
   // Pieces drawn in several colors take turns to show each of them.
   let turn = 0;
-  return [...designs, ...newDesigns].map((d, i) => {
-    const priced = d.variants.length > 0;
+  return lists.flat().map((d, i) => {
+    const sku = d.sku ?? `AV-${String(i + 1).padStart(4, "0")}`;
+    const listed = d.variants.length ? d.variants : (laterPrices[sku] ?? []);
+    const priced = listed.length > 0;
     const col =
       collections.find((c) => c.name === d.collection) ?? collections[0];
     const cat = categoryById[d.category];
@@ -679,8 +688,8 @@ function buildCatalog(): Product[] {
       : priced
         ? "lab-diamond"
         : "diamond";
-    const step = goldStep(d.variants);
-    const variants: Variant[] = d.variants.map((v) => ({
+    const step = goldStep(listed);
+    const variants: Variant[] = listed.map((v) => ({
       stone: v.stone ?? "lab-diamond",
       carat: v.carat,
       prices: pricesFrom(v.p10, v.p14, step),
@@ -730,10 +739,10 @@ function buildCatalog(): Product[] {
       ...col.mood,
     ];
 
-    const n = priced ? i : i - count.launch;
+    const list = lists.find((l) => l.includes(d)) ?? designs;
     return {
       id: String(i + 1),
-      sku: `AV-${String(i + 1).padStart(4, "0")}`,
+      sku,
       slug: slugify(name),
       name,
       collection: col.name,
@@ -756,6 +765,7 @@ function buildCatalog(): Product[] {
       priced,
       carat: first?.carat,
       variants,
+      carats: d.carats,
       metals: OFFERED,
       defaultMetal,
       prices: first?.prices ?? {},
@@ -767,8 +777,8 @@ function buildCatalog(): Product[] {
       tags,
       mood: col.mood,
       bestseller: priced && BESTSELLERS.has(d.name),
-      isNew: !priced,
-      rank: (n + 0.5) / (priced ? count.launch : count.new),
+      isNew: list === ownDesigns,
+      rank: (list.indexOf(d) + 0.5) / list.length,
     } satisfies Product;
   });
 }
@@ -776,7 +786,7 @@ function buildCatalog(): Product[] {
 export const products: Product[] = buildCatalog();
 export const productBySlug = new Map(products.map((p) => [p.slug, p]));
 
-/** Bestsellers first, then launch and new designs in turn. */
+/** Bestsellers first, then launch, December and own designs in turn. */
 export const byFeatured = (a: Product, b: Product) =>
   Number(b.bestseller) - Number(a.bestseller) || a.rank - b.rank;
 
@@ -887,7 +897,7 @@ const SMALLEST: Record<string, Partial<Record<ShapeId, number>>> = {
 export const sizesOf = (p: Product, shape = p.shape) =>
   p.priced
     ? [...new Set(p.variants.map((v) => v.carat))].sort((a, b) => a - b)
-    : (WISHES[p.category][p.type] ?? []).filter(
+    : (p.carats ?? WISHES[p.category][p.type] ?? []).filter(
         (c) => c >= (SMALLEST[p.render.kind]?.[shape] ?? 0),
       );
 
@@ -940,6 +950,12 @@ const SINGLE: Record<string, number> = {
   solitaire: 1,
   "pendant-solitaire": 1,
   studs: 2,
+  spiral: 1,
+  tulip: 1,
+  "sunray-signet": 1,
+  "fluted-band": 1,
+  "sunray-medallion": 1,
+  "fluted-huggies": 2,
 };
 
 /** "about 6.5 mm", "each about 5.2 mm": where a weight settles the size. */

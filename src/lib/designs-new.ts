@@ -1221,7 +1221,7 @@ const offered = (s: string) => s.split(" ").map((w) => w.split("+")[0]);
 const joined = (s: string) =>
   s.split(" ").flatMap((w) => w.split("+").slice(1));
 
-const build =
+export const fromRow =
   (category: Design["category"]) =>
   ([name, type, kind, shapes, collection, craft, stones]: Row): Design => ({
     name,
@@ -1238,9 +1238,9 @@ const build =
   });
 
 export const newDesigns: Design[] = [
-  ...rings.map(build("rings")),
-  ...earrings.map(build("earrings")),
-  ...necklaces.map(build("necklaces")),
-  ...bracelets.map(build("bracelets")),
-  ...pendants.map(build("pendants")),
+  ...rings.map(fromRow("rings")),
+  ...earrings.map(fromRow("earrings")),
+  ...necklaces.map(fromRow("necklaces")),
+  ...bracelets.map(fromRow("bracelets")),
+  ...pendants.map(fromRow("pendants")),
 ];

@@ -6,8 +6,8 @@ import type { ClosureId } from "./closures";
  * with its carat weights and our prices in USD for 10KT and 14KT gold.
  * 18KT gold, platinum and silver are priced from these in catalog.ts
  * (pricesFrom). The designs that came later, without prices, are in
- * designs-new.ts. Pieces are shown with our own studio renders
- * (scripts/render/studio).
+ * designs-new.ts and designs-own.ts. Pieces are shown with our own studio
+ * renders (scripts/render/studio).
  */
 export type DesignVariant = {
   /** The stone these prices are for: a lab-grown diamond unless it says so. */
@@ -19,6 +19,8 @@ export type DesignVariant = {
 };
 
 export type Design = {
+  /** Its number, "AV-0201" (or its place in the first two lists). */
+  sku?: string;
   name: string;
   category: CategoryId;
   /** Kind of piece within its category (solitaire, studs, tennis…). */
@@ -38,9 +40,18 @@ export type Design = {
   craft?: string;
   /** How an earring closes (or closureOf in closures.ts, by kind). */
   closure?: ClosureId;
+  /** Total carat weights to ask for (or WISHES in catalog.ts, by type). */
+  carats?: number[];
   /** Carat weights with their prices. None: price on request. */
   variants: DesignVariant[];
 };
+
+/**
+ * Prices for designs of the later lists, by number ("AV-0059"). A design stays
+ * in its list when it gets a price: its number follows from its place, and the
+ * CAD files and the register go by that number.
+ */
+export const laterPrices: Record<string, DesignVariant[]> = {};
 
 export const designs: Design[] = [
   {

@@ -167,9 +167,13 @@ const SYNONYMS: Record<string, string[]> = {
   glam: ["glamour"],
   royal: ["royal"],
   regal: ["royal"],
-  flower: ["floral"],
-  flowers: ["floral"],
+  flower: ["blossom", "floral"],
+  flowers: ["blossom", "floral"],
   floral: ["floral"],
+  bow: ["ribbon"],
+  climber: ["climbers"],
+  crawler: ["climbers"],
+  crawlers: ["climbers"],
   leaf: ["leaf"],
   leaves: ["leaf"],
   nature: ["nature"],
@@ -177,7 +181,7 @@ const SYNONYMS: Record<string, string[]> = {
   stars: ["star"],
   celestial: ["celestial"],
   moon: ["moon"],
-  sun: ["sun"],
+  sun: ["sun", "sunrise", "sunray"],
   sunrise: ["sunrise"],
   love: ["romantic", "heart"],
   romantic: ["romantic"],
@@ -377,7 +381,9 @@ export function interpret(query: string): {
     // "Emerald" alone can be the gemstone or the cut, so it stays a search word.
     if (shape?.id === "emerald" && !/emerald[\s-]*(cut|shape)/.test(q))
       continue;
-    if (shape && !(w === "heart" && /love/.test(q))) shapeIds.push(shape.id);
+    // So does "heart": many hearts are traced in stones of other cuts.
+    if (shape?.id === "heart" && !/heart[\s-]*(cut|shape)/.test(q)) continue;
+    if (shape) shapeIds.push(shape.id);
   }
   if (karats.length) filters.karats = karats;
   if (families.length) filters.metalFamilies = families;
