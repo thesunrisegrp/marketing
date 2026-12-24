@@ -110,6 +110,14 @@ def to_mesh(name, V, F, N, bsdf):
     if N is not None:
         p["vertex_normals"] = np.asarray(N, np.float32).ravel()
     p.update()
+    if N is not None:           # update() works out the normals again and finds none beside a sliver
+        n = np.array(p["vertex_normals"]).reshape(-1, 3)
+        same = np.abs(np.einsum("ij,ij->i", n, N))
+        lost = ~(same >= 0.5)
+        if lost.any():
+            n[lost] = np.asarray(N, np.float32)[lost]
+            p["vertex_normals"] = n.ravel()
+            p.update()
     return me
 
 
@@ -169,10 +177,10 @@ class Studio:
 
     # The box filter matters: the denoiser cannot read noise that has been
     # spread over neighbouring pixels, and would leave the facets grainy.
-    def _sensor(self, w, h, spp):
+    def _sensor(self, w, h, spp, whole=False):
         lens = {"type": "perspective"} if not self.lens else {"type": "thinlens", "aperture_radius": self.lens[0], "focus_distance": self.lens[1]}
         x, y, cw, ch = self.crop
-        part = {} if self.crop == (0, 0, self.W, self.H) else {"crop_offset_x": x, "crop_offset_y": y, "crop_width": cw, "crop_height": ch}
+        part = {} if whole or self.crop == (0, 0, self.W, self.H) else {"crop_offset_x": x, "crop_offset_y": y, "crop_width": cw, "crop_height": ch}
         return {
             **lens, "fov": self.fov, "fov_axis": "x",
             "to_world": T().look_at(origin=self.o.tolist(), target=self.t.tolist(), up=list(self.up)),
@@ -193,7 +201,7 @@ class Studio:
     def shadow(self, plane_p, plane_n, scale=None, rays=int(os.environ.get('RAYS', '96')), spread=0.75, reach=1e9, seed=1):
         scale = scale or max(2, round(self.W / 220))
         w, h = self.W // scale, self.H // scale
-        sensor = mi.load_dict(self._sensor(w, h, 1))
+        sensor = mi.load_dict(self._sensor(w, h, 1, whole=True))
         n = np.array(plane_n, float)
         n /= np.linalg.norm(n)
         yy, xx = np.mgrid[0:h, 0:w]

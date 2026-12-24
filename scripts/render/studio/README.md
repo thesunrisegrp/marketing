@@ -36,7 +36,8 @@ Image Denoise) and the development of the picture.
 | `bench.py` | Tools of the bench: wires, prongs, bezels, pavé, chains |
 | `rings.py`, `hang.py` | The designs: rings; earrings, necklaces, bracelets, pendants |
 | `views.py` | One framing for each category, so tiles line up |
-| `designs1.txt`, `designs2.txt` | Which designs, shapes and colors are needed |
+| `cad.py` | Our own designs, AV-0201 on, posed for the picture. They are the very models the pieces are cast from; the model files are kept apart from this repository, and their folder is given in `CAD` |
+| `designs1.txt`, `designs2.txt`, `designs3.txt` | Which designs, shapes and colors are needed (the third list holds our own designs) |
 | `batch.py` | Takes every catalog picture, in five metals and two sizes |
 | `stonemap.py` | The map of the stones in every picture: which one can change, its outline and its light, so that the page can paint any of the forty stones |
 | `worn.py` | The same piece on a hand, an ear, a neck or a wrist: finds the light and the skin's shadow in the photograph and lays the piece into it |
@@ -61,3 +62,7 @@ Copy the results to `public/studio`, `public/stones`, `public/photos` and
 pixel. The long ones skip what they have already made, so they can be stopped
 and started again. `worn.py` needs the four model photographs (their addresses
 are in `src/lib/photos.ts`).
+
+To add designs, take their pictures alone (`ONLY=`, `OUT=`) and bring them in
+with the same `site_import.py` line: designs that are not in `IN` keep the
+pictures and the places they have.

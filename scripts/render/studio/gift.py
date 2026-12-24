@@ -283,7 +283,7 @@ def boxed_ear(one, gap, yaws=(0, 0), view="front-studs", same=False, turn=0.0, d
     V = one.bounds()
     w = V[:, 0].max() - V[:, 0].min()
     g = B.Piece()
-    x = max(0.95, w / 2 + 0.42)
+    x = max(0.95, w / 2 + 0.42, V[:, 0].max() + 0.42)       # a post is not always in the middle
     g.place(one, None, (-x, 0, 0))
     g.place(one if same else H.mirror(one), None, (x, 0, 0))
     return g, view

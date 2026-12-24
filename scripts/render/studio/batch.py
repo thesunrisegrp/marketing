@@ -23,7 +23,7 @@ def wanted():
     """(design, shape, colour) for each picture; colour is None for diamonds, and
     "clear" where a design was drawn for a coloured stone and also needs one."""
     out = []
-    for line in open(os.path.join(HERE, "designs2.txt")):
+    for line in [*open(os.path.join(HERE, "designs2.txt")), *open(os.path.join(HERE, "designs3.txt"))]:
         if line.startswith("#") or not line.strip():
             continue
         _, _, _, kind, shapes, colours, _ = line.strip().split("|")

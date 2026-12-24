@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import bench as B
+import cad
 import shoot as S
 from rings import RINGS
 
@@ -11,6 +12,8 @@ from rings import RINGS
 def build(kind, shape, colour):
     if colour == "clear" and kind in FIXED:
         return cleared(*build(kind, shape, None), kind)
+    if cad.has(kind, shape):
+        return cad.build(kind, shape, colour)
     if kind in RINGS:
         return RINGS[kind](shape, colour).tidy(), "ring"
     from hang import HANG
@@ -92,10 +95,27 @@ def frame(piece, view, asp):
     return o, t, 18.0, ((0, y + 0.22, 0), (0, -1, 0.0)), 0.42
 
 
+def part(piece, o, t, fov, size, pad=6, grid=16):
+    """The part of the picture that the piece takes up: left, top, width, height."""
+    f = np.array(t, float) - np.array(o, float)
+    f /= np.linalg.norm(f)
+    r = np.cross(f, (0.0, 0, 1))
+    r /= np.linalg.norm(r)
+    q = piece.bounds() - np.array(o, float)
+    z = (q @ f) * math.tan(math.radians(fov / 2))
+    x, y = size[0] / 2 * (1 + q @ r / z), size[1] / 2 - size[0] / 2 * (q @ np.cross(r, f)) / z
+    x0, y0 = (max(0, int((v.min() - pad) // grid) * grid) for v in (x, y))
+    x1, y1 = (min(n, -int(-(v.max() + pad) // grid) * grid) for v, n in ((x, size[0]), (y, size[1])))
+    return x0, y0, x1 - x0, y1 - y0
+
+
 def picture(kind, shape, colour, size, spp, metals, seed=0):
     piece, view = build(kind, shape, colour)
     o, t, fov, ground, k = frame(piece, view, size[0] / size[1])
-    st = S.Studio(piece, o, t, fov, size, spp=spp, gain=BRIGHTER.get(kind, 1.0))
+    x, y, w, h = part(piece, o, t, fov, size)           # nothing else needs tracing
+    st = S.Studio(piece, o, t, fov, size, spp=spp, gain=BRIGHTER.get(kind, 1.0), crop=(x, y, w, h))
     lay, al = st.layers(seed)
+    sides = (y, size[1] - y - h), (x, size[0] - x - w), (0, 0)
+    lay, al = [np.pad(a, sides) for a in lay], np.pad(al, sides[:2])
     sh = st.shadow(*ground)
     return {m: S.develop(lay, al, m, sh, strength=k) for m in metals}

@@ -106,6 +106,7 @@ OUTLINES = {
     "asscher": _cutrect(1.0, 1.0, 0.36),
     "radiant": _cutrect(0.76, 1.0, 0.17),
     "baguette": _poly([(0.42, -1), (0.42, 1), (-0.42, 1), (-0.42, -1)]),
+    "tapered": _poly([(0.302, -1), (0.453, 1), (-0.453, 1), (-0.302, -1)]),
     "trapezoid": _norm(_poly([(1, -0.62), (0.62, 0.62), (-0.62, 0.62), (-1, -0.62)])),
     "trillion": None,
     "half-moon": None,
@@ -426,6 +427,8 @@ def _polys(shape):
         return tuple(_step(P, [(0.085, 0.09), (0.165, 0.155), (0.25, 0.205)], [(0.17, 0.24), (0.36, 0.45), (0.71, 0.74)]).solid())
     if shape == "asscher":
         return tuple(_step(P, [(0.13, 0.15), (0.26, 0.26), (0.40, 0.335)], [(0.24, 0.32), (0.52, 0.62), (1.0, 1.02)]).solid())
+    if shape == "tapered":
+        return tuple(_step(P, [(0.06, 0.07), (0.12, 0.11)], [(0.13, 0.19), (0.377, 0.42)]).solid())
     if shape == "baguette":
         return tuple(_step(P, [(0.07, 0.08), (0.14, 0.12)], [(0.14, 0.2), (0.42, 0.44)]).solid())
     if shape == "trapezoid":
@@ -511,7 +514,7 @@ def _heart_polys():
     return right + left
 
 
-SHAPES = ["round", "oval", "cushion", "emerald", "princess", "pear", "marquise", "radiant", "asscher", "heart", "trillion", "baguette", "trapezoid"]
+SHAPES = ["round", "oval", "cushion", "emerald", "princess", "pear", "marquise", "radiant", "asscher", "heart", "trillion", "baguette", "tapered", "trapezoid"]
 
 
 @lru_cache(None)

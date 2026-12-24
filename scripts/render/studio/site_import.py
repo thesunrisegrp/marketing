@@ -8,7 +8,9 @@
   python3 site_import.py book       writes src/lib/studio.json, worn.json and gift.json
 
 IN is the folder with the output of batch.py, stonemap.py, worn.py and gift.py
-(several folders are joined with a colon). Pictures go to public/studio.
+(several folders are joined with a colon). Pictures go to public/studio. Designs
+that are not in it keep the pictures and the places they have; ONLY=<words>
+measures some of the designs and keeps the sizes of the others.
 """
 import glob
 import json
@@ -109,7 +111,8 @@ def pieces(folder):
 # ---------------------------------------------------------------- the books
 def sizes():
     """How many stones can change in every design, how large they are and how
-    they run: from side to side, down, or around."""
+    they run: from side to side, down, or around. For a pair of earrings also
+    the part of the picture that holds the left one."""
     sys.path.insert(0, HERE)
     import stonemap as M
     import views
@@ -118,9 +121,19 @@ def sizes():
     class Cam:
         up = (0, 0, 1)
 
-    out = {}
+    only, out = os.environ.get("ONLY"), {}
+    with open(SIZES) as f:
+        known = json.load(f)
     for kind, shape, base in M.pictures():
-        piece, view = M.build(kind, shape, base)
+        design = spelled("%s-%s" % (kind, shape))
+        try:
+            if only and not re.search(only, ":".join(map(str, (kind, shape, base)))):
+                raise KeyError(design)
+            piece, view = M.build(kind, shape, base)
+        except KeyError:                    # not asked for, or its model is not at hand
+            if design in known:
+                out[design] = known[design]
+            continue
         stones = []
         for (name, gem), items in piece.parts.items():
             if name.startswith("probe"):
@@ -139,16 +152,35 @@ def sizes():
             if np.hypot(*e.T).min() > 0.5 and np.diff(np.r_[a, a[0] + 2 * math.pi]).max() < 2.1:
                 run = "loop"
         small = min(r for _, r in stones) * 2 * 8.25
-        out[spelled("%s-%s" % (kind, shape))] = [len(stones), round(small, 1), run]
-    with open(SIZES, "w") as f:
-        json.dump(out, f, sort_keys=True)
+        out[design] = [len(stones), round(small, 1), run]
+        if view not in ("ring", "bracelet", "necklace", "pendant"):
+            V = np.vstack([V for items in piece.parts.values() for V, _, _ in items if V[:, 0].mean() < 0])
+            q = project(Cam, V, 1600, 2000)
+            lo, hi = np.floor(q.min(0)), np.ceil(q.max(0))
+            out[design].append([int(v) for v in (*lo, *(hi - lo))])
+    rows_to(SIZES, out)
     print(len(out), "designs measured")
 
 
-def written(name, book):
-    with open(os.path.join(LIB, name), "w") as f:
+def rows_to(path, book):
+    """One line for each design, so that a change is easy to read."""
+    with open(path, "w") as f:
         rows = ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(book[k])) for k in sorted(book))
         f.write("{\n%s\n}\n" % rows)
+
+
+def written(name, new):
+    """The book with its new rows; designs that are gone from the lists leave it."""
+    sys.path.insert(0, HERE)
+    import batch
+    there = {spelled("%s-%s" % (k, s)) for k, s, _ in batch.wanted()}
+    path = os.path.join(LIB, name)
+    book = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            book = json.load(f)
+    book = {k: v for k, v in {**book, **new}.items() if k in there}
+    rows_to(path, book)
     print(name, len(book))
 
 
@@ -169,7 +201,11 @@ def books():
     boxes = joined("stonemaps.json")
     with open(SIZES) as f:
         stones = json.load(f)
-    written("studio.json", {k: [*boxes[k], *v, " ".join(sorted(own.get(k, [])))] for k, v in stones.items() if k in boxes})
+    colors = {k: " ".join(sorted(own.get(k, []))) for k in stones}
+    path = os.path.join(LIB, "studio.json")
+    with open(path) as f:                   # a design without new maps keeps its place
+        boxes = {**{k: v[:4] for k, v in json.load(f).items()}, **boxes}
+    written("studio.json", {k: [*boxes[k], *v[:3], colors[k], *v[3:]] for k, v in stones.items() if k in boxes})
     for scene in ("worn", "gift"):
         book = joined(scene + ".json")
         if book:

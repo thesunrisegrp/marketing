@@ -1,0 +1,108 @@
+# The house's own designs, AV-0201 on, drawn from the start as CAD models (cad.py).
+# name|category|type|kind|shapes|colours (white = diamond)|collection
+# --- rings
+Blossom Ring|rings|halo|blossom|round|white|Camellia
+North Star Ring|rings|halo|north-star|round|white|Stella
+Ballerina Ring|rings|halo|ballerina|round,oval,emerald|pink-sapphire,emerald|Celeste
+Sunrise Ring|rings|halo|sunrise|round|white|Aurora
+Crescent Halo Ring|rings|halo|crescent-halo|round,oval,pear|white|Luna
+Hidden Halo Ring|rings|solitaire|hidden-halo|oval,round,cushion,emerald,radiant,pear|white|Luna
+Spiral Solitaire Ring|rings|solitaire|spiral|round,oval|white|Aurora
+Tulip Solitaire Ring|rings|solitaire|tulip|oval,round,cushion|white|Camellia
+Starburst Ring|rings|halo|starburst|round,oval|white|Stella
+Navette Ring|rings|halo|navette|marquise|white|Heirloom
+Baguette Frame Ring|rings|halo|baguette-frame|emerald,asscher,radiant|white|Heirloom
+Cascade Ring|rings|three-stone|cascade|emerald,radiant|white|Linea
+Graduated Band|rings|band|graduated-band|round|white|Eternity
+Laurel Band|rings|band|laurel-band|marquise|white|Camellia
+Tiara Band|rings|band|tiara-band|pear|white|Eternity
+Checkerboard Band|rings|band|checkerboard|princess|ruby|Celeste
+Dome Ring|rings|halo|dome|round|white|Heirloom
+Pear Crown Ring|rings|halo|pear-crown|round|white|Heirloom
+Vine Band|rings|band|vine-band|marquise|white|Camellia
+Dot and Dash Band|rings|band|dot-dash|baguette|white|Eternity
+Wave Band|rings|band|wave-band|round|white|Riviera
+Crossover Band|rings|band|crossover|round|white|Riviera
+Twist Band|rings|band|twist-band|round|white|Eternity
+Stacked Band|rings|band|stacked|marquise|white|Duetto
+Bombé Pavé Ring|rings|band|bombe|round|white|Heirloom
+Flush-Set Band|rings|band|flush-band|round|white|Eternity
+Scatter Band|rings|band|scatter|round|white|Stella
+Bead and Diamond Band|rings|band|bead-band|round|white|Eternity
+Chevron Band|rings|band|chevron-band|marquise,pear|white|Linea
+Sunray Signet Ring|rings|solitaire|sunray-signet|round|white|Aurora
+Fluted Bezel Ring|rings|solitaire|fluted-band|oval,emerald,marquise|white|Linea
+Ribbon Ring|rings|halo|ribbon|round|white|Heirloom
+Eclipse Ring|rings|halo|eclipse|round|white|Luna
+Window Ring|rings|halo|window|emerald,asscher,radiant,oval|white|Linea
+Orbit Ring|rings|halo|orbit|round|sapphire|Celeste
+Deco Fan Ring|rings|halo|deco-fan|emerald,asscher,radiant|white|Heirloom
+Floating Trio Ring|rings|three-stone|floating-trio|round|white|Linea
+Step Ring|rings|two-stone|step|emerald|white|Duetto
+Swirl Bezel Ring|rings|solitaire|swirl-bezel|round|white|Linea
+Horizon Ring|rings|three-stone|horizon|oval,emerald,marquise|white|Aurora
+Comet Ring|rings|open|comet|round|white|Stella
+Constellation Ring|rings|open|constellation|round|white|Stella
+Scroll Ring|rings|solitaire|scroll|round|white|Heirloom
+Cigar Band|rings|band|cigar|baguette|white|Linea
+Ladder Band|rings|band|ladder|baguette|white|Linea
+# --- earrings
+Sunrise Studs|earrings|studs|sunrise-studs|round|white|Aurora
+Crescent Studs|earrings|studs|crescent-studs|round|white|Luna
+North Star Studs|earrings|studs|north-star-studs|round|white|Stella
+Blossom Studs|earrings|studs|blossom-studs|round|white|Camellia
+Ballerina Studs|earrings|studs|ballerina-studs|round,oval|pink-sapphire|Celeste
+Comet Climbers|earrings|studs|comet-climber|round|white|Stella
+Leaf Climbers|earrings|studs|leaf-climber|marquise|white|Camellia
+Baguette Bar Studs|earrings|studs|baguette-bar-studs|baguette|white|Linea
+Halo Jacket Studs|earrings|studs|halo-jacket|round|white|Luna
+Twin Pear Drops|earrings|drops|twin-pear-drops|pear|white|Duetto
+Line Drops|earrings|drops|line-drops|round|white|Riviera
+Chain Drops|earrings|drops|chain-drops|round,pear,oval,marquise|white|Linea
+Circle Drops|earrings|drops|circle-drops|round|white|Eternity
+Open Pear Drops|earrings|drops|pear-frame-drops|pear|white|Luna
+Deco Fan Drops|earrings|drops|fan-drops|round|white|Heirloom
+Chandelier Drops|earrings|drops|chandelier|round|white|Heirloom
+Three-Stone Drops|earrings|drops|three-stone-drops|round,oval,emerald,pear|aquamarine|Celeste
+Crescent Hoops|earrings|hoops|crescent-hoops|round|white|Luna
+Oval Hoops|earrings|hoops|oval-hoops|oval|white|Riviera
+Crossover Hoops|earrings|hoops|crossover-hoops|round|white|Duetto
+Fluted Huggies|earrings|hoops|fluted-huggies|round|white|Linea
+# --- necklaces
+Wave Necklace|necklaces|half|wave-necklace|round|white|Riviera
+Constellation Necklace|necklaces|station|constellation-necklace|round|white|Stella
+Vine Necklace|necklaces|half|vine-necklace|marquise|white|Camellia
+Deco Fan Necklace|necklaces|drops|fan-necklace|round|white|Heirloom
+Lariat Necklace|necklaces|drops|lariat|pear,round,oval,marquise|white|Linea
+Y Necklace|necklaces|drops|y-necklace|pear,round|white|Stella
+Dot and Dash Necklace|necklaces|half|dot-dash-necklace|baguette|white|Eternity
+Pear Duet Necklace|necklaces|half|pear-duet|pear|white|Duetto
+Circle Link Necklace|necklaces|station|circle-necklace|round|white|Eternity
+Crescent Necklace|necklaces|half|crescent-necklace|round|white|Luna
+Blossom Station Necklace|necklaces|station|blossom-necklace|round|white|Camellia
+# --- bracelets
+Wave Bracelet|bracelets|tennis|wave-bracelet|round|white|Riviera
+Dot and Dash Bracelet|bracelets|tennis|dot-dash-bracelet|baguette|white|Eternity
+Vine Bracelet|bracelets|chain|vine-bracelet|marquise|white|Camellia
+Constellation Bracelet|bracelets|chain|constellation-bracelet|round|white|Stella
+Deco Link Bracelet|bracelets|tennis|deco-link|emerald|white|Heirloom
+Crossover Bangle|bracelets|cuff|crossover-bangle|round|white|Duetto
+Pear and Round Cuff|bracelets|cuff|duo-cuff|pear|white|Duetto
+Crescent Bangle|bracelets|cuff|crescent-bangle|round|white|Luna
+Bolo Bracelet|bracelets|chain|bolo|round|white|Riviera
+Half Tennis Bracelet|bracelets|chain|half-tennis-bracelet|round|white|Linea
+# --- pendants
+Sunrise Pendant|pendants|motif|sunrise-pendant|round|white|Aurora
+Crescent Moon Pendant|pendants|motif|crescent-moon|round|white|Luna
+North Star Pendant|pendants|motif|north-star-pendant|round|white|Stella
+Blossom Pendant|pendants|motif|blossom-pendant|round|white|Camellia
+Deco Arch Pendant|pendants|halo|deco-arch|emerald|white|Heirloom
+Window Pendant|pendants|halo|window-pendant|oval,emerald,radiant,asscher,pear|white|Linea
+Orbit Pendant|pendants|halo|orbit-pendant|round|sapphire|Celeste
+Leaf Pendant|pendants|motif|leaf-pendant|marquise|white|Camellia
+Cascade Pendant|pendants|motif|cascade-pendant|round|white|Riviera
+Linked Pears Pendant|pendants|motif|linked-pears|round|white|Duetto
+Sunray Medallion|pendants|solitaire|sunray-medallion|round|white|Aurora
+Skyline Pendant|pendants|motif|skyline|baguette|white|Linea
+Constellation Pendant|pendants|motif|constellation-pendant|round|white|Stella
+Ribbon Heart Pendant|pendants|heart|ribbon-heart|round|white|Camellia

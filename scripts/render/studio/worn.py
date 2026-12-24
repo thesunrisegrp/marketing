@@ -24,6 +24,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench as B
+import cad
 import hang as H
 import stonemap as M
 import shoot as S
@@ -145,21 +146,38 @@ def wrist_loop(a=3.30, b=2.90, tilt=27, n=1600, gap=0.0):
     t = np.radians(np.linspace(90 + gap, 450 - gap, n, endpoint=bool(gap)))
     P = np.c_[a * np.cos(t), b * np.sin(t), np.zeros(n)]
     N = unit(np.c_[np.cos(t) / a, np.sin(t) / b, np.zeros(n)])
-    return H.Strand(P, N, closed=not gap)
+    st = H.Strand(P, N, closed=not gap)
+    st.skin = off_wrist
+    return st
+
+
+def arm():
+    """The frame of the arm (side, back, towards the elbow) and that of a bracelet on it."""
+    a = math.radians(ARM["lean"])
+    axis = np.array([math.cos(a), 0, math.sin(a)])
+    back = np.array([0, 1.0, 0])
+    R = np.stack([np.cross(back, axis), back, axis], 1)
+    return R, B.rot((0, 1, 0), ARM["hang"]) @ R @ B.rot((1, 0, 0), ARM["tilt"])
+
+
+def off_wrist(P):
+    """How far points of a bracelet lie above the skin, and the way out."""
+    f = ARM
+    R, T = arm()
+    q = P @ T.T @ R
+    k = 1 + f["taper"] * q[:, 2]
+    n = np.c_[q[:, 0] / (f["a"] * k) ** 2, q[:, 1] / (f["b"] * k) ** 2, np.zeros(len(P))]
+    s = np.linalg.norm(n, axis=1)
+    return ((q * n).sum(1) - 1) / (2 * s), (n / s[:, None]) @ R.T @ T
 
 
 def on_wrist(piece):
     f = ARM
-    a = math.radians(f["lean"])
-    axis = np.array([math.cos(a), 0, math.sin(a)])         # towards the elbow
-    back = np.array([0, 1.0, 0])
-    side = np.cross(back, axis)
-    R = np.stack([side, back, axis], 1)
+    R, T = arm()
     c = world("wrist", *f["at"], y=0.0)
-    T = B.rot((0, 1, 0), f["hang"]) @ R @ B.rot((1, 0, 0), f["tilt"])
     g = B.Piece()
     g.place(piece, T, c)
-    return g, tube(axis, c, f["a"], f["b"], side, -9, 9, f["taper"])
+    return g, tube(R[:, 2], c, f["a"], f["b"], R[:, 0], -9, 9, f["taper"])
 
 
 # --------------------------------------------------------- earrings: the ear
@@ -199,7 +217,7 @@ def on_ear(piece, kind):
 
 
 # ------------------------------------------------- necklaces and pendants
-NECK = dict(at=(814, 1053), a=6.80, r=7.6, drop=8.05)
+NECK = dict(at=(814, 1053), a=6.80, r=7.6, drop=8.05, under=0.17)
 CHAIN = [(0.0, 0.0), (1.35, 2.05), (3.20, 4.95), (4.95, 7.70), (6.10, 9.60), (6.62, 10.70)]
 
 
@@ -208,12 +226,21 @@ def skin_y(x, r):
 
 
 def lay(x, z, r):
-    """A line on the skin: points and the directions that face out."""
+    """A line on the skin, with the directions that face out."""
     n = len(x)
     e = np.clip(np.abs(x) / r, 0, 0.985)
     P = np.c_[x, skin_y(x, r), z]
     N = unit(np.c_[np.sign(x) * e, -np.sqrt(1 - e * e), 0.10 + 0.30 * e * e])
-    return P, N
+    st = H.Strand(P, N)
+    st.skin = off_neck
+    return st
+
+
+def off_neck(P):
+    """How far points of a necklace lie above the skin, and the way out."""
+    q = P[:, :2] - (0, NECK["r"] + NECK["under"])
+    s = np.linalg.norm(q, axis=1)
+    return s - NECK["r"], np.c_[q / s[:, None], np.zeros(len(P))]
 
 
 def around_neck(a=2.62, b=4.75, zc=2.45, k=0.055, deg=128, n=2600):
@@ -223,7 +250,7 @@ def around_neck(a=2.62, b=4.75, zc=2.45, k=0.055, deg=128, n=2600):
     t = np.radians(np.linspace(-90, 90, n))
     x = f["a"] * np.sin(t)
     z = f["drop"] * (1 - np.maximum(np.cos(t), 0) ** 0.92) - low * np.cos(t)
-    return H.Strand(*lay(x, z, f["r"]))
+    return lay(x, z, f["r"])
 
 
 def drawn(a=2.80, top=5.9, low=-2.05, k=0.055, n=2600, soft=0.55):
@@ -236,7 +263,7 @@ def drawn(a=2.80, top=5.9, low=-2.05, k=0.055, n=2600, soft=0.55):
     p = f(np.abs(u))
     z = np.sqrt((p[:, 1] * 0.92) ** 2 + 0.10) - math.sqrt(0.10)
     z = z / z.max() * (NECK["drop"] + 0.9) - 0.9
-    return H.Strand(*lay(np.sign(u) * p[:, 0] / q[-1, 0] * NECK["a"], z, NECK["r"]))
+    return lay(np.sign(u) * p[:, 0] / q[-1, 0] * NECK["a"], z, NECK["r"])
 
 
 _chain = []
@@ -252,7 +279,7 @@ def on_neck(piece):
     g = B.Piece()
     g.place(piece, None, c)
     r = NECK["r"]
-    neck = tube(UP, c + np.array([0, r + 0.17, 0]), r, r, (1, 0, 0), -6, 14, n=180, m=4)
+    neck = tube(UP, c + np.array([0, r + NECK["under"], 0]), r, r, (1, 0, 0), -6, 14, n=180, m=4)
     return g, neck
 
 
@@ -294,14 +321,16 @@ def _worn(fn):
     H.neckline, H.vee, H.loop, H.pair, H.post, H.necktie = around_neck, drawn, wrist_loop, one_ear, pin, hung_chain
     _post.clear()
     _chain.clear()
+    cad.LEFT_EAR = True
     try:
         return fn()
     finally:
+        cad.LEFT_EAR = False
         for n, f in keep.items():
             setattr(H, n, f)
 
 
-HOOPS = ("hoop-inout", "hoop-inout-grand", "hoop-inout-colour", "hoop-out", "three-stone-huggie", "bezel-huggies")
+HOOPS = ("hoop-inout", "hoop-inout-grand", "hoop-inout-colour", "hoop-out", "three-stone-huggie", "bezel-huggies", *cad.HOOPS)
 
 
 def dress(kind, shape, colour):
