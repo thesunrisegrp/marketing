@@ -8,7 +8,7 @@ import data from "./studio.json";
  */
 export type StudioView = {
   /** The part of the 1600 x 2000 picture that holds them: x, y, width, height. */
-  box: [number, number, number, number];
+  box: Box;
   count: number;
   /** The smallest of them, in mm across. */
   across: number;
@@ -16,14 +16,19 @@ export type StudioView = {
   run: "x" | "y" | "loop";
   /** Stone colors with a render of their own, by the name in the file. */
   own: string[];
+  /** The part that holds the left earring of a pair. */
+  left?: Box;
 };
 
+type Box = [x: number, y: number, width: number, height: number];
+
 type Row = [
-  ...box: [number, number, number, number],
+  ...box: Box,
   count: number,
   across: number,
   run: string,
   own: string,
+  left?: Box,
 ];
 
 const cache = new Map<string, StudioView>();
@@ -34,13 +39,14 @@ export function studioView(name: string): StudioView {
   if (known) return known;
   const row = (data as unknown as Record<string, Row>)[name];
   if (!row) throw new Error(`No studio picture called ${name}`);
-  const [x, y, w, h, count, across, run, own] = row;
+  const [x, y, w, h, count, across, run, own, left] = row;
   const view: StudioView = {
     box: [x, y, w, h],
     count,
     across,
     run: run as StudioView["run"],
     own: own ? own.split(" ") : [],
+    left,
   };
   cache.set(name, view);
   return view;

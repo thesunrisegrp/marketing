@@ -66,18 +66,35 @@ const zoom: Record<CategoryId, [number, number]> = {
   bracelets: [50, 66],
   pendants: [50, 62],
 };
-const CLOSER = 1.9;
+const CLOSER = 1.95;
 
-/** The point the close-up grows from. A tall stone keeps some air above it,
- * and a stone at the side of a ring moves into view. */
+/** The point to grow from that brings a point of the picture to a place in the
+ * close-up, both in %. */
+const bring = (point: number, to: number) =>
+  Math.min(100, Math.max(0, (CLOSER * point - to) / (CLOSER - 1)));
+
+/** The point the close-up grows from. A tall stone keeps some air above it and
+ * a stone at the side of a ring moves into view. Of a pair it shows one
+ * earring, of a necklace the lowest stones. */
 function closeUpFrom(category: CategoryId, view: string) {
   let [x, y] = zoom[category];
+  const { box, left: one } = studioView(view);
+  const [left, top, width, height] = box;
   if (category === "rings") {
-    const [left, top, width] = studioView(view).box;
     const middle = (left + width / 2) / 16;
-    const seen = x + CLOSER * (middle - x);
-    if (seen < 10) x = Math.max(0, (CLOSER * middle - 32) / (CLOSER - 1));
-    y = Math.max(0, Math.min(y, (CLOSER * (top / 20) - 5) / (CLOSER - 1)));
+    if (x + CLOSER * (middle - x) < 10) x = bring(middle, 32);
+    y = Math.min(y, bring(top / 20, 5));
+  } else if (category === "necklaces") {
+    y = bring((top + height) / 20, 82);
+  } else if (one) {
+    const [ex, ey, w, h] = one;
+    // In the middle, but without a slice of the other earring.
+    x = Math.min(
+      bring((ex + w / 2) / 16, 50),
+      bring((1590 - ex - w) / 16, 100),
+    );
+    // Of a long one the lower end, where its largest stone hangs.
+    y = h > 980 ? bring((ey + h) / 20, 94) : bring((ey + h / 2) / 20, 50);
   }
   return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
 }
