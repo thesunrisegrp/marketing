@@ -7,6 +7,7 @@
  * - Synonyms and regional terms: "jhumka", "kada", "mangalsutra",
  *   "CVD", "man made", "mined", "rose" (metal) vs "pink" (stone).
  * - Intent words: "under $2,000", "18k", "white gold", "vintage", "moon".
+ * - Item numbers: "AV-0245", "av 245".
  */
 import {
   type CategoryId,
@@ -311,7 +312,19 @@ function index() {
   return INDEX;
 }
 
-/** How well a word matches a product. Known words are not matched by sound or typo. */
+/** The words of the stones' names. Most designs can be set with most stones. */
+const STONE_WORDS = new Set(
+  gems.flatMap((g) => [
+    compact(g.id),
+    ...g.id.split("-"),
+    ...g.aliases.flatMap((a) => [compact(a), ...a.split(/[\s-]+/)]),
+  ]),
+);
+
+/**
+ * How well a word matches a product. Known words are not matched by sound or
+ * typo, and not as the start of a stone's name: "moon" is not "moonstone".
+ */
 function matchScore(term: string, tokens: Map<string, number>, known: boolean) {
   const exact = tokens.get(term);
   if (exact) return exact * 3;
@@ -319,7 +332,7 @@ function matchScore(term: string, tokens: Map<string, number>, known: boolean) {
   const sk = skeleton(term);
   for (const [tok, w] of tokens) {
     if (tok.length >= 3 && term.length >= 3 && tok.startsWith(term)) {
-      best = Math.max(best, w * 2.2);
+      if (!known || !STONE_WORDS.has(tok)) best = Math.max(best, w * 2.2);
       continue;
     }
     if (tok.length >= 4 && term.length >= 5 && term.startsWith(tok)) {
@@ -469,11 +482,27 @@ function stonesNamed(terms: string[], shapeIds: ShapeId[] = []): string[] {
     .sort((x, y) => score(y) - score(x));
 }
 
+/** The designs whose item numbers a query names: "AV-0245", "av 245". */
+function byNumber(query: string) {
+  const numbers = [...query.matchAll(/\bav[\s-]*(\d{1,4})\b/gi)].map(
+    (m) => `AV-${m[1].padStart(4, "0")}`,
+  );
+  return products.filter((p) => numbers.includes(p.sku));
+}
+
 export function search(
   query: string,
   extra: SearchFilters = {},
   limit = Infinity,
 ): SearchResult {
+  const numbered = byNumber(query);
+  if (numbered.length)
+    return {
+      results: applyFilters(numbered, extra).slice(0, limit),
+      interpreted: extra,
+      terms: [],
+      stones: [],
+    };
   const idx = index();
   const { filters, rest } = interpret(query);
   const merged: SearchFilters = {
